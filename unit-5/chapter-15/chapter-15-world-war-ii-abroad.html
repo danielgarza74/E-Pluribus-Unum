@@ -367,19 +367,109 @@ figure.chart{overflow-x:auto}
 .sec-banner .num b{font-size:54px}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 15 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 5 · Boom, Bust, and War</a>
+<div class="sn-chap"><span class="n">15</span><div><small>CHAPTER</small><b>World War II Abroad</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 15.1</span><span class="h">The Rise of Dictators</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Gathering Storm</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Roots of Totalitarianism and the Rise of Dictators</i></a></li><li><a href="#s1-h2">The Fragile Peace of Versailles</a></li><li><a href="#s1-h3">The Soviet Union and the Rise of Stalin</a></li><li><a href="#s1-h4">Mussolini and the Birth of Fascism</a></li><li><a href="#s1-h5">The Rise of Adolf Hitler and the Nazi Party</a></li><li><a href="#s1-h6">Militarism and Aggression in Asia</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Failure of Diplomacy and the Outbreak of War</i></a></li><li><a href="#s1-h7">The Collapse of Collective Security</a></li><li><a href="#s1-h8">The Policy of Appeasement</a></li><li><a href="#s1-h9">The Nazi-Soviet Pact and the Invasion of Poland</a></li><li><a href="#s1-h10">The Fall of France and the Battle of Britain</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-15.1/section-15-1-order-and-explain.html">Order and Explain: From the March on Rome to the Invasion of Poland, 1922–1939</a></li><li><a class="act-link" href="section-15.1/section-15-1-case-file.html">Case File: Dictators, Democracies, and the Road to War, 1932–1940</a></li><li><a class="act-link" href="section-15.1/section-15-1-voice-check.html">Voice Check: Otto Wels Says No to the Enabling Act, 1933</a></li><li><a class="act-link" href="section-15.1/section-15-1-caption-and-defend.html">Caption and Defend: Mussolini Announces War from His Balcony, 1940</a></li><li><a class="act-link" href="section-15.1/section-15-1-showdown.html">Showdown: Chamberlain vs. Churchill on the Munich Deal, 1938</a></li><li><a class="act-link" href="section-15.1/section-15-1-chronicle-clip.html">Feature Clip: How the Axis Seized the Map of the 1930s</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 15.2</span><span class="h">From Isolation to War</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">From the Fortress of Neutrality to Global Leadership</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Fortress Crumbles—The Rise of Isolationism</i></a></li><li><a href="#s2-h2">The Deep Roots of Neutrality</a></li><li><a href="#s2-h3">The Great Debate: Isolation vs. Intervention</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Shift to Intervention</i></a></li><li><a href="#s2-h4">The 1940 Election and the Arsenal of Democracy</a></li><li><a href="#s2-h5">The Lend-Lease Act and the Atlantic Charter</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Day of Infamy and the Grand Alliance</i></a></li><li><a href="#s2-h6">The Road to Pearl Harbor</a></li><li><a href="#s2-h7">The Day of Infamy and the USS Arizona</a></li><li><a href="#s2-h8">The “Big Three”</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-15.2/section-15-2-order-and-explain.html">Order and Explain: From the Neutrality Acts to Pearl Harbor, 1935–1941</a></li><li><a class="act-link" href="section-15.2/section-15-2-case-file.html">Case File: Neutrality, Freedom, and War for Americans, 1937–1941</a></li><li><a class="act-link" href="section-15.2/section-15-2-voice-check.html">Voice Check: Eleanor Roosevelt Speaks to American Women, December 7, 1941</a></li><li><a class="act-link" href="section-15.2/section-15-2-caption-and-defend.html">Caption and Defend: The USS Arizona Burns at Pearl Harbor, 1941</a></li><li><a class="act-link" href="section-15.2/section-15-2-showdown.html">Showdown: Arsenal of Democracy vs. “Who Are the War Agitators?”, 1940–1941</a></li><li><a class="act-link" href="section-15.2/section-15-2-chronicle-clip.html">Feature Clip: The Fight Between “America First” and “Arsenal of Democracy”</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 15.3</span><span class="h">The European Theater</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Road to Liberation and the Defeat of Fascism</a></li><li><a class="part" href="#s3-p1">PART 1<i>Defining the Strategy</i></a></li><li><a href="#s3-h2">The Grand Strategy: Europe First</a></li><li><a href="#s3-h3">Operation Torch and the North African Campaign</a></li><li><a href="#s3-h4">The Italian Campaign: The “Tough Old Gut”</a></li><li><a href="#s3-h5">The War in the Clouds: Strategic Bombing</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Fall of the Third Reich</i></a></li><li><a href="#s3-h6">D-Day: Operation Overlord</a></li><li><a href="#s3-h7">The Breakout and the Liberation of Paris</a></li><li><a href="#s3-h8">The Final Gamble: The Battle of the Bulge</a></li><li><a href="#s3-h9">The Drive to Berlin and V-E Day</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-15.3/section-15-3-order-and-explain.html">Order and Explain: From Operation Torch to V-E Day, 1942–1945</a></li><li><a class="act-link" href="section-15.3/section-15-3-case-file.html">Case File: Orders, Defiance, and Surrender in Europe, 1942–1945</a></li><li><a class="act-link" href="section-15.3/section-15-3-voice-check.html">Voice Check: Charles de Gaulle Says Paris Freed Itself, 1944</a></li><li><a class="act-link" href="section-15.3/section-15-3-caption-and-defend.html">Caption and Defend: Into the Jaws of Death: Omaha Beach, June 6, 1944</a></li><li><a class="act-link" href="section-15.3/section-15-3-showdown.html">Showdown: A President’s Prayer vs. a President’s Victory Broadcast, 1944–1945</a></li><li><a class="act-link" href="section-15.3/section-15-3-chronicle-clip.html">Chronicle Clip: The Fake Army That Fooled Hitler Before D-Day</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 15.4</span><span class="h">The Pacific Theater</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">A War of Distances and Devastation</a></li><li><a class="part" href="#s4-p1">PART 1<i>Early Struggles and Shifting Momentum</i></a></li><li><a href="#s4-h2">The Vastness of the Pacific War</a></li><li><a href="#s4-h3">Turning the Tide: The Battle of Midway</a></li><li><a class="part" href="#s4-p2">PART 2<i>The Brutal Path to Japan</i></a></li><li><a href="#s4-h4">The Strategy of Island Hopping</a></li><li><a href="#s4-h5">The Bloody Inner Ring: Iwo Jima and Okinawa</a></li><li><a class="part" href="#s4-p3">PART 3<i>A Devastating Conclusion</i></a></li><li><a href="#s4-h6">The Manhattan Project and the Nuclear Choice</a></li><li><a href="#s4-h7">Hiroshima, Nagasaki, and the Nuclear Age</a></li><li><a href="#s4-h8">The Legacy of the Pacific War</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-15.4/section-15-4-order-and-explain.html">Order and Explain: From Bataan to the Surrender in Tokyo Bay, 1942–1945</a></li><li><a class="act-link" href="section-15.4/section-15-4-case-file.html">Case File: Scientists, a General, and an Emperor Weigh the Bomb, 1945</a></li><li><a class="act-link" href="section-15.4/section-15-4-voice-check.html">Voice Check: Truman Explains Why Hiroshima Was Chosen, August 9, 1945</a></li><li><a class="act-link" href="section-15.4/section-15-4-caption-and-defend.html">Caption and Defend: The Cloud over Hiroshima, August 6, 1945</a></li><li><a class="act-link" href="section-15.4/section-15-4-showdown.html">Showdown: The President’s Announcement vs. a Priest’s Eyewitness Account, August 6, 1945</a></li><li><a class="act-link" href="section-15.4/section-15-4-chronicle-clip.html">Chronicle Clip: One Marine’s View of the Pacific War</a></li></ol>
+<a class="sn-page" href="#s5" data-page="s5"><span class="t">SECTION 15.5</span><span class="h">The Holocaust</span></a>
+<ol class="sn-sub" data-for="s5"><li><a href="#s5-h1">The Descent into Darkness and the Endurance of the Human Spirit</a></li><li><a class="part" href="#s5-p1">PART 1<i>The Origins of Genocide</i></a></li><li><a href="#s5-h2">The Ideological Foundations of Hatred</a></li><li><a href="#s5-h3">The Legal Path to Exclusion</a></li><li><a href="#s5-h4">From Legislation to State-Sponsored Terror</a></li><li><a class="part" href="#s5-p2">PART 2<i>Annihilation and Defiance</i></a></li><li><a href="#s5-h5">The Holocaust by Bullets</a></li><li><a href="#s5-h6">The Industrialization of Death</a></li><li><a href="#s5-h7">Defiance and Resistance</a></li><li><a class="part" href="#s5-p3">PART 3<i>Bearing Witness</i></a></li><li><a href="#s5-h8">The International Response and the Rescuers</a></li><li><a href="#s5-h9">Liberation and the Search for Justice</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-15.5/section-15-5-order-and-explain.html">Order and Explain: From the Nuremberg Laws to the Nuremberg Trials, 1935–1945</a></li><li><a class="act-link" href="section-15.5/section-15-5-case-file.html">Case File: Laws, Plans, Resistance, and Witness, 1935–1945</a></li><li><a class="act-link" href="section-15.5/section-15-5-voice-check.html">Voice Check: Martin Niemöller Asks Why He Did Not Speak Out</a></li><li><a class="act-link" href="section-15.5/section-15-5-caption-and-defend.html">Caption and Defend: Defendants in the Dock at the Nuremberg Trials, 1945</a></li><li><a class="act-link" href="section-15.5/section-15-5-showdown.html">Showdown: A General’s Cable vs. a Prosecutor’s Opening Statement, 1945</a></li><li><a class="act-link" href="section-15.5/section-15-5-chronicle-clip.html">Feature Clip: Elie Wiesel and the Power of Survivors’ Voices</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">A Crusade for Freedom: Voices of a Global War, 1941–1945</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Voices of a Global War</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-15-world-war-ii-abroad.html"><small>LECTURE SLIDES</small>World War II Abroad</a><a href="chapter-15-review.html"><small>CHAPTER REVIEW</small>From Fortress America to Arsenal of Democracy</a><a href="american-chronicles-the-ghost-army-of-normandy.html"><small>AMERICAN CHRONICLES</small>The Ghost Army of Normandy</a><a href="american-chronicles-with-the-old-breed.html"><small>AMERICAN CHRONICLES</small>With the Old Breed: The Slogging of Company K</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 15 · WORLD WAR II ABROAD</span>
-  <a href="#opener">Opener</a><a href="#s1">15.1 The Rise of Dictators</a><a href="#s2">15.2 From Isolation to War</a><a href="#s3">15.3 The European Theater</a><a href="#s4">15.4 The Pacific Theater</a><a href="#s5">15.5 The Holocaust</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 15 · WORLD WAR II ABROAD</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boeing%20B-17F%20Flying%20Fortresses%20in%20flight%20with%20contrails.jpg?width=2000" alt="A black-and-white photograph of several four-engine bombers flying in formation across a dark sky, each trailing long white contrails." style="object-position:50% 45%"></div>
   <div class="opener-head">
     <div class="chapnum">15</div>
@@ -425,9 +515,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 15.1: The Rise of Dictators</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 15.1: The Rise of Dictators">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>15.1</b></div>
     <h2>The Rise of Dictators</h2>
@@ -438,7 +529,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Gathering Storm</h3>
+    <h3 class="head" id="s1-h1">The Gathering Storm</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">When the guns of World War I fell silent in 1918, a weary world hoped it had just survived the “war to end all wars”. However, the peace forged at Versailles proved to be merely a temporary truce. Over the next two decades, a devastating combination of unresolved national grievances, a crippling global economic depression, and the failure of international diplomacy created a fertile breeding ground for political extremism. Across Europe and Asia, desperate populations—disillusioned with struggling democratic governments—turned to radical “strongmen” who promised order, national pride, and economic recovery at the cost of individual liberty. This chapter explores how the unchecked ambitions of totalitarian leaders dismantled the fragile post-war order, capitalized on the democratic world’s desperate desire to avoid another conflict, and ultimately dragged the globe into an even deadlier abyss.</p>
@@ -450,11 +541,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.1 · PART 1</span><b>The Roots of Totalitarianism and the Rise of Dictators</b></div><div class="solo">
+    <div class="act" id="s1-p1"><span>SECTION 15.1 · PART 1</span><b>The Roots of Totalitarianism and the Rise of Dictators</b></div><div class="solo">
         <p class="lead">Following the devastation of World War I, the promise of a lasting peace quickly unraveled due to severe economic instability and political disillusionment. As the global economy collapsed during the Great Depression, people in struggling nations lost faith in democratic governments and began looking for “strongman” leaders who promised national resurrection, economic recovery, and strict order. This desperate environment facilitated the rise of <dfn id="t-totalitarianism">totalitarianism</dfn>—a system where the state demands absolute obedience and controls all aspects of public and private life. Across Europe and Asia, ruthless dictators seized power, systematically dismantled personal freedoms, and began reshaping their societies to fit radical, aggressive ideologies.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fragile Peace of Versailles</h3>
+    <h3 class="head" id="s1-h2">The Fragile Peace of Versailles</h3>
     <div class="pair">
       <div class="body">
         <p>The end of World War I in 1918 was supposed to be the “war to end all wars.” The signing of the Treaty of Versailles in 1919 was intended to create a lasting peace based on the principles of collective security and democratic self-determination. However, the treaty itself contained the seeds of future conflict. It imposed harsh financial reparations on Germany, redrew the map of Europe in ways that left many ethnic groups as minorities in new nations, and established a League of Nations that lacked the military power or the participation of the United States to enforce its mandates.</p>
@@ -469,7 +560,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Soviet Union and the Rise of Stalin</h3>
+    <h3 class="head" id="s1-h3">The Soviet Union and the Rise of Stalin</h3>
     <div class="pair">
       <div class="body">
         <p>In the wake of the Russian Revolution of 1917, the Soviet Union had become the world’s first communist state. After the death of Vladimir Lenin in 1924, a power struggle erupted within the Communist Party. The victor was <b>Joseph Stalin</b>, a man whose name literally means “man of steel.” Stalin was determined to transform the Soviet Union from a backward agrarian society into a modern industrial superpower. He abandoned Lenin’s “New Economic Policy,” which had allowed some small-scale private enterprise, in favor of “Five-Year Plans” that emphasized heavy industry and the collectivization of agriculture.</p>
@@ -484,7 +575,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Mussolini and the Birth of Fascism</h3>
+    <h3 class="head" id="s1-h4">Mussolini and the Birth of Fascism</h3>
     <div class="pair">
       <div class="body">
         <p>While Stalin was consolidating power in the Soviet Union, Italy was experiencing its own political crisis. Italy had been on the winning side of World War I, but many Italians felt betrayed by the peace settlement, which did not grant Italy all the territory it had been promised in the Adriatic. The country also faced high unemployment, rapid inflation, and frequent strikes by socialist workers. Amidst this chaos, <b>Benito Mussolini</b> emerged as a powerful new voice. Mussolini, a former socialist himself, founded the National Fascist Party, drawing on a new ideology called <dfn id="t-fascism"><strong>Fascism</strong></dfn>.</p>
@@ -499,7 +590,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Adolf Hitler and the Nazi Party</h3>
+    <h3 class="head" id="s1-h5">The Rise of Adolf Hitler and the Nazi Party</h3>
     <div class="pair">
       <div class="body">
         <p>The most dangerous of the new totalitarian leaders emerged in Germany. Germany had suffered more than any other nation under the Treaty of Versailles. The “war guilt clause” was a deep wound to German national pride, and the massive reparations payments led to hyperinflation that wiped out the savings of the middle class in the early 1920s. Just as the economy began to stabilize, the Great Depression hit, and unemployment in Germany soared to six million people by 1932. In this atmosphere of desperation and anger, <b>Adolf Hitler</b> and his National Socialist German Workers’ Party (the Nazi Party) rose to prominence.</p>
@@ -525,7 +616,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Militarism and Aggression in Asia</h3>
+    <h3 class="head" id="s1-h6">Militarism and Aggression in Asia</h3>
     <div class="pair">
       <div class="body">
         <p>The rise of totalitarianism was not confined to Europe. In Japan, a different but equally aggressive form of militarism was taking hold. During the 1920s, Japan had moved toward democracy and international cooperation, but the Great Depression hit the island nation hard, as its exports plummeted. Japan lacked the natural resources—such as oil, rubber, and iron—necessary for its growing industries and looked toward the Asian mainland to solve its economic problems. Military leaders, who held great prestige in Japanese society, began to exert more influence over the government, arguing that only expansion could save Japan.</p>
@@ -539,11 +630,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.1 · PART 2</span><b>The Failure of Diplomacy and the Outbreak of War</b></div><div class="solo">
+    <div class="act" id="s1-p2"><span>SECTION 15.1 · PART 2</span><b>The Failure of Diplomacy and the Outbreak of War</b></div><div class="solo">
         <p class="lead">The international community proved disastrously incapable of halting the aggressive expansion of the new totalitarian states. Crippled by the catastrophic memory of the First World War and lacking a mechanism to enforce international law, democratic nations repeatedly chose a policy of appeasement over direct confrontation. This diplomatic paralysis allowed the Axis Powers to systematically redraw the map of Europe and Asia without facing significant military consequences. Ultimately, this failure to act emboldened the dictators and ensured that when their territorial demands finally crossed the line into Poland, the world was plunged back into a devastating global conflict.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Collapse of Collective Security</h3>
+    <h3 class="head" id="s1-h7">The Collapse of Collective Security</h3>
     <div class="pair">
       <div class="body">
         <p>By the mid-1930s, the international system established after World War I was in total collapse. The <dfn id="t-axis-powers"><strong>Axis Powers</strong></dfn>—a formal alliance between Germany, Italy, and Japan—had begun to coordinate their aggressive actions. In 1935, Mussolini invaded Ethiopia, one of the few independent nations in Africa. The Ethiopian Emperor, Haile Selassie, appealed to the League of Nations for help. The League imposed minor economic sanctions but refused to ban the sale of oil to Italy or close the Suez Canal to Italian ships, rendering the sanctions useless. Mussolini’s victory showed that a powerful nation could ignore international law without consequence.</p>
@@ -558,7 +649,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Policy of Appeasement</h3>
+    <h3 class="head" id="s1-h8">The Policy of Appeasement</h3>
     <div class="pair">
       <div class="body">
         <p>As Hitler’s demands grew, the world faced a crisis. In March 1938, Hitler forced the <i>Anschluss</i>, or union, of Germany and Austria, claiming he was simply uniting all German-speaking peoples. He then turned his attention to the Sudetenland, a mountainous region of Czechoslovakia home to three million ethnic Germans. The Czechs had a strong military, modern fortifications, and a defensive alliance with France, and they were prepared to fight. However, European leaders, remembering the horrific casualties of the First World War, were desperate to avoid another global conflict at almost any cost.</p>
@@ -573,7 +664,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Nazi-Soviet Pact and the Invasion of Poland</h3>
+    <h3 class="head" id="s1-h9">The Nazi-Soviet Pact and the Invasion of Poland</h3>
     <div class="pair">
       <div class="body">
         <p>To ensure he could invade Poland without starting a two-front war, Hitler made a shocking diplomatic move. In August 1939, Germany and the Soviet Union signed the <b>Nazi-Soviet Non-Aggression Pact</b>. The world was stunned that these two bitter ideological enemies would agree to a peace treaty. However, the pact served both dictators’ interests. It allowed Stalin time to build up the Soviet military, and it gave Hitler a green light to attack Poland without fear of a Soviet intervention. Secretly, the two leaders agreed to divide Poland and the Baltic states between them.</p>
@@ -601,7 +692,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fall of France and the Battle of Britain</h3>
+    <h3 class="head" id="s1-h10">The Fall of France and the Battle of Britain</h3>
     <div class="pair">
       <div class="body">
         <p>The French army, once considered the strongest in Europe, collapsed in just six weeks. By June 1940, German troops had captured Paris, and France was forced to sign a humiliating armistice in the same railroad car where Germany had surrendered in 1918. A puppet government, known as Vichy France, was established in the south, while the north and the Atlantic coast were placed under direct German military occupation. The fall of France left Great Britain as the only democracy in Europe standing against the Axis.</p>
@@ -643,10 +734,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 15.2: From Isolation to War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 15.2: From Isolation to War">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>15.2</b></div>
     <h2>From Isolation to War</h2>
@@ -657,7 +749,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">From the Fortress of Neutrality to Global Leadership</h3>
+    <h3 class="head" id="s2-h1">From the Fortress of Neutrality to Global Leadership</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the wake of the Great War’s trauma, many Americans sought refuge in a policy of strict non-intervention, viewing foreign conflicts as a threat to domestic stability. However, as totalitarian regimes expanded across Europe and Asia, the “fortress America” ideal was increasingly challenged by the reality of a shrinking world. This chapter explores the intense political struggle between those who wished to remain isolated and those who believed that the survival of democracy required American intervention. Ultimately, the shock of a surprise attack transformed a divided nation into the pivotal leader of a global alliance dedicated to the defeat of tyranny.</p>
@@ -668,11 +760,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.2 · PART 1</span><b>The Fortress Crumbles—The Rise of Isolationism</b></div><div class="solo">
+    <div class="act" id="s2-p1"><span>SECTION 15.2 · PART 1</span><b>The Fortress Crumbles—The Rise of Isolationism</b></div><div class="solo">
         <p class="lead">During the 1930s, the United States was deeply committed to avoiding foreign entanglements, a sentiment fueled by the economic misery of the Great Depression and a cynical view of the causes of World War I. Through the findings of the Nye Committee and the passage of several Neutrality Acts, the nation attempted to legislate its way out of future conflicts. However, as the Axis powers began their aggressive conquests, figures like President Roosevelt began to argue that the spread of “international lawlessness” could not be ignored, even as powerful groups like the America First Committee fought to keep American shores untouched by war.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Deep Roots of Neutrality</h3>
+    <h3 class="head" id="s2-h2">The Deep Roots of Neutrality</h3>
     <div class="pair">
       <div class="body">
         <p>As the 1930s dawned, the United States was a nation looking inward. The trauma of World War I, which had ended only a little more than a decade earlier, remained a vivid and painful memory for millions of families. The promise that the Great War would make the world “safe for democracy” appeared to have been a cruel illusion. Instead of a stable peace, Americans saw a Europe descending back into the same old patterns of ethnic hatred, secret treaties, and territorial greed. This sentiment solidified into a powerful movement known as <dfn id="t-isolationism">Isolationism</dfn>, the belief that the United States should avoid all foreign entanglements and focus exclusively on its own domestic problems, particularly the ongoing misery of the Great Depression.</p>
@@ -689,7 +781,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Great Debate: Isolation vs. Intervention</h3>
+    <h3 class="head" id="s2-h3">The Great Debate: Isolation vs. Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>The outbreak of war in Europe in September 1939 forced the isolationist debate into every American home. When Hitler’s forces crushed Poland and then bypassed the Maginot Line to conquer France in the summer of 1940, the “fortress America” argument faced its greatest test. If Great Britain fell, the entire Atlantic Ocean would become a German lake, and the United States would be left to face the combined might of the Axis powers alone. This realization led to the formation of two massive, competing political organizations that fought for the soul of American foreign policy.</p>
@@ -704,11 +796,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.2 · PART 2</span><b>The Shift to Intervention</b></div><div class="solo">
+    <div class="act" id="s2-p2"><span>SECTION 15.2 · PART 2</span><b>The Shift to Intervention</b></div><div class="solo">
         <p class="lead">By 1940, the collapse of France and the isolation of Great Britain forced a significant shift in American policy from strict neutrality to “all aid short of war”. Roosevelt navigated fierce domestic opposition to provide critical resources to those fighting the Axis, framing the conflict not just as a matter of security, but as a moral crusade for universal human rights. This period saw the United States transition into a central supplier of military equipment, effectively acting as a “de facto” leader of the anti-fascist cause even before a single American soldier was officially committed to combat.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The 1940 Election and the Arsenal of Democracy</h3>
+    <h3 class="head" id="s2-h4">The 1940 Election and the Arsenal of Democracy</h3>
     <div class="pair">
       <div class="body">
         <p>The debate over intervention coincided with the presidential election of 1940. Breaking with more than a century of tradition, Roosevelt decided to run for an unprecedented third term, arguing that the international crisis required experienced leadership. His Republican opponent, Wendell Willkie, was a former Democrat who actually shared many of Roosevelt’s interventionist views. Because both candidates supported aid to Britain and the first peacetime draft in U.S. history, the election did not result in a total repudiation of Roosevelt’s foreign policy. Roosevelt won a decisive victory, and with the mandate of a third term, he began to speak more boldly about America’s role in the world.</p>
@@ -723,7 +815,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Lend-Lease Act and the Atlantic Charter</h3>
+    <h3 class="head" id="s2-h5">The Lend-Lease Act and the Atlantic Charter</h3>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Naval%20M1%20Enigma%20Machine%20-%20M897%20On%20Display%20In%20Bletchley%20Park.jpg?width=900" alt="A wooden-cased typewriter-like cipher machine with a keyboard and lampboard." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A naval Enigma</span>A German naval M1 Enigma cipher machine on display at Bletchley Park, England. Breaking Enigma messages helped the Allies protect Atlantic convoys. Photographed in 2022.<span class="credit">Image: Vintage Fan 5678, CC BY-SA 4.0 / <a href="https://commons.wikimedia.org/wiki/File:Naval%20M1%20Enigma%20Machine%20-%20M897%20On%20Display%20In%20Bletchley%20Park.jpg">Wikimedia Commons</a></span></figcaption></figure>
@@ -740,11 +832,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.2 · PART 3</span><b>The Day of Infamy and the Grand Alliance</b></div><div class="solo">
+    <div class="act" id="s2-p3"><span>SECTION 15.2 · PART 3</span><b>The Day of Infamy and the Grand Alliance</b></div><div class="solo">
         <p class="lead">The debate between isolationism and interventionism was ended abruptly by the Japanese attack on Hawaii, an event that unified the American public in a way no political argument could. Faced with a global war on two fronts, the United States joined forces with Britain and the Soviet Union to coordinate a massive military and industrial strategy. Despite deep ideological differences, these allies prioritized the defeat of Nazi Germany while mobilizing the full industrial might of the American economy to overwhelm the Axis powers.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Road to Pearl Harbor</h3>
+    <h3 class="head" id="s2-h6">The Road to Pearl Harbor</h3>
     <div class="pair">
       <div class="body">
         <p>While American attention was largely fixed on Europe, the most immediate threat was developing in the Pacific. Throughout the 1930s, Japan had pursued a policy of aggressive expansion in China and Southeast Asia, seeking to create a “Greater East Asia Co-Prosperity Sphere.” Japan’s military leaders, who had effectively taken control of the government, viewed the United States as the primary obstacle to their regional dominance. The United States had responded to Japanese aggression by providing aid to the Chinese government and by imposing a series of increasingly severe economic sanctions.</p>
@@ -769,7 +861,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Day of Infamy and the USS Arizona</h3>
+    <h3 class="head" id="s2-h7">The Day of Infamy and the USS Arizona</h3>
     <div class="pair">
       <div class="body">
         <p>On the morning of Sunday, December 7, 1941, more than 350 Japanese planes launched from six aircraft carriers struck Pearl Harbor in two devastating waves. The surprise was total. In less than two hours, the Japanese had sunk or damaged 19 ships, including all eight battleships of the Pacific Fleet. More than 300 aircraft were destroyed on the ground. The human cost was staggering: 2,403 Americans were killed and 1,178 were wounded. The attack remains one of the greatest military disasters in American history, yet it also served as the catalyst that unified a fractured nation.</p>
@@ -799,7 +891,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The “Big Three”</h3>
+    <h3 class="head" id="s2-h8">The “Big Three”</h3>
     <div class="pair">
       <div class="body">
         <p>Entering the war required the United States to coordinate its massive resources with its primary allies in what became known as the Grand Alliance. The leadership of this alliance rested with <b>The Big Three</b>: Franklin D. Roosevelt, <b>Winston Churchill</b>, and the Soviet leader Joseph Stalin. While these three men were united by their shared desire to defeat the Axis powers, their alliance was a “marriage of convenience” marked by deep ideological differences and strategic tensions. Roosevelt and Churchill, representing the world’s leading democracies, were inherently suspicious of Stalin’s totalitarian communist regime, while Stalin remained convinced that his Western allies were secretly hoping the Nazis and Soviets would destroy each other.</p>
@@ -829,10 +921,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 15.1: The Rise of Dictators</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 15.3: The European Theater</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 15.3: The European Theater">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>15.3</b></div>
     <h2>The European Theater</h2>
@@ -843,7 +936,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Road to Liberation and the Defeat of Fascism</h3>
+    <h3 class="head" id="s3-h1">The Road to Liberation and the Defeat of Fascism</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the attack on Pearl Harbor, the United States found itself thrust into a global conflict spanning two massive oceans and requiring unprecedented mobilization. Facing enemies on multiple continents, Allied leaders made the crucial strategic decision to prioritize the defeat of Nazi Germany, recognizing the existential threat posed by its immense industrial and military power. This chapter explores the grueling campaigns necessary to liberate occupied Europe, tracking the Allied advance from the deserts of North Africa and the mountains of Italy to the beaches of Normandy and the heart of the Third Reich. Through the leadership of key commanders, the courage of diverse fighting units, and the massive industrial output of the American “Arsenal of Democracy,” the Allies slowly turned the tide of the war to secure a hard-fought victory.</p>
@@ -854,11 +947,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.3 · PART 1</span><b>Defining the Strategy</b></div><div class="solo">
+    <div class="act" id="s3-p1"><span>SECTION 15.3 · PART 1</span><b>Defining the Strategy</b></div><div class="solo">
         <p class="lead">Before launching a direct assault on “Fortress Europe,” the Allied powers had to agree on a unified strategy and gain critical combat experience. This section details the contentious debates between the “Big Three” leaders over the “Europe First” approach and the decision to attack the Axis empire’s edges. By initiating operations in North Africa and slogging through the difficult terrain of Italy, American forces learned harsh but necessary lessons in modern warfare while strategically tying down elite German divisions. Concurrently, a relentless strategic bombing campaign in the skies over Germany began dismantling the Nazi war machine from above.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Grand Strategy: Europe First</h3>
+    <h3 class="head" id="s3-h2">The Grand Strategy: Europe First</h3>
     <div class="pair">
       <div class="body">
         <p>Following the shock of the attack on Pearl Harbor, the United States faced an immediate and daunting military dilemma. The nation was now engaged in a global conflict that spanned two massive oceans and involved multiple continents. However, President Franklin D. Roosevelt and his military advisors, in consultation with British Prime Minister Winston Churchill, made a critical strategic decision: they would prioritize the <b>European Theater</b>. This “Germany First” strategy was based on the belief that Nazi Germany, with its massive industrial capacity, advanced scientific research, and control over the heart of Europe, posed a far more significant existential threat to global security than Japan. If the Soviet Union or Great Britain were knocked out of the war, the Allies would lose their essential bases for any future counter-offensive.</p>
@@ -873,7 +966,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Operation Torch and the North African Campaign</h3>
+    <h3 class="head" id="s3-h3">Operation Torch and the North African Campaign</h3>
     <div class="pair">
       <div class="body">
         <p>In November 1942, the United States launched its first major offensive in the West, known as <b>Operation Torch</b>. This was an ambitious amphibious invasion of Axis-controlled North Africa, specifically targeting Morocco and Algeria. The operation was led by General <b>Dwight D. Eisenhower</b>, a commander who would eventually become the supreme architect of the Allied victory in Europe. Eisenhower was chosen not just for his military tactical skill, but for his extraordinary ability to balance the competing political interests and massive egos of the British and American military high commands. His task was to transform a collection of inexperienced American units and veteran British forces into a single, cohesive fighting machine.</p>
@@ -899,7 +992,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Italian Campaign: The “Tough Old Gut”</h3>
+    <h3 class="head" id="s3-h4">The Italian Campaign: The “Tough Old Gut”</h3>
     <div class="pair">
       <div class="body">
         <p>Following the success in North Africa, the Allies launched an invasion of Sicily in July 1943. The rapid fall of the island led to a political collapse in Rome. The Italian people, exhausted by the war and Mussolini’s empty promises of a new Roman Empire, turned against the dictator. King Victor Emmanuel III had Mussolini arrested, and the new Italian government began secret negotiations to join the Allies. Churchill’s “soft underbelly” strategy appeared to be working. However, Hitler refused to let his southern flank collapse. German troops immediately occupied northern and central Italy, rescued Mussolini in a daring paratrooper raid, and prepared to defend the peninsula with fanatical intensity.</p>
@@ -913,7 +1006,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The War in the Clouds: Strategic Bombing</h3>
+    <h3 class="head" id="s3-h5">The War in the Clouds: Strategic Bombing</h3>
     <div class="pair">
       <div class="body">
         <p>While ground forces were fighting in Italy, a parallel and equally vital conflict was being waged in the skies over Germany. The Allied strategic bombing campaign was designed to dismantle the Nazi war machine by destroying its industrial base and demoralizing its civilian population. The British Royal Air Force (RAF) focused on “area bombing” at night, using incendiary bombs to create massive firestorms in German cities. In contrast, the U.S. Army Air Forces (USAAF) specialized in “precision bombing” during the day. Flying in massive “combat box” formations of B-17 Flying Fortresses and B-24 Liberators, American crews targeted specific high-value objectives such as oil refineries, ball-bearing factories, and railway hubs.</p>
@@ -928,11 +1021,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.3 · PART 2</span><b>The Fall of the Third Reich</b></div><div class="solo">
+    <div class="act" id="s3-p2"><span>SECTION 15.3 · PART 2</span><b>The Fall of the Third Reich</b></div><div class="solo">
         <p class="lead">With the Axis powers weakened and American industrial might fully mobilized, the Allies were finally prepared to open the long-awaited “Second Front”. This section traces the dramatic and bloody advance into Western Europe, beginning with the monumental amphibious invasion of Normandy and the subsequent rapid breakout across France. Despite a desperate and deadly final counteroffensive by German forces in the freezing Ardennes Forest, the Allied military machine proved unstoppable. The narrative culminates in the convergence of Western and Soviet forces on Berlin, the sudden transition of American presidential leadership, and the ultimate unconditional surrender of Nazi Germany.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">D-Day: Operation Overlord</h3>
+    <h3 class="head" id="s3-h6">D-Day: Operation Overlord</h3>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Colleville-american-cemetery-b-w.jpg?width=900" alt="A black-and-white view of rows of white grave markers at a cemetery in Normandy." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Normandy American Cemetery</span>Rows of white markers at the Normandy American Cemetery at Colleville-sur-Mer, France, overlooking the D-Day beaches. Photographed in 2005.<span class="credit">Image: Nitot, CC BY-SA 3.0 / <a href="https://commons.wikimedia.org/wiki/File:Colleville-american-cemetery-b-w.jpg">Wikimedia Commons</a></span></figcaption></figure>
@@ -952,7 +1045,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Breakout and the Liberation of Paris</h3>
+    <h3 class="head" id="s3-h7">The Breakout and the Liberation of Paris</h3>
     <div class="pair">
       <div class="body">
         <p>Following the D-Day landings, the Allies spent several weeks in a brutal struggle through the “bocage”—the dense hedgerow country of Normandy that provided perfect cover for German defenders. The stalemate was finally broken in late July 1944 during Operation Cobra. General <b>George S. Patton</b> and his Third Army led a lightning-fast breakout, utilizing the same principles of speed and mobility that the Germans had pioneered in their <i>Blitzkrieg</i> strategy. Patton’s armor raced across the French countryside, bypassing German strongpoints and disrupting their lines of communication and supply.</p>
@@ -966,7 +1059,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Final Gamble: The Battle of the Bulge</h3>
+    <h3 class="head" id="s3-h8">The Final Gamble: The Battle of the Bulge</h3>
     <div class="pair">
       <div class="body">
         <p>In December 1944, Hitler launched a final, desperate counteroffensive through the Ardennes Forest in Belgium, the same region through which he had invaded France in 1940. His goal was to drive a “bulge” through the Allied lines, capture the strategic port of Antwerp, and force the Western Allies to sign a separate peace treaty. This would have allowed Hitler to concentrate his remaining military power on the Eastern Front against the approaching Soviet Union. This conflict became known as the <dfn id="t-battle-of-the-bulge">Battle of the Bulge</dfn>.</p>
@@ -983,7 +1076,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Drive to Berlin and V-E Day</h3>
+    <h3 class="head" id="s3-h9">The Drive to Berlin and V-E Day</h3>
     <div class="pair">
       <div class="body">
         <p>As the Western Allies crossed the Rhine River and entered the German heartland, the Soviet Red Army was launching a massive offensive from the east. The two Allied forces raced toward Berlin, the capital of the Third Reich. While some American generals, including Patton, argued that the United States should seize Berlin first for political reasons, General Eisenhower decided to stop the American advance at the Elbe River. He believed that the cost in American lives to take a city that had already been designated as part of the Soviet occupation zone was not worth the price. The honor—and the horrific casualties—of the final street-by-street battle for Berlin fell to the Soviets.</p>
@@ -1040,10 +1133,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 15.2: From Isolation to War</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 15.4: The Pacific Theater</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 15.4: The Pacific Theater">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>15.4</b></div>
     <h2>The Pacific Theater</h2>
@@ -1054,7 +1148,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A War of Distances and Devastation</h3>
+    <h3 class="head" id="s4-h1">A War of Distances and Devastation</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The Pacific Theater of World War II presented the United States with a conflict defined by staggering geographic distances and a profound clash of military cultures. From the initial defensive posture following the attack on Pearl Harbor to the eventual realization of American naval and aerial supremacy, the path to victory required unprecedented strategic innovation. As the Allies pushed closer to the Japanese home islands, the fighting intensified into a brutal struggle characterized by immense human sacrifice and extreme tactics. Ultimately, the culmination of this immense effort not only brought an end to a global conflict but also irrevocably altered the course of human history by ushering in the nuclear age.</p>
@@ -1066,11 +1160,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.4 · PART 1</span><b>Early Struggles and Shifting Momentum</b></div><div class="solo">
+    <div class="act" id="s4-p1"><span>SECTION 15.4 · PART 1</span><b>Early Struggles and Shifting Momentum</b></div><div class="solo">
         <p class="lead">The opening phase of the war in the Pacific was marked by rapid Japanese expansion and devastating early setbacks for American and Allied forces, highlighting the vast logistical challenges of fighting across millions of square miles of ocean. As the United States reeled from early defeats and the horrific treatment of prisoners in the Philippines, military leaders urgently sought a way to halt the Japanese advance. The critical turning point arrived when American intelligence outmaneuvered the Japanese fleet, fundamentally shifting the balance of naval power and allowing the Allies to finally take the offensive.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Vastness of the Pacific War</h3>
+    <h3 class="head" id="s4-h2">The Vastness of the Pacific War</h3>
     <div class="pair">
       <div class="body">
         <p>While the war in Europe was characterized by massive tank battles and the liberation of densely populated industrial cities, the <b>Pacific Theater</b> presented a fundamentally different challenge for the United States. This was a war of staggering, almost incomprehensible distances, fought across millions of square miles of open ocean and thousands of tiny, coral-fringed islands. The geography of the region dictated every strategic decision; victory would depend not on traditional land armies alone, but on naval supremacy and the ability to project air power from floating platforms. Following the devastating attack on Pearl Harbor, the American military was initially on the defensive, reeling from a series of rapid Japanese victories that seemed to signal the collapse of Western influence in Asia.</p>
@@ -1086,7 +1180,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Turning the Tide: The Battle of Midway</h3>
+    <h3 class="head" id="s4-h3">Turning the Tide: The Battle of Midway</h3>
     <div class="pair">
       <div class="body">
         <p>By the spring of 1942, the Japanese Empire reached its maximum extent. To solidify their gains and force the United States into a negotiated peace, Admiral Isoroku Yamamoto, the brilliant architect of the Pearl Harbor attack, sought a “decisive battle” that would destroy the remaining American aircraft carriers. His target was Midway Island, a strategic outpost that served as the final line of defense for the Hawaiian Islands. Yamamoto believed that by threatening Midway, he could lure the American fleet into a massive trap and eliminate U.S. naval power in the Pacific once and for all.</p>
@@ -1101,11 +1195,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.4 · PART 2</span><b>The Brutal Path to Japan</b></div><div class="solo">
+    <div class="act" id="s4-p2"><span>SECTION 15.4 · PART 2</span><b>The Brutal Path to Japan</b></div><div class="solo">
         <p class="lead">With the naval advantage secured, the United States embarked on a grueling campaign to reclaim territory across the vast Pacific. By strategically bypassing heavily fortified strongholds to seize smaller islands for airbases, Allied forces systematically strangled Japanese supply lines and moved relentlessly closer to Japan itself. However, as the American military breached the inner defensive rings of the Japanese Empire, they encountered ferocious resistance, suicidal tactics, and unprecedented casualty rates that cast a dark shadow over the prospect of a final mainland invasion.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Strategy of Island Hopping</h3>
+    <h3 class="head" id="s4-h4">The Strategy of Island Hopping</h3>
     <div class="pair">
       <div class="body">
         <p>The vastness of the Pacific and the sheer number of Japanese-held islands made it logistically impossible for the Allied forces to liberate every single occupied territory. To overcome this obstacle, the United States adopted a specialized strategy known as <dfn id="t-island-hopping">Island Hopping</dfn>. Instead of attacking every heavily fortified position, the Allies would bypass, or “leapfrog,” the strongest Japanese garrisons and instead seize smaller, less-defended islands that could be quickly converted into airbases. Once an airbase was established, American planes could use their range to bomb the bypassed islands, cutting off their supply lines and leaving the Japanese soldiers there to “wither on the vine” from starvation and disease.</p>
@@ -1120,7 +1214,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Bloody Inner Ring: Iwo Jima and Okinawa</h3>
+    <h3 class="head" id="s4-h5">The Bloody Inner Ring: Iwo Jima and Okinawa</h3>
     <div class="pair">
       <div class="body">
         <p>By early 1945, the Allied advance had reached the “inner ring” of Japanese defenses. Two islands in particular became synonymous with the horrific human cost of the Pacific war: <b>Iwo Jima</b> and <b>Okinawa</b>. Iwo Jima was a tiny, volcanic rock that provided a vital strategic advantage; it was needed as an emergency landing strip for B-29 bombers returning from raids on Tokyo. The Japanese defenders, led by General Tadamichi Kuribayashi, had spent months transforming the island into a subterranean fortress of interconnected tunnels, pillboxes, and caves. They were ordered to fight to the last man and were forbidden from launching suicidal charges, instead being told to kill as many Americans as possible from their hidden positions.</p>
@@ -1144,11 +1238,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 15.4 · PART 3</span><b>A Devastating Conclusion</b></div><div class="solo">
+    <div class="act" id="s4-p3"><span>SECTION 15.4 · PART 3</span><b>A Devastating Conclusion</b></div><div class="solo">
         <p class="lead">As military planners braced for a horrific mainland invasion, a top-secret scientific endeavor in the United States successfully developed a weapon of unimaginable destructive power. Faced with the prospect of millions of casualties, a new American president made the momentous decision to deploy this terrifying new technology to force an immediate end to the conflict. The resulting devastation brought about the surrender of Japan and radically transformed the geopolitical landscape, leaving behind a complex legacy of peace, reconstruction, and the looming threat of nuclear annihilation.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Manhattan Project and the Nuclear Choice</h3>
+    <h3 class="head" id="s4-h6">The Manhattan Project and the Nuclear Choice</h3>
     <div class="pair">
       <div class="body">
         <p>While the soldiers were engaged in the “island-hopping” campaigns, a secret group of the world’s most brilliant scientists was working in the United States on a project that would change the course of human history. The <dfn id="t-manhattan-project">Manhattan Project</dfn> was a massive, multi-billion dollar research and development program aimed at creating the first atomic bomb. Driven by the terrifying fear that Nazi Germany was developing its own nuclear weapon, the project brought together a diverse group of scientists, many of whom were refugees from fascist Europe. The project was directed by the theoretical physicist <b>J. Robert Oppenheimer</b>, who oversaw the primary laboratory at Los Alamos, New Mexico.</p>
@@ -1164,7 +1258,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Hiroshima, Nagasaki, and the Nuclear Age</h3>
+    <h3 class="head" id="s4-h7">Hiroshima, Nagasaki, and the Nuclear Age</h3>
     <div class="pair">
       <div class="body">
 
@@ -1192,7 +1286,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Pacific War</h3>
+    <h3 class="head" id="s4-h8">The Legacy of the Pacific War</h3>
     <div class="pair">
       <div class="body">
         <p>The end of the war in the Pacific signaled the final collapse of the old European colonial order in Asia and the rise of the United States as the undisputed dominant power in the Pacific Rim. Under the leadership of General MacArthur, the United States oversaw the military occupation and democratic reconstruction of Japan. This occupation was unique in history; instead of seeking revenge, the U.S. focused on dismantling Japanese militarism, implementing land reform to help peasants, and establishing a new “Peace Constitution” that guaranteed basic human rights and permanently renounced war as a tool of national policy. This radical transformation eventually turned a former bitter enemy into one of America’s most vital and stable global allies.</p>
@@ -1229,10 +1323,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 15.3: The European Theater</b></a><a class="next" href="#s5"><small>NEXT &rarr;</small><b>Section 15.5: The Holocaust</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
-<section class="section" id="s5">
+<section class="section page" id="s5" data-title="Section 15.5: The Holocaust">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>15.5</b></div>
     <h2>The Holocaust</h2>
@@ -1243,7 +1338,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Descent into Darkness and the Endurance of the Human Spirit</h3>
+    <h3 class="head" id="s5-h1">The Descent into Darkness and the Endurance of the Human Spirit</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The systematic, state-sponsored murder of approximately six million Jewish people and millions of others by the Nazi regime stands as the most horrific crime of the twentieth century. Rooted in a virulent, pseudo-scientific ideology, the German state transformed traditional prejudices into a biological war, methodically stripping citizens of their rights before escalating to industrial-scale extermination. This section traces the horrific evolution of the Holocaust, from discriminatory laws to the implementation of the “Final Solution,” while also highlighting the profound resilience of those who resisted the machinery of death. Ultimately, the liberation of the camps and the subsequent search for justice laid the foundational framework for modern international human rights. By examining this catastrophe, we confront the consequences of unchecked hatred and the enduring imperative to protect the vulnerable</p>
@@ -1254,11 +1349,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.5 · PART 1</span><b>The Origins of Genocide</b></div><div class="solo">
+    <div class="act" id="s5-p1"><span>SECTION 15.5 · PART 1</span><b>The Origins of Genocide</b></div><div class="solo">
         <p class="lead">The descent into genocide began not with mass murder, but with words and discriminatory laws driven by a radical, pseudo-scientific ideology. The Nazi regime utilized a distorted version of social Darwinism to dehumanize the Jewish people, setting the stage for their systematic exclusion from German society. Through sweeping legislation like the Nuremberg Laws, the state stripped Jews of their citizenship and economic independence, culminating in the state-sponsored violence of Kristallnacht. This marked a terrifying shift from legal discrimination to organized terror, making it violently clear that the Jewish community’s very existence in Europe was under threat</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ideological Foundations of Hatred</h3>
+    <h3 class="head" id="s5-h2">The Ideological Foundations of Hatred</h3>
     <div class="pair">
       <div class="body">
         <p>The systematic, state-sponsored murder of approximately six million European Jews and millions of others by the Nazi regime remains the most horrific crime of the twentieth century. This event, known today as <dfn id="t-the-holocaust"><strong>The Holocaust</strong></dfn>, was not a random act of wartime violence or a byproduct of the chaos of conflict. Instead, it was the calculated result of a radical racial ideology that had been central to the National Socialist movement since its earliest days in the beer halls of Munich. To understand the scale of this tragedy, historians must look beyond the military history of World War II and examine the intellectual and social structures that made such a catastrophe possible in a modern, industrialized nation.</p>
@@ -1273,7 +1368,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legal Path to Exclusion</h3>
+    <h3 class="head" id="s5-h3">The Legal Path to Exclusion</h3>
     <div class="pair">
       <div class="body">
         <p>When Hitler was appointed Chancellor in January 1933, the Nazi state immediately began using the law as a weapon to isolate the Jewish community. The first major step was the Law for the Restoration of the Professional Civil Service, which stripped Jewish Germans of their right to hold government jobs. This was followed by a series of decrees that banned Jews from practicing law, medicine, or journalism, and restricted their access to higher education. These early measures were designed to break the economic and social back of the Jewish middle class, forcing them into a state of poverty and desperation that would, the Nazis hoped, lead them to flee the country.</p>
@@ -1288,7 +1383,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">From Legislation to State-Sponsored Terror</h3>
+    <h3 class="head" id="s5-h4">From Legislation to State-Sponsored Terror</h3>
     <div class="pair">
       <div class="body">
         <p>The transition from legal exclusion to open violence occurred on the night of November 9, 1938, in an event known as <dfn id="t-kristallnacht">Kristallnacht</dfn>, or the “Night of Broken Glass.” The pretext for the violence was the assassination of a minor German diplomat in Paris by Herschel Grynszpan, a Jewish teenager whose parents had been brutally expelled from Germany. Using this incident as an excuse, the Nazi government coordinated a nationwide wave of violence. Across Germany, Austria, and the newly occupied Sudetenland, Nazi stormtroopers and their sympathizers attacked Jewish homes, businesses, and houses of worship.</p>
@@ -1302,11 +1397,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 15.5 · PART 2</span><b>Annihilation and Defiance</b></div><div class="solo">
+    <div class="act" id="s5-p2"><span>SECTION 15.5 · PART 2</span><b>Annihilation and Defiance</b></div><div class="solo">
         <p class="lead">As World War II expanded across Europe, the Nazi persecution mutated into a continent-wide campaign of extermination. Initially relying on mobile killing squads and the brutal containment of Ghettos during the “Holocaust by bullets,” the regime soon pivoted to the horrifyingly efficient “Final Solution”—the industrial-scale murder of millions in specialized death camps. Despite the overwhelming machinery of death designed to crush human dignity, victims did not go passively into the night; Jewish resistance erupted in ghettos, killing centers, and forests, demonstrating an unbreakable spirit in the face of absolute despair.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Holocaust by Bullets</h3>
+    <h3 class="head" id="s5-h5">The Holocaust by Bullets</h3>
     <div class="pair">
       <div class="body">
         <p>The outbreak of World War II in September 1939 fundamentally changed the nature of Nazi persecution. As German armies swept through Poland, the SS began the process of rounding up Jewish populations and forcing them into <b>Ghettos</b>. These were segregated, walled-off sections of cities, such as Warsaw and Lodz, where hundreds of thousands of people were crowded into dilapidated housing. The <b>Ghettos</b> were designed to be temporary holding pens where Jews would die of starvation, disease, and overwork. In the Warsaw Ghetto, over 400,000 people were packed into an area of about 1.3 square miles, with as many as nine people sharing a single room.</p>
@@ -1331,7 +1426,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Industrialization of Death</h3>
+    <h3 class="head" id="s5-h6">The Industrialization of Death</h3>
     <div class="pair">
       <div class="body">
         <p>In January 1942, fifteen high-ranking Nazi officials met at a villa in Wannsee, a suburb of Berlin, to coordinate the logistics of what they called the <dfn id="t-final-solution"><strong>Final Solution</strong></dfn>. Led by Reinhard Heydrich and organized by Adolf Eichmann, the Wannsee Conference was not where the decision to commit genocide was made—that had already been decided by Hitler—but rather where the machinery of the state was aligned to carry it out with industrial efficiency. The plan was to deport the entire Jewish population of Europe to specialized <b>Death Camps</b> in occupied Poland.</p>
@@ -1360,7 +1455,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Defiance and Resistance</h3>
+    <h3 class="head" id="s5-h7">Defiance and Resistance</h3>
     <div class="pair">
       <div class="body">
         <p>A common misconception of the Holocaust is that the victims went to their deaths without a fight. In reality, Jewish resistance occurred at every level of the catastrophe, from the <b>Ghettos</b> to the <b>Death Camps</b> themselves. The most famous example was the Warsaw Ghetto Uprising in the spring of 1943. When the Nazis began the final “liquidation” of the ghetto, a group of young Jewish fighters, armed with smuggled pistols and homemade grenades, launched an armed revolt. They held off the superior might of the German army for nearly a month, forcing the Nazis to burn the ghetto building by building to crush the resistance. While the fighters knew they could not win, they chose to die with dignity and to send a message of defiance to the world.</p>
@@ -1384,11 +1479,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 15.5 · PART 3</span><b>Bearing Witness</b></div><div class="solo">
+    <div class="act" id="s5-p3"><span>SECTION 15.5 · PART 3</span><b>Bearing Witness</b></div><div class="solo">
         <p class="lead">The global response to the unfolding atrocity was tragically delayed, with Allied powers largely prioritizing military victory over immediate humanitarian intervention, though courageous individuals known as the Righteous Among the Nations risked everything to save lives. The eventual liberation of the camps in 1945 exposed the undeniable, nightmarish reality of the Holocaust, forcing the international community to grapple with the aftermath. Through the groundbreaking Nuremberg War Crimes Trials and the harrowing testimonies of survivors, the world sought justice and established vital new legal frameworks to ensure such crimes against humanity would never be forgotten or repeated.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The International Response and the Rescuers</h3>
+    <h3 class="head" id="s5-h8">The International Response and the Rescuers</h3>
     <div class="pair">
       <div class="body">
         <p>For much of the war, the Allied powers—the United States, Great Britain, and the Soviet Union—were aware that a mass murder of unprecedented scale was occurring in Europe. As early as 1942, the Polish resistance fighter Jan Karski met with President Roosevelt to provide eyewitness testimony of the death camps. However, the Allies largely prioritized military victory over humanitarian intervention. They argued that the most effective way to save the victims was to defeat Nazi Germany as quickly as possible. The U.S. government even rejected proposals to bomb the rail lines leading to <b>Auschwitz</b>, citing the need to focus all air power on industrial targets.</p>
@@ -1412,7 +1507,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Liberation and the Search for Justice</h3>
+    <h3 class="head" id="s5-h9">Liberation and the Search for Justice</h3>
     <div class="pair">
       <div class="body">
         <p>The liberation of the camps by Allied soldiers in 1945 provided the world with the forensic and photographic proof of the Holocaust. When American units entered camps like Buchenwald and Dachau, they found emaciated survivors who looked like “living skeletons” and piles of unburied corpses. General Dwight D. Eisenhower was so horrified that he ordered local German civilians to walk through the camps to see what their government had done. He also insisted that every detail be photographed and filmed by professional units, stating that one day “some son of a b****” would try to say it never happened.”</p>
@@ -1440,11 +1535,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 15.4: The Pacific Theater</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: A Crusade for Freedom: Voices of a Global War, 1941–1945</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: A Crusade for Freedom: Voices of a Global War, 1941–1945">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>A Crusade for Freedom</h2>
@@ -1452,7 +1548,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Voices of a Global War</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of a Global War</h3>
       <p>Chapter 15 follows a nation that moved from neutrality to a global war. Each source below was written by an American leader at a different moment in that war: before the United States entered it, on the eve of the largest invasion in history, and on the day the first atomic bomb was used.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 15. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1488,11 +1584,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 15.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s5"><small>&larr; PREVIOUS</small><b>Section 15.5: The Holocaust</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>15</b></div><h2>Chapter 15 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#C99712" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F2E9D9" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F2E9D9" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1505,12 +1602,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.7, 11.7.1–11.7.7).</li><li>Franklin D. Roosevelt, annual message to Congress, January 6, 1941 (the Four Freedoms address), National Archives Milestone Documents: <a href="https://archives.gov/milestone-documents/president-franklin-roosevelts-annual-message-to-congress">archives.gov</a></li><li>Dwight D. Eisenhower, Order of the Day, June 6, 1944, National Archives Milestone Documents: <a href="https://www.archives.gov/milestone-documents/general-eisenhowers-order-of-the-day">archives.gov</a></li><li>Harry S. Truman, statement announcing the use of the atomic bomb at Hiroshima, August 6, 1945, Harry S. Truman Library: <a href="https://www.trumanlibrary.gov/library/public-papers/93/statement-president-announcing-use-bomb-hiroshima">trumanlibrary.gov</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: A Crusade for Freedom: Voices of a Global War, 1941–1945</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

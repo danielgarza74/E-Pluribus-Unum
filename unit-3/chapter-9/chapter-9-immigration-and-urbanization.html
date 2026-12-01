@@ -367,19 +367,105 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 9 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 3 · Industrialization &amp; Reform</a>
+<div class="sn-chap"><span class="n">9</span><div><small>CHAPTER</small><b>Immigration and Urbanization</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 9.1</span><span class="h">A Changing Nation</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Who Belongs?</a></li><li><a class="part" href="#s1-p1">PART 1<i>Why They Came</i></a></li><li><a href="#s1-h2">The Great Transformation of American Demographics</a></li><li><a href="#s1-h3">The Mechanics of Migration: Push and Pull Factors</a></li><li><a class="part" href="#s1-p2">PART 2<i>Gateways and Neighborhoods</i></a></li><li><a href="#s1-h4">Gateways to the Republic: Ellis and Angel Islands</a></li><li><a href="#s1-h5">Life in the New World: Enclaves and Assimilation</a></li><li><a class="part" href="#s1-p3">PART 3<i>Nativism and Exclusion</i></a></li><li><a href="#s1-h6">The Rise of Nativism and Xenophobia</a></li><li><a href="#s1-h7">Targeted Exclusion: The Asian Experience</a></li><li><a href="#s1-h8">The Impact of Nativism on the American Identity</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-9.1/section-9-1-order-and-explain.html">Order and Explain: From the Chinese Exclusion Act to the Literacy Test Act, 1882–1917</a></li><li><a class="act-link" href="section-9.1/section-9-1-case-file.html">Case File: Closing the Golden Door: Four Documents, 1878–1885</a></li><li><a class="act-link" href="section-9.1/section-9-1-voice-check.html">Voice Check: Rose Cohen Asks to Decide for Herself</a></li><li><a class="act-link" href="section-9.1/section-9-1-caption-and-defend.html">Caption and Defend: “Looking Backward”: A Puck Cartoon on Newcomers, 1893</a></li><li><a class="act-link" href="section-9.1/section-9-1-showdown.html">Showdown: The Literacy Test: Cleveland’s Veto vs. the Immigration Act of 1917</a></li><li><a class="act-link" href="section-9.1/section-9-1-chronicle-clip.html">Chronicle Clip: Memorizing a Family Tree to Enter Angel Island</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 9.2</span><span class="h">The Urban Explosion</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The City Rises Up</a></li><li><a class="part" href="#s2-p1">PART 1<i>Building Up and Out</i></a></li><li><a href="#s2-h2">The Urban Explosion</a></li><li><a href="#s2-h3">Reaching for the Sky: The Architecture of the Vertical City</a></li><li><a href="#s2-h4">Expanding the Horizons: Mass Transit and Urban Sprawl</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Costs of Growth</i></a></li><li><a href="#s2-h5">The Problem of the Urban Slum</a></li><li><a href="#s2-h6">Public Health and the Crisis of Sanitation</a></li><li><a class="part" href="#s2-p3">PART 3<i>Exposure and Reform by Design</i></a></li><li><a href="#s2-h7">Jacob Riis and the Awakening of the Public Conscience</a></li><li><a href="#s2-h8">Designing the City Beautiful: Parks and Planning</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-9.2/section-9-2-order-and-explain.html">Order and Explain: From the Great Chicago Fire to the White Wings, 1871–1895</a></li><li><a class="act-link" href="section-9.2/section-9-2-case-file.html">Case File: Who Fixes the City? Four Voices, 1890–1897</a></li><li><a class="act-link" href="section-9.2/section-9-2-voice-check.html">Voice Check: Sadie Frowne Counts Her Wages and Her Rent</a></li><li><a class="act-link" href="section-9.2/section-9-2-caption-and-defend.html">Caption and Defend: Lodgers in a Crowded Bayard Street Tenement, about 1889</a></li><li><a class="act-link" href="section-9.2/section-9-2-showdown.html">Showdown: Parks for Health or Progress With Poverty? Olmsted and Vaux vs. Henry George</a></li><li><a class="act-link" href="section-9.2/section-9-2-chronicle-clip.html">American Experience Clip: Inside a New York Tenement in 1890</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 9.3</span><span class="h">The Gilded City</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">Who Governs the City?</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Machine at Work</i></a></li><li><a href="#s3-h2">The Shadow Government: The Rise of the Political Machine</a></li><li><a href="#s3-h3">The Ethics of Influence: George Washington Plunkitt and “Honest Graft”</a></li><li><a class="part" href="#s3-p2">PART 2<i>Tweed and the Mechanics of Corruption</i></a></li><li><a href="#s3-h4">The Reign of the Tweed Ring</a></li><li><a href="#s3-h5">The Mechanics of Corruption: Kickbacks and Voter Fraud</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Moral Response: Social Gospel and Settlement Houses</i></a></li><li><a href="#s3-h6">The Moral Response: The Social Gospel Movement</a></li><li><a href="#s3-h7">The Settlement House Movement: Laboratories of Reform</a></li><li><a class="part" href="#s3-p4">PART 4<i>Leaders of Reform: Addams and Kelley</i></a></li><li><a href="#s3-h8">Jane Addams and the Soul of Hull House</a></li><li><a href="#s3-h9">Florence Kelley and the Fight Against Industrial Abuse</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-9.3/section-9-3-order-and-explain.html">Order and Explain: From the Tweed Ring to the Nobel Peace Prize, 1871–1931</a></li><li><a class="act-link" href="section-9.3/section-9-3-case-file.html">Case File: Boss, Law, and Conscience: Four Documents, 1883–1907</a></li><li><a class="act-link" href="section-9.3/section-9-3-voice-check.html">Voice Check: Florence Kelley Speaks for Two Million Working Children</a></li><li><a class="act-link" href="section-9.3/section-9-3-caption-and-defend.html">Caption and Defend: Nast’s Tammany Tiger, 1871</a></li><li><a class="act-link" href="section-9.3/section-9-3-showdown.html">Showdown: Blaming the Voters or Moving In: Lincoln Steffens vs. Jane Addams</a></li><li><a class="act-link" href="section-9.3/section-9-3-chronicle-clip.html">Competing Visions Clip: Two Visions of the City: Plunkitt’s Marketplace vs. Addams’s Household</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Gateways and Gilded Cities: Voices, 1882–1905</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Immigrant City</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-9-immigration-and-urbanization.html"><small>LECTURE SLIDES</small>Immigration and Urbanization</a><a href="chapter-9-review.html"><small>CHAPTER REVIEW</small>Gateways, Tenements, and Bosses</a><a href="american-chronicles-the-paper-sons-of-angel-island.html"><small>AMERICAN CHRONICLES</small>The Paper Sons of Angel Island</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 9 · IMMIGRATION AND URBANIZATION</span>
-  <a href="#opener">Opener</a><a href="#s1">9.1 A Changing Nation</a><a href="#s2">9.2 The Urban Explosion</a><a href="#s3">9.3 The Gilded City</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 9 · IMMIGRATION AND URBANIZATION</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Main%20building%2C%20Ellis%20Island%20NY.jpg?width=2000" alt="The brick-and-limestone main building on Ellis Island under a blue sky, with its four towers and arched entrance." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">9</div>
@@ -423,9 +509,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 9.1: A Changing Nation</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 9.1: A Changing Nation">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>9.1</b></div>
     <h2>A Changing Nation</h2>
@@ -436,7 +523,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Who Belongs?</h3>
+    <h3 class="head" id="s1-h1">Who Belongs?</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Between the 1880s and the 1920s, millions of people crossed oceans to enter a country that industry was remaking. They came in larger numbers and from different places than earlier arrivals: increasingly from southern and eastern Europe, and from Asia, rather than from Britain, Germany, and Scandinavia. Many were unskilled workers who settled in cities and supplied the labor for the mills, factories, and mines described in Chapter 8. Their arrival forced Americans to ask who counted as an American, and the answers ranged from the welcome of settlement workers to the exclusion written into federal law.</p><p class="lead">This section follows that question in three Parts. Part 1 explains why the New Immigrants left home and what drew them to the United States. Part 2 follows them through the gateways at Ellis Island and Angel Island and into the ethnic enclaves where they built new lives. Part 3 examines the nativist backlash, the Chinese Exclusion Act of 1882, and the pressure that hostility placed on immigrants’ sense of their own identity.</p>
@@ -447,7 +534,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 9.1 · PART 1</span><b>Why They Came</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 9.1 · PART 1</span><b>Why They Came</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The great transformation of American society began with decisions made in villages and on farms across Europe. Beginning in the 1880s, the main sources of immigration shifted toward Italy, Russia, Poland, Hungary, Greece, and Austria-Hungary. These newcomers were more often poor and unskilled than earlier arrivals, and they tended to settle in industrial cities. Historians explain their movement through push factors, such as famine, military conscription, and persecution, including pogroms against Jewish communities in the Russian Empire, and pull factors, such as the promise of wage work, recruitment by American businesses and steamship lines, and letters from earlier migrants. The two subsections below describe the new immigration and the forces that drove it.</p>
@@ -458,7 +545,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Great Transformation of American Demographics</h3>
+    <h3 class="head" id="s1-h2">The Great Transformation of American Demographics</h3>
     <div class="pair">
       <div class="body">
         <p>In the late nineteenth and early twentieth centuries, the United States underwent a demographic transformation so profound that it redefined the very meaning of American identity. While the nation had been built by waves of arrivals from abroad since the colonial era, the period between 1870 and 1920 witnessed a seismic shift in the origins, cultures, and motivations of those seeking a new life on American shores. Historians categorize this later wave as the <dfn id="t-new-immigrants">New Immigrants</dfn>. To understand the significance of this shift, one must first look at the “old” immigrants who arrived in the mid-nineteenth century. These earlier groups primarily hailed from Northern and Western Europe—countries like Great Britain, Germany, Ireland, and Scandinavia. Most were Protestant, spoke English or German, and possessed cultural traditions that were relatively similar to those of the established American population.</p>
@@ -482,7 +569,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mechanics of Migration: Push and Pull Factors</h3>
+    <h3 class="head" id="s1-h3">The Mechanics of Migration: Push and Pull Factors</h3>
     <div class="pair">
       <div class="body">
         <p>To understand why so many millions were willing to abandon their ancestral homes and risk everything on a journey across a vast ocean, historians analyze the interplay of <dfn id="t-push-and-pull-factors"><strong>Push and Pull Factors</strong></dfn>. Push factors are the negative conditions in a person’s homeland that compel them to leave, while pull factors are the positive attributes of a destination that draw them in. For the <b>New Immigrants</b>, the push factors were often a matter of life and death. In Eastern Europe, particularly within the Russian Empire, Jewish communities were subjected to pogroms—organized, often state-sanctioned anti-Semitic riots that resulted in the slaughter of innocent people and the destruction of Jewish property. These violent outbursts, combined with restrictive laws that barred Jews from owning land or attending universities, convinced millions that they had no future in the Old World.</p>
@@ -507,7 +594,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 9.1 · PART 2</span><b>Gateways and Neighborhoods</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 9.1 · PART 2</span><b>Gateways and Neighborhoods</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Arrival was a moment of examination and uncertainty. Most Europeans entered through Ellis Island in New York Harbor, which opened in 1892 and subjected newcomers to rapid medical and legal inspection, while Asian immigrants arriving on the West Coast faced a harsher and more adversarial process at Angel Island in San Francisco Bay. Once admitted, most immigrants settled in cities, where ethnic enclaves such as Little Italy and Chinatown offered familiar languages, newspapers, mutual-aid societies, and congregations. The two subsections that follow compare the gateways and examine how newcomers balanced life in these enclaves against the pressure to assimilate.</p>
@@ -518,7 +605,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Gateways to the Republic: Ellis and Angel Islands</h3>
+    <h3 class="head" id="s1-h4">Gateways to the Republic: Ellis and Angel Islands</h3>
     <div class="pair">
       <div class="body">
         <p>The experience of entering the United States was a pivotal moment in every immigrant’s life, but the nature of that experience depended heavily on where they arrived. For the vast majority of Europeans, the gateway was <dfn id="t-ellis-island">Ellis Island</dfn> in New York Harbor. Opened in 1892, this massive processing center was designed to handle the unprecedented volume of arrivals with bureaucratic efficiency. As the steamships docked, first- and second-class passengers were given a brief inspection on board and allowed to enter the city immediately. The steerage passengers, however, were ferried to the island for a rigorous and often terrifying examination that could last for hours or even days.</p>
@@ -561,7 +648,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Life in the New World: Enclaves and Assimilation</h3>
+    <h3 class="head" id="s1-h5">Life in the New World: Enclaves and Assimilation</h3>
     <div class="pair">
       <div class="body">
         <p>Once they successfully navigated the entry ports, immigrants faced the daunting task of surviving in a fast-paced industrial society. Most settled in large cities, where they gravitated toward <b>Ethnic Enclaves</b>. These were neighborhoods where people of the same nationality or religion clustered together for mutual support. In New York, Chicago, or Boston, one could find “Little Italys,” “Polonias,” and Jewish quarters. In these enclaves, the sights, sounds, and smells of the Old World were preserved. Immigrants could speak their native languages, attend churches or synagogues that practiced their faith, and buy familiar foods. These neighborhoods provided a vital social safety net, offering loans, job leads, and social connection through mutual-aid societies.</p>
@@ -575,7 +662,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">About 4 in 10</span>Share of New York City residents who were foreign-born in 1910, according to the U.S. Census.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 9.1 · PART 3</span><b>Nativism and Exclusion</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 9.1 · PART 3</span><b>Nativism and Exclusion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the number of New Immigrants grew, so did the backlash against them. Nativism combined suspicion of foreign religions, fear of political radicalism, and anxiety that immigrant workers would undercut wages, and it found expression in both social hostility and federal law. Anti-Chinese sentiment on the Pacific Coast contributed to the Chinese Exclusion Act of 1882, the first federal law to bar a specific national group, and the Literacy Test Act of 1917 later aimed to restrict immigration from southern and eastern Europe. The three subsections below examine these movements and the pressure they placed on immigrants to hide or change their identities.</p>
@@ -586,7 +673,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Nativism and Xenophobia</h3>
+    <h3 class="head" id="s1-h6">The Rise of Nativism and Xenophobia</h3>
     <div class="pair">
       <div class="body">
         <p>As the number of <b>New Immigrants</b> swelled, a powerful backlash emerged among native-born Americans. This movement, known as <dfn id="t-nativism"><strong>Nativism</strong></dfn>, was an intense favoritism toward native-born Americans and a profound suspicion of immigrants. Nativists believed that the “Anglo-Saxon” race (people of British and Germanic descent) was superior to all others and feared that the arrival of millions of “inferior” peoples from Southern and Eastern Europe would undermine American institutions, lower wages, and dilute the “purity” of the national character. This <b>Xenophobia</b>, or fear of foreigners, was often fueled by religious prejudice. Organizations like the <b>American Protection Association</b> (APA) launched vicious campaigns against Catholic and Jewish immigrants, claiming they were part of a conspiracy to hand control of the country to the Pope.</p>
@@ -601,7 +688,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Targeted Exclusion: The Asian Experience</h3>
+    <h3 class="head" id="s1-h7">Targeted Exclusion: The Asian Experience</h3>
     <div class="pair">
       <div class="body">
         <p>While European immigrants faced growing social and legal hurdles, Asian immigrants were targeted for outright exclusion. Anti-Chinese sentiment reached a fever pitch in California during the late 1870s, where white workers blamed Chinese laborers for declining wages and the lack of jobs during economic downturns. The “Workingmen’s Party of California,” led by Denis Kearney, used the inflammatory slogan “The Chinese Must Go!” and incited violence against Chinese communities. In response to this intense political pressure, Congress passed the <dfn id="t-chinese-exclusion-act-1882"><strong>Chinese Exclusion Act (1882)</strong></dfn>. This landmark piece of legislation banned almost all Chinese immigration for ten years and was subsequently extended until its repeal in 1943. It was the first time in American history that a specific ethnic group was barred from entering the country based solely on their race.</p>
@@ -616,7 +703,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Impact of Nativism on the American Identity</h3>
+    <h3 class="head" id="s1-h8">The Impact of Nativism on the American Identity</h3>
     <div class="pair">
       <div class="body">
         <p>The rise of nativism forced many immigrants to choose between their heritage and their safety. To avoid discrimination, some changed their names—shortening them or making them sound more “English”—or stopped speaking their native languages in public. However, the immigrant spirit often proved resilient. Despite the efforts of nativist groups and the passage of restrictive laws, immigrants continued to make vital contributions to the American economy and culture. They built the nation’s infrastructure, staffed its factories, and enriched its arts and sciences. From the Jewish garment workers who revolutionized the fashion industry to the Italian stonemasons who built the great monuments of Washington D.C., the <b>New Immigrants</b> left an indelible mark on the landscape.</p>
@@ -656,10 +743,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 9.2: The Urban Explosion</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 9.2: The Urban Explosion">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>9.2</b></div>
     <h2>The Urban Explosion</h2>
@@ -670,7 +758,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The City Rises Up</h3>
+    <h3 class="head" id="s2-h1">The City Rises Up</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">As millions of immigrants and rural Americans moved to cities, the United States changed from a nation of farms and small towns into an urban society. Factories, now powered by steam and electricity, no longer had to sit beside rivers, and they drew workers into industrial centers that grew at astonishing speed. Cities rose upward with steel-frame skyscrapers and spread outward along streetcar and subway lines, but they also produced crowded tenements, polluted water, and disease. The same urban world that celebrated bridges and towers contained neighborhoods where families lived with little light, air, or sanitation.</p><p class="lead">This section examines the city as both a triumph and a crisis. Part 1 traces the growth of the vertical and horizontal city through skyscrapers and mass transit. Part 2 turns to the slums and the sanitation crisis that accompanied rapid growth. Part 3 examines how reformers, led by Jacob Riis, exposed those conditions and how the City Beautiful movement tried to reimagine the city through design.</p>
@@ -681,7 +769,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 9.2 · PART 1</span><b>Building Up and Out</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 9.2 · PART 1</span><b>Building Up and Out</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The nineteenth-century city was limited by the distance a person could walk and by the height a masonry wall could bear. Industrial growth and migration broke both limits. After disasters such as the Great Chicago Fire of 1871 exposed the danger of wooden construction, steel frames and safety elevators made the skyscraper possible, and streetcars, elevated trains, and subways carried cities beyond their old boundaries and encouraged the growth of suburbs for those who could afford to leave. The three subsections below trace this growth upward and outward.</p>
@@ -692,7 +780,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Urban Explosion</h3>
+    <h3 class="head" id="s2-h2">The Urban Explosion</h3>
     <div class="pair">
       <div class="body">
         <p>In the closing decades of the nineteenth century, the United States underwent a profound geographical and social metamorphosis. The nation transitioned from a landscape of isolated rural farmsteads into an industrial powerhouse defined by its sprawling, dense metropolitan centers. This process, known as <dfn id="t-urbanization">Urbanization</dfn>, was not merely a change in where people lived, but a fundamental shift in how they lived, worked, and interacted with their environment. By 1890, the United States Census Bureau revealed a startling reality: the urban population was growing at twice the rate of the general population. In the span of a single generation, cities like New York, Chicago, and Philadelphia were transformed from modest commercial ports into gargantuan industrial hubs that pulsed with the energy of millions of inhabitants.</p>
@@ -717,7 +805,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Reaching for the Sky: The Architecture of the Vertical City</h3>
+    <h3 class="head" id="s2-h3">Reaching for the Sky: The Architecture of the Vertical City</h3>
     <div class="pair">
       <div class="body">
         <p>Until the mid-nineteenth century, the height of a building was strictly limited by the physical properties of its materials. Traditional masonry buildings relied on load-bearing stone or brick walls. Because these walls had to support the entire weight of the structure, they had to be incredibly thick at the base. A ten-story building would require ground-floor walls several feet thick, consuming almost all the profitable space on the most valuable level of the property. Consequently, most commercial buildings rarely exceeded five stories, as the return on investment for taller structures was negated by the loss of floor space and the difficulty of climbing stairs. The structural revolution arrived with the mass production of cheap, high-quality steel. This allowed architects to move away from load-bearing walls and toward the steel-skeleton frame.</p>
@@ -745,7 +833,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Expanding the Horizons: Mass Transit and Urban Sprawl</h3>
+    <h3 class="head" id="s2-h4">Expanding the Horizons: Mass Transit and Urban Sprawl</h3>
     <div class="pair">
       <div class="body">
         <p>As the city grew upward, it also began to burst its traditional boundaries. In the early nineteenth century, the lack of transportation meant that everyone—from the wealthiest merchant to the poorest laborer—had to live within walking distance of the city center. This resulted in extreme congestion and a lack of social segregation by neighborhood. The development of <dfn id="t-mass-transit">Mass Transit</dfn> changed the urban geography forever. The earliest efforts to move people across the city involved horse-drawn omnibuses and streetcars. While these were an improvement over walking, they were slow and created an environmental disaster. By the 1880s, New York City alone had over 100,000 horses working its streets. These animals produced millions of pounds of manure daily, which, along with the carcasses of overworked horses left in the gutters, created a toxic and foul-smelling urban environment.</p>
@@ -775,7 +863,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 9.2 · PART 2</span><b>The Costs of Growth</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 9.2 · PART 2</span><b>The Costs of Growth</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The same growth that raised skyscrapers outpaced the housing and services available to the people who built and staffed them. Working-class families, many of them immigrants, were packed into tenements with little light, air, or plumbing, and many tenement districts lacked clean water and effective waste removal. Cholera, typhoid fever, and tuberculosis thrived in these conditions, and fire was a constant danger. The two subsections below describe the urban slum and the sanitation crisis that made it so dangerous.</p>
@@ -786,7 +874,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Problem of the Urban Slum</h3>
+    <h3 class="head" id="s2-h5">The Problem of the Urban Slum</h3>
     <div class="pair">
       <div class="body">
         <p>The technological triumphs of the bridge and the skyscraper stood in haunting contrast to the reality of the urban poor. While the middle and upper classes utilized <b>Mass Transit</b> to flee to the leafy <b>Suburbs</b>, the working class—primarily composed of recent immigrants—remained trapped in the city’s decaying interior. To accommodate the massive influx of people, landlords engaged in a practice of “intensive land use,” converting old merchant houses into multi-family dwellings or building new structures specifically designed to pack as many rent-paying tenants as possible into a single lot. These buildings became known as <dfn id="t-tenement">Tenements</dfn>.</p>
@@ -814,7 +902,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Public Health and the Crisis of Sanitation</h3>
+    <h3 class="head" id="s2-h6">Public Health and the Crisis of Sanitation</h3>
     <div class="pair">
       <div class="body">
         <p>Beyond the physical danger of fire and collapse, the most pervasive threat to the urban population was the total collapse of <b>Sanitation</b>. In the Gilded Age city, there was no centralized system for waste removal. Residents dumped their trash, coal ash, and human waste into the streets, where it mixed with the manure of thousands of transit horses. In the summer heat, the stench of the slums was so powerful it could be smelled miles away. Many tenement districts were built over open sewers or cesspools that leaked into the groundwater, contaminating the very pumps that residents used for drinking and cooking.</p>
@@ -827,7 +915,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">1866</span>Year New York created its Metropolitan Board of Health, after fears of a cholera epidemic made sanitation a public duty.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 9.2 · PART 3</span><b>Exposure and Reform by Design</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 9.2 · PART 3</span><b>Exposure and Reform by Design</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Conditions that might have stayed invisible to middle-class Americans were brought into view by reformers. Jacob Riis, a Danish immigrant, used photographs and vivid description to expose the tenements and shock the public into demanding change. Other reformers worked from the top down: the City Beautiful movement argued that parks, grand architecture, and planning could improve urban life, and the 1893 World’s Columbian Exposition in Chicago, the “White City,” offered a vision of what a planned city might look like. The two subsections that follow examine these approaches to repairing the city.</p>
@@ -838,7 +926,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Jacob Riis and the Awakening of the Public Conscience</h3>
+    <h3 class="head" id="s2-h7">Jacob Riis and the Awakening of the Public Conscience</h3>
     <div class="pair">
       <div class="body">
         <p>The horrific conditions of the urban slums might have remained invisible to the middle and upper classes if not for the work of a few determined reformers. The most influential of these was <dfn id="t-jacob-riis">Jacob Riis</dfn>, a Danish immigrant who had experienced the sting of poverty firsthand before becoming a police reporter for the <i>New York Tribune</i>. Riis spent years documenting the crime and squalor of the city’s poorest neighborhoods, but he found that his written reports were often dismissed as exaggerations. He realized that to change the city, he had to make the public <i>see</i> what he saw every night.</p>
@@ -853,7 +941,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Designing the City Beautiful: Parks and Planning</h3>
+    <h3 class="head" id="s2-h8">Designing the City Beautiful: Parks and Planning</h3>
     <div class="pair">
       <div class="body">
         <p>While reformers like Riis were working to fix the city from the bottom up, another group of visionaries sought to improve it from the top down. The “City Beautiful” movement argued that grand architecture, monumental public spaces, and sprawling parks would inspire civic pride and moral virtue in the urban population. They believed that by replacing the chaos and filth of the industrial city with order and beauty, they could create a more stable and harmonious society. They saw the city not just as a place of business, but as a work of art that should reflect the greatness of the American republic.</p>
@@ -889,10 +977,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 9.1: A Changing Nation</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 9.3: The Gilded City</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 9.3: The Gilded City">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>9.3</b></div>
     <h2>The Gilded City</h2>
@@ -903,7 +992,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Who Governs the City?</h3>
+    <h3 class="head" id="s3-h1">Who Governs the City?</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The cities of the Gilded Age grew faster than the governments meant to run them. City charters written for small towns could not supply the jobs, housing, sanitation, and public services that immigrants and workers needed, and political machines moved in to fill the gap. Machine bosses traded favors for votes and built loyalty in immigrant neighborhoods, and many of them also enriched themselves through graft. At the same time, reformers inspired by religious conviction and by firsthand study of the slums began to argue that society had a responsibility to the urban poor.</p><p class="lead">This section follows those two answers to urban need. Part 1 examines how the machine worked and how its defenders justified it. Part 2 turns to the Tweed Ring and the methods of corruption. Part 3 describes the Social Gospel and the settlement houses it inspired. Part 4 follows two leaders of that movement, Jane Addams and Florence Kelley, and the reforms they pursued.</p>
@@ -914,7 +1003,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 9.3 · PART 1</span><b>The Machine at Work</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 9.3 · PART 1</span><b>The Machine at Work</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Political machines became the shadow government of the American city. Organized like a pyramid, with precinct workers, ward bosses, and a city boss at the top, they exchanged jobs, assistance, and favors for votes, and they offered immigrants a kind of help that formal government did not provide. Defenders such as George Washington Plunkitt argued that the machine was a practical necessity, even as reformers condemned it as corrupt. The two subsections below examine how machines worked and how their defenders understood the ethics of influence.</p>
@@ -925,7 +1014,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shadow Government: The Rise of the Political Machine</h3>
+    <h3 class="head" id="s3-h2">The Shadow Government: The Rise of the Political Machine</h3>
     <div class="pair">
       <div class="body">
         <p>As American cities exploded in size and complexity during the Gilded Age, the formal structures of municipal government proved woefully inadequate. City charters, designed for small towns, could not keep pace with the massive needs of millions of residents for water, paved streets, transportation, and sanitation. The rapid influx of immigrants and the sudden physical expansion of the city created a administrative vacuum. In this vacuum, a new and highly efficient informal power structure emerged: the <dfn id="t-political-machine">Political Machine</dfn>. A political machine was an organized group that controlled the activities of a political party in a city and offered services to voters and businesses in exchange for political or financial support. By the late 1800s, political machines had seized control of local government in nearly every major American city, including Baltimore, New York, and San Francisco.</p>
@@ -951,7 +1040,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ethics of Influence: George Washington Plunkitt and “Honest Graft”</h3>
+    <h3 class="head" id="s3-h3">The Ethics of Influence: George Washington Plunkitt and “Honest Graft”</h3>
     <div class="pair">
       <div class="body">
 
@@ -967,7 +1056,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">CONNECT TO CIVICS</span>Reformers fought the spoils system with the Pendleton Act of 1883, which began awarding federal jobs by examination, not by loyalty to a party.</div><div class="fact"><span class="tag">FAST FACT</span><span class="big">1905</span>Year the talks of George Washington Plunkitt were published as a book, recorded by a New York reporter.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 9.3 · PART 2</span><b>Tweed and the Mechanics of Corruption</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 9.3 · PART 2</span><b>Tweed and the Mechanics of Corruption</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Tweed Ring of New York City showed how far machine corruption could go. William Marcy Tweed and his associates took money from the city through inflated contracts and kickbacks, until published records and the cartoons of Thomas Nast in Harper’s Weekly turned public opinion against them. Machines elsewhere used similar methods, including graft and voter fraud. The two subsections that follow examine the Tweed scandal and the techniques machines refined.</p>
@@ -978,7 +1067,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reign of the Tweed Ring</h3>
+    <h3 class="head" id="s3-h4">The Reign of the Tweed Ring</h3>
     <div class="pair">
       <div class="body">
         <p>The most notorious example of machine corruption in American history was the “Tweed Ring” in New York City. At its center was <dfn id="t-boss-tweed"><strong>William Marcy Tweed</strong></dfn>, known to the public as <b>Boss Tweed</b>. Tweed was a larger-than-life figure who personified the excess and corruption of the Gilded Age. Between 1869 and 1871, Tweed led a group of corrupt politicians who defrauded the city of millions of dollars. As the head of <b>Tammany Hall</b>, Tweed held immense power over city contracts and appointments, effectively controlling every aspect of municipal life from the police department to the board of education.</p>
@@ -1017,7 +1106,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mechanics of Corruption: Kickbacks and Voter Fraud</h3>
+    <h3 class="head" id="s3-h5">The Mechanics of Corruption: Kickbacks and Voter Fraud</h3>
     <div class="pair">
       <div class="body">
         <p>The methods used by the Tweed Ring were refined and adopted by machines across the country, from the Pendergast machine in Kansas City to the Curley machine in Boston. <b>Graft</b>, the illegal use of political influence for personal gain, became the standard operating procedure for municipal government. Whenever a machine helped a person find work on a city construction project, for instance, the machine could ask the worker to “kick back” a portion of their earnings to the party. These <b>Kickbacks</b> enriched the machine’s leaders and provided a “war chest” to fund future elections, buy off journalists, and pay for the services that kept the voters loyal.</p>
@@ -1032,7 +1121,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">LOOK AHEAD</span>Chapter 10 shows how Progressives answered the machines with the secret ballot, the initiative, the referendum, and the recall.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 9.3 · PART 3</span><b>The Moral Response: Social Gospel and Settlement Houses</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 9.3 · PART 3</span><b>The Moral Response: Social Gospel and Settlement Houses</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As corruption became more visible and suffering in the slums more acute, religious reformers argued that the church had a moral obligation to address the social problems of the industrial city. The Social Gospel applied Christian ethics to those problems, and its most practical expression was the settlement house, a community center in a slum neighborhood that offered assistance to immigrants and the poor. The two subsections below examine the ideas of the Social Gospel and the work of settlement houses as laboratories of reform.</p>
@@ -1043,7 +1132,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Moral Response: The Social Gospel Movement</h3>
+    <h3 class="head" id="s3-h6">The Moral Response: The Social Gospel Movement</h3>
     <div class="pair">
       <div class="body">
         <p>As the corruption of the political machines became more visible and the suffering in the urban slums more acute, a group of religious reformers began to argue that the church had a moral obligation to address the social problems of the city. This movement, known as the <dfn id="t-social-gospel">Social Gospel</dfn>, was a 19th-century reform movement based on the belief that Christians had a responsibility to help improve working conditions and alleviate poverty. Unlike traditional charity, which often focused on the individual’s moral character or “spiritual salvation,” the Social Gospel focused on the environment in which people lived. They argued that it was impossible to save a man’s soul if his body was being crushed by the industrial system.</p>
@@ -1057,7 +1146,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Settlement House Movement: Laboratories of Reform</h3>
+    <h3 class="head" id="s3-h7">The Settlement House Movement: Laboratories of Reform</h3>
     <div class="pair">
       <div class="body">
         <p>The most practical and visible application of the Social Gospel was the <b>Settlement House Movement</b>. Settlement houses were community centers in slum neighborhoods that provided assistance to people in the area, especially immigrants. Unlike other charities, the people who ran settlement houses—mostly college-educated, middle-class women—lived in the houses themselves so that they could learn firsthand about the problems caused by urbanization and help create solutions. This “living among the poor” was a revolutionary approach to social work, breaking down the barriers of class and ethnicity that often separated reformers from those they sought to help.</p>
@@ -1071,7 +1160,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">CONNECT TO CIVICS</span>Settlement houses taught English and citizenship classes, which helped newcomers prepare to take part in public life.</div><div class="fact"><span class="tag">FAST FACT</span><span class="big">1884</span>Year Toynbee Hall opened in London, the first settlement house and the model for Hull House.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 9.3 · PART 4</span><b>Leaders of Reform: Addams and Kelley</b></div>
+    <div class="act" id="s3-p4"><span>SECTION 9.3 · PART 4</span><b>Leaders of Reform: Addams and Kelley</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The most influential settlement house was Hull House, founded in Chicago in 1889 by Jane Addams and Ellen Gates Starr. From its circle came Florence Kelley, who turned research on working conditions into campaigns for protective labor laws, especially for women and children. Together they show how neighborhood work could grow into a program of public reform. The two subsections below follow Addams and Kelley and the reforms they pursued.</p>
@@ -1082,7 +1171,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Jane Addams and the Soul of Hull House</h3>
+    <h3 class="head" id="s3-h8">Jane Addams and the Soul of Hull House</h3>
     <div class="pair">
       <div class="body">
 
@@ -1099,7 +1188,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Florence Kelley and the Fight Against Industrial Abuse</h3>
+    <h3 class="head" id="s3-h9">Florence Kelley and the Fight Against Industrial Abuse</h3>
     <div class="pair">
       <div class="body">
         <p>One of the most effective and determined reformers to emerge from the <b>Hull House</b> circle was <b>Florence Kelley</b>. The daughter of a pro-labor congressman, Kelley was a lifelong advocate for women and children who used her experiences in the Chicago slums to push for landmark labor legislation. She was particularly concerned about the “sweatshop” system, where women and children worked long hours in dangerous, poorly ventilated rooms for starvation wages. Kelley believed that the state had a responsibility to protect those who were unable to protect themselves in the industrial marketplace.</p>
@@ -1131,11 +1220,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 9.2: The Urban Explosion</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Gateways and Gilded Cities: Voices, 1882–1905</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Gateways and Gilded Cities: Voices, 1882–1905">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Gateways and Gilded Cities</h2>
@@ -1143,7 +1233,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Immigrant City</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Immigrant City</h3>
       <p>Chapter 9 follows the newcomers who crossed the oceans and the cities that received them. Each source below comes from a different part of that story: a law that closed the door to one group, a reporter’s description of the tenement, a ward boss’s defense of the machine, and a reformer’s argument that the good of a city must be shared.</p><p>Read the four primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 9. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1188,11 +1278,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 9.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 9.3: The Gilded City</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>9</b></div><h2>Chapter 9 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D2A64A" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5EBDC" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5EBDC" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1205,13 +1296,71 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.2, 11.2.1–11.2.4, 11.1.4).</li><li>Chinese Exclusion Act, May 6, 1882, 22 Stat. 58. Wording checked against the National Archives transcript: <a href="https://www.archives.gov/milestone-documents/chinese-exclusion-act">archives.gov</a></li><li>Jacob A. Riis, <i>How the Other Half Lives</i> (1890), Project Gutenberg ebook 45502: <a href="https://www.gutenberg.org/ebooks/45502">gutenberg.org/ebooks/45502</a></li><li>William L. Riordon, <i>Plunkitt of Tammany Hall</i> (1905), Project Gutenberg ebook 2810: <a href="https://www.gutenberg.org/ebooks/2810">gutenberg.org/ebooks/2810</a></li><li>Jane Addams, “The Subjective Necessity for Social Settlements,” in <i>Philanthropy and Social Progress</i> (1893), as reproduced by Teaching American History: <a href="https://teachingamericanhistory.org/document/the-subjective-necessity-for-social-settlements/">teachingamericanhistory.org</a></li><li>U.S. Census Bureau urban-population shares for 1870 and 1900, as cited in Section 9.2.</li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Gateways and Gilded Cities: Voices, 1882–1905</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
-</script>
 <!--qc2-->
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
+</script>
 </body>
 </html>

@@ -366,19 +366,105 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 7 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 2 · Expansion &amp; Exclusion</a>
+<div class="sn-chap"><span class="n">7</span><div><small>CHAPTER</small><b>Separate and Unequal</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 7.1</span><span class="h">The Rise of Jim Crow</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Shadow of the New South</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Politics of “Redemption”</i></a></li><li><a href="#s1-h2">The End of Reconstruction and the Rise of the Redeemers</a></li><li><a href="#s1-h3">The Ideology of the New South</a></li><li><a href="#s1-h4">The Judicial Retreat: The Civil Rights Cases of 1883</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Legal Architecture of Segregation</i></a></li><li><a href="#s1-h5">The Rise of the Jim Crow Statutes</a></li><li><a href="#s1-h6">Plessy v. Ferguson and the “Separate but Equal” Doctrine</a></li><li><a href="#s1-h7">The Longevity of the Dissenting Voice</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Theft of the Ballot</i></a></li><li><a href="#s1-h8">The Populist Threat and the Drive for Disenfranchisement</a></li><li><a href="#s1-h9">The Mechanics of the “Mississippi Plan”</a></li><li><a href="#s1-h10">Williams v. Mississippi and the Solid South</a></li><li><a class="part" href="#s1-p4">PART 4<i>Life Behind the Veil: The Reality of the New South</i></a></li><li><a href="#s1-h11">The Inequality of Public Resources</a></li><li><a href="#s1-h12">Racial Etiquette and the Threat of Violence</a></li><li><a href="#s1-h13">Resilience Behind the Veil</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-7.1/section-7-1-order-and-explain.html">Order and Explain: From the End of Reconstruction to Williams v. Mississippi, 1877–1898</a></li><li><a class="act-link" href="section-7.1/section-7-1-case-file.html">Case File: Courts, Voters, and the Color Line, 1883–1898</a></li><li><a class="act-link" href="section-7.1/section-7-1-voice-check.html">Voice Check: Anna Julia Cooper Says Black Women Must Be Counted, 1892</a></li><li><a class="act-link" href="section-7.1/section-7-1-caption-and-defend.html">Caption and Defend: A “Colored” Waiting Room Sign, 1943</a></li><li><a class="act-link" href="section-7.1/section-7-1-showdown.html">Showdown: The Louisiana Constitution (1898) vs. Senator Tillman (1900)</a></li><li><a class="act-link" href="section-7.1/section-7-1-chronicle-clip.html">Data Interpretation Clip: How Louisiana’s Black Voters Disappeared, 1896–1904</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 7.2</span><span class="h">The Shadow of Slavery</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Architecture of Oppression</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Economic Chains of the New South</i></a></li><li><a href="#s2-h2">The Cycle of Sharecropping and Debt Peonage</a></li><li><a href="#s2-h3">The Criminalization of Black Life</a></li><li><a class="part" href="#s2-p2">PART 2<i>State-Sanctioned Exploitation and Terror</i></a></li><li><a href="#s2-h4">Slavery by Another Name</a></li><li><a href="#s2-h5">The Ritual of the Rope</a></li><li><a class="part" href="#s2-p3">PART 3<i>Confronting the Darkness</i></a></li><li><a href="#s2-h6">Investigative Journalism as Resistance</a></li><li><a href="#s2-h7">The International Crusade and the Failure of Law</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-7.2/section-7-2-order-and-explain.html">Order and Explain: From the 13th Amendment to the Dyer Bill, 1865–1918</a></li><li><a class="act-link" href="section-7.2/section-7-2-case-file.html">Case File: Labor, Punishment, and Protest in the New South, 1880–1893</a></li><li><a class="act-link" href="section-7.2/section-7-2-voice-check.html">Voice Check: A Black Editor Answers Rebecca Felton, 1898</a></li><li><a class="act-link" href="section-7.2/section-7-2-caption-and-defend.html">Caption and Defend: A Southern Chain Gang, About 1903</a></li><li><a class="act-link" href="section-7.2/section-7-2-showdown.html">Showdown: Ida B. Wells (1895) vs. Rebecca Felton (1897) on Why Lynching Happened</a></li><li><a class="act-link" href="section-7.2/section-7-2-chronicle-clip.html">Voices of the Era Clip: How Ida B. Wells Used Evidence to Fight Lynching</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 7.3</span><span class="h">The Soul of Black America</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Struggle for the American Soul</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Age of Accommodation and its Critics</i></a></li><li><a href="#s3-h2">Booker T. Washington and the Philosophy of Self-Help</a></li><li><a href="#s3-h3">W.E.B. Du Bois and the Voice of Protest</a></li><li><a class="part" href="#s3-p2">PART 2<i>Institutional Resistance and the Rise of the NAACP</i></a></li><li><a href="#s3-h4">The Birth of the NAACP</a></li><li><a href="#s3-h5">Legal Victories and the Crisis of Information</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Great Migration: Voting with Their Feet</i></a></li><li><a href="#s3-h6">The Push and Pull Factors of the Exodus</a></li><li><a href="#s3-h7">The Urban North: Paradise and Its Discontents</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-7.3/section-7-3-order-and-explain.html">Order and Explain: From Tuskegee to the NAACP’s First Court Victory, 1881–1915</a></li><li><a class="act-link" href="section-7.3/section-7-3-case-file.html">Case File: Accommodation, Protest, and Flight, 1895–1917</a></li><li><a class="act-link" href="section-7.3/section-7-3-voice-check.html">Voice Check: A Student in Selma Asks for a Train Ticket North, 1917</a></li><li><a class="act-link" href="section-7.3/section-7-3-caption-and-defend.html">Caption and Defend: Tuskegee Institute in 1882</a></li><li><a class="act-link" href="section-7.3/section-7-3-showdown.html">Showdown: The Niagara Movement (1905) vs. the NAACP Platform (1909)</a></li><li><a class="act-link" href="section-7.3/section-7-3-chronicle-clip.html">Chronicle Clip: The Brownsville Affair: A Betrayal of Valor</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">The Color Line: Voices, 1892–1917</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Color Line</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-7-separate-and-unequal.html"><small>LECTURE SLIDES</small>Separate and Unequal</a><a href="chapter-7-review.html"><small>CHAPTER REVIEW</small>A Freedom Taken Back</a><a href="american-chronicles-the-brownsville-affair.html"><small>AMERICAN CHRONICLES</small>The Brownsville Affair</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 7 · SEPARATE AND UNEQUAL</span>
-  <a href="#opener">Opener</a><a href="#s1">7.1 The Rise of Jim Crow</a><a href="#s2">7.2 The Shadow of Slavery</a><a href="#s3">7.3 The Soul of Black America</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 7 · SEPARATE AND UNEQUAL</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Carolina%20Jim%20Crow%20Laws.JPG?width=2000" alt="A weathered painted sign that reads North Carolina Law: White patrons please seat from front, colored patrons please seat from rear." style="object-position:50% 52%;transform:scale(1.04)"></div>
   <div class="opener-head">
     <div class="chapnum">7</div>
@@ -419,9 +505,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 7.1: The Rise of Jim Crow</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 7.1: The Rise of Jim Crow">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>7.1</b></div>
     <h2>The Rise of Jim Crow</h2>
@@ -432,7 +519,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Shadow of the New South</h3>
+    <h3 class="head" id="s1-h1">The Shadow of the New South</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the cataclysm of the Civil War, the United States stood at a crossroads, momentarily committed to a radical experiment in multiracial democracy. The passage of the Reconstruction Amendments promised a future where “equal protection of the laws” would be the standard for all citizens, regardless of their previous condition of servitude. However, as federal resolve waned and Northern interests shifted, a reactionary movement in the South began to dismantle these fragile gains. This chapter examines the tragic descent from the promises of equality into a rigid legal system of racial separation and political exclusion. By the turn of the twentieth century, the “New South” would be defined not by progress, but by the systemic architecture of Jim Crow.</p>
@@ -443,7 +530,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.1 · PART 1</span><b>The Politics of “Redemption”</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 7.1 · PART 1</span><b>The Politics of “Redemption”</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The collapse of Reconstruction was not merely a local Southern event; it was a national retreat from the principles of civil rights. As federal troops departed, a new political class rose to power, claiming to restore order while systematically stripping away the protections afforded to African Americans. This era of “Redemption” was facilitated by a federal judiciary that increasingly favored national reconciliation over the enforcement of the Fourteenth Amendment.</p>
@@ -455,7 +542,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The End of Reconstruction and the Rise of the <dfn id="t-redeemers">Redeemers</dfn></h3>
+    <h3 class="head" id="s1-h2">The End of Reconstruction and the Rise of the <dfn id="t-redeemers">Redeemers</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>The year 1877 marked a definitive and tragic turning point in the American experiment with multiracial democracy. With the Compromise of 1877, which settled the disputed presidential election between Rutherford B. Hayes and Samuel Tilden, the federal government agreed to withdraw the last of its remaining troops from the South. This act signaled the official end of Reconstruction, the twelve-year period during which the federal government had attempted to enforce the civil and political rights of formerly enslaved people.</p>
@@ -471,7 +558,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ideology of the New South</h3>
+    <h3 class="head" id="s1-h3">The Ideology of the New South</h3>
     <div class="pair">
       <div class="body">
         <p>The ideology of the Redeemers was a potent and contradictory mix of classical liberalism and virulent racial hierarchy. Economically, they sought to modernize the region, envisioning a “New South” that would move beyond the singular reliance on cotton and embrace Northern-style industrialism. They courted railroad tycoons, slashed state budgets to lower taxes for corporations, and aggressively cut funding for the public services---particularly public education and asylums---that Reconstruction governments had established.</p>
@@ -486,7 +573,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Judicial Retreat: The Civil Rights Cases of 1883</h3>
+    <h3 class="head" id="s1-h4">The Judicial Retreat: The Civil Rights Cases of 1883</h3>
     <div class="pair">
       <div class="body">
         <p>Crucially, the Redeemers found a willing accomplice in the federal judiciary. Throughout the 1870s and 1880s, the U.S. Supreme Court issued a series of rulings that chipped away at the constitutional foundations of black freedom. The Court, comprised of men who were increasingly weary of the “Southern question” and eager for national reconciliation, began to interpret the Reconstruction Amendments narrowly, favoring state sovereignty over individual civil rights.</p>
@@ -500,7 +587,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.1 · PART 2</span><b>The Legal Architecture of Segregation</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 7.1 · PART 2</span><b>The Legal Architecture of Segregation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">With the federal government in retreat, Southern legislatures moved to codify racial separation into a comprehensive legal system. This new order, which became known as Jim Crow, was designed to marginalize African Americans and mark them as a permanent underclass. Through a series of state laws and landmark court decisions, the principle of separation was etched into the very fabric of American life.</p>
@@ -512,7 +599,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the Jim Crow Statutes</h3>
+    <h3 class="head" id="s1-h5">The Rise of the Jim Crow Statutes</h3>
     <div class="pair">
       <div class="body">
         <p>With the tacit approval of the Supreme Court, Southern legislatures began to enact the statutes that would come to be known collectively as <dfn id="t-jim-crow-laws"><strong>Jim Crow Laws</strong></dfn>. The name was derived from a crude caricature of an African American plantation slave popularized in minstrel shows of the mid-19th century. By the 1890s, the term had mutated from a theatrical slur into a comprehensive legal system designed to enforce <b>Segregation</b>. These were not merely social customs or individual prejudices; they were rigid criminal codes mandated by the state.</p>
@@ -527,7 +614,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Plessy v. Ferguson and the “Separate but Equal” Doctrine</h3>
+    <h3 class="head" id="s1-h6">Plessy v. Ferguson and the “Separate but Equal” Doctrine</h3>
     <div class="pair">
       <div class="body">
 
@@ -557,7 +644,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Longevity of the Dissenting Voice</h3>
+    <h3 class="head" id="s1-h7">The Longevity of the Dissenting Voice</h3>
     <div class="pair">
       <div class="body">
         <p>The lone voice of dissent in the Plessy decision came from Justice <b>John Marshall Harlan</b>. A Kentuckian and former slaveholder, Harlan had evolved into a fierce defender of civil rights. In his blistering dissent, he exposed the hypocrisy of the majority’s reasoning, predicting that the judgment would permit a “system of petty tyrannies” and would stimulate race hatred rather than suppress it. He understood that the “equal” part of the doctrine was a sham intended to mask state-sponsored humiliation.</p>
@@ -571,7 +658,7 @@ figure.chart{overflow-x:auto}
 </div>
     </div>
 
-    <div class="act"><span>SECTION 7.1 · PART 3</span><b>The Theft of the Ballot</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 7.1 · PART 3</span><b>The Theft of the Ballot</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While Jim Crow laws segregated physical space, a concurrent and equally vicious political movement sought to strip African Americans of the most fundamental tool of citizenship: the vote. This process of political exclusion was not a byproduct of segregation but a necessary component of it. By removing African Americans from the electorate, the white power structure ensured that the laws of the South would never be challenged through the democratic process.</p>
@@ -583,7 +670,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Populist Threat and the Drive for Disenfranchisement</h3>
+    <h3 class="head" id="s1-h8">The Populist Threat and the Drive for Disenfranchisement</h3>
     <div class="pair">
       <div class="body">
         <p>The drive for total <dfn id="t-disenfranchisement">Disenfranchisement</dfn> was accelerated by the rise of the Populist movement in the 1890s. The Populist Party, born of agrarian distress, attempted to build a coalition between poor white farmers and poor black farmers. Their shared economic misery---falling crop prices, high debt, and predatory railroad rates---threatened to unite them against the wealthy planter class and the Redeemer elite. This potential biracial class alliance was a nightmare scenario for the Southern Democratic establishment.</p>
@@ -598,7 +685,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mechanics of the “Mississippi Plan”</h3>
+    <h3 class="head" id="s1-h9">The Mechanics of the “Mississippi Plan”</h3>
     <div class="pair">
       <div class="body">
 
@@ -627,7 +714,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Williams v. Mississippi and the Solid South</h3>
+    <h3 class="head" id="s1-h10">Williams v. Mississippi and the Solid South</h3>
     <div class="pair">
       <div class="body">
         <p>In 1898, the Supreme Court upheld these discriminatory schemes in the case <b>Williams v. Mississippi</b>. The Court ruled that because the laws did not mention race, they did not violate the 15th Amendment. The Court willfully ignored the discriminatory intent and the devastating application of the laws, effectively giving states a manual on how to circumvent the Constitution. With this judicial endorsement, the black vote in the South was decimated, and the promise of the 15th Amendment was rendered null and void.</p>
@@ -642,7 +729,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.1 · PART 4</span><b>Life Behind the Veil: The Reality of the New South</b></div>
+    <div class="act" id="s1-p4"><span>SECTION 7.1 · PART 4</span><b>Life Behind the Veil: The Reality of the New South</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The imposition of Jim Crow and the stripping of the vote created a totalizing environment of oppression that affected every aspect of daily life. The New South became a region paralyzed by caste, where every physical and social space was demarcated by race. Yet, even within this suffocating system, African Americans built their own institutions and maintained a vibrant culture of resistance and resilience.</p>
@@ -653,7 +740,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Inequality of Public Resources</h3>
+    <h3 class="head" id="s1-h11">The Inequality of Public Resources</h3>
     <div class="pair">
       <div class="body">
         <p>Under the “separate but equal” doctrine, Southern states funneled tax dollars into white schools while systematically starving black institutions. Black schools were often one-room shacks with leaking roofs, no heating, and hand-me-down books that were years out of date. Teachers in these schools were paid a fraction of what their white counterparts earned, often handling classes twice the size. This disparity was not accidental; it was a strategic choice by the white elite.</p>
@@ -670,7 +757,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Racial Etiquette and the Threat of Violence</h3>
+    <h3 class="head" id="s1-h12">Racial Etiquette and the Threat of Violence</h3>
     <div class="pair">
       <div class="body">
         <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/1943%20Colored%20Waiting%20Room%20Sign.jpg?width=700" alt="A hanging sign reading COLORED WAITING ROOM with an arrow pointing left, above a brick building." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A “Colored” waiting room, 1943</span>A sign marking the “colored” waiting room at the Greyhound bus station in Rome, Georgia, photographed by Esther Bubley in September 1943. Signs like this carried the unwritten code of racial etiquette into public buildings.<span class="credit">Image: Esther Bubley (Library of Congress) / <a href="https://commons.wikimedia.org/wiki/File:1943_Colored_Waiting_Room_Sign.jpg">Wikimedia Commons</a>, public domain</span></figcaption></figure>
@@ -686,7 +773,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Resilience Behind the Veil</h3>
+    <h3 class="head" id="s1-h13">Resilience Behind the Veil</h3>
     <div class="pair">
       <div class="body">
         <p>Despite this suffocating oppression, African Americans refused to be reduced to victims. Behind the veil of segregation, they constructed a vibrant counter-world and built institutions where black dignity could be preserved and nurtured. The black church became the central pillar of the community, serving as a place of spiritual refuge, political organizing, and social welfare. It was the one place where the white man’s laws did not run and where black leadership could flourish.</p>
@@ -718,10 +805,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 7.2: The Shadow of Slavery</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION &amp; EXCLUSION | CHAPTER 7 · SEPARATE AND UNEQUAL</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 7.2: The Shadow of Slavery">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>7.2</b></div>
     <h2>The Shadow of Slavery</h2>
@@ -732,7 +820,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Architecture of Oppression</h3>
+    <h3 class="head" id="s2-h1">The Architecture of Oppression</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The collapse of Reconstruction did not bring about a true peace, but rather a reconfiguration of power that sought to restore the racial order of the antebellum era through new, often more brutal, means. While the formal institution of slavery had been abolished by the Thirteenth Amendment, the white Southern elite remained committed to maintaining a subservient labor force and a rigid caste system. This era was defined by a dual strategy of economic entrapment and extra-legal terror, where the law was used to criminalize Black existence and the mob was used to silence Black ambition. As African Americans navigated this landscape of “The Shadow of Slavery,” they did so with a resilient spirit, finding ways to resist a system designed to strip them of their dignity, their property, and their lives.</p>
@@ -743,7 +831,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.2 · PART 1</span><b>The Economic Chains of the New South</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 7.2 · PART 1</span><b>The Economic Chains of the New South</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the end of Reconstruction, the Southern economy was rebuilt on a foundation of coerced labor that mimicked the conditions of slavery. While the legal framework of segregation was being finalized in courtrooms and legislatures, the material reality for millions of African Americans was defined by a series of economic traps that ensured they remained tethered to the land. By criminalizing poverty and manipulating debt, the white power structure created a new form of servitude that effectively devalued Black life for the sake of industrial and agricultural profit.</p>
@@ -755,7 +843,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cycle of Sharecropping and Debt Peonage</h3>
+    <h3 class="head" id="s2-h2">The Cycle of Sharecropping and Debt Peonage</h3>
     <div class="pair">
       <div class="body">
         <p>The fervent hope of the post-Civil War era---that formerly enslaved people would achieve economic independence through land ownership---had largely evaporated by the late 19th century. The promise of “40 acres and a mule” was never fulfilled by the federal government, leaving millions of freed people with nothing but their labor to sell in a region devastated by war and resistant to fair wages. In this vacuum, the white Southern elite constructed a new economic system designed to keep the African American population subservient to the will of white landowners. The foundation of this economic entrapment was <dfn id="t-sharecropping">Sharecropping</dfn>. Following the Civil War, the plantation system faced a labor crisis; slavery was dead, but the global demand for cotton remained high. Most freed people lacked the capital to buy land, and cash-poor white planters lacked the money to pay regular wages. The solution was a compromise that evolved into a permanent trap: the landowner provided the land, a cabin, seed, and tools in exchange for a share of the crop---typically half---at harvest time.</p>
@@ -782,7 +870,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Criminalization of Black Life</h3>
+    <h3 class="head" id="s2-h3">The Criminalization of Black Life</h3>
     <div class="pair">
       <div class="body">
         <p>To ensure a steady supply of compliant labor and to prevent African Americans from seeking better opportunities elsewhere, Southern states passed and aggressively enforced <dfn id="t-vagrancy-laws"><strong>Vagrancy Laws</strong></dfn>. These statutes made it a crime to be unemployed, to be without visible means of support, or to be “idling” in public. In a society where Black employment was often informal, seasonal, or undocumented, these laws gave local sheriffs broad discretion to arrest almost any Black man they chose. A man standing on a street corner, walking between towns to find work, or simply existing in a public space without a white employer to vouch for him could be arrested for vagrancy. Once arrested, the accused faced a steep fine that he inevitably could not pay, leading directly into the state’s expanding penal machinery.</p>
@@ -796,7 +884,7 @@ figure.chart{overflow-x:auto}
 </div>
     </div>
 
-    <div class="act"><span>SECTION 7.2 · PART 2</span><b>State-Sanctioned Exploitation and Terror</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 7.2 · PART 2</span><b>State-Sanctioned Exploitation and Terror</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The extraction of labor from the Black community went beyond the fields of sharecroppers and into the dark depths of coal mines and brickyards. Through a system that leased human lives for corporate profit, the South industrialised on the backs of prisoners who were often guilty of nothing more than being poor and Black. Alongside this state-sanctioned exploitation stood the ultimate tool of suppression: the public ritual of the rope. Together, these systems of violence and profit ensured that the racial hierarchy remained unchallenged through a combination of economic gain and absolute terror.</p>
@@ -808,7 +896,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Slavery by Another Name</h3>
+    <h3 class="head" id="s2-h4">Slavery by Another Name</h3>
     <div class="pair">
       <div class="body">
         <p>If sharecropping was a form of economic serfdom, the <dfn id="t-convict-lease-system">Convict Lease System</dfn> was, in the words of historian Douglas Blackmon, “slavery by another name.” As the South sought to industrialize in the late 19th century, there was a desperate need for cheap, expendable labor to build railroads, mine coal, harvest timber, and make bricks. At the same time, the state governments, now controlled by the conservative “Redeemers,” were ideologically committed to low taxes and small government. Prisons were expensive to build and maintain. The solution they devised solved both the labor shortage and the fiscal problem: the state would lease its prison population to private companies. Under this system, the state government leased out prisoners---who had become overwhelmingly Black due to the selective and aggressive enforcement of vagrancy and theft laws---to private corporations such as the Tennessee Coal, Iron and Railroad Company.</p>
@@ -834,7 +922,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ritual of the Rope</h3>
+    <h3 class="head" id="s2-h5">The Ritual of the Rope</h3>
     <div class="pair">
       <div class="body">
         <p>While the convict lease system destroyed lives behind the walls of camps and mines, another form of violence terrorized the Black community in the open: <dfn id="t-lynching">Lynching</dfn>. Between 1880 and 1950, nearly 5,000 Americans were lynched, the vast majority of them Black men in the South. Lynching was not merely murder; it was a public ritual of torture and execution carried out by <b>Mob Violence</b> without a trial. These extra-legal killings were often announced in advance in local newspapers, drawing crowds of hundreds or even thousands of white spectators, including women and children who were brought to watch as if attending a picnic. The violence inflicted on <b>The Black Body</b> during these spectacles was intended to send a message of absolute white domination, reinforcing the unwritten codes of <b>Racial Etiquette</b>.</p>
@@ -851,7 +939,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.2 · PART 3</span><b>Confronting the Darkness</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 7.2 · PART 3</span><b>Confronting the Darkness</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Resistance to the system of terror required more than physical courage; it required the intellectual power to dismantle the lies that sustained it. In the face of overwhelming violence, individuals like Ida B. Wells used the tools of journalism and sociology to expose the true motives behind Southern brutality. By challenging the narrative of the white South and taking the struggle to the international stage, Black activists began the long process of shaming the nation into action. While legislative victories remained elusive for decades, the work of these crusaders ensured that the “Shadow of Slavery” could no longer hide behind the mask of chivalry or justice.</p>
@@ -862,7 +950,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Investigative Journalism as Resistance</h3>
+    <h3 class="head" id="s2-h6">Investigative Journalism as Resistance</h3>
     <div class="pair">
       <div class="body">
         <p>In this atmosphere of terror, speaking out was an act of life-threatening courage. Yet, resistance did emerge, most notably from a young schoolteacher and journalist named <dfn id="t-ida-b-wells">Ida B. Wells</dfn>. Born into slavery in Mississippi, Wells was part owner and editor of a Black newspaper in Memphis called the <b>Memphis Free Speech</b>. Her life was transformed in 1892 by the lynching of three close friends---Thomas Moss, Calvin McDowell, and Will Stewart---who owned the People’s Grocery Company. Their “crime” was economic success; their store had flourished, drawing customers away from a white competitor. When they were murdered by a mob, Wells realized the narrative of “rape” used to justify lynching was a fabrication designed to cover up economic jealousy and the suppression of Black progress.</p>
@@ -877,7 +965,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The International Crusade and the Failure of Law</h3>
+    <h3 class="head" id="s2-h7">The International Crusade and the Failure of Law</h3>
     <div class="pair">
       <div class="body">
         <p>Wells understood that the South would not change from within and that the federal government had largely abandoned its Black citizens. Consequently, she took her case to the court of world opinion, traveling to Great Britain to tour England and Scotland. She spoke to crowded halls, displaying photographs of the carnage and recounting the gruesome details of the torture. Her tours generated a wave of outrage in Britain, which put significant pressure on Northern white leaders and Southern exporters. By shaming the United States on the international stage, Wells made the “Negro Problem” a global issue, linking Southern cotton to the blood of lynch victims.</p>
@@ -917,10 +1005,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 7.1: The Rise of Jim Crow</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 7.3: The Soul of Black America</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION &amp; EXCLUSION | CHAPTER 7 · SEPARATE AND UNEQUAL</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 7.3: The Soul of Black America">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>7.3</b></div>
     <h2>The Soul of Black America</h2>
@@ -931,7 +1020,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Struggle for the American Soul</h3>
+    <h3 class="head" id="s3-h1">The Struggle for the American Soul</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By the final decade of the nineteenth century, the optimistic dawn of Reconstruction had faded into a long, dark night of state-sanctioned oppression. In the South, the “Redeemer” governments successfully institutionalized white supremacy through a crushing combination of legal segregation, disenfranchisement, and the constant, looming threat of extra-legal violence. As the federal government retreated into indifference, African American communities were forced to confront a fundamental question of survival: how to secure a future in a nation that had systematically stripped them of their rights. This era of crisis gave rise to a profound internal debate over leadership, education, and the very meaning of Black citizenship. The strategies that emerged---ranging from economic accommodation to radical political protest and mass migration---would reshape the American landscape and define the modern civil rights struggle.</p>
@@ -942,7 +1031,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 7.3 · PART 1</span><b>The Age of Accommodation and its Critics</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 7.3 · PART 1</span><b>The Age of Accommodation and its Critics</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the mid-1890s, the political promise of Reconstruction had been thoroughly dismantled. Across the South, the “Redeemer” governments had successfully institutionalized white supremacy through the legal mechanisms of segregation and disenfranchisement, enforced by the extra-legal terror of lynching. The federal government, having retreated from the South in 1877, showed no inclination to intervene. In this climate of rising racial hostility and dwindling options, African Americans faced an existential crisis. How could they survive, let alone advance, in a nation that had declared them second-class citizens? Into this vacuum of leadership stepped Booker T. Washington, a man whose strategy of accommodation would dominate Black politics and American race relations for nearly two decades.</p>
@@ -954,7 +1043,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Booker T. Washington and the Philosophy of Self-Help</h3>
+    <h3 class="head" id="s3-h2">Booker T. Washington and the Philosophy of Self-Help</h3>
     <div class="pair">
       <div class="body">
         <p>Born into slavery in Virginia in 1856, Washington’s life story embodied the American ideal of the self-made man. After Emancipation, he worked in salt furnaces and coal mines before walking hundreds of miles to attend the Hampton Institute, a school founded by General Samuel Chapman Armstrong to train freedmen. At Hampton, Washington absorbed Armstrong’s philosophy: that the path to respectability for African Americans lay not in political agitation or intellectual abstraction, but in hard labor, Christian morality, and practical skills. In 1881, Washington founded the <dfn id="t-tuskegee-institute">Tuskegee Institute</dfn> in Alabama. Starting with little more than a dilapidated church and a hen house, he built Tuskegee into a powerhouse of <b>Industrial Education</b>. Students literally built the school themselves, making the bricks, constructing the buildings, and growing their own food. The curriculum focused on vocational trades---farming, carpentry, bricklaying, blacksmithing, and domestic service.</p>
@@ -981,7 +1070,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">W.E.B. Du Bois and the Voice of Protest</h3>
+    <h3 class="head" id="s3-h3">W.E.B. Du Bois and the Voice of Protest</h3>
     <div class="pair">
       <div class="body">
         <p>As the 19th century turned into the 20th, the limitations of Washington’s strategy became increasingly glaring. Despite the spread of industrial education and the “good behavior” of Black communities, Southern states continued to strip away voting rights and pass harsher segregation laws. Lynchings reached horrifying peaks, and race riots erupted in cities like Wilmington, North Carolina (1898), and Atlanta (1906). It became evident to many that economic success did not protect African Americans; in fact, Black prosperity often provoked white jealousy and violence. In this atmosphere of betrayal, a formidable challenger arose to dispute Washington’s leadership: <b>W.E.B. Du Bois</b>.</p>
@@ -1016,7 +1105,7 @@ figure.chart{overflow-x:auto}
 </div>
     </div>
 
-    <div class="act"><span>SECTION 7.3 · PART 2</span><b>Institutional Resistance and the Rise of the NAACP</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 7.3 · PART 2</span><b>Institutional Resistance and the Rise of the NAACP</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The early twentieth century witnessed a shift from individual leadership to institutional strength. As the racial climate worsened and violence spread across the nation, it became clear that the survival tactics of the past were insufficient for the challenges of the future. The birth of new, interracial organizations signaled a maturing of the civil rights struggle, moving beyond private negotiation toward a public, legal, and political confrontation with the Jim Crow system. This transition was marked by a commitment to using the nation’s own laws and the power of the press to awaken the American conscience and secure the full rights of citizenship.</p>
@@ -1028,7 +1117,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Birth of the NAACP</h3>
+    <h3 class="head" id="s3-h4">The Birth of the NAACP</h3>
     <div class="pair">
       <div class="body">
 
@@ -1047,7 +1136,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Legal Victories and the Crisis of Information</h3>
+    <h3 class="head" id="s3-h5">Legal Victories and the Crisis of Information</h3>
     <div class="pair">
       <div class="body">
         <p><b>The Crisis</b> was an immense success, reaching a circulation of 100,000 by 1918 and spreading the gospel of resistance to the remotest corners of the South. Du Bois used its pages to meticulously document lynchings, often displaying gruesome photographs to shock the conscience of the nation and counter the silence or bias of mainstream newspapers. He also used the magazine to publish the works of young Black poets and writers, fostering a sense of cultural pride and intellectual achievement. By providing a platform for Black voices and a record of Southern atrocities, the magazine became a critical tool in the struggle for <b>Civil Rights</b>.</p>
@@ -1072,7 +1161,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 7.3 · PART 3</span><b>The Great Migration: Voting with Their Feet</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 7.3 · PART 3</span><b>The Great Migration: Voting with Their Feet</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While leaders and organizations worked to change laws and minds, the masses of African Americans began a movement that would change the very geography of American life. The decision to leave the South was not merely an economic choice; it was a profound act of social and political agency. By abandoning the fields and small towns of the South for the industrial centers of the North, millions of people were rejecting the conditions of life under Jim Crow and seeking a new definition of freedom. This demographic revolution would nationalize the struggle for equality and lay the groundwork for a new era of Black political and cultural influence.</p>
@@ -1084,7 +1173,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Push and Pull Factors of the Exodus</h3>
+    <h3 class="head" id="s3-h6">The Push and Pull Factors of the Exodus</h3>
     <div class="pair">
       <div class="body">
         <p>At the turn of the 20th century, 90% of African Americans lived in the South, and 75% lived in rural areas. They were bound to the soil by the sharecropping system and hemmed in by segregation. But beginning around 1910, and accelerating rapidly during World War I, a massive demographic shift known as the <dfn id="t-great-migration">Great Migration</dfn> began. Over the next few decades, millions of African Americans abandoned the rural South for the industrial cities of the North---Chicago, Detroit, New York, Cleveland, and Pittsburgh. This mass movement was driven by a powerful combination of <b>Push and Pull Factors</b>.</p>
@@ -1131,7 +1220,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Urban North: Paradise and Its Discontents</h3>
+    <h3 class="head" id="s3-h7">The Urban North: Paradise and Its Discontents</h3>
     <div class="pair">
       <div class="body">
         <p>Those who arrived in the North found that it was not quite the paradise the <i>Defender</i> had promised. They faced de facto segregation---separation by custom rather than law. They were crowded into dilapidated ghettos like Harlem in New York and the South Side of Chicago because white landlords refused to rent to them in other neighborhoods. They faced hostility from white working-class laborers, particularly recent European immigrants, who viewed them as strike-breakers and competitors for jobs. This tension exploded in the “Red Summer” of 1919, when race riots broke out in over two dozen cities, including a massive conflict in Chicago that left 38 dead and hundreds injured.</p>
@@ -1161,11 +1250,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 7.2: The Shadow of Slavery</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: The Color Line: Voices, 1892–1917</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION &amp; EXCLUSION | CHAPTER 7 · SEPARATE AND UNEQUAL</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: The Color Line: Voices, 1892–1917">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The Color Line</h2>
@@ -1173,7 +1263,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Color Line</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Color Line</h3>
       <p>Chapter 7 follows the collapse of Reconstruction, the legal and violent structure of Jim Crow, and the strategies African Americans used to survive and resist it. Each source below comes from a different part of that story: a court that wrote segregation into constitutional law, a journalist who challenged the justification for lynching, and ordinary people who decided to leave.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 7. Answer the analysis questions that follow each document, and then complete the culminating Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1209,11 +1299,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 7.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 7.3: The Soul of Black America</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION &amp; EXCLUSION | CHAPTER 7 · SEPARATE AND UNEQUAL</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>7</b></div><h2>Chapter 7 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#C09330" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F3E6D2" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F3E6D2" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1226,12 +1317,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.1.4, 11.2.2, 11.10.2).</li><li><i>Plessy v. Ferguson</i>, 163 U.S. 537 (1896), majority opinion of Justice Henry Billings Brown. Excerpt checked against the opinion text.</li><li>Ida B. Wells, <i>Southern Horrors: Lynch Law in All Its Phases</i> (1892), Project Gutenberg: <a href="https://www.gutenberg.org/ebooks/14975">gutenberg.org/ebooks/14975</a></li><li>“Letters of Negro Migrants of 1916–1918,” <i>Journal of Negro History</i> 4 (1919), as excerpted by History Matters, George Mason University: <a href="https://historymatters.gmu.edu/d/5332">historymatters.gmu.edu/d/5332</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: The Color Line: Voices, 1892–1917</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION &amp; EXCLUSION | CHAPTER 7 · SEPARATE AND UNEQUAL</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

@@ -378,17 +378,103 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 2 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 1 · The Forging of the Union</a>
+<div class="sn-chap"><span class="n">2</span><div><small>CHAPTER</small><b>The Early Republic</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 2.1</span><span class="h">The Rise of Parties: Finance, Federal Power, and Factions</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Fragile Foundations of a New Republic</a></li><li><a class="part" href="#s1-p1">PART 1<i>Forging the National Economy</i></a></li><li><a href="#s1-h2">Launching the New Republic</a></li><li><a href="#s1-h3">Hamilton’s Economic Vision</a></li><li><a class="part" href="#s1-p2">PART 2<i>Fracturing the Founders’ Consensus</i></a></li><li><a href="#s1-h4">The Battle Over the Bank</a></li><li><a href="#s1-h5">The Partisan Press and the Rise of Factions</a></li><li><a href="#s1-h6">The Whiskey Rebellion</a></li><li><a class="part" href="#s1-p3">PART 3<i>Liberty, Loyalty, and the Revolution of 1800</i></a></li><li><a href="#s1-h7">Foreign Entanglements: The French Revolution and Jay’s Treaty</a></li><li><a href="#s1-h8">The Adams Presidency and the Crisis of Liberty</a></li><li><a href="#s1-h9">Ballots Not Bullets: The Election of 1800</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-2.1/section-2-1-order-and-explain.html">Order and Explain: From the Debt Plan to the First Peaceful Handover, 1790–1801</a></li><li><a class="act-link" href="section-2.1/section-2-1-case-file.html">Case File: Order and Dissent in the First Party Fights, 1794–1801</a></li><li><a class="act-link" href="section-2.1/section-2-1-voice-check.html">Voice Check: Benjamin Banneker Reminds Jefferson of the Revolution’s Promise</a></li><li><a class="act-link" href="section-2.1/section-2-1-caption-and-defend.html">Caption and Defend: Brawl in Congress Hall, 1798</a></li><li><a class="act-link" href="section-2.1/section-2-1-showdown.html">Showdown: Jefferson vs. Hamilton on the National Bank, 1791</a></li><li><a class="act-link" href="section-2.1/section-2-1-chronicle-clip.html">Voices of the Era Clip: Washington’s Warning About Factions and Foreign Influence</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 2.2</span><span class="h">Nationalism and Expansion: Louisiana, War, and a Continental Vision</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">Forging a Continental Republic</a></li><li><a class="part" href="#s2-p1">PART 1<i>Jefferson’s Gamble</i></a></li><li><a href="#s2-h2">The Jeffersonian Vision vs. Geopolitical Reality</a></li><li><a href="#s2-h3">The Louisiana Purchase and Constitutional Conscience</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Second War of Independence</i></a></li><li><a href="#s2-h4">The Failure of Peaceable Coercion</a></li><li><a href="#s2-h5">The Rise of the War Hawks</a></li><li><a href="#s2-h6">The Death of a Party</a></li><li><a class="part" href="#s2-p3">PART 3<i>Economic Nationalism</i></a></li><li><a href="#s2-h7">The Era of Good Feelings and the American System</a></li><li><a href="#s2-h8">Asserting Power: Florida and the Monroe Doctrine</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-2.2/section-2-2-order-and-explain.html">Order and Explain: From the Louisiana Purchase to the Monroe Doctrine, 1803–1823</a></li><li><a class="act-link" href="section-2.2/section-2-2-case-file.html">Case File: Power and Dissent From the Louisiana Purchase to Hartford, 1803–1815</a></li><li><a class="act-link" href="section-2.2/section-2-2-voice-check.html">Voice Check: Tecumseh Tells Governor Harrison the Land Belongs to All</a></li><li><a class="act-link" href="section-2.2/section-2-2-caption-and-defend.html">Caption and Defend: Lewis and Clark Meet the Salish, 1805, Painted in 1912</a></li><li><a class="act-link" href="section-2.2/section-2-2-showdown.html">Showdown: Madison’s Veto vs. Clay’s American System, 1817–1824</a></li><li><a class="act-link" href="section-2.2/section-2-2-chronicle-clip.html">American Chronicle Clip: Aaron Burr, General Wilkinson, and the Treason Trial</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 2.3</span><span class="h">Jacksonian Democracy: Votes, Power, and Exclusion</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Democratic Shift</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Rise of the Common Man</i></a></li><li><a href="#s3-h2">The Democratization of Politics</a></li><li><a href="#s3-h3">The Election of 1828: Mud, Mobs, and the Presidency</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Limits of Democracy</i></a></li><li><a href="#s3-h4">The Nullification Crisis</a></li><li><a href="#s3-h5">Indian Removal and the Trail of Tears</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Legacy of Jacksonian Democracy</i></a></li><li><a href="#s3-h6">The Second Party System</a></li><li><a href="#s3-h7">Contradictions of the Common Man</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-2.3/section-2-3-order-and-explain.html">Order and Explain: From the “Corrupt Bargain” to the Trail of Tears, 1824–1838</a></li><li><a class="act-link" href="section-2.3/section-2-3-case-file.html">Case File: Democracy, Union, and Exclusion Under Jackson, 1830–1836</a></li><li><a class="act-link" href="section-2.3/section-2-3-voice-check.html">Voice Check: Black Pennsylvanians Protest the Loss of the Vote, 1838</a></li><li><a class="act-link" href="section-2.3/section-2-3-caption-and-defend.html">Caption and Defend: “King Andrew the First,” 1833</a></li><li><a class="act-link" href="section-2.3/section-2-3-showdown.html">Showdown: Calhoun’s Fort Hill Address vs. Jackson’s Proclamation, 1831–1832</a></li><li><a class="act-link" href="section-2.3/section-2-3-chronicle-clip.html">Competing Visions Clip: Jackson and Calhoun Toast Two Different Unions</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Power and Principle, 1791–1830</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Early Republic</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-2-the-early-republic.html"><small>LECTURE SLIDES</small>The Early Republic</a><a href="chapter-2-review.html"><small>CHAPTER REVIEW</small>Liberty for Whom? The Republic Grows Up</a><a href="american-chronicles-the-burr-conspiracy.html"><small>AMERICAN CHRONICLES</small>Ambition and Treason</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 2 · THE EARLY REPUBLIC</span>
-  <a href="#opener">Opener</a><a href="#s1">2.1 The Rise of Parties</a><a href="#s2">2.2 Nationalism and Expansion</a><a href="#s3">2.3 Jacksonian Democracy</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 2 · THE EARLY REPUBLIC</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Federal%20Hall%20August%202017%2001.jpg?width=2000" alt="A gray stone building with tall Greek columns and a wide staircase on Wall Street, with a statue in front." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">2</div>
@@ -428,9 +514,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 2.1: The Rise of Parties: Finance, Federal Power, and Factions</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 2.1: The Rise of Parties: Finance, Federal Power, and Factions">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>2.1</b></div>
     <h2>The Rise of Parties: Finance, Federal Power, and Factions</h2>
@@ -441,7 +528,7 @@ figure.chart{overflow-x:auto}
 
     <div class="content">
 <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Fragile Foundations of a New Republic</h3>
+    <h3 class="head" id="s1-h1">The Fragile Foundations of a New Republic</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">When George Washington assumed the presidency in 1789, the United States was a bold experiment with an uncertain future. Despite the legal framework provided by the new Constitution, the nation faced staggering debt, regional divisions, and a populace wary of centralized power. The initial unity of the revolutionary era quickly fractured within Washington’s own cabinet, sparking intense debates over the scope of government power and economic policy. These foundational arguments birthed the nation’s first political parties, establishing a partisan divide that would test the durability of the Union and ultimately prove the resilience of its democratic machinery.</p>
@@ -453,7 +540,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 2.1 · PART 1</span><b>Forging the National Economy</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 2.1 · PART 1</span><b>Forging the National Economy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">George Washington’s 1789 inauguration initiated the monumental task of transforming a theoretical Constitution into a functional government. Almost immediately, the administration confronted a severe financial crisis characterized by crippling war debts. This prompted Secretary of the Treasury Alexander Hamilton to devise a bold, centralizing strategy to manage the debt, assuming state obligations to bind elite financial interests to the survival of the new republic.</p>
@@ -465,7 +552,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Launching the New Republic</h3>
+    <h3 class="head" id="s1-h2">Launching the New Republic</h3>
     <div class="pair">
       <div class="body">
         <p>When George Washington took the oath of office on the balcony of Federal Hall in New York City in April 1789, the United States was a theoretical success but a practical gamble. The ratification of the Constitution had created a legal framework for a stronger central government, yet the actual machinery of that government had not yet been built. The nation faced crippling war debts, a lack of international respect, and a population deeply suspicious of centralized authority. The unity that had held the thirteen colonies together during the struggle against Great Britain began to fracture almost immediately as the leaders of the new republic faced the difficult task of governing. It was within Washington’s own cabinet that the most significant fissure appeared, creating a divide that would shape American politics for centuries.</p>
@@ -491,7 +578,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Hamilton’s Economic Vision</h3>
+    <h3 class="head" id="s1-h3">Hamilton’s Economic Vision</h3>
     <div class="pair">
       <div class="body">
 
@@ -521,7 +608,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 2.1 · PART 2</span><b>Fracturing the Founders’ Consensus</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 2.1 · PART 2</span><b>Fracturing the Founders’ Consensus</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The implementation of <dfn id="t-hamiltons-financial-plan">Hamilton’s financial program</dfn> triggered profound ideological resistance from Thomas Jefferson and James Madison, centering initially on the constitutionality of a proposed national bank. This intellectual rift rapidly spilled into the public sphere through fiercely biased partisan newspapers, cementing the nation’s first political factions. The tension eventually escalated into an armed civilian uprising over an excise tax on distilled spirits, forcing President Washington to deploy military force against American citizens to assert federal authority.</p>
@@ -534,7 +621,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle Over the Bank</h3>
+    <h3 class="head" id="s1-h4">The Battle Over the Bank</h3>
     <div class="pair">
       <div class="body">
         <p>With the debt issue resolved, Hamilton moved to the second phase of his plan: the creation of a <b>National Bank</b>. In December 1790, he proposed the Bank of the United States, modeled after the Bank of England. This institution would be a private corporation, though the government would hold twenty percent of the stock. It would serve as a depository for federal funds, collect tax revenues, and, crucially, issue a stable national currency. For Hamilton, a national bank was essential for converting the United States from an agrarian backwater into a commercial and industrial power. It would provide credit to business owners, facilitate trade, and allow the government to manage its finances efficiently during times of war or peace.</p>
@@ -557,7 +644,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/First%20Bank%20of%20the%20United%20States%2C%20Philadelphia%20City%20Center.jpg?width=1400" alt="The stone front of a building with six tall columns and a triangular pediment on a city street." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The First Bank of the United States</span>The First Bank of the United States in Philadelphia. The Bank, chartered in 1791, operated from this building, which was built in the mid-1790s.<span class="credit">Photo: Kanan H. Jani / <a href="https://commons.wikimedia.org/wiki/File:First_Bank_of_the_United_States,_Philadelphia_City_Center.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Partisan Press and the Rise of Factions</h3>
+    <h3 class="head" id="s1-h5">The Partisan Press and the Rise of Factions</h3>
     <div class="pair">
       <div class="body">
         <p>The dispute over the bank was not an isolated incident; it was the signal for a broader political realignment. By the early 1790s, distinct political coalitions had formed, fueled by an explosion of partisan newspapers. In this era, newspapers were the primary medium of political debate, and they were unapologetically biased. Hamilton and his allies supported the <i>Gazette of the United States</i>, edited by John Fenno, which praised the administration and extolled the virtues of a strong central government. In response, Jefferson and Madison encouraged Philip Freneau to establish the <i>National Gazette</i>, a publication dedicated to attacking Hamilton’s policies and warning the public of a monarchist conspiracy.</p>
@@ -582,7 +669,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Whiskey Rebellion</h3>
+    <h3 class="head" id="s1-h6">The Whiskey Rebellion</h3>
     <div class="pair">
       <div class="body">
         <p>The tension between these groups moved from the pages of newspapers to armed conflict in 1794. To fund the assumption of state debts, Hamilton had pushed for an excise tax on distilled spirits. For frontier farmers in western Pennsylvania, whiskey was not merely a luxury; it was an economic necessity. Transporting bulky grain over the Appalachian Mountains to eastern markets was prohibitively expensive and physically difficult. By distilling the grain into whiskey, farmers created a compact, high-value product that could be transported easily or used as currency in a cash-poor region.</p>
@@ -598,7 +685,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Washington%20Reviewing%20the%20Western%20Army%20at%20Fort%20Cumberland%2C%20Maryland.jpg?width=1400" alt="A painting of soldiers drawn up in lines in a camp with a mounted officer reviewing them." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Washington and the western army</span>Frederick Kemmelmeyer painted <i>Washington Reviewing the Western Army at Fort Cumberland, Maryland</i> after 1795. It shows Washington reviewing the militia force raised to end the Whiskey Rebellion in 1794.<span class="credit">Image: Frederick Kemmelmeyer / <a href="https://commons.wikimedia.org/wiki/File:Washington_Reviewing_the_Western_Army_at_Fort_Cumberland,_Maryland.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 2.1 · PART 3</span><b>Liberty, Loyalty, and the Revolution of 1800</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 2.1 · PART 3</span><b>Liberty, Loyalty, and the Revolution of 1800</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As domestic political battle lines solidified, global conflicts stemming from the French Revolution dragged the fragile republic into a precarious diplomatic struggle. The ensuing foreign policy crises, including a deeply unpopular treaty with Britain and an undeclared naval war with France, fostered intense domestic paranoia. This environment led the Federalist majority to enact severe legislative crackdowns on civil liberties, culminating in a bitter, high-stakes election that ultimately proved the durability of America’s democratic institutions through a peaceful transfer of power.</p>
@@ -611,7 +698,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Foreign Entanglements: The French Revolution and Jay’s Treaty</h3>
+    <h3 class="head" id="s1-h7">Foreign Entanglements: The French Revolution and Jay’s Treaty</h3>
     <div class="pair">
       <div class="body">
         <p>While domestic economics opened the rift between the parties, foreign policy tore it wide open. The French Revolution, which began in 1789, initially enjoyed broad American support. It seemed to be an extension of the American struggle for liberty. However, by 1793, the revolution had descended into the “Reign of Terror,” with the execution of King Louis XVI and thousands of others. Shortly thereafter, France declared war on Great Britain, forcing Americans to choose sides in a global conflict.</p>
@@ -639,7 +726,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Adams Presidency and the Crisis of Liberty</h3>
+    <h3 class="head" id="s1-h8">The Adams Presidency and the Crisis of Liberty</h3>
     <div class="pair">
       <div class="body">
         <p>In 1796, Washington, exhausted by the partisan attacks, decided to retire. His Farewell Address warned against “foreign entanglements” and the “baneful effects of the spirit of party,” but the election that followed was a bitter partisan contest. John Adams, the Federalist candidate, narrowly defeated Thomas Jefferson, who became Vice President under the system in place at the time. Adams inherited an international crisis. France, interpreting Jay’s Treaty as an Anglo-American alliance, began seizing American ships.</p>
@@ -657,7 +744,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Congressional%20pugilists%20LCCN2008661719.jpg?width=1400" alt="An etching of two men fighting with a cane and tongs in a legislative chamber while others look on." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A fight in Congress</span>This 1798 etching shows a brawl on the floor of the House between Matthew Lyon of Vermont, a Republican, and Roger Griswold of Connecticut, a Federalist. Lyon was later prosecuted under the Sedition Act.<span class="credit">Image: Unknown artist / <a href="https://commons.wikimedia.org/wiki/File:Congressional_pugilists_LCCN2008661719.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Ballots Not Bullets: The Election of 1800</h3>
+    <h3 class="head" id="s1-h9">Ballots Not Bullets: The Election of 1800</h3>
     <div class="pair">
       <div class="body">
         <p>Democratic-Republicans viewed these acts as a direct assault on liberty and a step toward a Federalist dictatorship. In a desperate bid to resist, Jefferson and Madison secretly drafted the <b>Virginia and Kentucky Resolutions</b>, passed by the legislatures of those states. These resolutions introduced the radical theory of “compact theory” and nullification. They argued that the Constitution was a compact, or agreement, among the sovereign states. Therefore, the states had the authority to judge the constitutionality of federal laws and declare them “null and void” within their borders. While no other states followed suit, the resolutions set a dangerous precedent for states’ rights arguments that would haunt the nation in the decades leading to the Civil War.</p>
@@ -693,10 +780,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 2.2: Nationalism and Expansion: Louisiana, War, and a Continental Vision</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 2.2: Nationalism and Expansion: Louisiana, War, and a Continental Vision">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>2.2</b></div>
     <h2>Nationalism and Expansion: Louisiana, War, and a Continental Vision</h2>
@@ -707,7 +795,7 @@ figure.chart{overflow-x:auto}
 
     <div class="content">
 <h3 class="kc">Introduction</h3>
-    <h3 class="head">Forging a Continental Republic</h3>
+    <h3 class="head" id="s2-h1">Forging a Continental Republic</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">At the dawn of the nineteenth century, the United States was a fragile nation confined to the Atlantic seaboard, navigating the treacherous waters of European conflicts. Driven by a vision of an agrarian republic and the stark geopolitical realities of the era, the young country embarked on a dramatic period of expansion and self-definition. From the stunning acquisition of the vast Louisiana Territory to the fiery trials of the <dfn id="t-war-of-1812">War of 1812</dfn>, America tested its constitutional boundaries and emerged with a profound sense of national identity. By articulating bold foreign policies and integrating a continental economy, the nation transformed from a vulnerable experiment into a dominant force in the Western Hemisphere.</p>
@@ -730,7 +818,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 2.2 · PART 1</span><b>Jefferson’s Gamble</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 2.2 · PART 1</span><b>Jefferson’s Gamble</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">President Thomas Jefferson’s dream of an “Empire of Liberty” clashed with the threatening presence of European powers encircling the young republic. The surprise opportunity to acquire a massive western territory not only neutralized foreign threats but also doubled the nation’s size overnight. This diplomatic triumph, however, forced strict constructionists to grapple with the limits of presidential power, ultimately prioritizing national security and pragmatic growth over philosophical purity.</p>
@@ -742,7 +830,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Jeffersonian Vision vs. Geopolitical Reality</h3>
+    <h3 class="head" id="s2-h2">The Jeffersonian Vision vs. Geopolitical Reality</h3>
     <div class="pair">
       <div class="body">
         <p>By the dawn of the nineteenth century, the United States was a nation in a precarious transition. The “Revolution of 1800” had placed Thomas Jefferson in the presidency, bringing with him a vision of an “Empire of Liberty”—an agrarian republic rooted in the values of the yeoman farmer. Jefferson believed deeply that for a republic to survive, it required land. In his political philosophy, land ownership was the only guarantor of economic independence, and economic independence was the prerequisite for political liberty. Without ample land, he feared, citizens would be forced into the crowded, squalid factories and cities of Europe, becoming dependent on wages and vulnerable to the manipulation of political demagogues. To sustain the American experiment for generations, the nation needed room to grow.</p>
@@ -757,7 +845,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The <dfn id="t-louisiana-purchase">Louisiana Purchase</dfn> and Constitutional Conscience</h3>
+    <h3 class="head" id="s2-h3">The <dfn id="t-louisiana-purchase">Louisiana Purchase</dfn> and Constitutional Conscience</h3>
     <div class="pair">
       <div class="body">
         <p>To resolve the crisis diplomatically, Jefferson sent James Monroe to Paris to join the American ambassador, Robert Livingston. Their instructions were modest and specific: they were authorized to offer up to $10 million for the city of New Orleans and perhaps the Floridas. Their goal was simply to secure the river exit. When they arrived in Paris, however, they found a transformed situation. Napoleon’s dreams of a North American empire had been crushed, not by British cannons, but by enslaved people fighting for their freedom in the Caribbean colony of Saint-Domingue (modern-day Haiti). The Haitian Revolution, led by the brilliant general Toussaint Louverture, had decimated a massive French army sent to restore colonial control and slavery. Without the profitable sugar island of Saint-Domingue, the vast granary of Louisiana was strategically useless to Napoleon. Furthermore, France was on the brink of renewed war with Great Britain and desperately needed cash to fund its armies in Europe.</p>
@@ -786,7 +874,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lewis%20and%20Clark%20Meeting%20the%20Flatheads%20in%20Ross%20Hole%2C%20September%204%2C%201805.jpg?width=1400" alt="A painting of explorers and many Native people on horseback gathered in a mountain valley." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Meeting the Salish</span>Charles M. Russell painted this scene in 1912. It shows Lewis and Clark’s party meeting the Salish people at Ross’s Hole, in present-day Montana, on September 4, 1805.<span class="credit">Image: Charles Marion Russell / <a href="https://commons.wikimedia.org/wiki/File:Lewis_and_Clark_Meeting_the_Flatheads_in_Ross_Hole,_September_4,_1805.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 2.2 · PART 2</span><b>The Second War of Independence</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 2.2 · PART 2</span><b>The Second War of Independence</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Trapped between the warring empires of Britain and France, the United States’ attempts to maintain neutrality through economic coercion ultimately failed, devastating the domestic economy instead. Driven by frontier tensions, Native American resistance, and a new generation of aggressive politicians eager to defend American honor, the nation was pushed into a deeply divisive conflict with Great Britain. Although militarily disastrous at times and fiercely opposed by New Englanders, the war ultimately sparked a surge of national pride and effectively destroyed the opposition Federalist Party.</p>
@@ -799,7 +887,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Failure of Peaceable Coercion</h3>
+    <h3 class="head" id="s2-h4">The Failure of Peaceable Coercion</h3>
     <div class="pair">
       <div class="body">
         <p>While the West offered promise, the Atlantic offered peril. The Napoleonic Wars between Britain and France engulfed Europe, and the United States was caught in the crossfire. Both nations blockaded each other’s ports and seized neutral American ships to prevent supplies from reaching the enemy. The British practice of impressment was particularly enraging to American sensibilities. Claiming that American sailors were actually British deserters, Royal Navy captains would board American vessels, kidnap sailors, and force them to serve on British warships. While some were indeed deserters, thousands of natural-born Americans were enslaved by the British navy in this manner.</p>
@@ -817,7 +905,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leopardchesapeake.jpg?width=1400" alt="A drawing of two sailing warships at close range on the sea, one firing at the other." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The Chesapeake-Leopard Affair</span>Fred S. Cozzens drew the 1807 clash between HMS <i>Leopard</i> and USS <i>Chesapeake</i>. The drawing was published in 1897.<span class="credit">Image: Fred S. Cozzens / <a href="https://commons.wikimedia.org/wiki/File:Leopardchesapeake.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the War Hawks</h3>
+    <h3 class="head" id="s2-h5">The Rise of the War Hawks</h3>
     <div class="pair">
       <div class="body">
         <p>James Madison, the architect of the Constitution, proved to be a less effective president in navigating international crises. He tried various diplomatic maneuvers to lift trade restrictions, but British aggression continued. By 1811, the political climate in Washington had shifted. A new generation of political leaders had arrived in Congress. Known as the <b>War Hawks</b>, these young Democratic-Republicans were primarily from the South and West. Led by the charismatic Henry Clay of Kentucky and John C. Calhoun of South Carolina, they had not lived through the hardships of the Revolution and were eager to defend American honor. They despised the British practice of impressment, but they also had territorial ambitions. They eyed British Canada as a potential addition to the U.S. and saw the Spanish (British allies) in Florida as a threat.</p>
@@ -842,7 +930,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Death of a Party</h3>
+    <h3 class="head" id="s2-h6">The Death of a Party</h3>
     <div class="pair">
       <div class="body">
 
@@ -876,7 +964,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
 
-    <div class="act"><span>SECTION 2.2 · PART 3</span><b>Economic Nationalism</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 2.2 · PART 3</span><b>Economic Nationalism</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Emerging from war with a renewed sense of unity, the nation embraced structural economic reforms designed to knit its disparate regions into a self-sufficient industrial and agricultural powerhouse. Emboldened by this internal consolidation and a string of diplomatic successes, American leaders aggressively secured the nation’s borders and confidently warned European powers against any further colonization or political interference in the Americas.</p>
@@ -889,7 +977,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Era of Good Feelings and the <dfn id="t-american-system">American System</dfn></h3>
+    <h3 class="head" id="s2-h7">The Era of Good Feelings and the <dfn id="t-american-system">American System</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>The demise of the Federalists ushered in a period known as the <b>Era of Good Feelings</b>. When James Monroe was elected president in 1816, the Democratic-Republicans were the only functioning national party. Monroe ran unopposed for reelection in 1820, a feat only Washington had achieved. However, the label was misleading. Beneath the surface of one-party rule, deep sectional divisions over slavery and economics were festering. Yet, for a brief moment, the nation embraced a new form of economic nationalism that seemingly contradicted old Republican principles.</p>
@@ -916,7 +1004,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Asserting Power: Florida and the <dfn id="t-monroe-doctrine">Monroe Doctrine</dfn></h3>
+    <h3 class="head" id="s2-h8">Asserting Power: Florida and the <dfn id="t-monroe-doctrine">Monroe Doctrine</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>Nationalism also surged in foreign policy, guided by Monroe’s brilliant Secretary of State, John Quincy Adams. The administration was determined to secure the nation’s borders and assert its dominance in the Western Hemisphere. A persistent trouble spot was Spanish Florida, which had become a haven for runaway slaves and a base for Seminole Indians to launch raids into American territory. In 1818, Andrew Jackson, acting on vague orders, invaded Florida to stop the raids. He seized Spanish forts and executed two British citizens accused of aiding the Seminoles, creating an international incident.</p>
@@ -975,10 +1063,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 2.1: The Rise of Parties: Finance, Federal Power, and Factions</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 2.3: Jacksonian Democracy: Votes, Power, and Exclusion</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 2.3: Jacksonian Democracy: Votes, Power, and Exclusion">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>2.3</b></div>
     <h2>Jacksonian Democracy: Votes, Power, and Exclusion</h2>
@@ -989,7 +1078,7 @@ figure.chart{overflow-x:auto}
 
     <div class="content">
 <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Democratic Shift</h3>
+    <h3 class="head" id="s3-h1">The Democratic Shift</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The early nineteenth century witnessed a profound transformation in American politics, characterized by a swift transfer of power away from the traditional, educated elite and toward the ordinary citizen. As the market economy expanded and new states joined the Union, the demand for political equality surged, fundamentally altering the relationship between the government and the American people. This era, heavily defined by the forceful personality of its central figures, saw intense debates over federal authority, economic policy, and the rights of Indigenous populations reach a boiling point. Ultimately, this democratic shift reshaped the electorate and set the stage for deep national divisions that would continually test the resilience of the young republic.</p>
@@ -1012,7 +1101,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 2.3 · PART 1</span><b>The Rise of the Common Man</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 2.3 · PART 1</span><b>The Rise of the Common Man</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The political landscape of the 1820s marked a dramatic departure from the deferential politics of the founding generation, bringing the aggressive energy of the western frontier directly to the White House. This section explores how the rapid expansion of voting rights dismantled the old aristocracy and empowered the working class, fundamentally reshaping the American electorate. Harnessing this new populist energy, the Democratic Party pioneered the modern political campaign, forever changing the nature of how executive power was won and wielded.</p>
@@ -1025,7 +1114,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Democratization of Politics</h3>
+    <h3 class="head" id="s3-h2">The Democratization of Politics</h3>
     <div class="pair">
       <div class="body">
         <p>The “Era of Good Feelings” ended not with a whimper, but with a roar of popular discontent. By the 1820s, the United States was undergoing a profound political transformation. The founding generation—men like Washington, Adams, and Jefferson—had believed in a “republic of virtue” led by a natural aristocracy. They assumed that while the people should vote, they would naturally defer to the educated and wealthy elite to govern. This culture of deference, however, was crumbling. As the market economy expanded and new western states entered the Union, the demand for political equality surged among white men of all classes.</p>
@@ -1041,7 +1130,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1828: Mud, Mobs, and the Presidency</h3>
+    <h3 class="head" id="s3-h3">The Election of 1828: Mud, Mobs, and the Presidency</h3>
     <div class="pair">
       <div class="body">
 
@@ -1057,7 +1146,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 2.3 · PART 2</span><b>The Limits of Democracy</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 2.3 · PART 2</span><b>The Limits of Democracy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the Jacksonian era was celebrated as a triumph for the “common man,” this expansion of democratic participation was strictly limited and often came at a severe cost to marginalized groups and national unity. This section examines the deep contradictions of the era, highlighting the intense constitutional crisis triggered by South Carolina asserting its sovereignty over federal trade laws. Furthermore, it details the tragic, systemic displacement of Native American nations and the cementing of the two-party system, revealing how the period’s definition of liberty was deeply entwined with white supremacy and geographic expansion.</p>
@@ -1070,7 +1159,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The <dfn id="t-the-nullification-crisis">Nullification Crisis</dfn></h3>
+    <h3 class="head" id="s3-h4">The <dfn id="t-the-nullification-crisis">Nullification Crisis</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>While Jackson championed the rights of the common man, he also faced a challenge that threatened to tear the Union apart: the debate over tariffs and states’ rights. The conflict centered on the Tariff of 1828, a high protective tax on imported goods. Northern manufacturers loved the tariff because it protected their industries from cheap British competition. Southern planters, however, despised it. They sold their cotton on the world market but were forced to buy expensive manufactured goods from the North or pay high prices for taxed British imports. They called it the “Tariff of Abominations,” arguing that it transferred wealth from the South to the North.</p>
@@ -1095,7 +1184,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head"><dfn id="t-indian-removal">Indian Removal</dfn> and the <dfn id="t-trail-of-tears">Trail of Tears</dfn></h3>
+    <h3 class="head" id="s3-h5"><dfn id="t-indian-removal">Indian Removal</dfn> and the <dfn id="t-trail-of-tears">Trail of Tears</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>While Jackson fought to preserve the Union against nullification, he aggressively dismantled the rights of Native American nations. Jackson’s presidency marked a shift from the earlier policy of assimilation—encouraging tribes to adopt white farming methods and culture—to a policy of forced removal. Jackson believed that Native Americans and white settlers could not live together peacefully. He argued that “savagery” could not coexist with “civilization” and that the only way to save the tribes from extinction was to move them west of the Mississippi River.</p>
@@ -1127,7 +1216,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 2.3 · PART 3</span><b>The Legacy of Jacksonian Democracy</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 2.3 · PART 3</span><b>The Legacy of Jacksonian Democracy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Jacksonian era left an indelible mark on the American political system, fundamentally rewriting the rules of partisan engagement and executive power. As this section details, the intense battles of the 1830s birthed a permanent two-party framework and a significantly strengthened presidency. Yet, this political legacy is deeply complicated by its social realities. The celebrated rise of the “common man” was inextricably linked to racial exclusion, setting the nation on a perilous path toward westward expansion that would eventually shatter the republic.</p>
@@ -1140,7 +1229,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Second Party System</h3>
+    <h3 class="head" id="s3-h6">The Second Party System</h3>
     <div class="pair">
       <div class="body">
         <p>The era of Jacksonian Democracy fundamentally altered the American political landscape, most notably by establishing the permanent two-party system. Opponents of Jackson, united by their hatred of “King Andrew I” and his expansive use of executive power, coalesced into the Whig Party. Led by Henry Clay and Daniel Webster, the Whigs advocated for a strong central government, the National Bank, and moral reform—essentially a modern version of Hamiltonian Federalism. The Democrats, Jackson’s heirs, stood in stark contrast, advocating for states’ rights, individual liberty (for white men), and territorial expansion.</p>
@@ -1157,7 +1246,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Contradictions of the Common Man</h3>
+    <h3 class="head" id="s3-h7">Contradictions of the Common Man</h3>
     <div class="pair">
       <div class="body">
         <p>The political battles of the 1830s—over the bank, the tariff, and internal improvements—were fierce, but they masked the deeper structural contradictions of the nation. The “common man” democracy that celebrated the equality of white laborers and farmers was built upon the twin pillars of Native American dispossession and African American slavery. The expansion of voting rights for white men was often accompanied by harsh new restrictions stripping the vote from free Black men in northern states, revealing the strict racial boundaries of this new democratic spirit.</p>
@@ -1188,11 +1277,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 2.2: Nationalism and Expansion: Louisiana, War, and a Continental Vision</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Power and Principle, 1791–1830</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Power and Principle, 1791–1830">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Power and Principle</h2>
@@ -1200,7 +1290,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Early Republic</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Early Republic</h3>
       <p>Chapter 2 explores the era of the Early Republic, a formative period where the United States struggled to define its identity, establish its borders, and implement its democratic values. During this time, fierce ideological battles gave birth to the two-party system, the nation expanded its territory and asserted dominance in the Western Hemisphere, and the rise of mass politics under Jacksonian Democracy brought both expanded voting rights for white men and the tragedy of Indian Removal.</p>
       <p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 2. Answer the analysis questions that follow each document, and then complete the Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1237,11 +1327,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 2 (for example, Strict Construction, Democratic-Republicans, Trail of Tears, Era of Good Feelings).</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 2.3: Jacksonian Democracy: Votes, Power, and Exclusion</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>2</b></div><h2>Chapter 2 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D0AA0D" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F6F3EA" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F6F3EA" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1254,12 +1345,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.1.3).</li><li>Thomas Jefferson, Opinion on the Constitutionality of a National Bank (1791), The Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/18th_century/bank-tj.asp">avalon.law.yale.edu/18th_century/bank-tj.asp</a></li><li>James Monroe, Seventh Annual Message to Congress (December 2, 1823), The Avalon Project: <a href="https://avalon.law.yale.edu/19th_century/monroe.asp">avalon.law.yale.edu/19th_century/monroe.asp</a></li><li>Andrew Jackson, Second Annual Message to Congress (December 6, 1830), National Archives Milestone Documents: <a href="https://www.archives.gov/milestone-documents/jacksons-message-to-congress-on-indian-removal">archives.gov</a></li><li>Presidential electoral votes of 1800, National Archives: <a href="https://www.archives.gov/electoral-college/1800">archives.gov/electoral-college/1800</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Power and Principle, 1791–1830</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

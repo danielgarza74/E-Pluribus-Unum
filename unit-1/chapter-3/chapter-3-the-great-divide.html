@@ -360,17 +360,105 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 3 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 1 · The Forging of the Union</a>
+<div class="sn-chap"><span class="n">3</span><div><small>CHAPTER</small><b>The Great Divide</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 3.1</span><span class="h">The North: Markets and Reform</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Engines of Change in the Antebellum North</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Economic Transformation</i></a></li><li><a href="#s1-h2">The Annihilation of Space and Time</a></li><li><a href="#s1-h3">The Industrial Workplace and Social Change</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Spiritual and Social Responses</i></a></li><li><a href="#s1-h4">The Awakening of Spirit and Mind</a></li><li><a href="#s1-h5">The Reform Impulse and Women’s Rights</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-3.1/section-3-1-order-and-explain.html">Order and Explain: From the Erie Canal to the Telegraph, 1825–1860</a></li><li><a class="act-link" href="section-3.1/section-3-1-case-file.html">Case File: Workers, Women, and Rules in the North, 1836–1848</a></li><li><a class="act-link" href="section-3.1/section-3-1-voice-check.html">Voice Check: Sojourner Truth Speaks at the Akron Women’s Rights Convention</a></li><li><a class="act-link" href="section-3.1/section-3-1-caption-and-defend.html">Caption and Defend: The Erie Canal at Lockport, About 1855</a></li><li><a class="act-link" href="section-3.1/section-3-1-showdown.html">Showdown: Finney’s Revival vs. Emerson’s Self-Reliance</a></li><li><a class="act-link" href="section-3.1/section-3-1-chronicle-clip.html">American Experience Clip: Life and Strike in the Lowell Mills, 1820–1850</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 3.2</span><span class="h">The South: The Peculiar Institution</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">White Gold and Human Bondage</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Economics of Slavery</i></a></li><li><a href="#s2-h2">The Cotton Kingdom</a></li><li><a href="#s2-h3">The Second Middle Passage</a></li><li><a class="part" href="#s2-p2">PART 2<i>Power, Ideology, and Resistance</i></a></li><li><a href="#s2-h4">Forging a Slave Society</a></li><li><a href="#s2-h5">Resistance and the Flight to Freedom</a></li><li><a href="#s2-h6">Armed Insurrection and the Southern Backlash</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-3.2/section-3-2-order-and-explain.html">Order and Explain: From the Cotton Gin to the Crafts’ Escape, 1793–1848</a></li><li><a class="act-link" href="section-3.2/section-3-2-case-file.html">Case File: Power, Defense, and Resistance in the Slave South, 1831–1854</a></li><li><a class="act-link" href="section-3.2/section-3-2-voice-check.html">Voice Check: Harriet Jacobs on the Slave Mother’s New Year’s Day</a></li><li><a class="act-link" href="section-3.2/section-3-2-caption-and-defend.html">Caption and Defend: Mapping the Enslaved Population, 1861</a></li><li><a class="act-link" href="section-3.2/section-3-2-showdown.html">Showdown: Garrison’s “I Will Be Heard” vs. Hammond’s “Cotton Is King”</a></li><li><a class="act-link" href="section-3.2/section-3-2-chronicle-clip.html">Chronicle Clip: The Escape of William and Ellen Craft, 1848</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 3.3</span><span class="h">The West: Manifest Destiny</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Drive for a Continental Empire</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Ideology and Politics of Expansion</i></a></li><li><a href="#s3-h2">The Ideology of Continental Empire</a></li><li><a href="#s3-h3">The Politics of Expansion: Texas and Oregon</a></li><li><a class="part" href="#s3-p2">PART 2<i>Conquest and the Slavery Crisis</i></a></li><li><a href="#s3-h4">War by Design: The Conflict with Mexico</a></li><li><a href="#s3-h5">The Poison Pill: The Wilmot Proviso</a></li><li><a href="#s3-h6">The Gold Rush and the Crisis of 1850</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-3.3/section-3-3-order-and-explain.html">Order and Explain: From Texas Independence to the Mexican Cession, 1836–1848</a></li><li><a class="act-link" href="section-3.3/section-3-3-case-file.html">Case File: Land, Slavery, and Conquest in the Expansion Debate, 1839–1849</a></li><li><a class="act-link" href="section-3.3/section-3-3-voice-check.html">Voice Check: Norman Asing Writes to California’s Governor</a></li><li><a class="act-link" href="section-3.3/section-3-3-caption-and-defend.html">Caption and Defend: “American Progress” Paints Manifest Destiny, 1872</a></li><li><a class="act-link" href="section-3.3/section-3-3-showdown.html">Showdown: Polk’s War Message vs. Lincoln’s “Spot” Resolutions</a></li><li><a class="act-link" href="section-3.3/section-3-3-chronicle-clip.html">Chronicle Clip: The Donner Party on the Overland Trail, 1846</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 3.4</span><span class="h">The Crisis: A House Divided</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Impending Storm</a></li><li><a class="part" href="#s4-p1">PART 1<i>National Radicalization</i></a></li><li><a href="#s4-h2">The Compromise of 1850</a></li><li><a href="#s4-h3">Uncle Tom’s Cabin</a></li><li><a href="#s4-h4">The Kansas-Nebraska Act</a></li><li><a href="#s4-h5">Bleeding Kansas</a></li><li><a href="#s4-h6">The Dred Scott Decision</a></li><li><a class="part" href="#s4-p2">PART 2<i>Disunion</i></a></li><li><a href="#s4-h7">The Lincoln-Douglas Debates</a></li><li><a href="#s4-h8">John Brown’s Raid</a></li><li><a href="#s4-h9">The Election of 1860 and Secession</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-3.4/section-3-4-order-and-explain.html">Order and Explain: From the Compromise of 1850 to Secession, 1850–1860</a></li><li><a class="act-link" href="section-3.4/section-3-4-case-file.html">Case File: Law, Courts, and Conscience on the Road to Secession, 1850–1860</a></li><li><a class="act-link" href="section-3.4/section-3-4-voice-check.html">Voice Check: Jermain Loguen Answers the Woman Who Claimed to Own Him</a></li><li><a class="act-link" href="section-3.4/section-3-4-caption-and-defend.html">Caption and Defend: The Ruins of the Free State Hotel, Lawrence, 1856</a></li><li><a class="act-link" href="section-3.4/section-3-4-showdown.html">Showdown: The Crittenden Compromise vs. Mississippi’s Declaration of Causes</a></li><li><a class="act-link" href="section-3.4/section-3-4-chronicle-clip.html">Turning Point Clip: John Brown at Harpers Ferry, 1859</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Expansion and Reform: The Road to Civil War</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Sources of Division</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-3-the-great-divide.html"><small>LECTURE SLIDES</small>The Great Divide</a><a href="chapter-3-review.html"><small>CHAPTER REVIEW</small>Free or Slave? The Road to Disunion</a><a href="american-chronicles-the-hunger.html"><small>AMERICAN CHRONICLES</small>The Hunger</a><a href="american-chronicles-the-masquerade-of-freedom.html"><small>AMERICAN CHRONICLES</small>The Masquerade of Freedom</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 3 · THE GREAT DIVIDE</span>
-  <a href="#opener">Opener</a><a href="#s1">3.1 The North</a><a href="#s2">3.2 The South</a><a href="#s3">3.3 The West</a><a href="#s4">3.4 The Crisis</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 3 · THE GREAT DIVIDE</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/John%20Brown%27s%20Fort%2C%20Harpers%20Ferry%20WV.jpg?width=2000" alt="A small red-brick engine house with a bell cupola, John Brown’s Fort, standing in a grassy area at Harpers Ferry." style="object-position:50% 50%"></div>
   <div class="opener-head">
     <div class="chapnum">3</div>
@@ -412,9 +500,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 3.1: The North: Markets and Reform</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 3.1: The North: Markets and Reform">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>3.1</b></div>
     <h2>The North: Markets and Reform</h2>
@@ -424,7 +513,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Engines of Change in the Antebellum North</h3>
+    <h3 class="head" id="s1-h1">The Engines of Change in the Antebellum North</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the decades following the War of 1812, the northern United States experienced a cascade of economic, technological, and social shifts that profoundly altered how Americans lived and worked. As new transportation and communication networks connected isolated communities, the shift from home-based agriculture to industrial factory work forged a new, highly structured society. This rapid modernization left many feeling spiritually untethered, sparking intense religious revivals and intellectual movements that emphasized individual moral agency and perfectionism. Empowered by these spiritual awakenings, citizens launched passionate reform crusades aimed at perfecting society, tackling issues ranging from alcohol consumption and slavery to the marginalized legal status of women. Ultimately, this dynamic era defined the distinct “industrious ethos” of the North, setting it on a divergent cultural and economic path from the agrarian South.</p>
@@ -435,7 +524,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 3.1 · PART 1</span><b>The Economic Transformation</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 3.1 · PART 1</span><b>The Economic Transformation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The first half of the nineteenth century saw a revolution in how goods and information moved, breaking down the isolation of rural life and binding the North into a unified commercial web. Driven by monumental infrastructure projects like the canal boom and the advent of the electromagnetic telegraph, this transportation and communication explosion paved the way for a radical shift in manufacturing. As production moved from the putting-out system in the home to massive new brick factories, a regimented wage-labor system took hold. This new “time discipline” fundamentally restructured family life, birthed a growing middle class, and rigidified gender expectations and class stratification in the North.</p>
@@ -447,7 +536,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Annihilation of Space and Time</h3>
+    <h3 class="head" id="s1-h2">The Annihilation of Space and Time</h3>
     <div class="pair">
       <div class="body">
         <p>In the decades following the War of 1812, the northern United States underwent a transformation so profound that historians have termed it the <dfn id="t-market-revolution"><strong>Market Revolution</strong></dfn>. This was not a singular event but a cascading series of economic, technological, and social shifts that fundamentally altered how Americans lived, worked, and thought. At the turn of the nineteenth century, the American North was still largely a collection of isolated rural communities. A farmer in western Massachusetts or upstate New York lived a life of semi-subsistence, growing food primarily for his own family and trading any surplus with local neighbors. The “market” was a physical place in the town square, not an abstract global concept. Transporting goods overland was prohibitively expensive; it cost as much to ship a ton of wheat 30 miles by wagon over rutted dirt roads as it did to ship it across the Atlantic Ocean. This tyranny of distance kept economic horizons small and communities insular.</p>
@@ -496,7 +585,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Industrial Workplace and Social Change</h3>
+    <h3 class="head" id="s1-h3">The Industrial Workplace and Social Change</h3>
     <div class="pair">
       <div class="body">
         <p>While infrastructure connected the market, the rise of the <dfn id="t-textile-industry"><strong>Textile Industry</strong></dfn> revolutionized production. Before the 1810s, turning raw wool or cotton into cloth was a laborious process performed by women in the home or by artisans in small shops. The “putting-out system” involved merchants distributing raw materials to farm families, who would spin yarn or weave cloth in their spare time. This system allowed for supplemental income but was inefficient and difficult to standardize. The shift to industrialization began when British technology was transplanted to American soil, most notably by the Boston Associates.</p>
@@ -544,7 +633,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 3.1 · PART 2</span><b>The Spiritual and Social Responses</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 3.1 · PART 2</span><b>The Spiritual and Social Responses</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The sheer velocity of economic modernization left many northerners seeking spiritual and intellectual grounding in an increasingly competitive, transient world. In response, dynamic religious revivals and philosophical movements emerged, rejecting strict predestination and conformity in favor of free will, individualism, and the moral imperative to eradicate societal sins. This potent blend of faith and idealism fueled sweeping reform crusades, leading citizens to combat alcohol abuse, demand the immediate end of slavery, and—after women faced deep-seated discrimination within those very reform circles—organize the nation’s first dedicated struggle for women’s rights and equality.</p>
@@ -557,7 +646,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Awakening of Spirit and Mind</h3>
+    <h3 class="head" id="s1-h4">The Awakening of Spirit and Mind</h3>
     <div class="pair">
       <div class="body">
         <p>The rapid changes of the Market Revolution left many Americans feeling spiritually unmoored. The pursuit of wealth, the breakup of close-knit rural communities, and the rise of a transient urban population seemed to threaten the nation’s soul. In response, a massive religious revival known as the <dfn id="t-second-great-awakening"><strong>Second Great Awakening</strong></dfn> swept through the North, particularly along the path of the Erie Canal in upstate New York—a region so seared by religious fervor it became known as the “Burned-Over District.”</p>
@@ -583,7 +672,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Henry%20David%20Thoreau%27s%20Cabin%20Site%20at%20Walden%20Pond.jpg?width=1400" alt="A wooded clearing with a small marker at the site of Thoreau’s cabin near Walden Pond." loading="lazy" style="height:auto"><figcaption><span class="phlabel">WALDEN POND</span>The site of Henry David Thoreau’s cabin at Walden Pond, Massachusetts, as it looks today.<span class="credit">Photo: Hunter Bloor / <a href="https://commons.wikimedia.org/wiki/File:Henry_David_Thoreau's_Cabin_Site_at_Walden_Pond.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reform Impulse and Women’s Rights</h3>
+    <h3 class="head" id="s1-h5">The Reform Impulse and Women’s Rights</h3>
     <div class="pair">
       <div class="body">
         <p>Driven by the belief that society could be perfected, northern reformers launched crusades against what they saw as the sins of the era. The <dfn id="t-temperance-movement"><strong>Temperance Movement</strong></dfn> became the largest of these efforts. Alcohol consumption in the early nineteenth century was incredibly high, with the average American drinking seven gallons of pure alcohol per year. Reformers viewed drunkenness not just as a personal failing, but as a threat to family order and industrial efficiency. Using the techniques of the market—pamphlets, lectures, and organized societies—temperance advocates persuaded hundreds of thousands to sign pledges of abstinence.</p>
@@ -639,10 +728,11 @@ figure.chart{overflow-x:auto}
 
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 3.2: The South: The Peculiar Institution</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 3.2: The South: The Peculiar Institution">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>3.2</b></div>
     <h2>The South: The Peculiar Institution</h2>
@@ -652,7 +742,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">White Gold and Human Bondage</h3>
+    <h3 class="head" id="s2-h1">White Gold and Human Bondage</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the American Revolution, the trajectory of slavery in the United States dramatically shifted from a declining, “necessary evil” into the ruthless foundation of a booming global economy. The invention of the <dfn id="t-cotton-gin">cotton gin</dfn> catalyzed this transformation, turning the American South into an agricultural powerhouse that fueled both Northern industry and European textile mills. However, this immense economic prosperity was built entirely on the brutal exploitation, forced migration, and commodification of millions of enslaved African Americans. As the planter elite entrenched their power and developed radical new ideologies to justify human bondage, enslaved people continuously fought back through both quiet, daily acts of resistance and dramatic bids for freedom.</p>
@@ -663,7 +753,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 3.2 · PART 1</span><b>The Economics of Slavery</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 3.2 · PART 1</span><b>The Economics of Slavery</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The early nineteenth century witnessed an explosive expansion of the Southern agricultural economy, driven by the insatiable global demand for cotton and technological innovations that made its cultivation highly profitable. This sudden shift created a massive labor crisis that was mercilessly solved through the domestic slave trade, resulting in the forced displacement of a million enslaved people from the Upper South to the expanding frontiers of the Deep South. Together, the rise of “white gold” and this devastating internal migration physically and economically reshaped the nation, inextricably linking Northern industry with Southern plantation labor.</p>
@@ -676,7 +766,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cotton Kingdom</h3>
+    <h3 class="head" id="s2-h2">The Cotton Kingdom</h3>
     <div class="pair">
       <div class="body">
         <p>In the years following the American Revolution, the future of slavery in North America was uncertain. The tobacco economy of the Chesapeake region—Virginia and Maryland—was in a state of terminal decline. Decades of monoculture had exhausted the soil, and the price of tobacco on the global market had plummeted. Many of the Founding Fathers, including slaveholders like Thomas Jefferson and George Washington, privately believed (and hoped) that the institution of slavery would eventually wither away, becoming economically unviable in a modernizing republic. They viewed it as a “necessary evil,” a burden inherited from the British Empire that would ideally vanish as the nation matured.</p>
@@ -735,7 +825,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Second Middle Passage</h3>
+    <h3 class="head" id="s2-h3">The Second Middle Passage</h3>
     <div class="pair">
       <div class="body">
         <p>The explosion of cotton production created a massive labor crisis for southern planters. The international slave trade had been banned by Congress in 1808, the earliest date permitted by the Constitution. Planters could no longer import captives from Africa or the Caribbean to clear the forests and work the fields of the expanding frontier. To satisfy the voracious demand for labor in the Deep South, a new, domestic trade emerged. This was the <b><dfn id="t-internal-slave-trade-second-middle-passage">Internal Slave Trade</dfn></b>, often referred to by historians as the <b>Second Middle Passage</b>.</p>
@@ -783,7 +873,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SlavePopulationUS1860.jpg?width=1400" alt="A map of the southern states shaded to show the density of the enslaved population by county." loading="lazy" style="height:auto"><figcaption><span class="phlabel">THE MAP</span>Distribution of the enslaved population in the Southern states, from the 1860 census. Map published in 1861 by the U.S. Coast Survey.<span class="credit">Image: E. Hergesheimer / Th. Leonhardt / <a href="https://commons.wikimedia.org/wiki/File:SlavePopulationUS1860.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 3.2 · PART 2</span><b>Power, Ideology, and Resistance</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 3.2 · PART 2</span><b>Power, Ideology, and Resistance</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the cotton economy consolidated immense wealth into the hands of a small elite class, these powerful figures sought to protect their “peculiar institution” by crafting new justifications that framed slavery as a benevolent and natural order. Despite draconian laws and the constant threat of violence meant to enforce this racial hierarchy, enslaved individuals fiercely resisted their subjugation. From subtle daily subversions and the creation of a distinct culture to armed uprisings and perilous escapes to the North, African Americans continuously asserted their humanity and fought for their freedom against an increasingly militant Southern society.</p>
@@ -795,7 +885,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Forging a Slave Society</h3>
+    <h3 class="head" id="s2-h4">Forging a Slave Society</h3>
     <div class="pair">
       <div class="body">
         <p>The economic dominance of cotton solidified the power of a small elite known as the <dfn id="t-planter-aristocracy"><strong>Planter Aristocracy</strong></dfn>. While the majority of white southerners were yeoman farmers who owned no slaves, the region was dominated politically, socially, and economically by the owners of large plantations. In 1850, out of a white population of six million, only about 1,700 families owned more than 100 slaves. Yet this tiny minority held the majority of the region’s wealth and controlled almost every high political office in the South.</p>
@@ -840,7 +930,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Resistance and the Flight to Freedom</h3>
+    <h3 class="head" id="s2-h5">Resistance and the Flight to Freedom</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the overwhelming power of the master class, the “peculiar institution” was never stable. Enslaved people waged a constant, low-level war against their enslavement. While Hollywood movies often focus on dramatic rebellions, the most common form of resistance was “day-to-day” obstruction. Enslaved workers broke tools, feigned illness, worked slowly (“goldbricking”), and committed acts of sabotage like burning barns or poisoning food. These acts of <b>agency</b> allowed enslaved people to negotiate the pace of their labor and assert a degree of control over their lives.</p>
@@ -866,7 +956,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Levi%20Coffin%20House%2C%20front%20and%20southern%20side.jpg?width=1400" alt="A two-story red-brick house with white trim and a historical marker out front in Fountain City, Indiana." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A STOP ON THE RAILROAD</span>The Levi Coffin House in Fountain City, Indiana, a station on the Underground Railroad.<span class="credit">Photo: Nyttend / <a href="https://commons.wikimedia.org/wiki/File:Levi_Coffin_House,_front_and_southern_side.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Armed Insurrection and the Southern Backlash</h3>
+    <h3 class="head" id="s2-h6">Armed Insurrection and the Southern Backlash</h3>
     <div class="pair">
       <div class="body">
         <p>The ultimate nightmare for the white South was armed insurrection. In August 1831, a charismatic enslaved preacher named Nat Turner launched the deadliest slave rebellion in American history in Southampton County, Virginia. Turner, who had learned to read and experienced profound religious visions of black and white spirits engaged in battle, believed he had been chosen by God to lead his people out of bondage. Taking a solar eclipse as a divine signal, Turner and a small band of followers moved from plantation to plantation, gathering arms and recruits.</p>
@@ -909,10 +999,11 @@ figure.chart{overflow-x:auto}
 
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 3.1: The North: Markets and Reform</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 3.3: The West: Manifest Destiny</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 3.3: The West: Manifest Destiny">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>3.3</b></div>
     <h2>The West: Manifest Destiny</h2>
@@ -922,7 +1013,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Drive for a Continental Empire</h3>
+    <h3 class="head" id="s3-h1">The Drive for a Continental Empire</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the 1840s, the United States emerged from severe economic hardship with an insatiable hunger for land and a rapidly exploding population. This era was defined by an intoxicating national ideology that envisioned a divine, continental American empire stretching from coast to coast. However, the aggressive push westward swiftly brought the nation into conflict with neighboring powers and native inhabitants. Ultimately, while the acquisition of vast new territories transformed the United States geographically, it also reignited explosive political debates over the expansion of slavery, pushing the fragile republic toward a devastating crisis.</p>
@@ -933,7 +1024,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 3.3 · PART 1</span><b>The Ideology and Politics of Expansion</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 3.3 · PART 1</span><b>The Ideology and Politics of Expansion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The American imagination of the 1840s was captured by the belief that spreading democratic and Protestant institutions across the continent was a divine mission. This ethnocentric concept justified massive westward migration along arduous routes and deeply influenced national politics. As pioneers established demographic footholds in the West, politicians navigated explosive diplomatic issues regarding disputed territories, particularly concerning the sovereignty of neighboring powers. Ultimately, the push for new land reshaped political alliances and fueled the rise of an expansionist presidency determined to secure a continental reach.</p>
@@ -946,7 +1037,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ideology of Continental Empire</h3>
+    <h3 class="head" id="s3-h2">The Ideology of Continental Empire</h3>
     <div class="pair">
       <div class="body">
         <p>By the 1840s, the United States had recovered from the economic panic of the previous decade and was poised for a new era of aggressive growth. The population was exploding, doubling every twenty-five years, and the hunger for land was insatiable. In this climate, a powerful and intoxicating idea took hold of the American imagination. It was the belief that the United States was not merely a political entity bounded by borders, but a divine project with a continental future. In 1845, a newspaper editor named John L. O’Sullivan gave this sentiment a name that would echo through history. He wrote of “our <dfn id="t-manifest-destiny"><strong>Manifest Destiny</strong></dfn> to overspread and to possess the whole of the continent which Providence has given us for the development of the great experiment of liberty.”</p>
@@ -973,7 +1064,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Politics of Expansion: Texas and Oregon</h3>
+    <h3 class="head" id="s3-h3">The Politics of Expansion: Texas and Oregon</h3>
     <div class="pair">
       <div class="body">
         <p>The push for expansion inevitably collided with the sovereignty of neighboring powers. The first and most volatile flashpoint was Texas. After winning independence from Mexico in 1836, the Republic of Texas—led by Sam Houston—sought immediate annexation by the United States. However, the <dfn id="t-annexation-of-texas"><strong>Annexation of Texas</strong></dfn> was politically radioactive. Texas was a vast territory where slavery was legal and cotton flourished. Northern politicians, particularly Whigs, feared that adding a massive new slave state would upset the delicate balance of power in the Senate and give the “Slave Power” of the South permanent control of the federal government. Furthermore, Mexico had never recognized Texan independence and warned that annexation would be treated as a declaration of war. For nearly a decade, Presidents Andrew Jackson and Martin Van Buren avoided the issue to prevent a sectional crisis.</p>
@@ -999,7 +1090,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 3.3 · PART 2</span><b>Conquest and the Slavery Crisis</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 3.3 · PART 2</span><b>Conquest and the Slavery Crisis</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The relentless drive westward inevitably resulted in military conflict as the United States aggressively provoked and pursued Mexican territories. A victorious, albeit controversial, war vastly expanded the nation’s borders, transforming the United States into a transcontinental power extending to the Pacific. Yet, this triumph carried a lethal political poison, as debates immediately erupted over whether slavery would be permitted in these newly acquired lands. This intense sectional division, violently accelerated by a massive population surge in California, fractured traditional political parties and pushed the nation to the brink of disunion.</p>
@@ -1012,7 +1103,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">War by Design: The Conflict with Mexico</h3>
+    <h3 class="head" id="s3-h4">War by Design: The Conflict with Mexico</h3>
     <div class="pair">
       <div class="body">
         <p>Polk had no such reservations about using force against Mexico. His eyes were fixed on the vast, sun-baked territories of New Mexico and California. He was particularly obsessed with acquiring the ports of San Francisco and San Diego, which he viewed as the keys to dominating trade with Asia. In late 1845, Polk sent a diplomat, John Slidell, to Mexico City with a secret offer: the U.S. would pay up to $30 million for the territories. The Mexican government, furious over the annexation of Texas and undergoing its own internal political turmoil, refused to even receive Slidell.</p>
@@ -1050,7 +1141,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Poison Pill: The Wilmot Proviso</h3>
+    <h3 class="head" id="s3-h5">The Poison Pill: The Wilmot Proviso</h3>
     <div class="pair">
       <div class="body">
         <p>The victory over Mexico was a triumph of Manifest Destiny, but it carried a lethal poison. As the American armies marched south, a political firestorm erupted in Washington that would eventually consume the Union. In August 1846, just months after the war began, a Democratic congressman from Pennsylvania named David Wilmot stood up in the House of Representatives. He proposed a simple amendment to a military appropriations bill: “neither slavery nor involuntary servitude shall ever exist” in any territory acquired from Mexico.</p>
@@ -1066,7 +1157,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Gold Rush and the Crisis of 1850</h3>
+    <h3 class="head" id="s3-h6">The Gold Rush and the Crisis of 1850</h3>
     <div class="pair">
       <div class="body">
         <p>The debate over the status of the new territories might have remained a theoretical argument for years if not for an accidental discovery in the foothills of the Sierra Nevada. In January 1848, just days before the peace treaty was signed with Mexico, a carpenter named James Marshall found flakes of gold in the tailrace of a sawmill he was building for John Sutter. Though they tried to keep it a secret, word leaked out. By 1849, the <dfn id="t-gold-rush"><strong>Gold Rush</strong></dfn> was on.</p>
@@ -1141,10 +1232,11 @@ figure.chart{overflow-x:auto}
 
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 3.2: The South: The Peculiar Institution</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 3.4: The Crisis: A House Divided</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 3.4: The Crisis: A House Divided">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>3.4</b></div>
     <h2>The Crisis: A House Divided</h2>
@@ -1154,7 +1246,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Impending Storm</h3>
+    <h3 class="head" id="s4-h1">The Impending Storm</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The acquisition of vast new western territories following the Mexican-American War laid a time bomb at the very heart of the United States. Throughout the 1850s, the central question of whether slavery would expand into these new lands paralyzed the federal government and shattered fragile political truces. As legislative efforts gave way to violent confrontations in the territories and the halls of Congress, the nation found itself deeply polarized along sectional lines. Ultimately, the emergence of a new anti-slavery political coalition and the contentious presidential race of 1860 proved to be the final catalysts that drove the South to abandon the republic, setting the stage for the Civil War.</p>
@@ -1165,7 +1257,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 3.4 · PART 1</span><b>National Radicalization</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 3.4 · PART 1</span><b>National Radicalization</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the early 1850s, desperate attempts to maintain sectional harmony, such as the Omnibus Bill and subsequent Compromise of 1850, ultimately faltered due to deep-seated mistrust. The introduction of democratic mechanisms to decide slavery’s fate in the West instead ignited a vicious frontier war, proving that ballots could no longer resolve the crisis. Concurrently, the Supreme Court’s intervention stripped African Americans of citizenship and invalidated federal compromises, convincing many in the North that the federal government had become a tool of slaveholders</p>
@@ -1178,7 +1270,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Compromise of 1850</h3>
+    <h3 class="head" id="s4-h2">The Compromise of 1850</h3>
     <div class="pair">
       <div class="body">
         <p>The acquisition of the Mexican Cession in 1848 was a triumph of American power, but it placed a time bomb at the heart of the Union. The central question—whether the new territories would be slave or free—paralyzed the federal government. By 1850, the crisis had reached a fever pitch. California, its population swollen by the Gold Rush, applied for admission as a free state. Southerners, fearing the loss of their veto power in the Senate, threatened <dfn id="t-secession">secession</dfn>. In a desperate attempt to save the Union, the aging “Great Triumvirate” of the Senate—Henry Clay of Kentucky, Daniel Webster of Massachusetts, and John C. Calhoun of South Carolina—engaged in one final, epic debate.</p>
@@ -1213,7 +1305,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Uncle Tom’s Cabin</h3>
+    <h3 class="head" id="s4-h3">Uncle Tom’s Cabin</h3>
     <div class="pair">
       <div class="body">
         <p>Abolitionists in the North utilized the harrowing tales of freedom-seekers to rally support for their movement, but fictional accounts also proved to be a potent tool in exposing the horrors of the institution. The most impactful of these was Uncle Tom’s Cabin, a fiery antislavery novel penned by Harriet Beecher Stowe. Growing up as the daughter of a Connecticut minister, Stowe eventually relocated to Ohio, where her encounters with runaway slaves opened her eyes to the sheer brutality of human bondage. Furious over the passage of the Fugitive Slave Act, she set out to write a narrative that would open Northern eyes to the true nature of the slave system.</p>
@@ -1239,7 +1331,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Kansas-Nebraska Act</h3>
+    <h3 class="head" id="s4-h4">The Kansas-Nebraska Act</h3>
     <div class="pair">
       <div class="body">
         <p>The truce of 1850 proved short-lived. In 1854, Senator Stephen A. Douglas, eager to spur the development of the West and secure a transcontinental railroad route through Chicago, introduced the <dfn id="t-kansasnebraska-act">Kansas-Nebraska Act</dfn>. To win Southern support for organizing these northern territories, Douglas proposed that the status of slavery be decided by <dfn id="t-popular-sovereignty">Popular Sovereignty</dfn>—the democratic principle that the settlers themselves should vote on the issue. This proposal was a political bombshell because it required the explicit repeal of the <b>Missouri Compromise of 1820</b>. For thirty-four years, the 36°30’ parallel established by that compromise had served as a sacred pledge to the North that the vast majority of the Louisiana Purchase would remain forever free. By erasing this line, Douglas did not merely open new land to settlement; he destroyed the legal foundation that had kept the sectional peace since the era of James Monroe.</p>
@@ -1275,7 +1367,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Little%20White%20Schoolhouse%20in%20Ripon%2C%20Wisconsin-4.jpg?width=1400" alt="A small white one-story schoolhouse with a pitched roof and a sign out front." loading="lazy" style="height:auto"><figcaption><span class="phlabel">BIRTHPLACE</span>The Little White Schoolhouse in Ripon, Wisconsin, where, according to local tradition, a meeting in 1854 launched the Republican Party.<span class="credit">Photo: Wikideas1 / <a href="https://commons.wikimedia.org/wiki/File:Little_White_Schoolhouse_in_Ripon,_Wisconsin-4.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Bleeding Kansas</h3>
+    <h3 class="head" id="s4-h5">Bleeding Kansas</h3>
     <div class="pair">
       <div class="body">
         <p>Douglas’s doctrine of popular sovereignty, intended to be a democratic solution, instead unleashed a civil war on the frontier. Kansas became the testing ground for the future of slavery. Pro-slavery “border ruffians” from Missouri crossed into the territory to cast fraudulent votes and intimidate settlers. Anti-slavery immigrants, armed with “Beecher’s Bibles” (Sharps rifles shipped in crates marked as Bibles), fought back. By 1856, Kansas had two rival governments: a pro-slavery legislature in Lecompton (elected by fraud) and a free-soil government in Topeka.</p>
@@ -1289,7 +1381,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Dred Scott Decision</h3>
+    <h3 class="head" id="s4-h6">The Dred Scott Decision</h3>
     <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sacking-lawrence.jpg?width=1400" alt="A black-and-white engraving of a ruined brick building with a broken tower, with several men standing among the rubble in a small town." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Lawrence, after the sack</span>An 1856 engraving of the ruins of the Free State Hotel in Lawrence, Kansas, after a pro-slavery posse destroyed it in May 1856. Violence like this earned the territory the name “Bleeding Kansas.”<span class="credit">Image: State Historical Society of Missouri / <a href="https://commons.wikimedia.org/wiki/File:Sacking-lawrence.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
 <div class="pair">
@@ -1315,7 +1407,7 @@ figure.chart{overflow-x:auto}
 </div>
     </div>
 
-    <div class="act"><span>SECTION 3.4 · PART 2</span><b>Disunion</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 3.4 · PART 2</span><b>Disunion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As traditional political institutions collapsed, new voices emerged to articulate the deepening divide, most notably during the widely publicized senatorial clashes in Illinois. While moderates attempted to frame slavery as a moral wrong that threatened the republic’s future, radical actions pushed the nation past the point of return. The subsequent presidential race exposed a country so fractured that the victor’s name did not even appear on ballots in ten Southern states, prompting an immediate and coordinated exit from the Union.</p>
@@ -1327,7 +1419,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Lincoln-Douglas Debates</h3>
+    <h3 class="head" id="s4-h7">The Lincoln-Douglas Debates</h3>
     <div class="pair">
       <div class="body">
         <p>The political battleground shifted to Illinois in 1858, where Stephen Douglas faced a challenge for his Senate seat from a tall, lanky lawyer named Abraham Lincoln. The resulting <dfn id="t-lincolndouglas-debates">Lincoln-Douglas Debates</dfn> were a spectacle of democracy. In seven congressional districts, thousands of people gathered in open fields to listen to the two candidates speak for hours. Brass bands played, cannons fired, and the press transcribed every word for a national audience.</p>
@@ -1341,7 +1433,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">John Brown’s Raid</h3>
+    <h3 class="head" id="s4-h8">John Brown’s Raid</h3>
     <div class="pair">
       <div class="body">
         <p>However, the debate was soon overtaken by violence. In October 1859, John Brown, the veteran of Bleeding Kansas, reemerged with an audacious plan to destroy slavery. With a band of 21 men, including five African Americans, he seized the federal arsenal at Harpers Ferry, Virginia. <dfn id="t-john-browns-raid">John Brown’s Raid</dfn> was intended to spark a massive slave uprising across the South. The plan was doomed from the start; no slaves rose up to join him, and Brown was soon trapped in the arsenal’s fire engine house by local militia and U.S. Marines commanded by Robert E. Lee.</p>
@@ -1354,7 +1446,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1860 and Secession</h3>
+    <h3 class="head" id="s4-h9">The Election of 1860 and Secession</h3>
     <div class="pair">
       <div class="body">
         <p>The <dfn id="t-election-of-1860">Election of 1860</dfn> took place in an atmosphere of hysteria and impending doom. The Democratic Party, the last remaining national institution, shattered into sectional wings at its convention in Charleston. Northern Democrats nominated Stephen Douglas; Southern Democrats, rejecting Douglas and his Freeport Doctrine, walked out and nominated John C. Breckinridge of Kentucky, who supported the federal protection of slavery in the territories. A third group, the Constitutional Union Party, nominated John Bell, pledging only to uphold the Constitution and the Union, ignoring the slavery issue entirely.</p>
@@ -1431,11 +1523,12 @@ figure.chart{overflow-x:auto}
 
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 3.3: The West: Manifest Destiny</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Expansion and Reform: The Road to Civil War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Expansion and Reform: The Road to Civil War">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Expansion and Reform<br>The Road to Civil War</h2>
@@ -1443,7 +1536,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Sources of Division</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Sources of Division</h3>
       <p>Chapter 3 explores the economic, social, and political divergence between the North and South that ultimately tore the nation apart. Before the Civil War, the United States was deeply fractured by the Northern Market Revolution, the entrenchment of the Southern cotton economy, and the aggressive western expansion of Manifest Destiny, which destroyed decades of political compromise over the issue of slavery.</p>
       <p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 3. Answer the analysis questions that follow each document, and then complete the culminating synthesis prompt.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1480,11 +1573,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 3 (for example, the Market Revolution, Manifest Destiny, the cotton economy, the Mexican-American War, or the Fugitive Slave Act).</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 3.4: The Crisis: A House Divided</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>3</b></div><h2>Chapter 3 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#B99605" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4EFE2" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4EFE2" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1497,12 +1591,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.3): <a href="https://www.cde.ca.gov/be/st/ss/documents/histsocscistnd.pdf">cde.ca.gov</a></li><li>William Craft, <i>Running a Thousand Miles for Freedom</i> (1860), Documenting the American South: <a href="https://docsouth.unc.edu/neh/craft/craft.html">docsouth.unc.edu/neh/craft/craft.html</a></li><li>John L. O’Sullivan, “Annexation,” <i>United States Magazine and Democratic Review</i>, July–August 1845.</li><li>Abraham Lincoln, “House Divided” Speech, June 16, 1858: <a href="https://www.abrahamlincolnonline.org/lincoln/speeches/house.htm">abrahamlincolnonline.org</a></li><li>National Archives, Electoral College Results, 1860: <a href="https://www.archives.gov/electoral-college/1860">archives.gov/electoral-college/1860</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Expansion and Reform: The Road to Civil War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 3 · THE GREAT DIVIDE</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

@@ -370,19 +370,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
 <meta name="qc2-notes" content="data-qc2-notes">
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 20 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 7 · The Global Era</a>
+<div class="sn-chap"><span class="n">20</span><div><small>CHAPTER</small><b>An Age of Limits (1969–1980)</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 20.1</span><span class="h">The Limits of Presidential Power</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Watergate and the Test of American Democracy</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Rise of the Imperial Presidency</i></a></li><li><a href="#s1-h2">Executive Power in the Cold War Era</a></li><li><a href="#s1-h3">The “Berlin Wall” of the White House</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Break-In and the Cover-Up</i></a></li><li><a href="#s1-h4">The Burglary at the Watergate</a></li><li><a href="#s1-h5">The Machinery of the Cover-Up</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Press and the Public Reckoning</i></a></li><li><a href="#s1-h6">The Role of Investigative Journalism</a></li><li><a href="#s1-h7">The Ervin Committee and John Dean’s Defection</a></li><li><a class="part" href="#s1-p4">PART 4<i>The Constitutional Showdown</i></a></li><li><a href="#s1-h8">The Saturday Night Massacre</a></li><li><a href="#s1-h9">United States v. Nixon</a></li><li><a class="part" href="#s1-p5">PART 5<i>Impeachment and the End of a Presidency</i></a></li><li><a href="#s1-h10">The Articles of Impeachment</a></li><li><a href="#s1-h11">The First Presidential Resignation</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-20.1/section-20-1-order-and-explain.html">Order and Explain: From the Watergate Break-In to Nixon’s Resignation, 1972–1974</a></li><li><a class="act-link" href="section-20.1/section-20-1-case-file.html">Case File: Presidential Power and the Rule of Law, 1971–1974</a></li><li><a class="act-link" href="section-20.1/section-20-1-voice-check.html">Voice Check: Barbara Jordan Asks Who Was Included in “We, the People”</a></li><li><a class="act-link" href="section-20.1/section-20-1-caption-and-defend.html">Caption and Defend: The Watergate Complex in Washington, D.C.</a></li><li><a class="act-link" href="section-20.1/section-20-1-showdown.html">Showdown: The Articles of Impeachment vs. Nixon’s Resignation Speech</a></li><li><a class="act-link" href="section-20.1/section-20-1-chronicle-clip.html">Voices of the Era Clip: Secret Tapes and a Public Speech: Two Voices on Watergate</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 20.2</span><span class="h">America Runs on Empty</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Decade the Engine Stalled</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Breakdown of the Postwar Economic Order</i></a></li><li><a href="#s2-h2">The Keynesian Consensus</a></li><li><a href="#s2-h3">The Birth of Stagflation</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Energy Crisis and Its Aftershocks</i></a></li><li><a href="#s2-h4">The Yom Kippur War and OPEC</a></li><li><a href="#s2-h5">The Oil Embargo and the 1970s Recession</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Hollowing of American Industry</i></a></li><li><a href="#s2-h6">Deindustrialization and the Steel Industry</a></li><li><a href="#s2-h7">The Rise of the Japanese Auto Industry</a></li><li><a href="#s2-h8">Rachel Carson and the Cost of Industry</a></li><li><a class="part" href="#s2-p4">PART 4<i>A Nation Reshaped: From Rust Belt to Sun Belt</i></a></li><li><a href="#s2-h9">The Decay of the Rust Belt</a></li><li><a href="#s2-h10">The Migration to the Sun Belt</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-20.2/section-20-2-order-and-explain.html">Order and Explain: From Silent Spring to the Second Energy Crisis, 1962–1979</a></li><li><a class="act-link" href="section-20.2/section-20-2-case-file.html">Case File: Protecting the Environment and Fixing the Economy, 1962–1973</a></li><li><a class="act-link" href="section-20.2/section-20-2-voice-check.html">Voice Check: A Youngstown Steelworker Remembers the Day the Mill Closed</a></li><li><a class="act-link" href="section-20.2/section-20-2-caption-and-defend.html">Caption and Defend: Waiting for Gas in Maryland, 1979</a></li><li><a class="act-link" href="section-20.2/section-20-2-showdown.html">Showdown: Reagan and Carter Close the 1980 Debate</a></li><li><a class="act-link" href="section-20.2/section-20-2-chronicle-clip.html">American Chronicle Clip: New York in the Dark: The Blackout of July 13, 1977</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 20.3</span><span class="h">The Ford and Carter Years</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">A Nation Searching for Itself</a></li><li><a class="part" href="#s3-p1">PART 1<i>Picking Up the Pieces — The Ford Presidency</i></a></li><li><a href="#s3-h2">The Unelected President</a></li><li><a href="#s3-h3">The Nixon Pardon and Public Backlash</a></li><li><a href="#s3-h4">The Failure of Whip Inflation Now</a></li><li><a href="#s3-h5">Foreign Policy Limits and the Fall of Saigon</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Outsider Takes Office: Carter’s Domestic Reckoning</i></a></li><li><a href="#s3-h6">The Election of Jimmy Carter</a></li><li><a href="#s3-h7">The National Energy Act and the Crisis of Confidence</a></li><li><a class="part" href="#s3-p3">PART 3<i>Conscience as Diplomacy: Carter and the World</i></a></li><li><a href="#s3-h8">The Champion of Human Rights</a></li><li><a href="#s3-h9">The Triumph of the Camp David Accords</a></li><li><a class="part" href="#s3-p4">PART 4<i>The Hidden Costs of Progress: Environmental Awakening</i></a></li><li><a href="#s3-h10">The Tragedy of Love Canal</a></li><li><a href="#s3-h11">The Terror of Three Mile Island</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-20.3/section-20-3-order-and-explain.html">Order and Explain: From the Nixon Pardon to the Hostage Crisis, 1974–1979</a></li><li><a class="act-link" href="section-20.3/section-20-3-case-file.html">Case File: Trust, Power, and Human Rights, 1974–1979</a></li><li><a class="act-link" href="section-20.3/section-20-3-voice-check.html">Voice Check: Lois Gibbs Learns Her Home Sits Near a Chemical Dump</a></li><li><a class="act-link" href="section-20.3/section-20-3-caption-and-defend.html">Caption and Defend: Three Mile Island Nuclear Plant, 1979</a></li><li><a class="act-link" href="section-20.3/section-20-3-showdown.html">Showdown: Ford’s “WIN” Speech vs. Carter’s Energy Speech, 1974 and 1977</a></li><li><a class="act-link" href="section-20.3/section-20-3-chronicle-clip.html">Turning Point Clip: Fifty-Two Americans Held Hostage in Iran, 1979–1981</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 20.4</span><span class="h">The Culture of the Me Decade</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">America Looks Inward</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Inward Turn</i></a></li><li><a href="#s4-h2">The Retreat from Social Activism</a></li><li><a href="#s4-h3">Norman Lear and the Television Revolution</a></li><li><a href="#s4-h4">The National Phenomenon of Roots</a></li><li><a class="part" href="#s4-p2">PART 2<i>Hollywood Reinvented: From Auteurs to Spectacle</i></a></li><li><a href="#s4-h5">The Gritty Reality of New Hollywood</a></li><li><a href="#s4-h6">The Arrival of the Blockbuster</a></li><li><a href="#s4-h7">The Cultural Phenomenon of Star Wars</a></li><li><a class="part" href="#s4-p3">PART 3<i>Sound and Fury: The Musical Civil War</i></a></li><li><a href="#s4-h8">The Glamour and Escapism of Disco</a></li><li><a href="#s4-h9">The Raw Rebellion of Punk Rock</a></li><li><a class="part" href="#s4-p4">PART 4<i>The Politics of the Playing Field</i></a></li><li><a href="#s4-h10">Tragedy at the 1972 Munich Olympics</a></li><li><a href="#s4-h11">The Revolution of Title IX</a></li><li><a href="#s4-h12">The Battle of the Sexes</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-20.4/section-20-4-order-and-explain.html">Order and Explain: From All in the Family to Disco Demolition Night, 1971–1979</a></li><li><a class="act-link" href="section-20.4/section-20-4-case-file.html">Case File: Rights, Stories, and Self-Indulgence in the 1970s, 1972–1979</a></li><li><a class="act-link" href="section-20.4/section-20-4-voice-check.html">Voice Check: Nile Rodgers on Being Hurt by the “Disco Sucks” Backlash</a></li><li><a class="act-link" href="section-20.4/section-20-4-caption-and-defend.html">Caption and Defend: CBGB, the Home of Punk Rock in New York City</a></li><li><a class="act-link" href="section-20.4/section-20-4-showdown.html">Showdown: Television Disclaimer, 1971, vs. Lucas on Star Wars, 1999</a></li><li><a class="act-link" href="section-20.4/section-20-4-chronicle-clip.html">American Chronicle Clip: A Baseball Game Turns Into a Riot: Disco Demolition Night, 1979</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Restoring Trust: Documents of the Post-Watergate Years, 1974–1979</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Documents of Restoring Trust</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-20-an-age-of-limits.html"><small>LECTURE SLIDES</small>An Age of Limits</a><a href="chapter-20-review.html"><small>CHAPTER REVIEW</small>When Power Ran Out of Road</a><a href="american-chronicles-disco-demolition-night.html"><small>AMERICAN CHRONICLES</small>Disco Demolition Night</a><a href="american-chronicles-the-night-the-lights-went-out.html"><small>AMERICAN CHRONICLES</small>The Night the Lights Went Out</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 20 · AN AGE OF LIMITS</span>
-  <a href="#opener">Opener</a><a href="#s1">20.1 The Limits of Presidential Power</a><a href="#s2">20.2 America Runs on Empty</a><a href="#s3">20.3 The Ford and Carter Years</a><a href="#s4">20.4 The Culture of the Me Decade</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 20 · AN AGE OF LIMITS</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Line%20at%20a%20gas%20station%2C%20June%2015%2C%201979.jpg?width=2000" alt="A photograph of automobiles lined up along a road and waiting to buy fuel at a service station in Maryland in 1979." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">20</div>
@@ -433,9 +521,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 20.1: The Limits of Presidential Power</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 20.1: The Limits of Presidential Power">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>20.1</b></div>
     <h2>The Limits of Presidential Power</h2>
@@ -446,7 +535,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Watergate and the Test of American Democracy</h3>
+    <h3 class="head" id="s1-h1">Watergate and the Test of American Democracy</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the summer of 1972, a botched burglary at a Washington office complex set in motion the gravest constitutional crisis the United States had ever faced. What began as a “third-rate burglary attempt” steadily unraveled into a story of secret tapes, hush money, and a sitting president directing a criminal cover-up from the Oval Office itself. Yet Watergate was not simply a tale of corruption — it was a stress test for the American constitutional order, pitting an “Imperial Presidency” against the careful machinery of checks and balances designed by the Founders. This chapter traces how investigative journalists, federal judges, congressional investigators, and ordinary citizens combined to confront executive overreach, and how the resignation of Richard Nixon ultimately became proof that, in the words of President Gerald Ford, the Constitution works.</p>
@@ -457,7 +546,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.1 · PART 1</span><b>The Rise of the Imperial Presidency</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 20.1 · PART 1</span><b>The Rise of the Imperial Presidency</b></div>
     <div class="pair">
       <div class="body">
 
@@ -472,7 +561,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Executive Power in the Cold War Era</h3>
+    <h3 class="head" id="s1-h2">Executive Power in the Cold War Era</h3>
     <div class="pair">
       <div class="body">
         <p>To understand the unprecedented political crisis that engulfed the United States in the early 1970s, one must first examine how the office of the presidency had evolved since the end of World War II. The United States Constitution deliberately created a system of checks and balances, dividing power equally among the executive, legislative, and judicial branches. However, the unique pressures of the Great Depression, World War II, and the ongoing Cold War had steadily shifted the balance of power toward the White House. Because the president acted as the commander-in-chief in an era of nuclear weapons and global communist containment, Congress increasingly deferred to the executive branch on matters of national security and foreign policy.</p>
@@ -487,7 +576,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The “Berlin Wall” of the White House</h3>
+    <h3 class="head" id="s1-h3">The “Berlin Wall” of the White House</h3>
     <div class="pair">
       <div class="body">
         <p>Nixon’s natural distrust of political opponents, the press, and even his own cabinet members led him to centralize power within a small, intensely loyal group of White House advisors. He deliberately isolated himself from traditional governmental departments, relying instead on a highly secretive inner circle. At the center of this circle were his White House Chief of Staff, <b>H.R. Haldeman</b>, and his Chief Domestic Advisor, <b>John Ehrlichman</b>. These two men were fiercely protective of the president and shared his combative, “us versus them” mentality. They became so powerful and so effective at shielding Nixon from outside influence that other politicians and journalists began referring to them as the “Berlin Wall.”</p>
@@ -509,7 +598,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.1 · PART 2</span><b>The Break-In and the Cover-Up</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 20.1 · PART 2</span><b>The Break-In and the Cover-Up</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By 1972, political espionage had become an instrument of official strategy. The Nixon reelection campaign assembled a ruthless, exceptionally well-funded organization whose “dirty tricks” against potential Democratic rivals culminated in a failed burglary at the Democratic National Committee headquarters in the Watergate complex. When the burglars’ connections to the White House threatened to surface, the president and his closest aides chose obstruction over accountability — funneling hush money to the conspirators and pressuring federal agencies to bury the investigation, all while publicly denying any involvement. In the short term, the strategy worked: Nixon won a landslide reelection that November while the truth remained buried.</p>
@@ -523,7 +612,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Burglary at the Watergate</h3>
+    <h3 class="head" id="s1-h4">The Burglary at the Watergate</h3>
     <div class="pair">
       <div class="body">
         <p>As the 1972 presidential election approached, Richard Nixon was determined to secure a massive, overwhelming victory. To manage his campaign, his allies established the <b>Committee to Re-elect the President (CREEP)</b>, an organization headed by John Mitchell, who had previously served as Nixon’s Attorney General. CREEP was exceptionally well-funded and operated with a ruthless, win-at-all-costs philosophy. The organization utilized millions of dollars in untraceable cash donations to fund “dirty tricks” designed to sabotage the campaigns of potential Democratic rivals. These tactics included forging letters, spreading false rumors, and planting spies within the opposition’s ranks.</p>
@@ -537,7 +626,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Machinery of the Cover-Up</h3>
+    <h3 class="head" id="s1-h5">The Machinery of the Cover-Up</h3>
     <div class="pair">
       <div class="body">
         <p>When news of the break-in broke, the White House immediately launched a massive, coordinated effort to hide its connection to the burglars. President Nixon’s press secretary dismissed the incident as a “third-rate burglary attempt,” publicly denying that the administration had any involvement whatsoever. Behind closed doors, however, the reality was entirely different. Nixon, Haldeman, and Ehrlichman actively directed a criminal conspiracy to obstruct justice. They arranged for hundreds of thousands of dollars in secret “hush money” from CREEP’s campaign slush funds to be paid to the burglars, buying their silence so they would not implicate higher-ranking government officials during their trials.</p>
@@ -549,7 +638,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.1 · PART 3</span><b>The Press and the Public Reckoning</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 20.1 · PART 3</span><b>The Press and the Public Reckoning</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the White House successfully smothered the story through the 1972 election, the other pillars of American democracy gradually began to push back. Two young reporters at the Washington Post, aided by a secret FBI source, spent months piecing together the financial trail that linked the burglary to the highest levels of the administration, keeping the scandal alive when official Washington was ready to move on. Their reporting generated the public pressure necessary for Congress to act, and in the summer of 1973 the Senate Watergate hearings drew millions of viewers as a parade of witnesses — culminating in the explosive testimony of John Dean and the bombshell revelation of a secret White House taping system — transformed Watergate from a partisan controversy into a national crisis of confidence.</p>
@@ -561,7 +650,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Role of Investigative Journalism</h3>
+    <h3 class="head" id="s1-h6">The Role of Investigative Journalism</h3>
     <div class="pair">
       <div class="body">
         <p>While the White House successfully contained the political fallout during the 1972 election cycle, the true details of the conspiracy were slowly being unearthed by the relentless work of the free press. Two young, relatively unknown reporters on the local city desk of the <i>Washington Post</i>, <b>Bob Woodward</b> and <b>Carl Bernstein</b>, refused to let the story die. While older, more established political reporters accepted the White House’s denials, Woodward and Bernstein recognized that the burglars’ connections to the CIA and the president’s reelection committee pointed to a much larger scandal.</p>
@@ -574,7 +663,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ervin Committee and John Dean’s Defection</h3>
+    <h3 class="head" id="s1-h7">The Ervin Committee and John Dean’s Defection</h3>
     <div class="pair">
       <div class="body">
         <p>As the investigative reporting gained national traction, the judicial and legislative branches finally began to assert their constitutional authority. In early 1973, during the trial of the Watergate burglars, the presiding judge, John Sirica, made it clear he did not believe the men had acted alone. Facing a massive prison sentence, burglar James McCord broke his silence, writing a letter to the judge confessing that he had committed perjury under pressure from high-ranking White House officials. This revelation blew the cover-up wide open.</p>
@@ -589,7 +678,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.1 · PART 4</span><b>The Constitutional Showdown</b></div>
+    <div class="act" id="s1-p4"><span>SECTION 20.1 · PART 4</span><b>The Constitutional Showdown</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">With the existence of the Oval Office tapes confirmed, Watergate evolved from a contest over facts into a confrontation over fundamental principles. Invoking executive privilege, Nixon refused to surrender the tapes to investigators, and in October 1973 he ordered the firing of Special Prosecutor Archibald Cox in a chaotic sequence of resignations that became known as the Saturday Night Massacre. The public reaction was explosive, and the legal battle ultimately reached the Supreme Court. In United States v. Nixon, a unanimous Court ruled that no president stood above the legal process, ordering Nixon to surrender the unedited recordings and reasserting limits on executive power that decades of Cold War governance had steadily eroded.</p>
@@ -601,7 +690,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Saturday Night Massacre</h3>
+    <h3 class="head" id="s1-h8">The Saturday Night Massacre</h3>
     <div class="pair">
       <div class="body">
         <p>The revelation of the White House taping system instantly transformed a political scandal into a profound constitutional crisis. The legal battle for control of the tapes tested the fundamental principle of whether the president was subject to the same laws as ordinary citizens. To demonstrate his administration’s commitment to finding the truth, Nixon had previously appointed an independent special prosecutor, <b>Archibald Cox</b>, a highly respected Harvard law professor, to lead the Justice Department’s investigation into Watergate. Cox immediately recognized that the audio tapes were the critical pieces of evidence required for his criminal investigation, and he issued a legal subpoena demanding that the White House hand them over.</p>
@@ -616,7 +705,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">United States v. Nixon</h3>
+    <h3 class="head" id="s1-h9">United States v. Nixon</h3>
     <div class="pair">
       <div class="body">
         <p>Bowing to massive public pressure, Nixon was forced to appoint a new special prosecutor, Leon Jaworski, who proved to be just as determined as Cox. Jaworski immediately issued new subpoenas for the tapes. Nixon attempted to placate the investigators by releasing heavily edited, printed transcripts of the conversations, which contained numerous deletions marked “expletive deleted.” However, reading the transcripts only further alienated the public, as they revealed a paranoid, vindictive president who spoke like a mafia boss rather than a statesman. The edited transcripts were not enough for the special prosecutor, who demanded the unedited audio recordings.</p>
@@ -631,7 +720,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.1 · PART 5</span><b>Impeachment and the End of a Presidency</b></div>
+    <div class="act" id="s1-p5"><span>SECTION 20.1 · PART 5</span><b>Impeachment and the End of a Presidency</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the courts closed in, Congress took up the gravest power granted to it under the Constitution. The House Judiciary Committee’s televised hearings became a national civics lesson, marked by the soaring oratory of Representative Barbara Jordan and by bipartisan votes recommending three articles of impeachment against the president. The release of the “Smoking Gun” tape in August 1974 then collapsed Nixon’s remaining political support, and on August 9 he became the first president in American history to resign from office. Vice President Gerald Ford was immediately sworn in under the provisions of the recently ratified 25th Amendment, providing an orderly transfer of power that demonstrated the resilience of the constitutional system Nixon had pushed to its breaking point.</p>
@@ -645,7 +734,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Articles of Impeachment</h3>
+    <h3 class="head" id="s1-h10">The Articles of Impeachment</h3>
     <div class="pair">
       <div class="body">
         <p>As the Supreme Court deliberated, the House Judiciary Committee was undertaking the solemn, constitutionally mandated process of investigating the president for “Treason, Bribery, or other high Crimes and Misdemeanors.” <dfn id="t-impeachment">Impeachment</dfn> is the constitutional process by which the legislative branch formally charges a civil officer of the government with misconduct; if the House votes to impeach, the Senate then holds a trial to determine if the official should be removed from office.</p>
@@ -669,7 +758,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The First Presidential Resignation</h3>
+    <h3 class="head" id="s1-h11">The First Presidential Resignation</h3>
     <div class="pair">
       <div class="body">
         <p>The final, fatal blow to the Nixon presidency arrived in early August 1974, when the White House complied with the Supreme Court’s order and surrendered the unedited audio tapes. Among the recordings was a tape from June 23, 1972, recorded just six days after the Watergate break-in. This recording, which became universally known as the “Smoking Gun” tape, captured President Nixon explicitly ordering H.R. Haldeman to use the CIA to halt the FBI’s investigation into the burglary. The tape provided undeniable, absolute proof that Nixon had been lying to the American public, to Congress, and to his own lawyers for over two years, and that he had actively directed the criminal obstruction of justice from the very beginning.</p>
@@ -724,10 +813,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 20.2: America Runs on Empty</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 20.2: America Runs on Empty">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>20.2</b></div>
     <h2>America Runs on Empty</h2>
@@ -738,7 +828,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Decade the Engine Stalled</h3>
+    <h3 class="head" id="s2-h1">The Decade the Engine Stalled</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">After a quarter-century of unmatched post-war prosperity, the United States entered the 1970s expecting the good times to continue indefinitely. Instead, Americans discovered an economy that no longer behaved according to the rules. Inflation and unemployment, long believed to be opposites, surged together; gas pumps ran dry while factories shut their doors; and the industrial heartland that had built the modern middle class began to rust away. From the geopolitical shock of an oil embargo to the slow grinding decline of American steel and auto production, the decade exposed the fragility of a prosperity built on cheap energy and unchallenged industrial dominance — and set in motion a demographic and political realignment whose consequences would echo for generations.</p>
@@ -749,7 +839,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.2 · PART 1</span><b>The Breakdown of the Postwar Economic Order</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 20.2 · PART 1</span><b>The Breakdown of the Postwar Economic Order</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the late 1960s, American economists were among the most confident professionals in the country. They believed they had finally cracked the code of the modern economy, armed with theories that promised to smooth out the old cycles of boom and bust through careful adjustments to taxes, spending, and interest rates. The early 1970s would deliver a brutal lesson in the limits of that confidence, as the American economy began behaving in ways no textbook had predicted.</p>
@@ -763,7 +853,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Keynesian Consensus</h3>
+    <h3 class="head" id="s2-h2">The Keynesian Consensus</h3>
     <div class="pair">
       <div class="body">
         <p>Following the end of World War II, the United States enjoyed a quarter-century of unprecedented economic growth and prosperity. The American middle class expanded rapidly, wages rose steadily, and the nation produced a staggering percentage of the world’s manufactured goods. During this golden age, the federal government and leading economists relied heavily on the theories of British economist John Maynard Keynes. Keynesian economics argued that the government could actively manage the economy and smooth out the damaging cycles of boom and bust by manipulating taxes, government spending, and interest rates.</p>
@@ -779,7 +869,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Birth of Stagflation</h3>
+    <h3 class="head" id="s2-h3">The Birth of Stagflation</h3>
     <div class="pair">
       <div class="body">
         <p>As inflation began to climb in the late 1960s and early 1970s, the American economy experienced something entirely unexpected and terrifying. The economic growth that usually accompanied inflation suddenly ground to a halt. Factories stopped hiring, consumer demand plummeted, and the <b>Unemployment Rate</b> began to surge upward. Millions of American workers found themselves in an impossible situation: they were losing their jobs, and at the exact same time, the cost of food, clothing, and housing was skyrocketing.</p>
@@ -804,7 +894,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.2 · PART 2</span><b>The Energy Crisis and Its Aftershocks</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 20.2 · PART 2</span><b>The Energy Crisis and Its Aftershocks</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The American way of life in the postwar decades had been built on a single, unspoken assumption: that oil would always be cheap and always be plentiful. Suburban sprawl, the interstate highway system, and the heavy automobiles rolling out of Detroit all depended on it. When that assumption was violently overturned in the autumn of 1973, the resulting shock would do more than empty the nation’s gas stations — it would reshape American foreign policy, federal institutions, and daily life.</p>
@@ -818,7 +908,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Yom Kippur War and OPEC</h3>
+    <h3 class="head" id="s2-h4">The Yom Kippur War and OPEC</h3>
     <div class="pair">
       <div class="body">
         <p>The structural weaknesses of the American economy were brutally exposed by a sudden, devastating shock originating halfway across the globe. Since the end of World War II, the American lifestyle had been entirely built upon the assumption of cheap, infinitely abundant fossil fuels. The massive suburban sprawl, the sprawling interstate highway system, and the giant, heavy automobiles produced by Detroit all required vast quantities of petroleum. However, by 1970, domestic oil production in the United States had peaked. To fuel its massive, energy-hungry society, the United States became increasingly dependent on oil imported from the Middle East.</p>
@@ -832,7 +922,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Oil Embargo and the 1970s Recession</h3>
+    <h3 class="head" id="s2-h5">The Oil Embargo and the 1970s Recession</h3>
     <div class="pair">
       <div class="body">
         <p>Infuriated by the massive American intervention on behalf of Israel, the Arab members of OPEC retaliated not with military force, but with an economic weapon of mass destruction. In late 1973, they announced a total <dfn id="t-oil-embargo"><strong>Oil Embargo</strong></dfn> against the United States and several of its allies. They completely cut off all oil exports to America and simultaneously announced massive production cuts to artificially drive up the global price of crude oil.</p>
@@ -859,7 +949,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.2 · PART 3</span><b>The Hollowing of American Industry</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 20.2 · PART 3</span><b>The Hollowing of American Industry</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the years immediately after World War II, the smokestacks of Pittsburgh, Detroit, and Cleveland symbolized a nation at the height of its industrial power. American steel built the world’s skyscrapers; American automobiles ruled the world’s roads. Yet beneath that gleaming surface, complacency, foreign competition, and a rising environmental consciousness were combining to undermine the foundations of the country’s manufacturing might.</p>
@@ -873,7 +963,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Deindustrialization and the Steel Industry</h3>
+    <h3 class="head" id="s2-h6">Deindustrialization and the Steel Industry</h3>
     <div class="pair">
       <div class="body">
         <p>The staggering rise in energy costs exposed deep, systemic rot within the foundational core of the American economy: the manufacturing sector. For generations, the industrial might of the United States had been the envy of the world. Heavy industries had built the arsenal of democracy that won World War II and provided the high-paying, unionized labor that created the affluent American middle class. However, by the 1970s, the nation entered a painful era of <dfn id="t-deindustrialization"><strong>Deindustrialization</strong></dfn>—the widespread dismantling and decline of traditional manufacturing industries.</p>
@@ -890,7 +980,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the Japanese Auto Industry</h3>
+    <h3 class="head" id="s2-h7">The Rise of the Japanese Auto Industry</h3>
     <div class="pair">
       <div class="body">
         <p>The American automobile industry suffered a similarly devastating fate, largely entirely due to its own failure to adapt to a changing world. For decades, the “Big Three” automakers in Detroit—General Motors, Ford, and Chrysler—had operated on a highly profitable philosophy of building massive, incredibly heavy, powerful vehicles adorned with heavy chrome and massive V8 engines. These cars were status symbols of American prosperity, but they were incredibly inefficient, often getting less than ten miles to a gallon of gasoline. Detroit executives arrogantly believed that American consumers would always want large, powerful cars, regardless of the cost of fuel.</p>
@@ -903,7 +993,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Rachel Carson and the Cost of Industry</h3>
+    <h3 class="head" id="s2-h8">Rachel Carson and the Cost of Industry</h3>
     <div class="pair">
       <div class="body">
         <p>As the captains of American heavy industry struggled to survive, they frequently shifted the blame for their failures away from their own poor management and onto a newly empowered cultural force: the environmental movement. The unchecked, massive industrial expansion of the post-war era had come at a catastrophic cost to the natural environment. American rivers were treated as open sewers for toxic industrial waste, and the skies over manufacturing centers were choked with thick, poisonous smog.</p>
@@ -916,7 +1006,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.2 · PART 4</span><b>A Nation Reshaped: From Rust Belt to Sun Belt</b></div>
+    <div class="act" id="s2-p4"><span>SECTION 20.2 · PART 4</span><b>A Nation Reshaped: From Rust Belt to Sun Belt</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The economic upheavals of the 1970s did not stay confined to balance sheets and unemployment statistics. They sent millions of Americans packing — out of the freezing, decaying industrial cities of the North and toward the warm, booming, rapidly developing regions of the South and West. The migration that followed would redraw the demographic map of the United States and quietly rearrange the country’s political future.</p>
@@ -930,7 +1020,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Decay of the Rust Belt</h3>
+    <h3 class="head" id="s2-h9">The Decay of the Rust Belt</h3>
     <div class="pair">
       <div class="body">
         <p>The relentless forces of deindustrialization and the energy crisis did not impact the geography of the United States equally. They triggered one of the most profound demographic and economic migrations in the history of the nation, fundamentally reshaping the political balance of power. The primary victim of this economic transformation was the vast, heavily industrialized geographic region stretching from New York, through Pennsylvania, and across the Great Lakes into the Midwest. For a century, this region had been the booming manufacturing heartland of the world. By the end of the 1970s, it had earned a grim, permanent new nickname: the <dfn id="t-rust-belt">Rust Belt</dfn>.</p>
@@ -943,7 +1033,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Migration to the Sun Belt</h3>
+    <h3 class="head" id="s2-h10">The Migration to the Sun Belt</h3>
     <div class="pair">
       <div class="body">
         <p>As millions of Americans fled the freezing winters and economic depression of the North, they overwhelmingly migrated toward the southern and western regions of the United States, a vast geographic crescent stretching from the beaches of Florida through Texas and into Southern California. This rapidly expanding region became known as the <dfn id="t-sun-belt">Sun Belt</dfn>. The massive migration to the Sun Belt was driven by a powerful combination of technological innovation, federal spending, and favorable corporate climates.</p>
@@ -1006,10 +1096,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 20.1: The Limits of Presidential Power</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 20.3: The Ford and Carter Years</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 20.3: The Ford and Carter Years">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>20.3</b></div>
     <h2>The Ford and Carter Years</h2>
@@ -1020,7 +1111,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Nation Searching for Itself</h3>
+    <h3 class="head" id="s3-h1">A Nation Searching for Itself</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the wake of Watergate’s corrosive revelations and the humiliating end of the Vietnam War, Americans of the late 1970s confronted a sobering new reality: their government could fail them, their economy could betray them, and their global supremacy was no longer guaranteed. Into this moment of profound disillusionment stepped two presidents — Gerald Ford, the unelected caretaker tasked with binding the nation’s wounds, and Jimmy Carter, the soft-spoken outsider who promised a return to moral clarity. Both men grappled with stagflation, an energy crisis that exposed the fragility of American prosperity, and a foreign policy landscape in which the United States could no longer simply dictate outcomes. Their administrations produced moments of remarkable achievement (the Helsinki Accords, the Camp David peace treaty, and a new federal commitment to environmental protection) even as crises in Tehran, Harrisburg, and Niagara Falls suggested that the limits of American power were not only abroad, but at home as well. A nation battered by a decade of upheaval now searched for renewal amid economic pain, diplomatic gambles, and the unsettling discovery that progress itself could prove dangerous.</p>
@@ -1033,7 +1124,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.3 · PART 1</span><b>Picking Up the Pieces — The Ford Presidency</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 20.3 · PART 1</span><b>Picking Up the Pieces — The Ford Presidency</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A president who had never appeared on a national ballot now held the highest office in the land, charged with the impossible task of restoring confidence in a system that had just betrayed it. Gerald Ford brought to Washington a disposition of plainspoken decency, but decency alone could not solve the tangled crises waiting on his desk: a former president awaiting indictment, an inflation rate spiraling out of control, and a war in Southeast Asia rushing toward its bitter conclusion. Each decision Ford made — whether to grant mercy, to demand sacrifice, or to abandon a long-standing ally — would test whether the American republic could absorb yet another shock without losing faith in itself entirely. The choices made in these short, turbulent years would haunt his political future and reveal just how deep the wounds of the early 1970s had cut.</p>
@@ -1047,7 +1138,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Unelected President</h3>
+    <h3 class="head" id="s3-h2">The Unelected President</h3>
     <div class="pair">
       <div class="body">
         <p>When Richard Nixon boarded the presidential helicopter on the lawn of the White House on August 9, 1974, he left behind a deeply traumatized and profoundly cynical nation. The man who stepped into the Oval Office to replace him was <b>Gerald Ford</b>, a genial, athletic, and highly respected former congressman from Grand Rapids, Michigan. Ford held a completely unique and somewhat precarious position in American history: he was the first and only person to serve as both Vice President and President without ever having been elected to either office by the American public. Nixon had appointed Ford to the vice presidency under the provisions of the Twenty-Fifth Amendment after the previous vice president, Spiro Agnew, resigned in disgrace due to a bribery scandal.</p>
@@ -1060,7 +1151,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Nixon Pardon and Public Backlash</h3>
+    <h3 class="head" id="s3-h3">The Nixon Pardon and Public Backlash</h3>
     <div class="pair">
       <div class="body">
         <p>However, the honeymoon period of the Ford presidency lasted barely exactly a month. As the autumn of 1974 approached, the legal fate of Richard Nixon loomed over the country like a dark cloud. Special prosecutors were actively preparing to indict the former president for his role in the Watergate cover-up, raising the unprecedented prospect of a former American chief executive being placed on trial, facing a jury, and potentially serving time in a federal penitentiary. Ford believed that a prolonged, highly sensational criminal trial would consume the attention of the federal government, dominate the evening news for years, and permanently divide the nation, preventing the country from moving forward to address its severe economic challenges.</p>
@@ -1076,7 +1167,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Failure of Whip Inflation Now</h3>
+    <h3 class="head" id="s3-h4">The Failure of Whip Inflation Now</h3>
     <div class="pair">
       <div class="body">
         <p>The controversy surrounding the pardon severely handicapped President Ford as he attempted to tackle the most pressing domestic issue of the decade: the agonizing economic crisis of stagflation. The combination of soaring inflation and high unemployment was devastating the purchasing power of the American middle class. Because traditional Keynesian economic strategies seemed powerless to fix the simultaneous rise of prices and job losses, Ford desperately searched for a new approach. A fiscal conservative, Ford adamantly opposed implementing the kind of strict, mandatory wage and price controls that Nixon had briefly utilized. Instead, he believed that inflation could be conquered through a massive, voluntary mobilization of the American public.</p>
@@ -1090,7 +1181,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Foreign Policy Limits and the Fall of Saigon</h3>
+    <h3 class="head" id="s3-h5">Foreign Policy Limits and the Fall of Saigon</h3>
     <div class="pair">
       <div class="body">
         <p>While domestic policy was bogged down by gridlock, Ford also had to navigate the profound limitations of American power on the global stage. Ford chose to retain Henry Kissinger as his Secretary of State, continuing the Nixon-era policy of détente—the easing of geopolitical tensions with the Soviet Union and China. The crowning achievement of this policy occurred in 1975 when Ford traveled to Finland to sign the <b>Helsinki Accords</b>. This historic agreement, signed by thirty-five nations including the Soviet Union, officially recognized the post-World War II borders of Eastern Europe. More importantly, the Soviet Union agreed to a clause pledging to respect the fundamental human rights and civil liberties of its citizens. While conservative critics at home argued that Ford had given away too much to the Soviets, the human rights provisions of the Helsinki Accords eventually became a powerful rallying cry for dissidents living behind the Iron Curtain.</p>
@@ -1115,7 +1206,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.3 · PART 2</span><b>The Outsider Takes Office: Carter’s Domestic Reckoning</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 20.3 · PART 2</span><b>The Outsider Takes Office: Carter’s Domestic Reckoning</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Few candidates in modern American history have made such a virtue of their distance from Washington as the peanut farmer from Plains, Georgia. Jimmy Carter’s improbable rise to the White House depended on a promise that resonated powerfully in the post-Watergate moment: that an honest man, untainted by the capital’s compromises, could restore integrity to government simply by refusing to lie. But the same outsider sensibility that won him the presidency would prove deeply ill-suited to the brutal arithmetic of legislative bargaining and the shifting moods of an exhausted electorate. As gas lines lengthened, thermostats dropped, and inflation climbed toward double digits, the new president would discover that moral clarity in a televised address was no substitute for political muscle in the corridors of Congress.</p>
@@ -1127,7 +1218,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of Jimmy Carter</h3>
+    <h3 class="head" id="s3-h6">The Election of Jimmy Carter</h3>
     <div class="pair">
       <div class="body">
         <p>As the 1976 presidential election approached, the American electorate was exhausted by a decade of assassinations, riots, a lost war, economic stagnation, and the profound corruption of Watergate. The voters were deeply suspicious of the entire federal establishment and professional politicians. Recognizing this national mood, the Democratic Party nominated a candidate who was the absolute antithesis of the Washington insider: <b>Jimmy Carter</b>. Carter was a relatively obscure, one-term former governor of Georgia, a successful peanut farmer, and a former nuclear engineer in the United States Navy.</p>
@@ -1141,7 +1232,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The National Energy Act and the Crisis of Confidence</h3>
+    <h3 class="head" id="s3-h7">The National Energy Act and the Crisis of Confidence</h3>
     <div class="pair">
       <div class="body">
         <p>The most pressing crisis Carter faced upon taking office was the ongoing vulnerability of the American economy to foreign energy markets. The harsh winter of 1977 triggered severe natural gas shortages, forcing thousands of schools and factories to close and plunging millions of Americans into the freezing dark. Carter recognized that the nation’s addiction to imported fossil fuels was not just an economic issue, but a grave threat to national security. In a somber televised address, he declared the energy crisis to be the “moral equivalent of war,” urging Americans to completely alter their consumption habits.</p>
@@ -1157,7 +1248,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.3 · PART 3</span><b>Conscience as Diplomacy: Carter and the World</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 20.3 · PART 3</span><b>Conscience as Diplomacy: Carter and the World</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">For thirty years, the architects of American foreign policy had largely accepted a hard-edged premise: that the global struggle against communism justified partnerships with regimes whose conduct would never survive scrutiny at home. Jimmy Carter took office determined to overturn that premise. He believed that a nation founded on ideals could not credibly oppose tyranny abroad while underwriting it elsewhere, and he was willing to spend diplomatic capital — and antagonize allies — to prove the point. Whether this conviction would translate into concrete results, or merely high-minded rhetoric, depended on Carter’s ability to convert moral language into the practical work of treaty-making, often across tables ringed by leaders who had spent their entire careers preparing for war rather than peace.</p>
@@ -1171,7 +1262,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Champion of Human Rights</h3>
+    <h3 class="head" id="s3-h8">The Champion of Human Rights</h3>
     <div class="pair">
       <div class="body">
         <p>While Jimmy Carter’s domestic agenda was continually bogged down by economic misery, he attempted to forge a profoundly different path in international relations. For decades, American foreign policy had been governed by the doctrine of <i>realpolitik</i>—a practical, often ruthless approach that prioritized the containment of communism and the maintenance of global stability above all other concerns. Under this philosophy, the United States routinely provided massive financial and military aid to brutal, right-wing dictatorships in Latin America, Africa, and Asia, simply because those dictators opposed the Soviet Union.</p>
@@ -1189,7 +1280,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Triumph of the Camp David Accords</h3>
+    <h3 class="head" id="s3-h9">The Triumph of the Camp David Accords</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the criticisms of his foreign policy, Carter’s deep moral conviction and his relentless, stubborn dedication to diplomacy resulted in one of the greatest peacemaking achievements of the twentieth century. For decades, the Middle East had been a theater of perpetual warfare and intense hatred, particularly between the State of Israel and the surrounding Arab nations. Following the creation of Israel in 1948, the nation of Egypt had refused to recognize Israel’s right to exist, and the two countries had fought four brutal, devastating wars.</p>
@@ -1215,7 +1306,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.3 · PART 4</span><b>The Hidden Costs of Progress: Environmental Awakening</b></div>
+    <div class="act" id="s3-p4"><span>SECTION 20.3 · PART 4</span><b>The Hidden Costs of Progress: Environmental Awakening</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A rusting steel drum buried beneath an elementary school playground. A stuck cooling valve in a concrete reactor dome along the Susquehanna River. In the late 1970s, two seemingly unrelated emergencies forced Americans to reconsider the bargain their society had made with industrial and technological progress — a bargain that promised rising living standards in exchange for trust in the experts and corporations who managed the machinery of modern life. When that trust was violated, the consequences did not stay confined to laboratories or factory floors; they seeped into basements, boiled up onto playgrounds, and threatened to drift on the wind across entire regions. The federal response would test whether a government still reeling from Watergate could credibly claim the authority to regulate the most powerful industries in the country.</p>
@@ -1229,7 +1320,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Tragedy of Love Canal</h3>
+    <h3 class="head" id="s3-h10">The Tragedy of Love Canal</h3>
     <div class="pair">
       <div class="body">
         <p>While President Carter focused heavily on the moral dimensions of foreign policy, a series of terrifying domestic events brought the consequences of unregulated industrialization directly into the living rooms of the American public. Throughout the 1970s, the <b>Environmental Protection Agency (EPA)</b> had gained significant regulatory power, but the agency was often playing catch-up to decades of catastrophic corporate negligence. This reality was horrifyingly exposed in a small, working-class neighborhood in Niagara Falls, New York, known as <dfn id="t-love-canal"><strong>Love Canal</strong></dfn>.</p>
@@ -1244,7 +1335,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Terror of Three Mile Island</h3>
+    <h3 class="head" id="s3-h11">The Terror of Three Mile Island</h3>
     <div class="pair">
       <div class="body">
 
@@ -1298,10 +1389,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 20.2: America Runs on Empty</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 20.4: The Culture of the Me Decade</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 20.4: The Culture of the Me Decade">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>20.4</b></div>
     <h2>The Culture of the Me Decade</h2>
@@ -1312,7 +1404,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">America Looks Inward</h3>
+    <h3 class="head" id="s4-h1">America Looks Inward</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">After a decade of marches, manifestos, and shattered illusions, Americans in the 1970s turned away from the public square and into the private self. The bitter aftermath of Vietnam, Watergate, and economic stagflation drained the nation of its appetite for collective crusades, leaving in its place a restless search for personal meaning, escapist pleasure, and authentic identity. Popular culture became the most honest record of this fragmented moment: television confronted the prejudices simmering inside American homes, Hollywood split between gritty cynicism and dazzling fantasy, and music violently divided between glittering excess and raw rebellion. Even the playing field became contested ground, as women fought for equal access and global terrorism shattered the innocence of athletic competition. To understand the 1970s is to understand a country talking to itself in fragments, each piece reflecting a different answer to the question of what America had become.</p>
@@ -1325,7 +1417,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.4 · PART 1</span><b>The Inward Turn</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 20.4 · PART 1</span><b>The Inward Turn</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The disillusionment that followed the collapse of 1960s idealism produced a quieter but equally consequential cultural shift. Americans, hungry for meaning yet wary of grand crusades, redirected their energies from changing the world to understanding themselves—and the small screen, once a refuge of bland conformity, suddenly began to talk back. A generation of producers, writers, and audiences was no longer willing to pretend that American life resembled the suburban fantasies of an earlier television age. The arguments echoing in real American kitchens about race, war, gender, and authority finally found their way into prime time, and a medium long dismissed as harmless entertainment revealed itself capable of holding up an unflinching mirror to the nation.</p>
@@ -1339,7 +1431,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Retreat from Social Activism</h3>
+    <h3 class="head" id="s4-h2">The Retreat from Social Activism</h3>
     <div class="pair">
       <div class="body">
         <p>By the mid-1970s, the American public was suffering from a profound sense of psychological exhaustion. The previous decade had been defined by massive, collective social movements—the civil rights crusade, the student antiwar protests, and the utopian dreams of the counterculture. Millions of young Americans had believed that by marching in the streets and raising their voices, they could fundamentally remake society and forge a more peaceful, equitable world. However, the bitter realities of the 1970s shattered those utopian visions. The Vietnam War ended in a humiliating withdrawal, the Watergate scandal destroyed public faith in the federal government, the civil rights coalition fractured, and the global oil crisis brought the post-war economic boom to a grinding, painful halt.</p>
@@ -1353,7 +1445,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Norman Lear and the Television Revolution</h3>
+    <h3 class="head" id="s4-h3">Norman Lear and the Television Revolution</h3>
     <div class="pair">
       <div class="body">
         <p>As the American public retreated into their living rooms, the entertainment they consumed there underwent a radical, unprecedented transformation. Throughout the 1950s and 1960s, network television had functioned primarily as an instrument of soothing escapism. Programs like <i>Leave It to Beaver</i> and <i>The Andy Griffith Show</i> presented a highly sanitized, idealized vision of American life, featuring affluent, entirely white suburban families whose biggest problems were usually solved with a gentle moral lesson within thirty minutes. Controversial topics such as racism, poverty, political division, and sexuality were strictly banned by network censors.</p>
@@ -1367,7 +1459,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The National Phenomenon of Roots</h3>
+    <h3 class="head" id="s4-h4">The National Phenomenon of Roots</h3>
     <div class="pair">
       <div class="body">
         <p>The maturation of television as a medium for serious historical and social reflection reached its absolute pinnacle in January 1977 with the broadcast of <i><strong>Roots</strong></i>. Based on the Pulitzer Prize-winning novel by African American author Alex Haley, <i>Roots</i> was an eight-part, twelve-hour miniseries that traced the history of a single African American family from the kidnapping of their ancestor, Kunta Kinte, in West Africa, through the horrors of the Middle Passage, the brutal realities of chattel slavery in the American South, and finally to their emancipation following the Civil War.</p>
@@ -1382,7 +1474,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.4 · PART 2</span><b>Hollywood Reinvented: From Auteurs to Spectacle</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 20.4 · PART 2</span><b>Hollywood Reinvented: From Auteurs to Spectacle</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A peculiar transformation overtook the American movie theater during the 1970s. The studio system that had once manufactured glossy musicals and sweeping epics lay in ruins, opening the door to a generation of restless young directors who saw cinema as a vehicle for hard truths about a corrupted republic. Their films matched the mood of a country processing assassinations, defeat abroad, and scandal at home—but the public’s appetite for darkness proved finite. By the late 1970s, a different kind of filmmaking would arrive with the force of a tidal wave, trading moral ambiguity for mythic adventure and forever changing how Hollywood made, marketed, and merchandised the movies.</p>
@@ -1396,7 +1488,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Gritty Reality of New Hollywood</h3>
+    <h3 class="head" id="s4-h5">The Gritty Reality of New Hollywood</h3>
     <div class="pair">
       <div class="body">
         <p>The fragmentation of American culture in the 1970s was perhaps most vividly reflected on the silver screen. In the late 1960s, the traditional Hollywood studio system—which had relied on massive, expensive musicals and historical epics—collapsed under its own financial weight and its inability to connect with the younger, countercultural audience. Out of this collapse emerged a brief, brilliant period of filmmaking known as <b>New Hollywood</b>. During this era, power shifted away from corporate studio executives and into the hands of a new generation of young, highly educated, and fiercely independent “auteur” directors, such as Francis Ford Coppola, Martin Scorsese, and Robert Altman.</p>
@@ -1409,7 +1501,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Arrival of the Blockbuster</h3>
+    <h3 class="head" id="s4-h6">The Arrival of the Blockbuster</h3>
     <div class="pair">
       <div class="body">
         <p>However, the dark, intellectual dominance of New Hollywood was abruptly brought to a close by the arrival of a new cinematic phenomenon that would permanently transform the entertainment industry. In the summer of 1975, a young director named <b>Steven Spielberg</b> released <i>Jaws</i>, a terrifying thriller about a massive great white shark terrorizing a small New England beach community. <i>Jaws</i> was released with an unprecedented national television advertising campaign and opened in hundreds of theaters simultaneously—a strategy that was highly unusual at the time.</p>
@@ -1422,7 +1514,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cultural Phenomenon of Star Wars</h3>
+    <h3 class="head" id="s4-h7">The Cultural Phenomenon of Star Wars</h3>
     <div class="pair">
       <div class="body">
         <p>The blockbuster paradigm was forever cemented two years later by writer and director <b>George Lucas</b>. In May 1977, Lucas released <i><strong>Star Wars</strong></i>, a sprawling, highly imaginative science-fiction fantasy that blended elements of old movie serials, Westerns, and Japanese samurai films. At a time when the nation was mired in the economic misery of stagflation and the cynical fallout of political scandals, <i>Star Wars</i> offered the ultimate form of joyful escapism.</p>
@@ -1435,7 +1527,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 20.4 · PART 3</span><b>Sound and Fury: The Musical Civil War</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 20.4 · PART 3</span><b>Sound and Fury: The Musical Civil War</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Few decades have produced two musical movements so radically opposed in spirit, sound, and philosophy. On one side stood a glittering, beat-driven culture that promised liberation through pleasure, where the dance floor became a sanctuary from economic gloom and a stage for personal reinvention. On the other side, in the shadows of decaying cities, a stripped-down, snarling sound rejected polish, profit, and pretension altogether, channeling the rage of a generation that felt locked out of the American promise. Their collision—musical, social, and ultimately physical—revealed a nation unable to agree on whether the proper response to despair was to dance through it or to scream against it.</p>
@@ -1449,7 +1541,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Glamour and Escapism of Disco</h3>
+    <h3 class="head" id="s4-h8">The Glamour and Escapism of Disco</h3>
     <div class="pair">
       <div class="body">
         <p>Just as the film industry fractured between gritty realism and high-flying escapism, the musical landscape of the 1970s split into two fiercely opposed cultural movements: Disco and Punk. The economic despair of the decade—characterized by inflation, unemployment, and decaying urban infrastructure—provoked two entirely different coping mechanisms from American youth.</p>
@@ -1466,7 +1558,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Raw Rebellion of Punk Rock</h3>
+    <h3 class="head" id="s4-h9">The Raw Rebellion of Punk Rock</h3>
     <div class="pair">
       <div class="body">
         <p>While the wealthy and the glamorous danced in the exclusive confines of Studio 54, a radically different sound was brewing in the bankrupt, graffiti-covered, and dangerous neighborhoods of lower Manhattan. Reacting with absolute disgust to the polished, expensive, and artificial nature of disco, as well as the bloated, corporate “arena rock” of the era, young musicians created <dfn id="t-punk-rock"><strong>Punk Rock</strong></dfn>.</p>
@@ -1492,7 +1584,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 20.4 · PART 4</span><b>The Politics of the Playing Field</b></div>
+    <div class="act" id="s4-p4"><span>SECTION 20.4 · PART 4</span><b>The Politics of the Playing Field</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Sports in the 1970s ceased to be a neutral retreat from the news and became a stage where the great struggles of the era played out before record-breaking audiences. International terrorism arrived in the most unlikely of places, transforming an event meant to symbolize peace into a moment of unbearable horror watched live by hundreds of millions. At the same time, decades of accumulated injustice toward female athletes met a federal law that pried open gymnasiums and athletic budgets across the country, while a single tennis match became a referendum on whether women belonged in serious competition at all. The athlete and the spectator alike discovered that the games could no longer be separated from the times.</p>
@@ -1506,7 +1598,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Tragedy at the 1972 Munich Olympics</h3>
+    <h3 class="head" id="s4-h10">Tragedy at the 1972 Munich Olympics</h3>
     <div class="pair">
       <div class="body">
         <p>Throughout the twentieth century, sports had frequently served as a unifying force in American culture, offering a space where political divisions could be temporarily set aside in the spirit of athletic competition. However, during the turbulent 1970s, the fierce geopolitical and social conflicts of the era aggressively intruded into the sporting arena. The most horrifying example of this occurred on the global stage at the <b>1972 Munich Olympics</b> in West Germany.</p>
@@ -1520,7 +1612,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Revolution of Title IX</h3>
+    <h3 class="head" id="s4-h11">The Revolution of Title IX</h3>
     <div class="pair">
       <div class="body">
         <p>Domestically, the sporting world became a highly visible battleground for the ongoing women’s liberation movement. For generations, the American educational system had systematically denied young women the opportunity to participate in organized athletics. School budgets poured massive amounts of funding into boys’ football and basketball teams, while girls were largely relegated to the sidelines as cheerleaders, facing the societal prejudice that intense physical competition was “unfeminine” and medically dangerous for women.</p>
@@ -1546,7 +1638,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle of the Sexes</h3>
+    <h3 class="head" id="s4-h12">The Battle of the Sexes</h3>
     <div class="pair">
       <div class="body">
         <p>The cultural tension surrounding women in sports culminated in 1973 in one of the most widely watched and highly symbolic television events of the decade: the <b>Battle of the Sexes</b>. Bobby Riggs, a 55-year-old former Wimbledon tennis champion and a self-proclaimed, boisterous “male chauvinist pig,” publicly claimed that women’s tennis was so inferior that even at his advanced age, he could easily defeat the greatest female player in the world. He issued a highly lucrative, highly publicized challenge to Billie Jean King, the 29-year-old reigning champion of women’s tennis and a fierce, outspoken advocate for equal pay for female athletes.</p>
@@ -1606,11 +1698,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 20.3: The Ford and Carter Years</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Restoring Trust: Documents of the Post-Watergate Years, 1974–1979</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Restoring Trust: Documents of the Post-Watergate Years, 1974–1979">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Restoring Trust</h2>
@@ -1618,7 +1711,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Documents of Restoring Trust</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of Restoring Trust</h3>
       <p>Chapter 20 follows a decade in which Americans lost faith in their leaders and in their own power. Each source below was spoken at a different moment: when a House committee weighed the impeachment of a president, when a new president took the oath after a resignation, and when a later president told the nation that its problem was deeper than gasoline lines.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 20. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1654,11 +1747,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 20.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 20.4: The Culture of the Me Decade</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>20</b></div><h2>Chapter 20 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D3A13A" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4EBDD" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4EBDD" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1671,12 +1765,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.8–11.11).</li><li>Barbara Jordan, Statement on the Articles of Impeachment, July 25, 1974, American Yawp: <a href="https://www.americanyawp.com/text/jordan-constitution-speech-1974">americanyawp.com</a></li><li>Gerald R. Ford, Remarks Upon Taking the Oath of Office as President, August 9, 1974, Gerald R. Ford Presidential Library: <a href="https://www.fordlibrarymuseum.gov/library/speeches/740001.asp">fordlibrarymuseum.gov</a></li><li>Jimmy Carter, “Crisis of Confidence” Speech, July 15, 1979, Teaching American History: <a href="https://teachingamericanhistory.org/document/crisis-of-confidence-speech/">teachingamericanhistory.org</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Restoring Trust: Documents of the Post-Watergate Years, 1974–1979</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 20 · AN AGE OF LIMITS</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

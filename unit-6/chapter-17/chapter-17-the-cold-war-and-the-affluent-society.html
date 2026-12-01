@@ -368,19 +368,109 @@ figure.chart{overflow-x:auto}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
 <meta name="qc2-notes" content="data-qc2-notes">
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 17 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 6 · The Postwar Order and the Politics of Protest</a>
+<div class="sn-chap"><span class="n">17</span><div><small>CHAPTER</small><b>The Cold War and the Affluent Society</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 17.1</span><span class="h">The Iron Curtain and Containment</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Fragile Peace and the Cold Divide</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Collapse of the Wartime Alliance</i></a></li><li><a href="#s1-h2">The Promises of Yalta</a></li><li><a href="#s1-h3">The Realities of Potsdam</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Descent of the Iron Curtain</i></a></li><li><a href="#s1-h4">Postwar Hopes and the United Nations</a></li><li><a href="#s1-h5">The Rise of Satellite Nations</a></li><li><a href="#s1-h6">Winston Churchill’s Warning</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Philosophy and Practice of Containment</i></a></li><li><a href="#s1-h7">George Kennan and the Long Telegram</a></li><li><a href="#s1-h8">The Truman Doctrine</a></li><li><a href="#s1-h9">Rebuilding Europe Through the Marshall Plan</a></li><li><a class="part" href="#s1-p4">PART 4<i>The Division of Germany and Global Alliances</i></a></li><li><a href="#s1-h10">The Blockade and the Berlin Airlift</a></li><li><a href="#s1-h11">NATO and the Warsaw Pact</a></li><li><a class="part" href="#s1-p5">PART 5<i>The Cold War Expands to Asia</i></a></li><li><a href="#s1-h12">The Fall of Nationalist China</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-17.1/section-17-1-order-and-explain.html">Order and Explain: From Yalta to NATO, 1945–1949</a></li><li><a class="act-link" href="section-17.1/section-17-1-case-file.html">Case File: Two Sides of the Iron Curtain, 1946–1947</a></li><li><a class="act-link" href="section-17.1/section-17-1-voice-check.html">Voice Check: Black Americans Appeal to the United Nations, 1947</a></li><li><a class="act-link" href="section-17.1/section-17-1-caption-and-defend.html">Caption and Defend: Selling the Marshall Plan in Europe, c. 1950</a></li><li><a class="act-link" href="section-17.1/section-17-1-showdown.html">Showdown: NATO and the Warsaw Pact: Two Promises of Defense, 1949–1955</a></li><li><a class="act-link" href="section-17.1/section-17-1-chronicle-clip.html">Mapping History Clip: A Divided Europe, 1945–1955</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 17.2</span><span class="h">The Cold War Turns Hot</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Era of Global Escalation</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Outbreak of the Korean War</i></a></li><li><a href="#s2-h2">The Division at the 38th Parallel</a></li><li><a href="#s2-h3">The North Korean Invasion</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Course and Consequences of the Conflict</i></a></li><li><a href="#s2-h4">MacArthur’s Counterattack and the Chinese Intervention</a></li><li><a href="#s2-h5">The Dismissal of a General and the Final Stalemate</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Nuclear Arms Race and Brinkmanship</i></a></li><li><a href="#s2-h6">The Hydrogen Bomb and the Policy of Deterrence</a></li><li><a href="#s2-h7">Covert Operations and Global Interventions</a></li><li><a class="part" href="#s2-p4">PART 4<i>The Space Race and the Skies Above</i></a></li><li><a href="#s2-h8">The Shock of Sputnik</a></li><li><a href="#s2-h9">The U-2 Crisis and Broken Diplomacy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-17.2/section-17-2-order-and-explain.html">Order and Explain: From the Soviet Atomic Bomb to the U-2 Incident, 1949–1960</a></li><li><a class="act-link" href="section-17.2/section-17-2-case-file.html">Case File: War, Peace, and Retaliation in the Early Cold War, 1950–1954</a></li><li><a class="act-link" href="section-17.2/section-17-2-voice-check.html">Voice Check: Two Scientists Warn Against the Hydrogen Bomb, 1949</a></li><li><a class="act-link" href="section-17.2/section-17-2-caption-and-defend.html">Caption and Defend: Truman Meets MacArthur at Wake Island, 1950</a></li><li><a class="act-link" href="section-17.2/section-17-2-showdown.html">Showdown: Sputnik: The Soviet Announcement and Eisenhower’s Answer, 1957</a></li><li><a class="act-link" href="section-17.2/section-17-2-chronicle-clip.html">Chronicle Clip: Ivy Mike and the First Hydrogen Bomb, 1952</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 17.3</span><span class="h">Fear at Home</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Shadow of Suspicion</a></li><li><a class="part" href="#s3-p1">PART 1<i>Government Loyalty and the Roots of Paranoia</i></a></li><li><a href="#s3-h2">The Origins of the Second Red Scare</a></li><li><a href="#s3-h3">Legislating Loyalty</a></li><li><a class="part" href="#s3-p2">PART 2<i>Cultural Purges and High-Profile Espionage</i></a></li><li><a href="#s3-h4">Investigating Hollywood and the Media</a></li><li><a href="#s3-h5">The Espionage Trials</a></li><li><a href="#s3-h6">The Rosenberg Case</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Rise and Fall of a Demagogue</i></a></li><li><a href="#s3-h7">Weaponizing Fear</a></li><li><a href="#s3-h8">A Demagogue’s Downfall</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-17.3/section-17-3-order-and-explain.html">Order and Explain: From the Loyalty Program to McCarthy’s Censure, 1947–1954</a></li><li><a class="act-link" href="section-17.3/section-17-3-case-file.html">Case File: Loyalty, Accusation, and Decency in the Second Red Scare, 1947–1954</a></li><li><a class="act-link" href="section-17.3/section-17-3-voice-check.html">Voice Check: Lillian Hellman Refuses to Name Names, 1952</a></li><li><a class="act-link" href="section-17.3/section-17-3-caption-and-defend.html">Caption and Defend: Senator McCarthy and Roy Cohn at the Army-McCarthy Hearings, 1954</a></li><li><a class="act-link" href="section-17.3/section-17-3-showdown.html">Showdown: A Senator’s Conscience and a Judge’s Sentence, 1950–1951</a></li><li><a class="act-link" href="section-17.3/section-17-3-chronicle-clip.html">Voices Clip: Two Readings of Liberty: HUAC and the Red Scare</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 17.4</span><span class="h">Suburbia: The American Dream</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Architecture of Affluence</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Peacetime Transition</i></a></li><li><a href="#s4-h2">The GI Blueprint</a></li><li><a href="#s4-h3">The Engine of the Postwar Economy</a></li><li><a href="#s4-h4">Labor on the Brink</a></li><li><a href="#s4-h5">Truman’s Upset</a></li><li><a class="part" href="#s4-p2">PART 2<i>The New American Landscape</i></a></li><li><a href="#s4-h6">Engineering the Suburbs</a></li><li><a href="#s4-h7">Paving the Future</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Culture of Affluence</i></a></li><li><a href="#s4-h8">The Culture of Conformity</a></li><li><a href="#s4-h9">The Price of Prosperity</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-17.4/section-17-4-order-and-explain.html">Order and Explain: From the GI Bill to the Interstate Highways, 1944–1956</a></li><li><a class="act-link" href="section-17.4/section-17-4-case-file.html">Case File: Strikes, Covenants, and Highways: Who Held Power in the Postwar Boom, 1946–1955</a></li><li><a class="act-link" href="section-17.4/section-17-4-voice-check.html">Voice Check: The Suburban Wife Who Asks “Is This All?” 1963</a></li><li><a class="act-link" href="section-17.4/section-17-4-caption-and-defend.html">Caption and Defend: An Aerial Photograph of Levittown, Pennsylvania, About 1959</a></li><li><a class="act-link" href="section-17.4/section-17-4-showdown.html">Showdown: A Veto and a Law: Who Should Keep the Peace Between Workers and Bosses? 1947</a></li><li><a class="act-link" href="section-17.4/section-17-4-chronicle-clip.html">Chronicle Clip: A Model Kitchen in Moscow Becomes a Cold War Stage, 1959</a></li></ol>
+<a class="sn-page" href="#s5" data-page="s5"><span class="t">SECTION 17.5</span><span class="h">Mass Media and the Birth of Rock &#x27;n&#x27; Roll</span></a>
+<ol class="sn-sub" data-for="s5"><li><a href="#s5-h1">The Screen, the Stage, and the Shadows</a></li><li><a class="part" href="#s5-p1">PART 1<i>The Architecture of Conformity</i></a></li><li><a href="#s5-h2">The Golden Age of Television</a></li><li><a href="#s5-h3">Scripted Ethics: The Idealized American Dream</a></li><li><a class="part" href="#s5-p2">PART 2<i>The Shadows of Prosperity</i></a></li><li><a href="#s5-h4">The Other America</a></li><li><a href="#s5-h5">Minority Struggles in a Postwar World</a></li><li><a class="part" href="#s5-p3">PART 3<i>The Pulse of Rebellion</i></a></li><li><a href="#s5-h6">Voices of Dissent: The Beat Generation</a></li><li><a href="#s5-h7">The Sound of Rebellion: The Rise of Rock ‘n’ Roll</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-17.5/section-17-5-order-and-explain.html">Order and Explain: From Television Sets to the Great Rock ’n’ Roll Rebellion, 1950–1957</a></li><li><a class="act-link" href="section-17.5/section-17-5-case-file.html">Case File: Homes, Movies, Tribes, and Juries: Who Was Included? 1949–1954</a></li><li><a class="act-link" href="section-17.5/section-17-5-voice-check.html">Voice Check: A Farm Worker Tells Congress She Was Fired for Joining a Union, 1952</a></li><li><a class="act-link" href="section-17.5/section-17-5-caption-and-defend.html">Caption and Defend: A Publicity Photograph for Elvis Presley’s First National Television Appearance, 1956</a></li><li><a class="act-link" href="section-17.5/section-17-5-showdown.html">Showdown: Wires and Lights in a Box, or a Vast Wasteland? Two Speeches on Television, 1958–1961</a></li><li><a class="act-link" href="section-17.5/section-17-5-chronicle-clip.html">Chronicle Clip: A Saturday Night at the Drive-In Shows How Teenagers Found a Place of Their Own, 1957</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Containment, Conscience, and Cost: Voices, 1947–1961</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Voices of the Cold War</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-17-the-cold-war-and-the-affluent-society.html"><small>LECTURE SLIDES</small>The Cold War and the Affluent Society</a><a href="chapter-17-review.html"><small>CHAPTER REVIEW</small>Containment Abroad, Conformity at Home</a><a href="american-chronicles-the-birth-of-the-teenager-at-the-drive-in.html"><small>AMERICAN CHRONICLES</small>The Birth of the Teenager at the Drive-In</a><a href="american-chronicles-the-duel-in-the-pacific.html"><small>AMERICAN CHRONICLES</small>The Duel in the Pacific</a><a href="american-chronicles-the-kitchen-debate.html"><small>AMERICAN CHRONICLES</small>The Kitchen Debate</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 17 · THE COLD WAR AND THE AFFLUENT SOCIETY</span>
-  <a href="#opener">Opener</a><a href="#s1">17.1 The Iron Curtain and Containment</a><a href="#s2">17.2 The Cold War Turns Hot</a><a href="#s3">17.3 Fear at Home</a><a href="#s4">17.4 Suburbia and the American Dream</a><a href="#s5">17.5 Mass Media and the Birth of Rock ’n’ Roll</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 17 · THE COLD WAR AND THE AFFLUENT SOCIETY</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/80-G-407564.jpg?width=2000" alt="Several large transport planes parked in rows on a flat airfield during the Berlin Airlift." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">17</div>
@@ -431,9 +521,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 17.1: The Iron Curtain and Containment</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 17.1: The Iron Curtain and Containment">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>17.1</b></div>
     <h2>The Iron Curtain and Containment</h2>
@@ -444,7 +535,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Fragile Peace and the Cold Divide</h3>
+    <h3 class="head" id="s1-h1">The Fragile Peace and the Cold Divide</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The conclusion of World War II brought a fleeting moment of global celebration, yet the shadows of a new, more enduring conflict were already lengthening across the European continent. The “marriage of convenience” between the United States and the Soviet Union quickly dissolved as their incompatible visions for the postwar world—capitalist democracy versus totalitarian communism—collided. As Joseph Stalin tightened his grip on Eastern Europe to create a strategic buffer zone, the West watched with growing alarm at the systematic erosion of self-determination. This era, defined by the “Iron Curtain” and the policy of containment, transformed former allies into bitter rivals locked in a nuclear-backed standoff. The American experiment was now forced to abandon its isolationist roots to lead a global crusade against the expansion of Soviet influence.</p>
@@ -455,7 +546,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.1 · PART 1</span><b>The Collapse of the Wartime Alliance</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 17.1 · PART 1</span><b>The Collapse of the Wartime Alliance</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The defeat of the Axis Powers in World War II brought a wave of relief and celebration across the globe, but the peace that followed was immediately fragile. The alliance that had won the war—primarily the United States, Great Britain, and the Soviet Union—was not built on shared values or mutual trust. Instead, it was a marriage of convenience forged by the necessity of defeating a common enemy: Nazi Germany. Once that enemy was destroyed, the profound ideological, economic, and political differences between the democratic, capitalist United States and the totalitarian, communist Soviet Union rushed to the forefront of global affairs. The United States envisioned a postwar world built on the principles of democratic elections, free trade, and the self-determination of nations. The Soviet Union, having suffered catastrophic losses including the deaths of over twenty million of its citizens, was driven by a deep historical insecurity and a desire to ensure that its territory would never again be invaded from the west.</p>
@@ -469,12 +560,12 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Promises of Yalta</h3><div class="solo">
+    <h3 class="head" id="s1-h2">The Promises of Yalta</h3><div class="solo">
         <p>The fracture of the grand alliance became visible even before the fighting had officially ended. In February 1945, President Franklin D. Roosevelt, British Prime Minister Winston Churchill, and Soviet Premier Joseph Stalin met at the Soviet resort town of Yalta on the Black Sea. At this conference, the three leaders attempted to map out the future of a post-Hitler Europe. Because the Soviet Red Army had already pushed German forces out of Eastern Europe and occupied nations like Poland, Romania, and Hungary, Stalin held a massive geographic advantage. He demanded that these nations serve as a permanent buffer zone to protect the Soviet Union from future western aggression. Roosevelt and Churchill, recognizing the reality of the Soviet military presence, pushed Stalin to promise that he would allow “free and unfettered elections” in Poland and the rest of Eastern Europe as soon as possible. Stalin agreed to this declaration, but his interpretation of a “friendly” neighboring government required strict communist control, which fundamentally contradicted the Western concept of democratic elections.</p>
         <p>The leaders at Yalta also made crucial decisions regarding Germany. They agreed to temporarily divide the defeated nation into four distinct occupation zones, to be administered by the United States, Great Britain, France, and the Soviet Union. Furthermore, the German capital of Berlin, which was located deep within the Soviet occupation zone, would also be divided into four corresponding sectors. In exchange for these agreements and the promise of future Soviet territorial concessions in Asia, Stalin pledged that the Soviet Union would enter the war against Japan within three months of Germany’s surrender. He also agreed to participate in a new international peacekeeping organization, a major goal for President Roosevelt. Despite the appearance of compromise, the agreements at Yalta were deliberately vague, papering over deep divisions with diplomatic language that each side interpreted differently.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Realities of Potsdam</h3>
+    <h3 class="head" id="s1-h3">The Realities of Potsdam</h3>
     <div class="pair">
       <div class="body">
         <p>By July 1945, the atmosphere among the Allied leaders had shifted dramatically. When the leaders met again at the Potsdam Conference near Berlin, the personnel and the global dynamic had changed. Franklin D. Roosevelt had passed away, bringing Vice President Harry S. Truman into the presidency. Truman was far less willing to accommodate the Soviet Union than his predecessor had been. Furthermore, Winston Churchill was replaced midway through the conference by the newly elected British Prime Minister, Clement Attlee. Most importantly, the United States had just successfully tested the first atomic bomb, a technological triumph that gave Truman newfound confidence in his negotiations.</p>
@@ -488,11 +579,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.1 · PART 2</span><b>The Descent of the Iron Curtain</b></div><div class="solo">
+    <div class="act" id="s1-p2"><span>SECTION 17.1 · PART 2</span><b>The Descent of the Iron Curtain</b></div><div class="solo">
         <p class="lead">As the physical reconstruction of Europe began, a new political architecture took shape. The hope that international cooperation would replace the destructive national rivalries of the past quickly faded. The institutions designed to prevent future wars instead became the primary arenas where the growing hostility between the superpowers was fought out through diplomacy and proxy conflicts.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Postwar Hopes and the United Nations</h3>
+    <h3 class="head" id="s1-h4">Postwar Hopes and the United Nations</h3>
     <div class="pair">
       <div class="body">
         <p>In April 1945, representatives from fifty nations gathered in San Francisco to draft the charter for the <b>United Nations</b>, an international organization intended to promote peace, security, and economic development. Officially established in October of that year, the United Nations was designed to succeed where the pre-war League of Nations had failed. Unlike the League, the United States was a founding and enthusiastic member of the United Nations. The structure of the organization included a General Assembly, where all member nations cast votes on global issues, and an exclusive Security Council, which held the real power to authorize military and economic interventions.</p>
@@ -507,7 +598,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Satellite Nations</h3>
+    <h3 class="head" id="s1-h5">The Rise of Satellite Nations</h3>
     <div class="pair">
       <div class="body">
         <p>While American diplomats argued in the United Nations, Soviet forces were busy reshaping the political landscape of Eastern Europe. Stalin justified his aggressive policies by pointing to the devastating invasions Russia had suffered from the west over the preceding centuries. To prevent a recurrence, he sought to create a vast protective barrier of friendly communist states. Using the presence of the Red Army as leverage, the Soviet Union orchestrated the installation of loyal communist governments in Albania, Bulgaria, Czechoslovakia, Hungary, Romania, and Poland.</p>
@@ -522,7 +613,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Winston Churchill’s Warning</h3>
+    <h3 class="head" id="s1-h6">Winston Churchill’s Warning</h3>
     <div class="pair">
       <div class="body">
         <p>The physical and ideological division of the continent was famously articulated in March 1946 by Winston Churchill, who was no longer the British Prime Minister but remained a towering figure in global politics. Speaking at a college in Fulton, Missouri, with President Truman in the audience, Churchill warned the American public of the growing Soviet threat. He declared that “from Stettin in the Baltic to Trieste in the Adriatic, an <dfn id="t-iron-curtain">Iron Curtain</dfn> has descended across the Continent.”</p>
@@ -544,11 +635,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.1 · PART 3</span><b>The Philosophy and Practice of Containment</b></div><div class="solo">
+    <div class="act" id="s1-p3"><span>SECTION 17.1 · PART 3</span><b>The Philosophy and Practice of Containment</b></div><div class="solo">
         <p class="lead">Faced with the relentless expansion of Soviet influence, the United States government urgently needed a coherent foreign policy. The traditional American impulse to return to isolationism after a major war was no longer viable in a world where the balance of power had been utterly destroyed. The resulting strategy would guide American foreign policy for the rest of the twentieth century, committing the United States to a permanent, global engagement against communist expansion.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">George Kennan and the Long Telegram</h3>
+    <h3 class="head" id="s1-h7">George Kennan and the Long Telegram</h3>
     <div class="pair">
       <div class="body">
         <p>The intellectual foundation for America’s new approach was provided by <b>George Kennan</b>, an American diplomat stationed at the United States embassy in Moscow. In February 1946, Kennan sent an extensively detailed, 8,000-word message back to the State Department that became famous as the “Long Telegram.” Kennan analyzed the psychological and historical roots of Soviet behavior, explaining that Russian leaders were driven by a traditional, deeply ingrained sense of insecurity regarding their borders, combined with the fanatical Marxist ideology that viewed capitalist nations as inherently hostile and ultimately doomed to collapse.</p>
@@ -561,7 +652,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Truman Doctrine</h3>
+    <h3 class="head" id="s1-h8">The Truman Doctrine</h3>
     <div class="pair">
       <div class="body">
         <p>The philosophy of containment faced its first major test in early 1947. In Greece, a communist-led insurgency was waging a civil war against the traditional monarchy, while in neighboring Turkey, the Soviet Union was applying intense diplomatic pressure to gain control over the Dardanelles, a vital waterway linking the Black Sea to the Mediterranean. Historically, Great Britain had provided financial and military support to keep these regions out of Russian hands. However, the British economy was shattered by the war, and the British government informed the United States that it could no longer afford to support Greece and Turkey.</p>
@@ -586,7 +677,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Rebuilding Europe Through the Marshall Plan</h3>
+    <h3 class="head" id="s1-h9">Rebuilding Europe Through the Marshall Plan</h3>
     <div class="pair">
       <div class="body">
         <p>While military aid could stop armed insurgents, American policymakers realized that the greatest threat of communist expansion in Western Europe came from profound economic desperation. The winter of 1946–1947 was the harshest in recorded memory, exacerbating the misery of populations living in ruined cities without adequate food, fuel, or shelter. In nations like France and Italy, millions of starving and unemployed citizens were increasingly voting for local communist parties, drawn to promises of radical economic restructuring.</p>
@@ -609,14 +700,14 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.1 · PART 4</span><b>The Division of Germany and Global Alliances</b></div><div class="solo">
+    <div class="act" id="s1-p4"><span>SECTION 17.1 · PART 4</span><b>The Division of Germany and Global Alliances</b></div><div class="solo">
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Remnant%20Section%20of%20Berlin%20Wall%20-%20Berlin%20Wall%20Memorial%20-%20Eastern%20Berlin%20-%20Germany.jpg?width=1400" alt="A long section of the preserved Berlin Wall, a tall concrete barrier, beside a memorial site." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A divided city</span>A preserved section of the Berlin Wall at the Berlin Wall Memorial in Berlin, photographed in 2013. The Wall, built in 1961, became the best-known symbol of the division of Germany that began after 1945.<span class="credit">Photo: Adam Jones, Ph.D. / <a href="https://commons.wikimedia.org/wiki/File:Remnant_Section_of_Berlin_Wall_-_Berlin_Wall_Memorial_-_Eastern_Berlin_-_Germany.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></figcaption></figure>
 
         <p class="lead">As the United States solidified its containment strategy through economic aid and political doctrines, the physical division of Europe became an entrenched reality. Germany, the geographic and political center of the continent, became the ultimate flashpoint of the early Cold War, leading directly to a permanent militarization of the conflict.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Blockade and the Berlin Airlift</h3>
+    <h3 class="head" id="s1-h10">The Blockade and the Berlin Airlift</h3>
     <div class="pair">
       <div class="body">
         <p>At the end of World War II, Germany had been divided into four occupation zones. By 1948, the United States, Great Britain, and France concluded that Europe could not truly recover without a revitalized German economy. They decided to combine their three western zones into a single, unified West German state and introduced a new, stable currency, the Deutsche Mark. Stalin was furious at this consolidation, fearing a revitalized and unified capitalist Germany on his border.</p>
@@ -640,7 +731,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">NATO and the Warsaw Pact</h3>
+    <h3 class="head" id="s1-h11">NATO and the Warsaw Pact</h3>
     <div class="pair">
       <div class="body">
         <p>The aggressive nature of the Berlin Blockade convinced the nations of Western Europe that economic assistance was not enough; they required a formal guarantee of military defense against potential Soviet aggression. In April 1949, the United States, Canada, and ten Western European nations formed the <dfn id="t-north-atlantic-treaty-organization-nato"><strong>North Atlantic Treaty Organization (NATO)</strong></dfn>. The members of this defensive military alliance pledged that an armed attack against any one of them would be considered an attack against them all.</p>
@@ -665,7 +756,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.1 · PART 5</span><b>The Cold War Expands to Asia</b></div>
+    <div class="act" id="s1-p5"><span>SECTION 17.1 · PART 5</span><b>The Cold War Expands to Asia</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While American policymakers were heavily focused on stabilizing and defending Western Europe, the strategy of containment faced a catastrophic setback on the opposite side of the globe. The ideological struggle of the Cold War was not confined to Europe; it quickly expanded into a massive civil war in Asia that altered the balance of global power.</p>
@@ -677,7 +768,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fall of Nationalist China</h3><div class="solo">
+    <h3 class="head" id="s1-h12">The Fall of Nationalist China</h3><div class="solo">
         <p>For two decades, a brutal civil war had raged in China between the Nationalist government, led by <b>Chiang Kai-shek</b>, and the Communist insurgency, led by <b>Mao Zedong</b>. During World War II, the two factions temporarily halted their conflict to fight together against the invading Japanese forces. The United States heavily supported Chiang Kai-shek, providing his Nationalist government with billions of dollars in military and financial aid during the war and in the years immediately following.</p>
         <p>Despite this massive American support, Chiang’s government was plagued by inefficiency, severe economic inflation, and profound corruption. The Nationalist leaders hoarded supplies and alienated the peasant population with oppressive taxation and brutal conscription tactics. In contrast, Mao Zedong and his communist forces cultivated deep support among the rural peasantry. By distributing land to poor farmers and enforcing strict discipline and fair treatment among his guerrilla soldiers, Mao built a massive, highly motivated communist army.</p>
         <p>When the Japanese surrendered in 1945, the Chinese Civil War resumed with intense ferocity. Despite superior American weaponry, the Nationalist forces suffered from terrible morale and incompetent leadership. Entire divisions of Chiang’s army defected to the communists, taking their American-supplied weapons with them. By 1949, Mao’s forces had completely overwhelmed the Nationalists. Chiang Kai-shek and the remnants of his government fled the Chinese mainland to the island of Taiwan, where they established a government in exile.</p>
@@ -712,10 +803,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 17.2: The Cold War Turns Hot</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 17.2: The Cold War Turns Hot">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>17.2</b></div>
     <h2>The Cold War Turns Hot</h2>
@@ -726,7 +818,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Era of Global Escalation</h3>
+    <h3 class="head" id="s2-h1">The Era of Global Escalation</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By the dawn of the 1950s, the Cold War shifted from a diplomatic standoff in Europe to a series of high-stakes military and technological confrontations across the globe. The fall of China to communism and the sudden invasion of South Korea forced the United States to transform its policy of containment into a physical, often bloody, reality. As American troops fought localized “police actions” in Asia, scientists and world leaders engaged in a terrifying race to master the power of the atom and the vacuum of space. This period defined a new world order where peace was maintained through the threat of total annihilation and the constant shadow of espionage. Ultimately, the “The American Experiment” faced its most grueling test yet: surviving a nuclear age where the line between diplomacy and catastrophe was razor-thin.</p>
@@ -739,7 +831,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.2 · PART 1</span><b>The Outbreak of the Korean War</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 17.2 · PART 1</span><b>The Outbreak of the Korean War</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the years immediately following World War II, the American strategy of containment was primarily focused on Europe. Programs like the Marshall Plan and alliances like NATO were designed to rebuild and fortify Western democracies against Soviet expansion. However, the nature of the Cold War fundamentally changed at the dawn of the 1950s. The fall of China to communist forces in 1949 had already sent shockwaves through the American political establishment, creating a deep anxiety that the United States was “losing” Asia. This anxiety turned into a brutal reality when the ideological standoff between the democratic West and the communist East erupted into a massive, bloody conflict on a small peninsula in East Asia. The Cold War had turned hot, and the United States found itself sending millions of young men into combat to physically halt the spread of communism.</p>
@@ -751,12 +843,12 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Division at the 38th Parallel</h3><div class="solo">
+    <h3 class="head" id="s2-h2">The Division at the 38th Parallel</h3><div class="solo">
         <p>The roots of the conflict in Korea lay in the final days of World War II. For over three decades, the Japanese empire had brutally occupied and ruled the Korean peninsula, exploiting its resources and suppressing its people. In August 1945, as the Japanese empire collapsed, Allied forces moved in to accept the surrender of Japanese troops. A hasty political agreement was struck between the United States and the Soviet Union to divide the responsibility for accepting this surrender. Soviet forces, advancing from the north, accepted the Japanese surrender down to the <dfn id="t-38th-parallel"><strong>38th Parallel</strong></dfn>, a line of latitude that roughly cut the peninsula in half. American forces, moving up from the south, accepted the surrender south of that line.</p>
         <p>What was intended to be a temporary military boundary quickly hardened into a permanent political frontier. As the Cold War deepened, the two superpowers established rival governments in their respective occupation zones. In the north, the Soviet Union installed a hardline communist government led by the charismatic and ambitious dictator Kim Il Sung. In the south, the United States supported the creation of a pro-Western, capitalist government led by Syngman Rhee, a fierce anti-communist who was, nevertheless, highly authoritarian in his own right. By 1949, both the United States and the Soviet Union had withdrawn the vast majority of their combat troops from the peninsula, leaving behind two heavily armed, deeply hostile Korean nations. Both Kim Il Sung and Syngman Rhee claimed to be the sole legitimate ruler of the entire peninsula, and both publicly declared their intention to reunify Korea under their own leadership.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The North Korean Invasion</h3>
+    <h3 class="head" id="s2-h3">The North Korean Invasion</h3>
     <div class="pair">
       <div class="body">
         <p>The volatile situation exploded into all-out war on the morning of June 25, 1950. Supplied with heavy Soviet artillery, advanced T-34 tanks, and tactical planning approved by Joseph Stalin, the North Korean army surged across the 38th Parallel in a massive surprise attack. The South Korean army, which possessed no tanks and little heavy artillery, was completely overwhelmed by the mechanized assault. Within days, the South Korean capital of Seoul had fallen to the communist forces, and the remnants of the South Korean military were in full retreat toward the southern tip of the peninsula.</p>
@@ -771,7 +863,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.2 · PART 2</span><b>The Course and Consequences of the Conflict</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 17.2 · PART 2</span><b>The Course and Consequences of the Conflict</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Korean War was a conflict defined by dramatic reversals of fortune, brutal weather conditions, and massive casualties that pushed the American military to its absolute breaking point. From the desperate defensive stand at the Pusan perimeter to the brilliant, high-stakes gamble of the Inchon invasion, the war forced the United States to confront the terrifying limitations of fighting a localized war in a nuclear age. As the battlefield shifted from the frozen mountains near the Yalu River back to the trenches of the 38th Parallel, the conflict became a crucible for American leadership, testing the constitutional principle of civilian control over the military as the administration grappled with the difficult reality of “limited war”. Ultimately, the stalemate underscored the high stakes of the Cold War, where thousands died for yards of territory while the world held its breath to avoid a global nuclear holocaust.</p>
@@ -785,7 +877,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">MacArthur’s Counterattack and the Chinese Intervention</h3>
+    <h3 class="head" id="s2-h4">MacArthur’s Counterattack and the Chinese Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>When American troops first arrived in Korea in the summer of 1950, they were severely unprepared for the ferocity of the North Korean advance. Throughout July and August, the combined American and South Korean forces were pushed all the way to the southeastern corner of the peninsula, desperately clinging to a small defensive perimeter around the port city of Pusan. The situation appeared hopeless. However, the supreme commander of the United Nations forces, <b>General Douglas MacArthur</b>, orchestrated a brilliant and highly risky counterattack.</p>
@@ -800,7 +892,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Dismissal of a General and the Final Stalemate</h3>
+    <h3 class="head" id="s2-h5">The Dismissal of a General and the Final Stalemate</h3>
     <div class="pair">
       <div class="body">
         <p>Faced with this massive Chinese intervention, General MacArthur demanded a radical expansion of the war. He requested permission to blockade the Chinese coast, use nationalist Chinese troops from Taiwan to invade the Chinese mainland, and drop dozens of atomic bombs on Chinese cities and military bases. President Truman flatly refused. Truman recognized that launching a massive attack on China would likely draw the Soviet Union into the conflict, triggering World War III and a potential nuclear holocaust. Truman insisted on fighting a “limited war,” focusing solely on the original goal of defending South Korea.</p>
@@ -836,7 +928,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.2 · PART 3</span><b>The Nuclear Arms Race and Brinkmanship</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 17.2 · PART 3</span><b>The Nuclear Arms Race and Brinkmanship</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Korean War fundamentally militarized the Cold War, but an even more terrifying escalation was occurring in the laboratories and testing grounds of the superpower nations as they engaged in a relentless pursuit of weapons capable of ending human civilization. The loss of the American nuclear monopoly triggered a frantic crash program to develop the <b>H-Bomb</b>, replicating the power of the sun and creating a world where peace was maintained only by the guarantee of absolute mutual destruction. Under the Eisenhower administration, diplomacy took on a harder edge known as “<dfn id="t-brinkmanship">Brinkmanship</dfn>,” a high-stakes strategy of pushing to the absolute edge of all-out war to force an enemy to back down. This era of high tension also saw the rise of a secret war, with the <b>Central Intelligence Agency (CIA)</b> utilizing covert operations, sabotage, and subversion to manage spheres of influence in a world where direct military confrontation had become too dangerous to risk.</p>
@@ -850,7 +942,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Hydrogen Bomb and the Policy of Deterrence</h3>
+    <h3 class="head" id="s2-h6">The Hydrogen Bomb and the Policy of Deterrence</h3>
     <div class="pair">
       <div class="body">
 
@@ -878,7 +970,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Covert Operations and Global Interventions</h3>
+    <h3 class="head" id="s2-h7">Covert Operations and Global Interventions</h3>
     <div class="pair">
       <div class="body">
         <p>Because the threat of nuclear annihilation made direct warfare between the United States and the Soviet Union too dangerous, the superpowers sought other ways to gain influence and subvert their enemies. The Eisenhower administration increasingly relied on the newly established <b>Central Intelligence Agency (CIA)</b> to conduct covert, or secret, operations around the world. The CIA used spies, bribery, sabotage, and propaganda to gather information and overthrow foreign governments that were perceived as friendly to the Soviet Union.</p>
@@ -891,7 +983,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.2 · PART 4</span><b>The Space Race and the Skies Above</b></div>
+    <div class="act" id="s2-p4"><span>SECTION 17.2 · PART 4</span><b>The Space Race and the Skies Above</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the mid-1950s, the intense competition between the United States and the Soviet Union extended beyond geography and ideology into the realms of science, education, and the cosmos itself. The mastery of technology became the ultimate symbol of a system’s superiority, a reality that came crashing home for Americans when the Soviet Union launched <dfn id="t-sputnik">Sputnik</dfn>, the world’s first artificial satellite. This technological shock shattered American assumptions of scientific dominance and triggered a massive national effort to revolutionize science education and aerospace research to counter the threat of long-range nuclear missiles. While the late 1950s saw cautious attempts at diplomacy, the fragile hopes for a breakthrough were utterly destroyed by the <b>U-2 Incident</b>, proving that in the skies above, the line between gathering intelligence and triggering a global catastrophe remained razor-thin.</p>
@@ -905,7 +997,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shock of Sputnik</h3><div class="solo">
+    <h3 class="head" id="s2-h8">The Shock of Sputnik</h3><div class="solo">
 
 <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Replica%20of%20Sputnik%201%2C%20World%20Museum%20Liverpool%20%281%29.JPG?width=1200" alt="A polished metal sphere with four long antennas, displayed in a museum case." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Sputnik</span>A replica of Sputnik 1 at the World Museum in Liverpool, England, photographed in 2012. The real satellite was a polished aluminum sphere about the size of a beach ball, with four antennas.<span class="credit">Photo: Rept0n1x / <a href="https://commons.wikimedia.org/wiki/File:Replica_of_Sputnik_1,_World_Museum_Liverpool_(1).JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></figcaption></figure>
 
@@ -924,7 +1016,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The U-2 Crisis and Broken Diplomacy</h3>
+    <h3 class="head" id="s2-h9">The U-2 Crisis and Broken Diplomacy</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the intense arms race and the paranoia generated by Sputnik, the late 1950s saw cautious attempts at diplomacy. President Eisenhower and Premier Khrushchev agreed to meet at a major summit in Paris in the spring of 1960 to discuss nuclear disarmament and the ongoing tensions regarding the divided city of Berlin. However, the fragile hopes for a diplomatic breakthrough were utterly destroyed by a highly secret intelligence failure.</p>
@@ -973,10 +1065,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 17.1: The Iron Curtain and Containment</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 17.3: Fear at Home</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 17.3: Fear at Home">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>17.3</b></div>
     <h2>Fear at Home</h2>
@@ -987,7 +1080,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Shadow of Suspicion</h3>
+    <h3 class="head" id="s3-h1">The Shadow of Suspicion</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">During the late 1940s and early 1950s, the Cold War evolved from a distant foreign policy conflict into a terrifying domestic reality that gripped the American psyche. As communist forces advanced globally and the Soviet Union demonstrated nuclear capabilities, deep-seated anxieties gave way to widespread paranoia within the United States. Politicians and government institutions aggressively sought to root out perceived internal subversion, frequently sacrificing traditional civil liberties in the name of national security. This intense era of suspicion ruined thousands of careers, compromised political norms, and left a lingering scar of conformity on American society for a generation.</p>
@@ -1000,7 +1093,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.3 · PART 1</span><b>Government Loyalty and the Roots of Paranoia</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 17.3 · PART 1</span><b>Government Loyalty and the Roots of Paranoia</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the Soviet threat loomed large, domestic anxiety mutated into a paralyzing fear that communist spies had infiltrated the highest levels of the United States government. In response to intense political pressure and partisan accusations of being “soft on communism,” the Truman administration and Congress enacted aggressive internal security measures that frequently bypassed standard legal protections. These efforts, while ostensibly aimed at ensuring national loyalty, severely compromised the fundamental civil liberties of American citizens, punished individuals for their political opinions, and set a dangerous precedent for government overreach.</p>
@@ -1012,7 +1105,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Origins of the Second Red Scare</h3>
+    <h3 class="head" id="s3-h2">The Origins of the Second Red Scare</h3>
     <div class="pair">
       <div class="body">
 
@@ -1030,7 +1123,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Legislating Loyalty</h3>
+    <h3 class="head" id="s3-h3">Legislating Loyalty</h3>
     <div class="pair">
       <div class="body">
         <p>The implementation of the Loyalty Review Board profoundly compromised traditional American civil liberties. Over the next four years, government agents investigated more than three million federal employees. Employees who were suspected of harboring communist sympathies were brought before loyalty boards for intense questioning. However, the procedures used by these boards completely abandoned the standard legal protections afforded to American citizens. The accused were not allowed to see the evidence against them, nor were they permitted to know the identities of their accusers. Often, the evidence consisted of anonymous tips, rumors, or the fact that an employee had previously belonged to a perfectly legal political organization that was later deemed “subversive” by the attorney general. Over two hundred federal employees were fired as security risks, and thousands more chose to resign rather than face the humiliation and potential ruin of an investigation.</p>
@@ -1052,7 +1145,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.3 · PART 2</span><b>Cultural Purges and High-Profile Espionage</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 17.3 · PART 2</span><b>Cultural Purges and High-Profile Espionage</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The hunt for subversives quickly expanded beyond government offices to target the cultural institutions that shaped public opinion, most notably the Hollywood entertainment industry. Sensationalized committee hearings demanded ideological conformity, leading to blacklists and professional ruin for many who asserted their constitutional right to remain silent. This climate of cultural fear was further stoked by highly publicized, real-life espionage trials involving prominent government officials and nuclear secrets, which seemed to validate the public’s absolute worst anxieties about communist infiltration and domestic betrayal.</p>
@@ -1066,7 +1159,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Investigating Hollywood and the Media</h3><div class="solo">
+    <h3 class="head" id="s3-h4">Investigating Hollywood and the Media</h3><div class="solo">
         <p>While the Loyalty Review Board focused its attention on government workers, other investigative bodies turned their sights on the cultural institutions that shaped American public opinion. The most famous and powerful of these investigative bodies was <dfn id="t-huac-house-unamerican-activities-committee">HUAC (House Un-American Activities Committee)</dfn>. Originally established in the late 1930s to investigate both fascist and communist activities, HUAC shifted its entire focus to communist subversion after World War II. The committee believed that communist agents had infiltrated various American institutions, including the Boy Scouts and labor unions, but they made their most spectacular headlines by investigating the American entertainment industry.</p>
         <p>HUAC members were deeply suspicious of the movie industry in Hollywood, California. They believed that communist writers, directors, and actors were secretly sneaking subversive, anti-capitalist propaganda into mainstream American feature films. The committee was also aware that investigating Hollywood celebrities would guarantee massive media coverage and elevate the political profiles of the committee members. In the fall of 1947, HUAC issued subpoenas to dozens of individuals working in the film industry, demanding that they travel to Washington, D.C., to testify about their political beliefs and the political beliefs of their colleagues. The resulting hearings were a media circus, held in crowded rooms illuminated by the blinding flashbulbs of press photographers.</p>
         <p>The committee interviewed “friendly” witnesses, such as actor Ronald Reagan and animator Walt Disney, who enthusiastically supported HUAC’s mission. These witnesses testified that there was indeed a dangerous communist influence in Hollywood and provided the committee with the names of people they suspected of being sympathetic to the Communist Party. However, not everyone cooperated. A group of ten writers and directors, who became known as the <b>Hollywood Ten</b>, refused to answer the committee’s questions. When asked the standard question, “Are you now or have you ever been a member of the Communist Party?” the Hollywood Ten denounced the hearings as unconstitutional. They argued that the First Amendment of the United States Constitution guaranteed them the right to free speech and free association, which inherently included the right to remain silent about their personal political beliefs. HUAC rejected this constitutional defense, and the Hollywood Ten were arrested, convicted of contempt of Congress, and sent to federal prison.</p>
@@ -1083,7 +1176,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Espionage Trials</h3>
+    <h3 class="head" id="s3-h5">The Espionage Trials</h3>
     <div class="pair">
       <div class="body">
         <p>The domestic Red Scare was fueled by wild rumors and political posturing, but it was also driven by genuine cases of international espionage that stunned the American public. Two highly publicized spy trials dominated the national headlines during this era, seemingly confirming the worst fears of the American people and providing ammunition for politicians who claimed the nation was crawling with communist traitors.</p>
@@ -1098,7 +1191,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rosenberg Case</h3>
+    <h3 class="head" id="s3-h6">The Rosenberg Case</h3>
     <div class="pair">
       <div class="body">
         <p><b>Ethel and Julius Rosenberg</b> were minor activists in the American Communist Party. The government accused them of being the masterminds of a spy ring that had handed the most critical secrets of the atomic bomb directly to the Soviet Union. When called to testify, the Rosenbergs repeatedly pleaded the Fifth Amendment, choosing to remain silent rather than answer questions about their political affiliations. They forcefully claimed that they were being persecuted simply because they were Jewish and held radical, unpopular political beliefs.</p>
@@ -1120,7 +1213,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.3 · PART 3</span><b>The Rise and Fall of a Demagogue</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 17.3 · PART 3</span><b>The Rise and Fall of a Demagogue</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Exploiting the intense national anxiety fueled by international setbacks and spy trials, certain politicians ruthlessly weaponized anti-communist hysteria for their own political gain. This period saw the normalization of reckless, unsubstantiated accusations and the concept of “guilt by association,” creating a toxic political atmosphere where few dared to speak out against the abuses of power. Ultimately, the extreme overreach of these aggressive tactics, particularly when directed at esteemed institutions like the United States Army, exposed the cruelty of the crusaders on national television and led to a dramatic collapse of their influence.</p>
@@ -1134,7 +1227,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Weaponizing Fear</h3>
+    <h3 class="head" id="s3-h7">Weaponizing Fear</h3>
     <div class="pair">
       <div class="body">
         <p>The atmosphere of intense anxiety created by the Soviet atomic bomb, the fall of China, and the sensational spy trials created a perfect political opportunity for a demagogue. The individual who most ruthlessly exploited this fear was <b>Senator Joseph McCarthy</b>, a Republican from Wisconsin. During his first years in the Senate, McCarthy had been a remarkably ineffective and obscure legislator. Realizing that he needed a powerful, attention-grabbing issue to win his upcoming reelection campaign, McCarthy decided to weaponize the nation’s anti-communist hysteria.</p>
@@ -1161,7 +1254,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Demagogue’s Downfall</h3>
+    <h3 class="head" id="s3-h8">A Demagogue’s Downfall</h3>
     <div class="pair">
       <div class="body">
         <p>McCarthy’s reckless power finally collapsed in 1954 when he made the fatal mistake of attacking the United States Army. When the Army refused to grant special privileges to one of McCarthy’s wealthy former aides who had been drafted, McCarthy retaliated by claiming that the upper ranks of the military were shielding communist spies. The resulting <b>Army-McCarthy Hearings</b> were broadcast live on national television. For the first time, millions of ordinary Americans watched for weeks as McCarthy bullied military officers, interrupted witnesses, and behaved like a cruel tyrant. The defining moment of the hearings occurred when McCarthy viciously attacked a young lawyer who worked for the Army’s lead counsel, Joseph Welch. Visibly trembling with anger, Welch interrupted McCarthy and delivered the fatal blow to the senator’s career, asking, “Let us not assassinate this lad further, Senator. You’ve done enough. Have you no sense of decency, sir? At long last, have you left no sense of decency?”</p>
@@ -1199,10 +1292,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 17.2: The Cold War Turns Hot</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 17.4: Suburbia: The American Dream</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 17.4: Suburbia: The American Dream">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>17.4</b></div>
     <h2>Suburbia: The American Dream</h2>
@@ -1213,7 +1307,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Architecture of Affluence</h3>
+    <h3 class="head" id="s4-h1">The Architecture of Affluence</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The end of World War II in 1945 brought joyous celebrations to American streets, but these were accompanied by deep anxieties about a potential return to the devastating depths of the Great Depression. However, instead of an economic collapse, the United States entered an era of unprecedented expansion, fueled by sweeping federal legislation and a massive unleashing of wartime savings. This postwar boom completely transformed the national landscape, driving millions of families into mass-produced residential communities and tethering the American lifestyle to the automobile. Concurrently, this period of immense material prosperity fostered a strict culture of conformity within corporate workplaces and traditional domestic spheres. Ultimately, the 1950s defined the modern standard of living, though this suburban dream was deeply exclusive and strictly regulated by race and geography.</p>
@@ -1224,7 +1318,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.4 · PART 1</span><b>The Peacetime Transition</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 17.4 · PART 1</span><b>The Peacetime Transition</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the guns of war fell silent, America faced the daunting domestic challenge of transitioning from a wartime command economy to a peacetime consumer society. The federal government stepped in to ease this demobilization through the GI Bill of Rights, providing returning veterans with unemployment safety nets, low-interest housing loans, and unprecedented access to higher education. However, the immediate postwar years were also marked by severe economic turbulence, as the sudden lifting of price controls caused skyrocketing inflation, leading to massive, paralyzing strikes by millions of workers. Amidst this instability, President Harry S. Truman navigated deep political fractures; his controversial, principled stand on civil rights alienated Southern Democrats, yet he successfully secured a historic reelection upset and pushed for elements of his Fair Deal program.</p>
@@ -1236,7 +1330,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The GI Blueprint</h3>
+    <h3 class="head" id="s4-h2">The GI Blueprint</h3>
     <div class="pair">
       <div class="body">
         <p>When the guns of World War II finally fell silent in the late summer of 1945, the joyous celebrations in the streets of American cities were soon accompanied by a profound, underlying anxiety. Millions of American soldiers, sailors, and marines were rapidly demobilizing and returning home, shedding their uniforms, and looking for civilian employment. For the older generation of Americans, the sudden end of wartime production brought back terrifying memories of the 1930s. Government officials and everyday citizens alike feared that the sudden influx of millions of veterans into the labor market, combined with the cancellation of billions of dollars in military contracts, would plunge the United States right back into the devastating depths of the Great Depression. The transition from a wartime command economy to a peacetime consumer economy was arguably the greatest domestic challenge the nation faced.</p>
@@ -1252,7 +1346,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Engine of the Postwar Economy</h3>
+    <h3 class="head" id="s4-h3">The Engine of the Postwar Economy</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the profound success of the GI Bill, the immediate postwar economy was not without severe turbulence. During the war, the federal government’s Office of Price Administration (OPA) had strictly controlled the prices of everyday goods to prevent inflation. When Congress suddenly lifted these price controls in the summer of 1946, the cost of consumer goods skyrocketed, with prices for basic necessities jumping by as much as 25 percent in a matter of days. This sudden spike drastically reduced the purchasing power of the American worker, sparking fears that the cancellation of military contracts would plunge the nation right back into the depths of the Great Depression.</p>
@@ -1277,7 +1371,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Labor on the Brink</h3>
+    <h3 class="head" id="s4-h4">Labor on the Brink</h3>
     <div class="pair">
       <div class="body">
         <p>Managing the turbulent transition to a peacetime economy fell onto the shoulders of President <b>Harry S. Truman</b>. Truman had inherited the presidency following the sudden death of Franklin D. Roosevelt, and he faced an incredibly daunting set of domestic challenges. Not only was he forced to navigate the treacherous early days of the Cold War abroad, but he also had to deal with severe economic instability and deep political divisions at home.</p>
@@ -1290,7 +1384,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Truman’s Upset</h3>
+    <h3 class="head" id="s4-h5">Truman’s Upset</h3>
     <div class="pair">
       <div class="body">
         <p>Despite his struggles with the economy, Truman took a bold and historic stand on the issue of civil rights. Following the war, African American veterans who had fought for freedom overseas returned home to face brutal racism, systemic segregation, and horrific violence, particularly in the South. Truman, horrified by reports of violence against Black veterans, appointed a presidential commission on civil rights. Following their recommendations, he asked Congress to pass a federal anti-lynching law, a ban on the poll tax as a voting requirement, and a permanent civil rights commission. When the conservative Congress flatly refused to pass any of these measures, Truman used his executive authority. In 1948, he issued a landmark executive order mandating the complete integration of the United States armed forces, ending the policy of racially segregated military units. He also ordered an end to discrimination in the hiring of government employees.</p>
@@ -1313,7 +1407,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.4 · PART 2</span><b>The New American Landscape</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 17.4 · PART 2</span><b>The New American Landscape</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">With the economy roaring to life, the physical geography and demographic makeup of the nation shifted dramatically. Facing a severe housing shortage, developers like William Levitt utilized factory assembly line techniques to build affordable, planned residential communities outside of crowded cities, kicking off a mass migration to the suburbs. This suburban explosion was matched by an incredible demographic shift, as economic confidence led to a massive spike in the birth rate that fundamentally altered the national economy and culture. Concurrently, monumental scientific breakthroughs and public works, such as the eradication of polio and the construction of the interstate highway system, radically improved public health and physically connected the newly sprawling suburban map.</p>
@@ -1327,7 +1421,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Engineering the Suburbs</h3>
+    <h3 class="head" id="s4-h6">Engineering the Suburbs</h3>
     <div class="pair">
       <div class="body">
 
@@ -1356,7 +1450,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Paving the Future</h3>
+    <h3 class="head" id="s4-h7">Paving the Future</h3>
     <div class="pair">
       <div class="body">
         <p>The prosperity of the era was also marked by incredible medical advancements that saved the lives of millions of these children. For decades, the disease poliomyelitis, or polio, had terrorized American families, paralyzing or killing thousands of children every summer. In 1955, the brilliant medical researcher <b>Dr. Jonas Salk</b> introduced the first effective polio vaccine. The federal government sponsored a massive, nationwide inoculation program, distributing the vaccine to millions of schoolchildren. Within a few short years, the terrifying threat of polio was virtually eliminated, symbolizing the triumph of modern American science and improving the quality of life for the baby boom generation.</p>
@@ -1384,7 +1478,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.4 · PART 3</span><b>The Culture of Affluence</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 17.4 · PART 3</span><b>The Culture of Affluence</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The extraordinary prosperity of the 1950s fundamentally altered the nature of American work and established strict societal expectations. The rise of massive multi-industry corporations and standardized business models created a surge in white-collar jobs, offering employees secure, comfortable lives in exchange for an intense psychological pressure to conform and surrender their individuality. This pressure extended deeply into the domestic sphere, where rigid gender roles were strictly enforced, even as many women secretly felt profoundly unfulfilled by their suburban isolation. The ultimate reward for this conformity was an era of rampant consumerism, driven by easy credit, sophisticated advertising, and planned obsolescence, though this gleaming facade often masked the rapid decay of urban centers left behind by affluent white flight.</p>
@@ -1398,7 +1492,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Culture of Conformity</h3>
+    <h3 class="head" id="s4-h8">The Culture of Conformity</h3>
     <div class="pair">
       <div class="body">
         <p>As millions of Americans settled into their new suburban homes, the nature of American work shifted dramatically. For the first time in the nation’s history, white-collar workers—those in clerical, managerial, or professional occupations—outnumbered blue-collar, manual laborers. The postwar economic boom led to the massive expansion of corporate America, fundamentally altering the way businesses operated and how workers viewed their careers.</p>
@@ -1412,7 +1506,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Price of Prosperity</h3>
+    <h3 class="head" id="s4-h9">The Price of Prosperity</h3>
     <div class="pair">
       <div class="body">
         <p>The ultimate reward for this corporate and suburban conformity was unprecedented material wealth. The 1950s became the golden age of <b>Consumerism</b>, as buying material goods came to be equated with American success and a patriotic defense against communism. Flush with cash and fueled by an explosion of easy credit, including the introduction of the first modern credit cards, Americans purchased a dazzling array of new products. Sales of washing machines, refrigerators, electric blenders, and especially televisions skyrocketed.</p>
@@ -1463,10 +1557,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 17.3: Fear at Home</b></a><a class="next" href="#s5"><small>NEXT &rarr;</small><b>Section 17.5: Mass Media and the Birth of Rock &#x27;n&#x27; Roll</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
-<section class="section" id="s5">
+<section class="section page" id="s5" data-title="Section 17.5: Mass Media and the Birth of Rock &#x27;n&#x27; Roll">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>17.5</b></div>
     <h2>Mass Media and the Birth of Rock ‘n’ Roll</h2>
@@ -1477,7 +1572,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Screen, the Stage, and the Shadows</h3>
+    <h3 class="head" id="s5-h1">The Screen, the Stage, and the Shadows</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1950s are often remembered as a decade of <b>unprecedented prosperity</b> and suburban stability, driven largely by the technological revolution of television. While mass media broadcast a sanitized, uniform version of the American Dream into millions of living rooms, this polished image often masked a more turbulent reality. Beneath the surface of middle-class conformity, a <b>rebellious youth culture</b> and a daring literary avant-garde began to challenge the “Organization Man” ideals of the era. Simultaneously, millions of Americans—including those in decaying urban centers and marginalized minority communities—remained excluded from the decade’s economic boom, highlighting the deep contradictions within the postwar American experience</p>
@@ -1490,7 +1585,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 17.5 · PART 1</span><b>The Architecture of Conformity</b></div>
+    <div class="act" id="s5-p1"><span>SECTION 17.5 · PART 1</span><b>The Architecture of Conformity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The postwar era saw the rapid rise of a national popular culture, driven almost entirely by the explosive growth of television. As the medium transitioned from a luxury to a household staple, it began to homogenize American life, replacing regional distinctions with a standardized set of middle-class values and consumer habits. While these programs offered entertainment, they also functioned as social primers, reinforcing rigid gender roles and presenting an idealized, exclusively white version of society that ignored the diversity and struggles of the “Other America”</p>
@@ -1502,7 +1597,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Golden Age of Television</h3>
+    <h3 class="head" id="s5-h2">The Golden Age of Television</h3>
     <div class="pair">
       <div class="body">
 
@@ -1529,7 +1624,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Scripted Ethics: The Idealized American Dream</h3>
+    <h3 class="head" id="s5-h3">Scripted Ethics: The Idealized American Dream</h3>
     <div class="pair">
       <div class="body">
         <p>The image of America projected by television networks during this era was deeply sanitized and deliberately exclusive, serving as a digital fortress for middle-class values. In an effort to avoid offending corporate advertisers or alienating conservative viewers, television executives presented a highly stylized and idealized version of society that ignored the complexities of the human experience. This “standard” television family was invariably white, middle-class, and situated within a pristine suburban home, effectively creating a visual shorthand for the American Dream that left little room for variation or dissent.</p>
@@ -1554,7 +1649,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 17.5 · PART 2</span><b>The Shadows of Prosperity</b></div>
+    <div class="act" id="s5-p2"><span>SECTION 17.5 · PART 2</span><b>The Shadows of Prosperity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the “Organization Man” flourished in the suburbs, the phenomenon of “White Flight” systematically starved American cities of the resources needed to maintain basic infrastructure. This led to a cycle of urban decay and the implementation of “Urban Renewal” projects that frequently displaced minority communities rather than helping them. During this same period, federal policies like the Bracero program and the Termination Policy placed immense pressure on Mexican American and Native American populations, often forcing assimilation or causing economic devastation.</p>
@@ -1566,7 +1661,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Other America</h3>
+    <h3 class="head" id="s5-h4">The Other America</h3>
     <div class="pair">
       <div class="body">
         <p>While the television networks broadcast endless images of affluent, carefree suburbanites, a profoundly different reality existed just outside the camera’s frame. The postwar economic boom did not lift all boats equally. In fact, the very forces that created the prosperous new suburbs directly contributed to the rapid deterioration of America’s inner cities. As millions of middle-class white Americans utilized the GI Bill and new highway systems to move out of crowded urban centers and into spacious suburban developments, they participated in a massive demographic shift known as <b>White Flight</b>.</p>
@@ -1595,7 +1690,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Minority Struggles in a Postwar World</h3>
+    <h3 class="head" id="s5-h5">Minority Struggles in a Postwar World</h3>
     <div class="pair">
       <div class="body">
         <p>The stark contrast between the affluent American mainstream and the marginalized populations was glaringly evident in the treatment of specific minority groups during the postwar era. While the middle class celebrated the triumphs of the modern economy, Mexican Americans and Native Americans faced aggressive federal policies that threatened their livelihoods and their very existence as distinct communities.</p>
@@ -1620,7 +1715,7 @@ figure.chart{overflow-x:auto}
 <div class="solo">
         <p>Under the Termination Policy, the federal government withdrew all official recognition of tribal sovereignty, discontinued federal economic support, and distributed previously protected reservation lands to individual tribal members, making that land subject to local taxation and easy to sell to outside commercial interests. To accelerate the assimilation process, the government also launched a massive “Voluntary Relocation Program,” aggressively encouraging Native Americans to leave their rural reservations and move to major urban centers like Chicago, Los Angeles, and Denver. The government promised job training, housing assistance, and a path to the middle-class American Dream. The reality was a catastrophic failure. The promised job training was often nonexistent or entirely inadequate. Native Americans who moved to the cities found themselves isolated, facing severe racial discrimination, and trapped in devastating urban poverty. Without the traditional support structures of their tribal communities, and stripped of their lands and federal protections, Native Americans suffered some of the highest rates of unemployment, alcoholism, and infant mortality in the nation. The Termination Policy was ultimately recognized as a profound disaster and was abandoned in the following decade, but the damage inflicted upon Native American communities and land holdings was immense and long-lasting.</p>
 </div>
-    <div class="act"><span>SECTION 17.5 · PART 3</span><b>The Pulse of Rebellion</b></div>
+    <div class="act" id="s5-p3"><span>SECTION 17.5 · PART 3</span><b>The Pulse of Rebellion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A profound cultural shift began to brew as the Beat Generation rejected the spiritual emptiness of material wealth and corporate conformity. These writers and artists celebrated unconventional lifestyles and authentic expression, laying the intellectual groundwork for future countercultures. Simultaneously, the emergence of Rock ‘n’ Roll—rooted in African American musical traditions—shattered the polite silence of the decade. Despite intense backlash from the older generation, this new sound created a permanent “generation gap” and provided the baby boom generation with a defiant new identity.</p>
@@ -1634,7 +1729,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Voices of Dissent: The Beat Generation</h3>
+    <h3 class="head" id="s5-h6">Voices of Dissent: The Beat Generation</h3>
     <div class="pair">
       <div class="body">
         <p>While the economic realities of the inner city exposed the failures of the postwar economy, a profound cultural rebellion began to brew among a small, highly influential group of writers, poets, and artists. These individuals looked at the gleaming suburbs, the rigid corporate culture, and the sanitized television screens of the 1950s and felt a deep sense of spiritual emptiness. They rejected the prevailing belief that accumulating material wealth and conforming to the expectations of the “Organization Man” was the ultimate purpose of human existence. This literary and cultural rebellion became known as the <dfn id="t-beat-movement"><strong>Beat Movement</strong></dfn>, and its followers—often referred to as “beatniks” by a mocking mainstream press—laid the intellectual groundwork for the massive counterculture revolutions of the 1960s.</p>
@@ -1651,7 +1746,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Sound of Rebellion: The Rise of Rock ‘n’ Roll</h3>
+    <h3 class="head" id="s5-h7">The Sound of Rebellion: The Rise of Rock ‘n’ Roll</h3>
     <div class="pair">
       <div class="body">
 
@@ -1707,11 +1802,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 17.4: Suburbia: The American Dream</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Containment, Conscience, and Cost: Voices, 1947–1961</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Containment, Conscience, and Cost: Voices, 1947–1961">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Containment, Conscience, and Cost</h2>
@@ -1719,7 +1815,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Voices of the Cold War</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of the Cold War</h3>
       <p>Chapter 17 follows a nation that had to defend itself against a rival superpower without becoming something less free. Each source below answers that challenge in a different voice: contain the threat abroad, protect rights at home, or beware what the effort itself might create.</p><p>Read the three primary source documents below. Use the Analyze questions to study each one, then complete the Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1755,11 +1851,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 17.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s5"><small>&larr; PREVIOUS</small><b>Section 17.5: Mass Media and the Birth of Rock &#x27;n&#x27; Roll</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>17</b></div><h2>Chapter 17 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D7D94C" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#E8F1EE" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#E8F1EE" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1772,12 +1869,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.8, HSS-11.9).</li><li>Harry S. Truman, Address to a Joint Session of Congress, March 12, 1947, Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/20th_century/trudoc.asp">avalon.law.yale.edu</a></li><li>Margaret Chase Smith, “Declaration of Conscience,” June 1, 1950, U.S. Senate Historical Office: <a href="https://www.senate.gov/artandhistory/history/resources/pdf/SmithDeclaration.pdf">senate.gov</a></li><li>Dwight D. Eisenhower, Farewell Address, January 17, 1961, Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/20th_century/eisenhower001.asp">avalon.law.yale.edu</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Containment, Conscience, and Cost: Voices, 1947–1961</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 17 · THE COLD WAR &amp; THE AFFLUENT SOCIETY</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

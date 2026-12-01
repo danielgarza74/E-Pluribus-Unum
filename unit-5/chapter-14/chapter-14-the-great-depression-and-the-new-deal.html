@@ -367,19 +367,107 @@ figure.chart{overflow-x:auto}
 .sec-banner .num b{font-size:54px}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 14 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 5 · Boom, Bust, and War</a>
+<div class="sn-chap"><span class="n">14</span><div><small>CHAPTER</small><b>The Great Depression and the New Deal</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 14.1</span><span class="h">The Big Crash</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">A Prosperity Built on Thin Ice</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Illusion of Prosperity</i></a></li><li><a href="#s1-h2">The Mania of Speculation and Buying on Margin</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Descent into the Great Depression</i></a></li><li><a href="#s1-h3">The Human Toll: Urban Suffering and Survival</a></li><li><a class="part" href="#s1-p3">PART 3<i>Ecological Disaster: The Dust Bowl</i></a></li><li><a class="part" href="#s1-p4">PART 4<i>The Limits of Rugged Individualism and the Bonus Army</i></a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-14.1/section-14-1-order-and-explain.html">Order and Explain: From Black Tuesday to Black Sunday, 1929–1935</a></li><li><a class="act-link" href="section-14.1/section-14-1-case-file.html">Case File: Self-Reliance and Suffering in Hoover’s America, 1929–1932</a></li><li><a class="act-link" href="section-14.1/section-14-1-voice-check.html">Voice Check: A Bonus Army Leader Writes to Hoover After the Camp Was Cleared</a></li><li><a class="act-link" href="section-14.1/section-14-1-caption-and-defend.html">Caption and Defend: Waiting for Free Soup: A Chicago Breadline, February 1931</a></li><li><a class="act-link" href="section-14.1/section-14-1-showdown.html">Showdown: Asking for Help in 1931: Martha Fast and the White House</a></li><li><a class="act-link" href="section-14.1/section-14-1-chronicle-clip.html">American Chronicle Clip: Black Sunday, April 14, 1935: A Dust Storm Rolls Over the Plains</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 14.2</span><span class="h">The Politics of Despair and Hope</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">Two Answers to One Crisis</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Philosophy of the Old Guard</i></a></li><li><a class="part" href="#s2-p2">PART 2<i>The Realignment: The Election of 1932</i></a></li><li><a href="#s2-h2">The Influence of Eleanor Roosevelt</a></li><li><a class="part" href="#s2-p3">PART 3<i>Restoring Faith: The First Hundred Days</i></a></li><li><a href="#s2-h3">The Brain Trust and the Spirit of Experimentation</a></li><li><a class="part" href="#s2-p4">PART 4<i>A New Social Contract</i></a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-14.2/section-14-2-order-and-explain.html">Order and Explain: From Hoover’s “Umpire” Speech to the First Fireside Chat, 1928–1933</a></li><li><a class="act-link" href="section-14.2/section-14-2-case-file.html">Case File: Hands Off or Hands On? Government and the Depression, 1928–1934</a></li><li><a class="act-link" href="section-14.2/section-14-2-voice-check.html">Voice Check: A Seventeen-Year-Old Girl Writes to Eleanor Roosevelt, January 1936</a></li><li><a class="act-link" href="section-14.2/section-14-2-caption-and-defend.html">Caption and Defend: Roosevelt on the Campaign Trail: Seattle, September 1932</a></li><li><a class="act-link" href="section-14.2/section-14-2-showdown.html">Showdown: Roosevelt and Hoover on the Government’s Duty, Fall 1932</a></li><li><a class="act-link" href="section-14.2/section-14-2-chronicle-clip.html">Competing Visions Clip: Two Visions of Government: Hoover in 1928, Roosevelt in 1933</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 14.3</span><span class="h">The Alphabet Soup</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">Relief, Recovery, and Reform</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Three R’s of the New Deal</i></a></li><li><a href="#s3-h2">Relief: Putting America Back to Work</a></li><li><a href="#s3-h3">Recovery: Healing the Farm and the Factory</a></li><li><a href="#s3-h4">Regional Recovery: The TVA</a></li><li><a href="#s3-h5">Reform: Rebuilding the Financial Foundation</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Constitutional Crisis and the Court Packing Plan</i></a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-14.3/section-14-3-order-and-explain.html">Order and Explain: From the CCC to the Court-Packing Plan, 1933–1937</a></li><li><a class="act-link" href="section-14.3/section-14-3-case-file.html">Case File: Putting People to Work and Testing the Limits of Power, 1933–1936</a></li><li><a class="act-link" href="section-14.3/section-14-3-voice-check.html">Voice Check: A Black Journalist Asks What the New Deal Did for Cotton Farmers, 1935</a></li><li><a class="act-link" href="section-14.3/section-14-3-caption-and-defend.html">Caption and Defend: The Blue Eagle: “NRA Member, We Do Our Part,” 1933</a></li><li><a class="act-link" href="section-14.3/section-14-3-showdown.html">Showdown: The Court-Packing Fight: Roosevelt vs. the Senate Judiciary Committee, 1937</a></li><li><a class="act-link" href="section-14.3/section-14-3-chronicle-clip.html">Voices in Ink Clip: Cartoonists Attack the Alphabet Soup</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 14.4</span><span class="h">A Changed Republic</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">A Government That Stays</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Birth of the Welfare State</i></a></li><li><a class="part" href="#s4-p2">PART 2<i>The Legal Revolution of Labor</i></a></li><li><a class="part" href="#s4-p3">PART 3<i>The New Deal Coalition and Political Realignment</i></a></li><li><a class="part" href="#s4-p4">PART 4<i>A New Relationship with the Land and Native Peoples</i></a></li><li><a class="part" href="#s4-p5">PART 5<i>The Legacy of the Changed Republic</i></a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-14.4/section-14-4-order-and-explain.html">Order and Explain: From the Indian Reorganization Act to the Fair Labor Standards Act, 1934–1938</a></li><li><a class="act-link" href="section-14.4/section-14-4-case-file.html">Case File: Rights, Security, and Power: The Second New Deal, 1934–1936</a></li><li><a class="act-link" href="section-14.4/section-14-4-voice-check.html">Voice Check: A Taos Pueblo Man Reports to John Collier on Hopi Opinions of the Indian Reorganization Act</a></li><li><a class="act-link" href="section-14.4/section-14-4-caption-and-defend.html">Caption and Defend: Signing the Social Security Act, August 1935</a></li><li><a class="act-link" href="section-14.4/section-14-4-showdown.html">Showdown: Social Security in 1935: The President’s Promise and the NAACP’s Warning</a></li><li><a class="act-link" href="section-14.4/section-14-4-chronicle-clip.html">American Chronicle Clip: Mary McLeod Bethune and the Black Cabinet’s Quiet Crusade</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Hands Off, Hands On, Hands Out: Voices, 1928–1934</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Voices of the Great Depression</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-14-the-great-depression-and-the-new-deal.html"><small>LECTURE SLIDES</small>The Great Depression and the New Deal</a><a href="chapter-14-review.html"><small>CHAPTER REVIEW</small>From Rugged Individualism to the Safety Net</a><a href="american-chronicles-the-black-cabinets-crusade.html"><small>AMERICAN CHRONICLES</small>The Black Cabinet’s Crusade</a><a href="american-chronicles-the-duel-in-the-dust.html"><small>AMERICAN CHRONICLES</small>The Duel in the Dust</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 14 · THE GREAT DEPRESSION AND THE NEW DEAL</span>
-  <a href="#opener">Opener</a><a href="#s1">14.1 The Big Crash</a><a href="#s2">14.2 The Politics of Despair and Hope</a><a href="#s3">14.3 The Alphabet Soup</a><a href="#s4">14.4 A Changed Republic</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 14 · THE GREAT DEPRESSION AND THE NEW DEAL</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dust%20storm%20in%20Spearman%2CTexas%2C%201935-04-14.jpg?width=2000" alt="A black-and-white photograph of a towering wall of dust rolling over the flat Texas plains toward a small town." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">14</div>
@@ -423,9 +511,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 14.1: The Big Crash</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 14.1: The Big Crash">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>14.1</b></div>
     <h2>The Big Crash</h2>
@@ -436,7 +525,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Prosperity Built on Thin Ice</h3>
+    <h3 class="head" id="s1-h1">A Prosperity Built on Thin Ice</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The crash of 1929 did not come out of a clear sky. Through the 1920s, Americans bought automobiles, radios, and appliances in record numbers, and advertisers sold the idea that prosperity would never end. Beneath the surface, however, the boom rested on weak ground: income was distributed very unevenly, farmers had been struggling since the postwar recession of 1920–1921, and much of the buying was financed by installment plans and easy credit. Factories were producing more than ordinary families could afford to buy.</p><p>On Wall Street, the same habits of borrowing fueled speculation. Investors bought stocks “on margin,” putting down a small share of the price and borrowing the rest, in the belief that prices could only rise. The Dow Jones average peaked in early September 1929, then collapsed in October. This section follows that chain of events in four parts: the illusion of prosperity, the descent into the Great Depression, the ecological disaster of the Dust Bowl, and the limits of rugged individualism as the Bonus Army marched on Washington.</p>
@@ -448,7 +537,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.1 · PART 1</span><b>The Illusion of Prosperity</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 14.1 · PART 1</span><b>The Illusion of Prosperity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1920s are frequently remembered through the lens of the “Roaring Twenties,” a decade characterized by jazz, flappers, and an seemingly endless rise in prosperity. To the average American living in 1928, the economy appeared to be an unstoppable engine of progress. Wages were rising for many, unemployment was consistently low, and a new era of consumerism was transforming daily life. Refrigerators, radios, and automobiles—once luxuries reserved for the extremely wealthy—were becoming commonplace in middle-class homes. This explosion of material wealth was supported by a booming stock market that reached new, record-breaking heights almost every day. However, beneath this glittering surface lay profound structural vulnerabilities. The prosperity of the 1920s was built on a foundation that was hollowing out, plagued by uneven wealth distribution, industrial overproduction, and a dangerous reliance on credit.</p>
@@ -484,7 +573,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mania of Speculation and Buying on Margin</h3>
+    <h3 class="head" id="s1-h2">The Mania of Speculation and Buying on Margin</h3>
     <div class="pair">
       <div class="body">
         <p>The most visible sign of the era’s economic confidence was the stock market. Throughout the 1920s, the market had become a national obsession. It was no longer a place where professional investors carefully analyzed the long-term value of companies; it had become a laboratory for high-stakes gambling. Millions of ordinary Americans, from teachers to janitors, began pouring their savings into stocks, convinced that the market would continue to climb forever. This phenomenon, known as <b>speculation</b>, turned the market into a speculative bubble. Investors ignored the actual earnings of companies and focused solely on the hope that someone else would pay even more for their shares tomorrow. The <b>Dow Jones Industrial Average</b>, the primary measure of the stock market’s health, tripled in value between 1924 and September 1929.</p>
@@ -511,7 +600,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.1 · PART 2</span><b>The Descent into the Great Depression</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 14.1 · PART 2</span><b>The Descent into the Great Depression</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the crash of 1929 was a catastrophic event, it did not cause the <b>Great Depression</b> on its own. Instead, it acted as the spark that ignited the dry tinder of a fundamentally flawed economy. The crash shattered the public’s confidence and triggered a total collapse of the banking system. Banks had not only lent money to stock speculators, but they had also invested their depositors’ savings directly into the market. When the market crashed, these investments became worthless. Fearing for their money, millions of Americans rushed to their local banks to withdraw their savings in what were known as “bank runs.”</p>
@@ -527,7 +616,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Human Toll: Urban Suffering and Survival</h3>
+    <h3 class="head" id="s1-h3">The Human Toll: Urban Suffering and Survival</h3>
     <div class="pair">
       <div class="body">
         <p>As the economic machinery of the nation ground to a halt, the human cost became visible on every street corner. In cities like New York, Chicago, and Detroit, the struggle for survival took a physical form. Men who had once worn suits to office jobs were now seen standing in miles-long <b>breadlines</b> or waiting outside soup kitchens for a single bowl of watery broth. The loss of a job almost always meant the loss of a home. Families who could no longer pay rent or mortgages were evicted, their belongings tossed onto the sidewalk by moving crews. Homelessness became a national epidemic, and for many, the only option was to build a shelter in a shantytown.</p>
@@ -555,7 +644,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.1 · PART 3</span><b>Ecological Disaster: The Dust Bowl</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 14.1 · PART 3</span><b>Ecological Disaster: The Dust Bowl</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While urban Americans struggled with unemployment and homelessness, the residents of the Great Plains were facing a catastrophe of a different kind—one that combined economic failure with environmental collapse. For decades, farmers in the Southern Plains had been encouraged to plow up the native shortgrass prairie to plant wheat. During the wet years of the 1920s and the high demand of World War I, this seemed like a path to prosperity. However, the intensive farming practices removed the deep-rooted grasses that had held the soil in place for millennia. When a prolonged drought began in 1931, the exposed topsoil turned to powder.</p>
@@ -583,7 +672,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.1 · PART 4</span><b>The Limits of Rugged Individualism and the Bonus Army</b></div>
+    <div class="act" id="s1-p4"><span>SECTION 14.1 · PART 4</span><b>The Limits of Rugged Individualism and the Bonus Army</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Throughout the early years of the crisis, President Herbert Hoover remained committed to a philosophy he called <dfn id="t-rugged-individualism">rugged individualism</dfn>. Hoover, who had risen from poverty to become a world-renowned engineer and humanitarian, believed that the American character was defined by self-reliance. He feared that if the federal government provided direct “doles” or relief payments to individuals, it would destroy their initiative and create a permanent dependence on the state. Instead, he advocated for a policy of “volunteerism,” urging business leaders to maintain wages and charitable organizations to increase their efforts to help the poor. He believed the role of the government was to foster cooperation, not to dictate terms to the economy.</p>
@@ -635,10 +724,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 14.2: The Politics of Despair and Hope</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 14.2: The Politics of Despair and Hope">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>14.2</b></div>
     <h2>The Politics of Despair and Hope</h2>
@@ -649,7 +739,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Two Answers to One Crisis</h3>
+    <h3 class="head" id="s2-h1">Two Answers to One Crisis</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">As the Depression deepened, Americans faced a basic question about the role of government: what does a nation owe its citizens when the economy fails? Herbert Hoover answered with the philosophy of rugged individualism. He believed that voluntary cooperation and local charity, not federal handouts, should carry people through hard times, and he feared that direct relief would erode initiative and character. In 1932 he did create the Reconstruction Finance Corporation to lend billions to banks, railroads, and other large institutions, but critics saw little help reaching hungry individuals.</p><p>Franklin D. Roosevelt offered a different answer. His landslide victory in November 1932, by roughly 23 million votes to 15 million, was a mandate for active federal intervention. After a long and painful interregnum, in which the economy worsened and the Twentieth Amendment was passed to shorten future transitions, Roosevelt took office in March 1933 and told the country that “the only thing we have to fear is fear itself.” This section examines the old guard’s philosophy, the realignment of 1932, the First Hundred Days, and the new social contract that began to take shape.</p>
@@ -661,7 +751,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.2 · PART 1</span><b>The Philosophy of the Old Guard</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 14.2 · PART 1</span><b>The Philosophy of the Old Guard</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the Great Depression reached its most agonizing depths between 1930 and 1932, the American presidency faced a trial unlike any since the Civil War. At the center of this storm stood <b>Herbert Hoover</b>, a man whose life story embodied the very “American Dream” that now seemed to be vanishing. Hoover was a world-renowned mining engineer and a self-made millionaire who had earned a reputation as the “Great Humanitarian” for his tireless work feeding starving Europeans after World War I. He was a master of efficiency and a firm believer in the power of the American system. However, the very qualities that had made him successful in the past—his reliance on logic, his belief in self-reliance, and his distrust of government bureaucracy—became his greatest liabilities during the economic collapse. Hoover was not indifferent to the suffering of the people, but he was ideologically paralyzed by a political philosophy that prohibited him from taking the very actions the public demanded.</p>
@@ -675,7 +765,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.2 · PART 2</span><b>The Realignment: The Election of 1932</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 14.2 · PART 2</span><b>The Realignment: The Election of 1932</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The <dfn id="t-election-of-1932">Election of 1932</dfn> was far more than a routine change in leadership; it was a fundamental realignment of the American political identity. By the time the campaign began, the national mood had shifted from anxiety to a desperate, quiet anger. The Republican Party, feeling they had no other choice, renominated Herbert Hoover. Hoover’s campaign was somber and defensive. He traveled the country giving stiff, formal speeches that warned of the “dangers” of radical change. He insisted that his policies were beginning to work and that a victory for the Democrats would mean the destruction of the very foundations of American liberty. To a public living in shantytowns, Hoover’s warnings about “preserving the system” rang hollow; they felt the system had already failed them.</p>
@@ -700,7 +790,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Influence of Eleanor Roosevelt</h3>
+    <h3 class="head" id="s2-h2">The Influence of Eleanor Roosevelt</h3>
     <div class="pair">
       <div class="body">
         <p>Central to the new administration’s success was the unprecedented role played by <b>Eleanor Roosevelt</b>. More than just a traditional First Lady, Eleanor became a powerful political force in her own right and a tireless advocate for social justice. Because FDR’s mobility was limited by his paralysis, Eleanor served as his “eyes and ears,” traveling the country to witness the conditions of the American people firsthand. She descended into coal mines, visited the tenements of the urban poor, and toured the migrant camps of the West. She returned to the White House with detailed reports that often pushed the president to consider the needs of those whom the New Deal might otherwise have overlooked, particularly women and racial minorities.</p>
@@ -723,7 +813,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.2 · PART 3</span><b>Restoring Faith: The First Hundred Days</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 14.2 · PART 3</span><b>Restoring Faith: The First Hundred Days</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When Franklin Roosevelt took the oath of office on March 4, 1933, the United States was at its absolute breaking point. The banking system had almost completely ceased to function, with 38 states having already closed their banks to prevent total collapse. In his inaugural address, Roosevelt struck a tone of wartime urgency, telling the nation that “the only thing we have to fear is fear itself.” He immediately launched into an unprecedented period of legislative activity known as <dfn id="t-the-hundred-days">the Hundred Days</dfn>. During this brief window, Roosevelt and his advisors pushed fifteen major pieces of legislation through a willing Congress, creating the “alphabet soup” of agencies that would come to define the New Deal.</p>
@@ -752,7 +842,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Brain Trust and the Spirit of Experimentation</h3>
+    <h3 class="head" id="s2-h3">The Brain Trust and the Spirit of Experimentation</h3>
     <div class="pair">
       <div class="body">
         <p>Roosevelt did not act in isolation. He surrounded himself with a group of close advisors known as the <b>Brain Trust</b>. This was a circle of professors, lawyers, and journalists—many from Columbia University—who were experts in economics and social planning. These advisors, including figures like Rexford Tugwell and Raymond Moley, encouraged Roosevelt to move away from the traditional “laissez-faire” economics of the past and toward a more managed, planned economy. They believed that the Great Depression was proof that the modern industrial world was too complex to be left to the whims of the market alone. Under their influence, the First Hundred Days became a laboratory for social and economic reform.</p>
@@ -775,7 +865,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.2 · PART 4</span><b>A New Social Contract</b></div>
+    <div class="act" id="s2-p4"><span>SECTION 14.2 · PART 4</span><b>A New Social Contract</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The shift from Hoover’s administration to Roosevelt’s represented a fundamental rewrite of the American social contract. For over a century, the prevailing American belief had been that the government should stay out of the way of the economy and that the “general welfare” mentioned in the Constitution was best served through private enterprise and local charity. The Great Depression had shattered this consensus. It proved that in a modern, interconnected industrial society, the failures of the market could be so vast and so systemic that no amount of “rugged individualism” or local volunteering could stop the suffering. Roosevelt’s New Deal was the political expression of this new reality.</p>
@@ -805,10 +895,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 14.1: The Big Crash</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 14.3: The Alphabet Soup</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 14.3: The Alphabet Soup">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>14.3</b></div>
     <h2>The Alphabet Soup</h2>
@@ -819,7 +910,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Relief, Recovery, and Reform</h3>
+    <h3 class="head" id="s3-h1">Relief, Recovery, and Reform</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The New Deal did not begin as a single blueprint. Roosevelt preferred what he called bold, persistent experimentation, and the result was a rapid flurry of legislation and new agencies. Historians and economists organize these programs around three goals: relief for the unemployed and desperate, recovery for farms and industry, and reform of the financial system to prevent a repeat of the crash. The alphabet agencies are easiest to understand when each is placed under one of these headings.</p><p>The programs reached millions of people. The Civilian Conservation Corps put more than three million young men to work on forestry, flood control, and park projects, and the Works Progress Administration, led by Harry Hopkins, employed some 8.5 million Americans on roads, bridges, schools, and arts projects. But the New Deal also met resistance. A conservative Supreme Court struck down central pieces of the early program, including the National Industrial Recovery Act and the Agricultural Adjustment Act, and Roosevelt’s response, the court-packing plan of 1937, set off a constitutional crisis of its own. The two parts of this section cover the Three R’s and that confrontation with the Court.</p>
@@ -831,7 +922,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.3 · PART 1</span><b>The Three R’s of the New Deal</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 14.3 · PART 1</span><b>The Three R’s of the New Deal</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When Franklin D. Roosevelt took office in 1933, he did not have a single, unified blueprint for ending the Great Depression. Instead, he brought a spirit of “bold, persistent experimentation” to Washington, believing that it was more important to act than to be ideologically consistent. To organize this chaotic flurry of legislation, historians and economists often categorize the New Deal programs into three distinct goals: <dfn id="t-relief-recovery-reform">Relief, Recovery, and Reform</dfn>. This framework helps explain how the government attempted to address the immediate suffering of the people while simultaneously trying to fix the broken machinery of the economy and prevent future collapses.</p>
@@ -855,7 +946,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Relief: Putting America Back to Work</h3>
+    <h3 class="head" id="s3-h2">Relief: Putting America Back to Work</h3>
     <div class="pair">
       <div class="body">
         <p>Roosevelt was a firm believer that “work relief”—giving people a job paid for by the government—was far superior to “the dole,” or direct cash payments. He believed that a steady paycheck provided more than just food and shelter; it provided the dignity and self-respect that the Depression had stripped away from the American worker. One of the most popular and successful of these programs was the <b>CCC (Civilian Conservation Corps)</b>. Established in March 1933, the CCC focused on young men between the ages of 18 and 25. These men were sent to work camps in the nation’s forests, parks, and rangelands. They planted trees, built hiking trails, developed fire towers, and worked on soil erosion projects.</p>
@@ -883,7 +974,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Recovery: Healing the Farm and the Factory</h3>
+    <h3 class="head" id="s3-h3">Recovery: Healing the Farm and the Factory</h3>
     <div class="pair">
       <div class="body">
         <p>While relief programs addressed the human toll of the Depression, the recovery programs attempted to fix the underlying industrial and agricultural systems. The most controversial and ambitious of these was the <dfn id="t-nra-national-recovery-administration">NRA (National Recovery Administration)</dfn>, created by the National Industrial Recovery Act (NIRA). The NRA was designed to stop the destructive cycle of falling prices and wages in the industrial sector. It encouraged businesses in the same industry to work together to draft “codes of fair competition.” These codes set minimum prices, established maximum work hours, and guaranteed the right of labor to organize and bargain collectively.</p>
@@ -901,7 +992,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Regional Recovery: The TVA</h3>
+    <h3 class="head" id="s3-h4">Regional Recovery: The TVA</h3>
     <div class="pair">
       <div class="body">
 
@@ -918,7 +1009,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Reform: Rebuilding the Financial Foundation</h3>
+    <h3 class="head" id="s3-h5">Reform: Rebuilding the Financial Foundation</h3>
     <div class="pair">
       <div class="body">
         <p>The third “R” of the New Deal, Reform, focused on the long-term changes needed to ensure that the American financial system remained stable. The most immediate concern was the banking system, which had collapsed in 1933. To prevent future “bank runs” and restore public trust, Congress passed the <b>Glass-Steagall Act</b> in 1933. This landmark law required a strict separation between commercial banking and investment banking. It prohibited banks that held people’s everyday deposits from gambling with that money in the stock market. Most importantly, the act created the <dfn id="t-fdic-federal-deposit-insurance-corporation">FDIC (Federal Deposit Insurance Corporation)</dfn>, which provided federal insurance for individual bank accounts. Today, if a bank fails, the FDIC ensures that depositors get their money back, up to a certain limit. This reform effectively ended the era of bank runs in America.</p>
@@ -943,7 +1034,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.3 · PART 2</span><b>The Constitutional Crisis and the Court Packing Plan</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 14.3 · PART 2</span><b>The Constitutional Crisis and the Court Packing Plan</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Despite the popularity of many New Deal programs, the Roosevelt administration soon ran into a formidable obstacle: the United States Supreme Court. In the mid-1930s, the Court was dominated by a group of conservative justices who believed that the New Deal represented an unconstitutional expansion of federal power. They argued that many of the new laws violated the “commerce clause” of the Constitution, which limited the federal government’s power to regulate business that took place entirely within a single state. The first major blow came in 1935 with the case of <b>Schechter Poultry Corp v. U.S.</b>, often called the “sick chicken” case.</p>
@@ -984,10 +1075,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 14.2: The Politics of Despair and Hope</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 14.4: A Changed Republic</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 14.4: A Changed Republic">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>14.4</b></div>
     <h2>A Changed Republic</h2>
@@ -998,7 +1090,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Government That Stays</h3>
+    <h3 class="head" id="s4-h1">A Government That Stays</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By the later 1930s the New Deal had changed what Americans expected from Washington. The Social Security Act of 1935 created old-age pensions, unemployment insurance, and aid to dependent children, laying the foundation of the modern welfare state. It also had limits: it excluded agricultural and domestic workers, which left out many Black and female workers. The Wagner Act of the same year protected the right of workers to organize and bargain collectively, created the National Labor Relations Board, and encouraged the rise of the Congress of Industrial Organizations.</p><p>The New Deal also remade American politics. The elections of 1932 and 1936 forged a Democratic coalition of urban workers, union members, Northern African Americans, white Southerners, ethnic Catholics and Jews, and progressives that dominated national politics for decades. Beyond the economy, the Indian Reorganization Act of 1934 ended land allotment and encouraged tribal self-government, and the Civilian Conservation Corps and the Tennessee Valley Authority tied conservation to relief. This section follows the welfare state, the legal revolution of labor, the new coalition, the new relationship with the land and Native peoples, and the legacy and limits of the changed republic.</p>
@@ -1010,7 +1102,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.4 · PART 1</span><b>The Birth of the Welfare State</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 14.4 · PART 1</span><b>The Birth of the Welfare State</b></div>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Work%20pays%20America!%20LCCN98518682.jpg?width=900" alt="A WPA poster with the words Work pays America." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A WPA poster</span>A Works Progress Administration poster from the later 1930s promoting the agency’s work-relief jobs.<span class="credit">Image: Federal Art Project / Library of Congress, Public domain / <a href="https://commons.wikimedia.org/wiki/File:Work%20pays%20America!%20LCCN98518682.jpg">Wikimedia Commons</a></span></figcaption></figure>
@@ -1046,7 +1138,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.4 · PART 2</span><b>The Legal Revolution of Labor</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 14.4 · PART 2</span><b>The Legal Revolution of Labor</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While Social Security addressed the needs of those out of the workforce, the New Deal also sought to transform the lives of those still in the factory and the shop. Throughout the 1920s, the American labor movement had been in a state of terminal decline. Employers utilized “yellow-dog contracts”—agreements that forced workers to pledge not to join a union as a condition of employment—and the courts consistently issued injunctions to halt strikes. Roosevelt, however, viewed a strong labor movement as essential to the health of the capitalist system. He believed that if workers had more bargaining power, they could secure higher wages, which would then fuel economic recovery through increased consumer demand. This vision was realized in 1935 with the passage of the National Labor Relations Act, better known as the <dfn id="t-wagner-act-national-labor-relations-act">Wagner Act</dfn>.</p>
@@ -1092,7 +1184,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 14.4 · PART 3</span><b>The New Deal Coalition and Political Realignment</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 14.4 · PART 3</span><b>The New Deal Coalition and Political Realignment</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The economic and social shifts of the 1930s led to a profound and lasting realignment of American politics. Franklin Roosevelt did more than just pass laws; he forged a new political majority that would dominate the United States for the next forty years. This alliance, known as the <dfn id="t-new-deal-coalition">New Deal Coalition</dfn>, brought together a diverse and often unlikely group of voters who found common ground in their support for the activist government of the 1930s. The coalition was anchored by urban workers, labor unions, various ethnic groups (particularly Catholics and Jews), and Southern whites. Perhaps most significantly, the New Deal oversaw a historic shift in the voting patterns of African Americans.</p>
@@ -1127,7 +1219,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.4 · PART 4</span><b>A New Relationship with the Land and Native Peoples</b></div>
+    <div class="act" id="s4-p4"><span>SECTION 14.4 · PART 4</span><b>A New Relationship with the Land and Native Peoples</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The transformative power of the New Deal also reached into the most remote regions of the American West, altering the lives of Native Americans and the management of the nation’s natural resources. For decades prior to the 1930s, the federal government’s policy toward Native Americans had been defined by the Dawes Act of 1887, which sought to “civilize” Native peoples by breaking up tribal lands into individual plots and forcing them to assimilate into white culture. This policy had been an unmitigated disaster, leading to the loss of over 90 million acres of tribal land and the destruction of traditional social and cultural structures. Under the New Deal, this approach was radically reversed by John Collier, the Commissioner of Indian Affairs, through the <b>Indian Reorganization Act of 1934</b>.</p>
@@ -1165,7 +1257,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 14.4 · PART 5</span><b>The Legacy of the Changed Republic</b></div>
+    <div class="act" id="s4-p5"><span>SECTION 14.4 · PART 5</span><b>The Legacy of the Changed Republic</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the late 1930s, the United States had emerged from the crucible of the Great Depression as a fundamentally different nation. The New Deal had not ended the economic crisis—unemployment would remain high until the massive military mobilization for World War II—but it had successfully prevented the total collapse of the American democratic system. At a time when other nations were turning to the “easy answers” of fascism or communism, the New Deal proved that a liberal democracy could adapt to an industrial age without sacrificing its core values. The republic was no longer a collection of isolated individuals and states; it was a highly organized society where the federal government served as the “broker” of the common good.</p>
@@ -1207,11 +1299,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 14.3: The Alphabet Soup</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Hands Off, Hands On, Hands Out: Voices, 1928–1934</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Hands Off, Hands On, Hands Out: Voices, 1928–1934">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Hands Off, Hands On, Hands Out</h2>
@@ -1219,7 +1312,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Voices of the Great Depression</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of the Great Depression</h3>
       <p>Chapter 14 follows a country that had to decide what its government owed its people when the economy failed. Each source below answers that question in a different voice: should Washington keep its hands off, take firm hold of the crisis, or hand out the nation’s wealth more widely?</p><p>Read the three primary source documents below. Use the Analyze questions to study each one, then complete the Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1255,11 +1348,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 14.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 14.4: A Changed Republic</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>14</b></div><h2>Chapter 14 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#DEA91C" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4EDE1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4EDE1" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1272,12 +1366,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.6, 11.6.1–11.6.5).</li><li>Herbert Hoover, “Principles and Ideals of the United States Government,” October 22, 1928, American Presidency Project: <a href="https://www.presidency.ucsb.edu/documents/campaign-address-new-york-city">presidency.ucsb.edu</a></li><li>Franklin D. Roosevelt, First Inaugural Address, March 4, 1933, Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/20th_century/froos1.asp">avalon.law.yale.edu</a></li><li>Huey P. Long, “Every Man a King” and “Share Our Wealth” (1934), as reproduced in the American Yawp Reader: <a href="https://www.americanyawp.com/reader/23-the-great-depression/huey-p-long-every-man-a-king-and-share-our-wealth-1934/">americanyawp.com</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Hands Off, Hands On, Hands Out: Voices, 1928–1934</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 14 · THE GREAT DEPRESSION AND THE NEW DEAL</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

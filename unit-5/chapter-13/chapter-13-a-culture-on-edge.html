@@ -367,19 +367,109 @@ figure.chart{overflow-x:auto}
 .sec-banner .num b{font-size:54px}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 13 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 5 · Boom, Bust, and War</a>
+<div class="sn-chap"><span class="n">13</span><div><small>CHAPTER</small><b>A Culture on Edge</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 13.1</span><span class="h">The Post-War Shock (1919)</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">A Nation Unsettled</a></li><li><a class="part" href="#s1-p1">PART 1<i>Fear of Disease, Fear of Subversion</i></a></li><li><a href="#s1-h2">The Invisible Killer: The Spanish Flu Pandemic</a></li><li><a href="#s1-h3">The First Red Scare: Hysteria and the Palmer Raids</a></li><li><a class="part" href="#s1-p2">PART 2<i>Strikes and the Red Summer</i></a></li><li><a href="#s1-h4">Labor Unrest and the Post-War Economy</a></li><li><a href="#s1-h5">The Red Summer: Racial Violence and the New Negro</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Search for Stability</i></a></li><li><a href="#s1-h6">The Search for Stability: Harding and the “Return to Normalcy”</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-13.1/section-13-1-order-and-explain.html">Order and Explain: From the Flu Camps to the Failed May Day, 1918–1920</a></li><li><a class="act-link" href="section-13.1/section-13-1-case-file.html">Case File: Red Scare and Red Summer: Four Voices, 1919–1920</a></li><li><a class="act-link" href="section-13.1/section-13-1-voice-check.html">Voice Check: A Volunteer Nurse at an Army Flu Camp, October 1918</a></li><li><a class="act-link" href="section-13.1/section-13-1-caption-and-defend.html">Caption and Defend: An Influenza Ward at Camp Funston, 1918</a></li><li><a class="act-link" href="section-13.1/section-13-1-showdown.html">Showdown: The Seattle Strike Committee vs. Governor Coolidge, 1919</a></li><li><a class="act-link" href="section-13.1/section-13-1-chronicle-clip.html">Chronicle Clip: Deported on the “Soviet Ark,” December 1919</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 13.2</span><span class="h">Normalcy - Political Culture Restored</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Business of Government</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Transition from Reform to Recovery</i></a></li><li><a href="#s2-h2">Defining the New Era</a></li><li><a class="part" href="#s2-p2">PART 2<i>Mellon’s Economics: The Laissez-Faire Revival</i></a></li><li><a href="#s2-h3">Protective Walls and Global Consequences</a></li><li><a href="#s2-h4">The Plight of the American Farmer</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Ohio Gang and the Culture of Corruption</i></a></li><li><a href="#s2-h5">Teapot Dome: The Scandal of the Century</a></li><li><a href="#s2-h6">Constitutional Implications</a></li><li><a class="part" href="#s2-p4">PART 4<i>“Silent Cal” and the Business of America</i></a></li><li><a href="#s2-h7">The Era of “Coolidge Prosperity”</a></li><li><a href="#s2-h8">Isolationism and the Disarmament Movement</a></li><li><a href="#s2-h9">The Kellogg-Briand Pact and the Dawes Plan</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-13.2/section-13-2-order-and-explain.html">Order and Explain: From Harding’s Election to the Kellogg-Briand Pact, 1920–1928</a></li><li><a class="act-link" href="section-13.2/section-13-2-case-file.html">Case File: Normalcy, Tax Cuts, and a Veto: Four Voices, 1920–1928</a></li><li><a class="act-link" href="section-13.2/section-13-2-voice-check.html">Voice Check: Coolidge Says What Americans Care About, 1925</a></li><li><a class="act-link" href="section-13.2/section-13-2-caption-and-defend.html">Caption and Defend: The “Little Green House on K Street”</a></li><li><a class="act-link" href="section-13.2/section-13-2-showdown.html">Showdown: The Washington Naval Plan vs. the Kellogg-Briand Pact, 1921–1928</a></li><li><a class="act-link" href="section-13.2/section-13-2-chronicle-clip.html">Chapter Feature Clip: Reading the “Steamroller” Cartoon on Teapot Dome</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 13.3</span><span class="h">Modern Living - The Birth of Modern Consumer Culture</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The New Machine Age</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Architect of the New Era: Henry Ford and the Factory</i></a></li><li><a href="#s3-h2">The Automobile and the Remaking of America</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Rise of Consumerism and the Advertising Industry</i></a></li><li><a href="#s3-h3">A Homogenized National Culture: The Impact of Mass Media</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Credit Economy and the Risks of Prosperity</i></a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-13.3/section-13-3-order-and-explain.html">Order and Explain: From the Model T to 26 Million Cars, 1908–1929</a></li><li><a class="act-link" href="section-13.3/section-13-3-case-file.html">Case File: Radio, Cars, Ads, and Credit: Four Voices, 1922–1929</a></li><li><a class="act-link" href="section-13.3/section-13-3-voice-check.html">Voice Check: Middletown Mothers: “We’d Rather Do Without Clothes”</a></li><li><a class="act-link" href="section-13.3/section-13-3-caption-and-defend.html">Caption and Defend: The Assembly Line at Ford’s Highland Park Plant, 1913</a></li><li><a class="act-link" href="section-13.3/section-13-3-showdown.html">Showdown: A Worker’s Wife vs. Henry Ford on the Assembly Line</a></li><li><a class="act-link" href="section-13.3/section-13-3-chronicle-clip.html">Chronicle Clip: The First Radio Election Night, November 1920</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 13.4</span><span class="h">Clash- American Culture at War</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">A Culture Divided</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Emergence of the “New Woman” and the Break from Tradition</i></a></li><li><a href="#s4-h2">The Politics of the Body and the Fracturing of Reform</a></li><li><a class="part" href="#s4-p2">PART 2<i>Prohibition: The “Noble Experiment” and the Rise of the Underworld</i></a></li><li><a href="#s4-h3">The Reign of the Gangsters and the Failure of Law</a></li><li><a class="part" href="#s4-p3">PART 3<i>Nativism and the Closing of the Golden Door</i></a></li><li><a href="#s4-h4">The Shadow of the Hood: The Resurgence of the Klan</a></li><li><a class="part" href="#s4-p4">PART 4<i>The Battle for the American Mind: The Scopes Trial</i></a></li><li><a href="#s4-h5">The Clash of the Titans: Darrow vs. Bryan</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-13.4/section-13-4-order-and-explain.html">Order and Explain: From Prohibition to the Execution of Sacco and Vanzetti, 1920–1927</a></li><li><a class="act-link" href="section-13.4/section-13-4-case-file.html">Case File: Faith, the Klan, and the Courtroom: Four Voices, 1925–1927</a></li><li><a class="act-link" href="section-13.4/section-13-4-voice-check.html">Voice Check: Japan’s Ambassador Protests the 1924 Immigration Bill</a></li><li><a class="act-link" href="section-13.4/section-13-4-caption-and-defend.html">Caption and Defend: Pouring Out Liquor During Prohibition</a></li><li><a class="act-link" href="section-13.4/section-13-4-showdown.html">Showdown: The Eighteenth Amendment vs. Margaret Sanger, 1919–1920</a></li><li><a class="act-link" href="section-13.4/section-13-4-chronicle-clip.html">Chapter Feature Clip: Bryan and Darrow at Dayton, 1925</a></li></ol>
+<a class="sn-page" href="#s5" data-page="s5"><span class="t">SECTION 13.5</span><span class="h">The Harlem Renaissance: The Rise of Black Culture</span></a>
+<ol class="sn-sub" data-for="s5"><li><a href="#s5-h1">A Renaissance and Its Arguments</a></li><li><a class="part" href="#s5-p1">PART 1<i>The Great Migration: Roots of a Demographic Revolution</i></a></li><li><a href="#s5-h2">The Urban Transition and the Growth of Black Cities</a></li><li><a class="part" href="#s5-p2">PART 2<i>Harlem: The Laboratory of the “New Negro”</i></a></li><li><a href="#s5-h3">The Social Geography of Harlem</a></li><li><a class="part" href="#s5-p3">PART 3<i>A Literary Renaissance: Words as Weapons and Identity</i></a></li><li><a href="#s5-h4">The Voice of Resistance</a></li><li><a class="part" href="#s5-p4">PART 4<i>The Sound of Freedom: Jazz, Blues, and the Cotton Club</i></a></li><li><a href="#s5-h5">The Irony of the Cotton Club</a></li><li><a class="part" href="#s5-p5">PART 5<i>The Politics of Identity: The NAACP and Marcus Garvey</i></a></li><li><a href="#s5-h6">The Vision of Marcus Garvey</a></li><li><a href="#s5-h7">Clash and Collapse</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-13.5/section-13-5-order-and-explain.html">Order and Explain: From the Great Migration to Garvey’s Fall, 1910–1927</a></li><li><a class="act-link" href="section-13.5/section-13-5-case-file.html">Case File: Leaving the South, Claiming a Voice: Four Sources, 1917–1926</a></li><li><a class="act-link" href="section-13.5/section-13-5-voice-check.html">Voice Check: A Black Teacher in Mississippi Writes North</a></li><li><a class="act-link" href="section-13.5/section-13-5-caption-and-defend.html">Caption and Defend: “Harlem, Mecca of the New Negro,” 1925</a></li><li><a class="act-link" href="section-13.5/section-13-5-showdown.html">Showdown: Marcus Garvey’s Declaration vs. Langston Hughes’s “I, Too”</a></li><li><a class="act-link" href="section-13.5/section-13-5-chronicle-clip.html">Chapter Feature Clip: Letters from the South to the Chicago Defender</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Fear, Normalcy, and the New Negro: Voices, 1920–1925</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Voices of a Decade on Edge</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-13-a-culture-on-edge.html"><small>LECTURE SLIDES</small>A Culture on Edge</a><a href="chapter-13-review.html"><small>CHAPTER REVIEW</small>A Decade at War With Itself</a><a href="american-chronicles-1920-the-night-the-air-spoke.html"><small>AMERICAN CHRONICLES</small>1920: The Night the Air Spoke</a><a href="american-chronicles-the-cold-departure-of-the-soviet-ark.html"><small>AMERICAN CHRONICLES</small>The Cold Departure of the “Soviet Ark”</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 13 · A CULTURE ON EDGE</span>
-  <a href="#opener">Opener</a><a href="#s1">13.1 The Post-War Shock</a><a href="#s2">13.2 Normalcy: Political Culture Restored</a><a href="#s3">13.3 Modern Living: The Birth of Modern Consumer Culture</a><a href="#s4">13.4 Clash: American Culture at War</a><a href="#s5">13.5 Harlem Renaissance: The Rise of Black Culture</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 13 · A CULTURE ON EDGE</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ford%20Motor%20Co.%2C%20Ford%20touring%20car%20at%20Capitol%2C%20%28Washington%2C%20D.C.%29%20LCCN2016825531.jpg?width=2000" alt="A black-and-white photograph of an open touring car parked in front of the U.S. Capitol, with people standing beside it." style="object-position:50% 55%;transform:scale(1.1);transform-origin:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">13</div>
@@ -426,9 +516,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 13.1: The Post-War Shock (1919)</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 13.1: The Post-War Shock (1919)">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>13.1</b></div>
     <h2>The Post-War Shock (1919)</h2>
@@ -438,7 +529,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Nation Unsettled</h3>
+    <h3 class="head" id="s1-h1">A Nation Unsettled</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Americans expected the Armistice to bring relief. Instead, 1919 delivered a series of shocks that left the country anxious and divided. Section 13.1 asks how a population exhausted by war responded to disease, political fear, economic conflict and racial violence, and why it turned in 1920 to a candidate who promised calm. The section’s argument is that these crises were connected. The same insecurity that made Americans fear foreign radicals also made strikes look like revolution, and the same hostility that fueled the Red Scare helped ignite violence against Black communities.</p>
@@ -451,7 +542,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.1 · PART 1</span><b>Fear of Disease, Fear of Subversion</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 13.1 · PART 1</span><b>Fear of Disease, Fear of Subversion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Two kinds of fear marked the months after the Armistice. The influenza pandemic killed Americans in large numbers and strained public services, while the Bolshevik Revolution in Russia and a series of bombings in 1919 produced the First Red Scare. This part examines how a public health crisis and a political panic overlapped, and how the federal government answered the second with the Palmer Raids.</p>
@@ -463,7 +554,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Invisible Killer: The Spanish Flu Pandemic</h3>
+    <h3 class="head" id="s1-h2">The Invisible Killer: The Spanish Flu Pandemic</h3>
     <div class="pair">
       <div class="body">
         <p>As the guns fell silent on the battlefields of Europe in November 1918, Americans looked forward to a period of peace and healing. However, even before the war officially ended, a new and terrifying threat had begun to sweep across the globe. This was not an invading army, but a biological one. The <dfn id="t-spanish-flu-1918-pandemic">Spanish Flu (1918 Pandemic)</dfn> became one of the deadliest disasters in human history, killing significantly more people than the Great War itself. Unlike common seasonal flus that typically target the very old and very young, this particular strain of the virus was uniquely lethal to healthy young adults—the same demographic that made up the nation’s workforce and military.</p>
@@ -504,7 +595,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The First Red Scare: Hysteria and the Palmer Raids</h3>
+    <h3 class="head" id="s1-h3">The First Red Scare: Hysteria and the Palmer Raids</h3>
     <div class="pair">
       <div class="body">
         <p>While the pandemic ravaged the population, a different kind of fear began to take root in the American psyche: the fear of political subversion. This period, known as the <dfn id="t-first-red-scare">First Red Scare</dfn>, was a wave of intense anti-communist paranoia that swept the country in 1919 and 1920. The roots of this hysteria lay in the <b>Bolshevik Revolution</b> of 1917 in Russia. Led by Vladimir Lenin, the Bolsheviks had overthrown the Russian monarchy and established a communist state. They called for a worldwide revolution of the working class to topple capitalist governments everywhere.</p>
@@ -523,7 +614,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 13.1 · PART 2</span><b>Strikes and the Red Summer</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 13.1 · PART 2</span><b>Strikes and the Red Summer</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Rising prices and falling real wages pushed workers into nearly 3,000 strikes in 1919, including the Seattle General Strike, the Boston Police Strike and the Great Steel Strike. In the same months white mobs attacked Black residents in cities across the North and Midwest, and the Chicago riot was the deadliest. This part examines how labor conflict and racial violence combined to make 1919 one of the most turbulent years in the nation’s history.</p>
@@ -533,7 +624,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Labor Unrest and the Post-War Economy</h3>
+    <h3 class="head" id="s1-h4">Labor Unrest and the Post-War Economy</h3>
     <div class="pair">
       <div class="body">
         <p>The year 1919 was also defined by an unprecedented wave of labor strikes. During the war, the government had worked closely with labor unions to ensure continuous production. In exchange for a “no-strike” pledge, unions saw their memberships grow and their wages increase. However, once the war ended, the government lifted price controls, and inflation skyrocketed. The cost of living doubled, but wages remained stagnant. Furthermore, business leaders, no longer under pressure to maintain wartime production, moved to roll back the gains unions had made, such as the eight-hour workday.</p>
@@ -551,7 +642,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Red Summer: Racial Violence and the New Negro</h3>
+    <h3 class="head" id="s1-h5">The Red Summer: Racial Violence and the New Negro</h3>
     <div class="pair">
       <div class="body">
         <p>As if the pandemic, the Red Scare, and labor unrest were not enough, 1919 also witnessed some of the worst racial violence in American history. This period became known as the <dfn id="t-red-summer-1919"><strong>Red Summer (1919)</strong></dfn>, a term coined by NAACP leader James Weldon Johnson to describe the blood that flowed in dozens of American cities. The violence was the result of a “perfect storm” of factors: the Great Migration, economic competition, and the changed expectations of African American veterans.</p>
@@ -581,7 +672,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     
-    <div class="act"><span>SECTION 13.1 · PART 3</span><b>The Search for Stability</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 13.1 · PART 3</span><b>The Search for Stability</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the end of 1919 many Americans wanted calm more than crusades. This part examines how Warren G. Harding, a senator from Ohio, answered that mood with a promise of a “return to normalcy,” and how his landslide victory in 1920 turned national exhaustion into a political program.</p>
@@ -591,7 +682,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Search for Stability: Harding and the “Return to Normalcy”</h3>
+    <h3 class="head" id="s1-h6">The Search for Stability: Harding and the “Return to Normalcy”</h3>
     <div class="pair">
       <div class="body">
         <p>By the end of 1919, the American public was exhausted. The idealism of Woodrow Wilson’s “Fourteen Points” had been replaced by the grim realities of a pandemic, domestic terrorism, labor strikes, and race riots. Americans were tired of reform, tired of sacrifice, and tired of international responsibilities. They craved stability and a sense of the familiar.</p>
@@ -640,10 +731,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 13.2: Normalcy - Political Culture Restored</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 13.2: Normalcy - Political Culture Restored">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>13.2</b></div>
     <h2>Normalcy - Political Culture Restored</h2>
@@ -653,7 +745,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Business of Government</h3>
+    <h3 class="head" id="s2-h1">The Business of Government</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The Republican victory of 1920 reversed the direction of national politics. After two decades in which Progressive reformers and a wartime government had expanded public power, voters chose leaders who promised to step back and let business lead. Section 13.2 asks what that choice meant for the economy, for the integrity of government and for America’s place in the world.</p>
@@ -667,7 +759,7 @@ figure.chart{overflow-x:auto}
     </div>
 
 
-    <div class="act"><span>SECTION 13.2 · PART 1</span><b>The Transition from Reform to Recovery</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 13.2 · PART 1</span><b>The Transition from Reform to Recovery</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The dawn of the 1920s found the American public in a state of profound psychological and political exhaustion. For nearly two decades, the nation had been driven by the relentless energy of the Progressive Era, a time defined by intense social activism, trust-busting, and the expansion of federal power to address the ills of industrialization. This era of domestic reform had been immediately followed by the cataclysmic trauma of World War I, which demanded total national mobilization, the suspension of certain civil liberties, and the sacrifice of over 100,000 American lives. When the war ended, it did not bring immediate peace, but rather the “Post-War Shock” of 1919—a year of deadly disease, labor strikes, and racial violence. By the time the presidential election of 1920 arrived, the American electorate was no longer interested in “making the world safe for democracy” or pursuing further radical changes to the social order.</p>
@@ -680,7 +772,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Defining the New Era</h3>
+    <h3 class="head" id="s2-h2">Defining the New Era</h3>
     <div class="pair">
       <div class="body">
         <p>Into this climate stepped the Republican candidate, Warren G. Harding. A senator from Ohio with a genial personality and a stately appearance, Harding was the perfect visual representation of stability. He lacked the intellectual depth or the fiery oratory of Wilson or Theodore Roosevelt, but he possessed a comforting, “neighborly” quality that made him feel safe to a weary public. During the campaign, Harding famously promised a “Return to Normalcy”. Although “normalcy” was a linguistic quirk—the standard word was “normality”—the term perfectly captured the national desire to retreat into a simpler, more predictable past. Harding argued that the nation needed “not heroics, but healing; not nostrums, but normalcy; not revolution, but restoration.” This message resonated so deeply that Harding won the election in a landslide, capturing 60 percent of the popular vote and signaling a dramatic shift in the direction of the American government.</p>
@@ -694,7 +786,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.2 · PART 2</span><b>Mellon’s Economics: The <dfn id="t-laissezfaire">Laissez-Faire</dfn> Revival</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 13.2 · PART 2</span><b>Mellon’s Economics: The <dfn id="t-laissezfaire">Laissez-Faire</dfn> Revival</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The economic engine of the Harding and Coolidge administrations was driven by a return to laissez-faire principles. This “hands-off” approach to the economy was based on the belief that the market functions best when it is free from government interference. The chief architect of this policy was Harding’s Secretary of the Treasury, Andrew Mellon, one of the wealthiest men in the world and a prominent banker. Mellon believed that the high taxes imposed during the war were “scientific errors” that discouraged wealthy individuals from investing in new businesses. He argued that if the government lowered taxes on the rich, they would use that extra capital to build factories and create jobs, which would eventually benefit everyone—a theory often called “trickle-down” economics.</p>
@@ -719,7 +811,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Protective Walls and Global Consequences</h3>
+    <h3 class="head" id="s2-h3">Protective Walls and Global Consequences</h3>
     <div class="pair">
       <div class="body">
         <p>While the administration promoted a “free market” at home, it took a very different approach toward international trade. To protect American manufacturers and farmers from the competition of a recovering Europe, the Republican-led Congress passed the <dfn id="t-fordneymccumber-tariff">Fordney-McCumber Tariff</dfn> in 1922. This law raised duties on imported goods to their highest levels in American history, with some rates reaching 60 percent. The tariff was highly popular with American factory owners, who no longer had to worry about cheaper foreign products undercutting their prices.</p>
@@ -733,7 +825,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Plight of the American Farmer</h3>
+    <h3 class="head" id="s2-h4">The Plight of the American Farmer</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the general prosperity of the “Coolidge Era,” one major sector of the economy was left behind: agriculture. During World War I, the government had encouraged farmers to increase production to feed the troops, leading many to take out large loans to buy more land and new machinery. When the war ended and European agriculture recovered, the global demand for American crops plummeted. Prices fell sharply, and many farmers found themselves unable to pay back their debts. While Mellon’s tax cuts benefited industrial titans and urban investors, they did little for the rural families facing foreclosure. The government’s commitment to laissez-faire meant that the Republican administrations were largely unwilling to provide direct federal aid to farmers, believing that the “law of supply and demand” would eventually fix the problem.</p>
@@ -745,7 +837,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.2 · PART 3</span><b>The Ohio Gang and the Culture of Corruption</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 13.2 · PART 3</span><b>The Ohio Gang and the Culture of Corruption</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Warren G. Harding was a man who valued loyalty and friendship above almost all else. When he moved into the White House, he brought with him a group of political associates from his home state who became known as the Ohio Gang. These were the men Harding felt most comfortable with—men he had played poker with in the backrooms of Ohio politics. He appointed them to powerful positions throughout the federal government, often ignoring their lack of qualifications or their questionable reputations. While Harding himself was generally considered an honest man, he was also a weak administrator who preferred to delegate authority rather than oversee it. This combination of loyalty and negligence created a “wild west” atmosphere in Washington, where government offices were treated as personal “piggy banks” for the president’s friends.</p>
@@ -759,7 +851,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Teapot Dome: The Scandal of the Century</h3>
+    <h3 class="head" id="s2-h5">Teapot Dome: The Scandal of the Century</h3>
     <div class="pair">
       <div class="body">
 
@@ -786,7 +878,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Constitutional Implications</h3>
+    <h3 class="head" id="s2-h6">Constitutional Implications</h3>
     <div class="pair">
       <div class="body">
         <p>The Teapot Dome scandal was more than just a case of simple bribery; it was a profound constitutional crisis that tested the limits of executive power and the effectiveness of Congressional oversight. It revealed how easily the nation’s natural resources could be exploited for private gain if the president failed to exercise proper supervision over his subordinates. The scandal also highlighted the growing and often corrupting influence of the petroleum industry in American politics. Although Albert B. Fall was eventually convicted of bribery and sentenced to a year in prison, the damage to the public’s trust in government was immense. The scandal served as a grim reminder that the “normalcy” Harding promised could easily mask a culture of greed and lawlessness.</p>
@@ -799,7 +891,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.2 · PART 4</span><b>“Silent Cal” and the Business of America</b></div>
+    <div class="act" id="s2-p4"><span>SECTION 13.2 · PART 4</span><b>“Silent Cal” and the Business of America</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Upon Harding’s death, the presidency fell to Vice President Calvin Coolidge. The contrast between the two men could not have been more striking. If Harding was gregarious and easily influenced, Coolidge was a man of legendary reserve and uncompromising integrity. A native of Vermont, Coolidge embodied the traditional New England virtues of thrift, silence, and emotional restraint, earning him the nickname “Silent Cal.” His first act as president was to be sworn in by his own father, a justice of the peace, by the light of a kerosene lamp in the family’s farmhouse—a scene that perfectly projected the image of a simple, honest man who would restore dignity to the White House.</p>
@@ -813,7 +905,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Era of “Coolidge Prosperity”</h3>
+    <h3 class="head" id="s2-h7">The Era of “Coolidge Prosperity”</h3>
     <div class="pair">
       <div class="body">
         <p>The mid-1920s were a time of rapid economic expansion that many Americans credited to Coolidge’s “hands-off” policies. Supported by Mellon’s continued tax cuts and a booming stock market, the nation entered a period of unprecedented consumerism. Industrial production soared, the middle class expanded, and for the first time, millions of Americans were able to afford luxuries like automobiles and electrical appliances. Coolidge’s consistent message of fiscal responsibility and his regular vetoes of government spending bills made him highly popular with a public that was enjoying the fruits of a “New Era” of wealth.</p>
@@ -827,7 +919,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Isolationism and the Disarmament Movement</h3>
+    <h3 class="head" id="s2-h8">Isolationism and the Disarmament Movement</h3>
     <div class="pair">
       <div class="body">
         <p>While the Republican administrations focused on promoting business at home, they pursued a foreign policy defined by isolationism. This was not a policy of total withdrawal from the world—the United States remained a global leader in trade and finance—but it was a firm rejection of the “collective security” model championed by Woodrow Wilson. The American public was deeply disillusioned by the outcome of World War I, believing that the nation had been tricked into the conflict by arms manufacturers and international bankers. There was a widespread determination never again to be dragged into a “European war” or to be bound by the rules of an international body like the League of Nations.</p>
@@ -840,7 +932,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Kellogg-Briand Pact and the Dawes Plan</h3>
+    <h3 class="head" id="s2-h9">The Kellogg-Briand Pact and the Dawes Plan</h3>
     <div class="pair">
       <div class="body">
         <p>The most idealistic expression of this “peace through law” movement was the Kellogg-Briand Pact of 1928. Negotiated by U.S. Secretary of State Frank B. Kellogg and French Foreign Minister Aristide Briand, the pact was eventually signed by 62 nations. It was a simple document in which the signatories promised to “renounce war as an instrument of national policy.” While the pact was met with global celebration, it was essentially a “parchment peace.” It contained no provisions for what to do if a nation violated the agreement, making it a powerful symbol of the era’s desire for peace but a weak tool for preventing actual conflict.</p>
@@ -879,10 +971,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 13.1: The Post-War Shock (1919)</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 13.3: Modern Living - The Birth of Modern Consumer Culture</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 13.3: Modern Living - The Birth of Modern Consumer Culture">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>13.3</b></div>
     <h2>Modern Living - The Birth of Modern Consumer Culture</h2>
@@ -892,7 +985,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The New Machine Age</h3>
+    <h3 class="head" id="s3-h1">The New Machine Age</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1920s economy was built on a new way of making things and a new way of selling them. Section 13.3 asks how mass production changed what Americans owned, how they spent their money and what they shared as a people. Its argument is that the same techniques that put an affordable car within reach of millions of households also created a national consumer culture, and that this culture rested on a financial habit, borrowing, that carried hidden risk.</p>
@@ -906,7 +999,7 @@ figure.chart{overflow-x:auto}
     </div>
 
 
-    <div class="act"><span>SECTION 13.3 · PART 1</span><b>The Architect of the New Era: Henry Ford and the Factory</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 13.3 · PART 1</span><b>The Architect of the New Era: Henry Ford and the Factory</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The economic prosperity of the 1920s was not a random occurrence but the result of a fundamental shift in how goods were made and sold. At the center of this transformation was Henry Ford, a man whose vision for the manufacturing process would alter the course of global history. Before the 20th century, many products, including early automobiles, were luxury items handcrafted by skilled artisans. In these early workshops, a small team of mechanics would build a car from the ground up, fitting each part by hand. This process was slow, expensive, and limited the market to the very wealthy. Ford’s genius lay in his realization that if he could simplify the manufacturing process and lower the cost of the final product, he could create a mass market of consumers from the working class.</p>
@@ -937,7 +1030,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Automobile and the Remaking of America</h3>
+    <h3 class="head" id="s3-h2">The Automobile and the Remaking of America</h3>
     <div class="pair">
       <div class="body">
         <p>The explosion of automobile ownership had ripple effects that reached far beyond the walls of the Ford Motor Company. By 1929, there were over 26 million cars on the road in the United States—approximately one car for every five people. The automobile was no longer a toy for the rich; it had become a necessity for the middle class. This rapid adoption of the car necessitated a massive expansion of the nation’s infrastructure. In the early 1900s, most American roads were dirt tracks that turned into impassable mud during the rain. The 1920s saw the true birth of the modern highway system. Federal legislation, such as the Federal Aid Road Act, provided matching funds to states to build paved highways. Thousands of miles of concrete and asphalt were laid down, connecting once-isolated rural communities to the bustling urban centers.</p>
@@ -962,7 +1055,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 13.3 · PART 2</span><b>The Rise of <dfn id="t-consumerism">Consumerism</dfn> and the Advertising Industry</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 13.3 · PART 2</span><b>The Rise of <dfn id="t-consumerism">Consumerism</dfn> and the Advertising Industry</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the efficiency of the assembly line filled warehouses with a seemingly endless supply of goods, American business faced a new challenge: how to convince people to keep buying. This period marked the birth of modern Consumerism, a cultural shift where people began to define their social status and personal happiness through the acquisition of material possessions. To facilitate this, the Advertising Industry underwent a radical transformation. No longer did ads simply list the features and prices of a product in a straightforward, informative manner. Instead, advertisers began to use the principles of modern psychology to tap into the consumer’s deepest desires, fears, and insecurities.</p>
@@ -979,7 +1072,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Homogenized National Culture: The Impact of Mass Media</h3>
+    <h3 class="head" id="s3-h3">A Homogenized National Culture: The Impact of Mass Media</h3>
     <div class="pair">
       <div class="body">
         <p>For most of American history, culture was intensely local and regional. People listened to the music of their community, read local newspapers that focused on nearby events, and participated in traditions that varied from state to state. The 1920s shattered this isolation through the rise of mass media, which created a shared national experience for the first time. The most revolutionary of these new technologies was the radio. In 1920, KDKA in Pittsburgh became the first commercial radio station to go on the air, broadcasting the results of the presidential election. Within a few short years, millions of Americans were tuning in to the same programs, the same news reports, and the same advertisements.</p>
@@ -1005,7 +1098,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 13.3 · PART 3</span><b>The Credit Economy and the Risks of Prosperity</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 13.3 · PART 3</span><b>The Credit Economy and the Risks of Prosperity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The most significant—and ultimately the most dangerous—shift in the 1920s economy was the way Americans paid for their new modern lives. For generations, the American value system had emphasized thrift, saving, and “paying your way.” Borrowing money for non-essential items was seen as a sign of failure or a lack of character. However, to sustain the high levels of mass production coming off the assembly lines, business leaders needed to find a way for people to buy goods they could not afford upfront. The solution was the <dfn id="t-installment-plan">Installment Plan</dfn>.</p>
@@ -1068,10 +1161,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 13.2: Normalcy - Political Culture Restored</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 13.4: Clash- American Culture at War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 13.4: Clash- American Culture at War">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>13.4</b></div>
     <h2>Clash- American Culture at War</h2>
@@ -1081,7 +1175,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Culture Divided</h3>
+    <h3 class="head" id="s4-h1">A Culture Divided</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The same decade that celebrated novelty and prosperity also staged some of the sharpest cultural conflicts in American history. Section 13.4 asks why questions of personal behavior, drink, immigration and religion became so heated in the 1920s, and what these battles reveal about a country dividing between modern and traditional ways of life.</p>
@@ -1095,7 +1189,7 @@ figure.chart{overflow-x:auto}
     </div>
 
 
-    <div class="act"><span>SECTION 13.4 · PART 1</span><b>The Emergence of the “New Woman” and the Break from Tradition</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 13.4 · PART 1</span><b>The Emergence of the “New Woman” and the Break from Tradition</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The decade following World War I was marked by a profound psychological shift in American life, nowhere more visible than in the changing roles and behaviors of women. For decades, the late 19th-century Victorian era had imposed a strict moral and social code known as the “Cult of Domesticity.” This philosophy argued that women were the natural moral guardians of the home, a “private sphere” that was to remain separate from the corrupting influences of the “public sphere” of politics and business. Women were expected to be pious, submissive, and physically modest, constrained by heavy corsets and floor-length skirts that symbolized their restricted social mobility. However, the cataclysm of the Great War and the hard-won victory of the 19th Amendment in 1920 shattered these traditional boundaries, giving rise to a new generation of women determined to live on their own terms.</p>
@@ -1120,7 +1214,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Politics of the Body and the Fracturing of Reform</h3>
+    <h3 class="head" id="s4-h2">The Politics of the Body and the Fracturing of Reform</h3>
     <div class="pair">
       <div class="body">
         <p>While the flapper was the most visible face of the “New Woman,” the movement also had a serious political and medical dimension. No individual represented this struggle more than <b>Margaret Sanger</b>. Sanger, a nurse who had witnessed the devastating physical and economic effects of frequent, unplanned pregnancies on poor immigrant women, became the nation’s leading advocate for birth control. She argued that true equality was impossible as long as women lacked the power to control their own reproductive lives. Her campaign was a direct challenge to the Comstock Laws, federal and state statutes that classified birth control information as “obscene” and illegal to distribute. Sanger faced multiple arrests and founded the American Birth Control League (the precursor to Planned Parenthood) in 1921. Her work helped spark a national conversation about women’s health and bodily autonomy, though it remained one of the most controversial issues of the decade.</p>
@@ -1134,7 +1228,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.4 · PART 2</span><b>Prohibition: The “Noble Experiment” and the Rise of the Underworld</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 13.4 · PART 2</span><b>Prohibition: The “Noble Experiment” and the Rise of the Underworld</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While young urbanites were redefining social norms, a different kind of moral struggle was unfolding over the consumption of alcohol. In January 1920, the <b>18th Amendment</b> officially went into effect, making the manufacture, sale, and transportation of intoxicating liquors illegal throughout the United States. This monumental shift, known as <dfn id="t-prohibition">Prohibition</dfn>, was the culmination of a century of activism by the temperance movement. Supporters, often referred to as “dries,” were predominantly rural, Protestant, and motivated by the belief that alcohol was the root cause of most social ills, including poverty, domestic violence, and workplace accidents. They viewed the “Noble Experiment” as a way to “cleanse” the nation and assimilate the growing urban immigrant populations into a traditional American moral framework.</p>
@@ -1152,7 +1246,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reign of the Gangsters and the Failure of Law</h3>
+    <h3 class="head" id="s4-h3">The Reign of the Gangsters and the Failure of Law</h3>
     <div class="pair">
       <div class="body">
         <p>The most significant and dangerous consequence of Prohibition was the rise of organized crime. Criminal syndicates quickly realized that the illegal liquor trade was more lucrative than any other criminal enterprise in history. These organizations were led by a new breed of criminal—the “businessman gangster”—who treated the distribution of alcohol with the efficiency of a Fortune 500 company. The most notorious of these figures was <b>Al Capone</b>, whose criminal empire in Chicago became a state-within-a-state. Capone controlled a vast network of breweries, distilleries, and speakeasies, earning an estimated $60 million a year (nearly $1 billion today).</p>
@@ -1176,7 +1270,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 13.4 · PART 3</span><b>Nativism and the Closing of the Golden Door</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 13.4 · PART 3</span><b>Nativism and the Closing of the Golden Door</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The cultural tensions of the 1920s were deeply intertwined with a resurgence of <dfn id="t-nativism">Nativism</dfn>—a powerful prejudice against foreign-born people. This sentiment was fueled by the “Post-War Shock” of 1919 and a growing fear that “New Immigrants” from Southern and Eastern Europe were bringing radical political ideologies like communism and anarchism to American shores. Many traditionalists believed that these immigrants, who were largely Catholic or Jewish, would never truly assimilate into the nation’s Protestant culture. This climate of suspicion was brought into sharp focus by the trial of <b>Sacco and Vanzetti</b>.</p>
@@ -1201,7 +1295,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shadow of the Hood: The Resurgence of the Klan</h3>
+    <h3 class="head" id="s4-h4">The Shadow of the Hood: The Resurgence of the Klan</h3>
     <div class="pair">
       <div class="body">
         <p>The most extreme and violent expression of nativism was the resurgence of the <b>Ku Klux Klan (Second Era)</b>. Re-founded in 1915 at Stone Mountain, Georgia, this new iteration of the Klan was vastly different from the Reconstruction-era organization. While it remained virulently anti-Black, it expanded its list of targets to include Catholics, Jews, immigrants, and any “modernists” who challenged traditional morality. By the mid-1920s, the Klan had moved beyond the rural South, gaining a massive following in the Midwest and West. In states like Indiana and Oregon, the Klan became a dominant political force, with its members holding governorships and seats in the state legislatures.</p>
@@ -1215,7 +1309,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.4 · PART 4</span><b>The Battle for the American Mind: The Scopes Trial</b></div>
+    <div class="act" id="s4-p4"><span>SECTION 13.4 · PART 4</span><b>The Battle for the American Mind: The Scopes Trial</b></div>
     <div class="pair">
       <div class="body">
 
@@ -1233,7 +1327,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Clash of the Titans: Darrow vs. Bryan</h3>
+    <h3 class="head" id="s4-h5">The Clash of the Titans: Darrow vs. Bryan</h3>
     <div class="pair">
       <div class="body">
         <p>The trial featured two of the most famous legal and political figures of the era, representing the two poles of the American Culture War. The prosecution was led by <b>William Jennings Bryan</b>, the three-time Democratic presidential candidate and a hero to rural, fundamentalist Americans. Bryan viewed himself as the defender of the “common man” and the “soul of the child” against the perceived arrogance of urban intellectuals and “godless” scientists. He argued that the parents of a community had the right to decide what their children were taught. The defense was led by <b>Clarence Darrow</b>, the most famous criminal lawyer in the country and a staunch agnostic. Darrow aimed to expose the “narrow-mindedness” of the fundamentalist worldview and to defend the right of students to follow the evidence of modern science wherever it might lead.</p>
@@ -1274,10 +1368,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 13.3: Modern Living - The Birth of Modern Consumer Culture</b></a><a class="next" href="#s5"><small>NEXT &rarr;</small><b>Section 13.5: The Harlem Renaissance: The Rise of Black Culture</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
-<section class="section" id="s5">
+<section class="section page" id="s5" data-title="Section 13.5: The Harlem Renaissance: The Rise of Black Culture">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>13.5</b></div>
     <h2>The Harlem Renaissance: The Rise of Black Culture</h2>
@@ -1287,7 +1382,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Renaissance and Its Arguments</h3>
+    <h3 class="head" id="s5-h1">A Renaissance and Its Arguments</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Between the First World War and the Great Depression, more than a million African Americans left the South for northern industrial cities, and in New York one neighborhood became the symbolic capital of their new life. Section 13.5 asks how migration, urban concentration and racial pride combined to produce the Harlem Renaissance, and how Black Americans argued among themselves about the best route to equality.</p>
@@ -1301,7 +1396,7 @@ figure.chart{overflow-x:auto}
     </div>
 
 
-    <div class="act"><span>SECTION 13.5 · PART 1</span><b>The Great Migration: Roots of a Demographic Revolution</b></div>
+    <div class="act" id="s5-p1"><span>SECTION 13.5 · PART 1</span><b>The Great Migration: Roots of a Demographic Revolution</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The cultural phenomenon known as the <dfn id="t-harlem-renaissance">Harlem Renaissance</dfn> did not emerge from a vacuum. It was the direct result of one of the most significant internal movements of people in American history: <dfn id="t-the-great-migration">The Great Migration</dfn>. Between 1910 and 1930, approximately 1.5 million African Americans abandoned the rural South for the industrial cities of the North and Midwest. This movement was driven by a complex interplay of “push” factors—conditions that made life in the South increasingly intolerable—and “pull” factors—opportunities in the North that promised a better future.</p>
@@ -1326,7 +1421,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Urban Transition and the Growth of Black Cities</h3>
+    <h3 class="head" id="s5-h2">The Urban Transition and the Growth of Black Cities</h3>
     <div class="pair">
       <div class="body">
         <p>As African Americans arrived in the North, they did not find a prejudice-free utopia, but they did find a world with more possibilities. They moved into segregated urban neighborhoods that quickly grew into “cities within cities.” The most famous of these was Harlem, a three-square-mile neighborhood in Upper Manhattan. Originally intended as an upscale white suburb, over-speculation and a decline in property values allowed African Americans to begin moving in during the early 1900s. By the 1920s, Harlem had become the largest Black urban community in the world, a vibrant laboratory where people from the South, the Caribbean, and Africa mingled and shared ideas.</p>
@@ -1338,7 +1433,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.5 · PART 2</span><b>Harlem: The Laboratory of the “New Negro”</b></div>
+    <div class="act" id="s5-p2"><span>SECTION 13.5 · PART 2</span><b>Harlem: The Laboratory of the “New Negro”</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the mid-1920s, Harlem had transcended its status as a mere residential neighborhood to become the symbolic capital of Black America. It was the heart of a cultural blossoming that contemporary observers called the “Negro Renaissance.” The movement was given its intellectual framework by <b>Alain Locke</b>, a Harvard-educated Rhodes Scholar and philosopher. In 1925, Locke edited a landmark anthology of essays, poetry, and art titled <b>The New Negro</b>. Locke argued that African Americans were undergoing a fundamental psychological transformation. They were no longer the “Old Negro”—the passive, submissive figure of the plantation era—but <b>The New Negro</b>: a self-assured, urban individual who took pride in their African heritage and demanded full social and political equality.</p>
@@ -1351,7 +1446,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Social Geography of Harlem</h3>
+    <h3 class="head" id="s5-h3">The Social Geography of Harlem</h3>
     <div class="pair">
       <div class="body">
 
@@ -1366,7 +1461,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 13.5 · PART 3</span><b>A Literary Renaissance: Words as Weapons and Identity</b></div>
+    <div class="act" id="s5-p3"><span>SECTION 13.5 · PART 3</span><b>A Literary Renaissance: Words as Weapons and Identity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Literature was perhaps the most enduring legacy of the Harlem Renaissance. A new generation of Black writers emerged, determined to tell the authentic story of the African American experience without the filter of white expectations. They used their work to explore themes of racial pride, the pain of discrimination, and the search for identity in a divided nation.</p>
@@ -1381,7 +1476,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Voice of Resistance</h3>
+    <h3 class="head" id="s5-h4">The Voice of Resistance</h3>
     <div class="pair">
       <div class="body">
         <p>Other writers used their pens to express the militant spirit of the “New Negro.” <b>Claude McKay</b>, a Jamaican immigrant, wrote powerful, often angry poems that addressed the violence and injustice of the era. His sonnet “If We Must Die,” written in response to the Red Summer of 1919, urged African Americans to fight back against white mobs with dignity and courage. The poem was so resonant that it was later quoted by Winston Churchill during World War II. McKay’s work reflected the disillusionment of many Black veterans who had fought for democracy abroad only to find it denied to them at home.</p>
@@ -1403,7 +1498,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 13.5 · PART 4</span><b>The Sound of Freedom: Jazz, Blues, and the Cotton Club</b></div>
+    <div class="act" id="s5-p4"><span>SECTION 13.5 · PART 4</span><b>The Sound of Freedom: Jazz, Blues, and the Cotton Club</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">If literature provided the intellectual heart of the Renaissance, music provided its pulse. The 1920s is famously known as the Jazz Age, and this era-defining sound was entirely the creation of African American musicians. Jazz originated in the multi-cultural environment of New Orleans, blending elements of ragtime, spirituals, and European classical music. As musicians moved North during the Great Migration, they brought this vibrant new sound to the urban centers, where it underwent a transformation into a sophisticated, modern art form.</p>
@@ -1417,7 +1512,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Irony of the Cotton Club</h3>
+    <h3 class="head" id="s5-h5">The Irony of the Cotton Club</h3>
     <div class="pair">
       <div class="body">
         <p>The relationship between Black music and the white public was deeply complicated. The <b>Cotton Club</b> was the most famous nightclub in Harlem, featuring the finest Black musicians, dancers, and singers in the world. However, the club was owned by white gangsters and maintained a “whites-only” policy for its audience. Black residents of Harlem were barred from entering the very club that showcased their culture. This created a jarring irony: Black artists were celebrated as “exotic” entertainers for white tourists while being denied basic civil rights in the world outside the club’s doors.</p>
@@ -1440,7 +1535,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 13.5 · PART 5</span><b>The Politics of Identity: The NAACP and Marcus Garvey</b></div>
+    <div class="act" id="s5-p5"><span>SECTION 13.5 · PART 5</span><b>The Politics of Identity: The NAACP and Marcus Garvey</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The cultural energy of the Harlem Renaissance was matched by a fierce debate over the political future of the African American people. Two distinct visions emerged, representing the two major paths for racial advancement in the 20th century. One path emphasized legal struggle and integration into American society, while the other emphasized racial pride, economic self-reliance, and a retreat from white-dominated systems.</p>
@@ -1453,7 +1548,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Vision of Marcus Garvey</h3>
+    <h3 class="head" id="s5-h6">The Vision of Marcus Garvey</h3>
     <div class="pair">
       <div class="body">
         <p>In sharp contrast to the NAACP was <b>Marcus Garvey</b> and his <b>UNIA (Universal Negro Improvement Association)</b>. A charismatic immigrant from Jamaica, Garvey arrived in Harlem in 1916 and quickly built the largest mass movement in African American history. Garvey’s philosophy, known as <dfn id="t-black-nationalism"><strong>Black Nationalism</strong></dfn>, was based on the belief that African Americans would never receive justice in a white-dominated society. He urged his followers to stop seeking integration and instead build their own independent institutions. “Up, you mighty race!” he famously declared. “You can accomplish what you will.”</p>
@@ -1466,7 +1561,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Clash and Collapse</h3>
+    <h3 class="head" id="s5-h7">Clash and Collapse</h3>
     <div class="pair">
       <div class="body">
         <p>The rivalry between Garvey and the NAACP was intense. Du Bois famously called Garvey “the most dangerous enemy of the Negro race,” fearing that his separatist message would undermine the struggle for civil rights. Garvey, in turn, dismissed the NAACP leaders as “opportunists” who were ashamed of their own race. The movement eventually collapsed after Garvey was targeted by the federal government (specifically J. Edgar Hoover’s anti-radical division). He was convicted of mail fraud in connection with the Black Star Line and was eventually deported to Jamaica in 1927.</p>
@@ -1515,11 +1610,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 13.4: Clash- American Culture at War</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Fear, Normalcy, and the New Negro: Voices, 1920–1925</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Fear, Normalcy, and the New Negro: Voices, 1920–1925">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Fear, Normalcy, and the New Negro</h2>
@@ -1527,7 +1623,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Voices of a Decade on Edge</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of a Decade on Edge</h3>
       <p>Chapter 13 follows a country trying to recover from the shocks of 1919 while a modern consumer culture was being built around it. Each source below answers the same question in a different voice: should Americans meet change with fear, with retreat, or with reinvention?</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 13. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1563,11 +1659,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 13.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s5"><small>&larr; PREVIOUS</small><b>Section 13.5: The Harlem Renaissance: The Rise of Black Culture</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>13</b></div><h2>Chapter 13 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D4A017" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F3EBDD" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F3EBDD" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1580,12 +1677,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.5, 11.5.1–11.5.7, 11.6.1).</li><li>A. Mitchell Palmer, “The Case Against the ‘Reds,’” <i>The Forum</i> 63 (February 1920), as reproduced by Teaching American History: <a href="https://teachingamericanhistory.org/document/the-case-against-the-reds/">teachingamericanhistory.org</a></li><li>Warren G. Harding, address to the Home Market Club, Boston, May 14, 1920, as reproduced in the American Yawp Reader: <a href="https://www.americanyawp.com/reader/?p=858">americanyawp.com</a></li><li>Alain Locke, “Enter the New Negro,” <i>Survey Graphic</i> 6 (March 1925), as reproduced in the American Yawp Reader: <a href="https://www.americanyawp.com/reader/22-the-new-era/alain-locke-on-the-new-negro-1925/">americanyawp.com</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Fear, Normalcy, and the New Negro: Voices, 1920–1925</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 13 · A CULTURE ON EDGE</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

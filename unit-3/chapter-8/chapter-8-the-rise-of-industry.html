@@ -366,19 +366,105 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 8 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 3 · Industrialization &amp; Reform</a>
+<div class="sn-chap"><span class="n">8</span><div><small>CHAPTER</small><b>The Rise of Industry</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 8.1</span><span class="h">Rail, Steel, and the Making of Modern America</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">A Continent Becomes a Market</a></li><li><a class="part" href="#s1-p1">PART 1<i>A Nation Bound by Rail</i></a></li><li><a href="#s1-h2">The Conquest of Geography</a></li><li><a href="#s1-h3">The Iron Spine: The Transcontinental Railroad</a></li><li><a href="#s1-h4">Bending Time: The Creation of Standard Time Zones</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Materials and Power of an Industrial Age</i></a></li><li><a href="#s1-h5">The Age of Steel</a></li><li><a href="#s1-h6">Fueling the Fire: Oil and Coal</a></li><li><a href="#s1-h7">The Electric Spark</a></li><li><a class="part" href="#s1-p3">PART 3<i>Communication, Mass Production, and the National Market</i></a></li><li><a href="#s1-h8">The Death of Distance: The Communications Revolution</a></li><li><a href="#s1-h9">Mass Production and the National Market</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-8.1/section-8-1-order-and-explain.html">Order and Explain: From Drake’s Oil Well to Standard Time, 1859–1883</a></li><li><a class="act-link" href="section-8.1/section-8-1-case-file.html">Case File: Land, Time, and Power on the Railroads, 1862–1883</a></li><li><a class="act-link" href="section-8.1/section-8-1-voice-check.html">Voice Check: Lee Chew Opens a Laundry in a Railroad Town</a></li><li><a class="act-link" href="section-8.1/section-8-1-caption-and-defend.html">Caption and Defend: Dale Creek Bridge on the Union Pacific, Late 1860s</a></li><li><a class="act-link" href="section-8.1/section-8-1-showdown.html">Showdown: The Public’s Control vs. the System First: Munn v. Illinois and Taylor, 1877–1911</a></li><li><a class="act-link" href="section-8.1/section-8-1-chronicle-clip.html">Chronicle Clip: Hell on Wheels: The Tent Cities at the End of the Track</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 8.2</span><span class="h">The Titans who Reshaped America</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">Titans, Trusts, and the Question of Power</a></li><li><a class="part" href="#s2-p1">PART 1<i>Building Empires: Carnegie and Rockefeller</i></a></li><li><a href="#s2-h2">The Architects of the Gilded Age</a></li><li><a href="#s2-h3">Andrew Carnegie and the Gospel of Steel</a></li><li><a href="#s2-h4">John D. Rockefeller and the Standard Oil Empire</a></li><li><a class="part" href="#s2-p2">PART 2<i>Finance Capitalism and Its Defenders</i></a></li><li><a href="#s2-h5">J.P. Morgan and the Rise of Finance Capitalism</a></li><li><a href="#s2-h6">The Ideology of Inequality: Social Darwinism</a></li><li><a class="part" href="#s2-p3">PART 3<i>Backlash and Legacy</i></a></li><li><a href="#s2-h7">The Public Outcry and the Sherman Antitrust Act</a></li><li><a href="#s2-h8">The Mixed Legacy of Philanthropy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-8.2/section-8-2-order-and-explain.html">Order and Explain: From Rockefeller’s Refinery to U.S. Steel, 1863–1901</a></li><li><a class="act-link" href="section-8.2/section-8-2-case-file.html">Case File: Monopoly, Liberty, and the Law, 1880s–1895</a></li><li><a class="act-link" href="section-8.2/section-8-2-voice-check.html">Voice Check: Chinese Coal Miners Tell the Consul What Happened at Rock Springs</a></li><li><a class="act-link" href="section-8.2/section-8-2-caption-and-defend.html">Caption and Defend: “The Bosses of the Senate,” Puck, 1889</a></li><li><a class="act-link" href="section-8.2/section-8-2-showdown.html">Showdown: Rules for Railroads or Combination Forever? The Interstate Commerce Act and Rockefeller</a></li><li><a class="act-link" href="section-8.2/section-8-2-chronicle-clip.html">Competing Visions Clip: Robber Barons or Captains of Industry? Carnegie and Tarbell Disagree</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 8.3</span><span class="h">Blood, Bread, and Bargaining</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Human Price of Progress</a></li><li><a class="part" href="#s3-p1">PART 1<i>Work, Wages, and the Family</i></a></li><li><a href="#s3-h2">The Human Cost of Progress</a></li><li><a href="#s3-h3">The Industrial Family and the Burden of Toil</a></li><li><a class="part" href="#s3-p2">PART 2<i>Two Visions of Organized Labor</i></a></li><li><a href="#s3-h4">Early Organizing: The Knights of Labor</a></li><li><a href="#s3-h5">The Pragmatism of the AFL</a></li><li><a class="part" href="#s3-p3">PART 3<i>Industrial Warfare, 1877–1894</i></a></li><li><a href="#s3-h6">Industrial Warfare: The Great Railroad Strike of 1877</a></li><li><a href="#s3-h7">The Haymarket Affair and the Fear of Radicalism</a></li><li><a href="#s3-h8">Homestead and the Power of the Pinkertons</a></li><li><a href="#s3-h9">The Pullman Strike and Eugene V. Debs</a></li><li><a class="part" href="#s3-p4">PART 4<i>Resistance, Women, and the Turn Toward Reform</i></a></li><li><a href="#s3-h10">Tactics of Resistance and the Role of Women</a></li><li><a href="#s3-h11">The Triangle Shirtwaist Fire: A Tragic Turning Point</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-8.3/section-8-3-order-and-explain.html">Order and Explain: From the Knights of Labor to the Triangle Fire, 1869–1911</a></li><li><a class="act-link" href="section-8.3/section-8-3-case-file.html">Case File: Strikes, Soldiers, and Hope in the Gilded Age, 1877–1894</a></li><li><a class="act-link" href="section-8.3/section-8-3-voice-check.html">Voice Check: Clara Lemlich Describes Life in the Shop, 1909</a></li><li><a class="act-link" href="section-8.3/section-8-3-caption-and-defend.html">Caption and Defend: Pinkertons Surrender at Homestead, 1892</a></li><li><a class="act-link" href="section-8.3/section-8-3-showdown.html">Showdown: Practical Goals or One Big Fight? Strasser and Powderly, 1883–1887</a></li><li><a class="act-link" href="section-8.3/section-8-3-chronicle-clip.html">Voices in Ink Clip: Two Pictures of the Worker: The IWW’s Pyramid of Capital</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">The Price of Progress: Voices, 1886–1911</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Price of Progress</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-8-the-rise-of-industry.html"><small>LECTURE SLIDES</small>The Rise of Industry</a><a href="chapter-8-review.html"><small>CHAPTER REVIEW</small>Rails, Titans, and the Price of Progress</a><a href="american-chronicles-hell-on-wheels.html"><small>AMERICAN CHRONICLES</small>Hell on Wheels</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 8 · THE RISE OF INDUSTRY</span>
-  <a href="#opener">Opener</a><a href="#s1">8.1 Rail, Steel, and the Making of Modern America</a><a href="#s2">8.2 The Titans Who Reshaped America</a><a href="#s3">8.3 Blood, Bread, and Bargaining</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 8 · THE RISE OF INDUSTRY</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Replicas%20of%20Central%20Pacific%20Railroad%20-%2060%20and%20Union%20Pacific%20Railroad%20-%20119%20steam%20locomotives%20%284-4-0%29%20%28Golden%20Spike%20National%20Historic%20Site%2C%20Utah%2C%20USA%29%20%2822852991529%29.jpg?width=2000" alt="Two reproduction nineteenth-century steam locomotives, Central Pacific number 60 and Union Pacific number 119, facing each other nose to nose on a short length of track." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">8</div>
@@ -422,9 +508,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 8.1: Rail, Steel, and the Making of Modern America</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 8.1: Rail, Steel, and the Making of Modern America">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>8.1</b></div>
     <h2>Rail, Steel, and the Making of Modern America</h2>
@@ -435,7 +522,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Continent Becomes a Market</h3>
+    <h3 class="head" id="s1-h1">A Continent Becomes a Market</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In 1865 the Union had been preserved, but the American economy was still a scatter of regional markets, divided by distance, by local clocks, and by the slow movement of goods and information. Within a single generation that picture changed. Railroads, steel, oil, electricity, and new forms of communication advanced together, and each one made the others faster, cheaper, and more profitable. The result was not simply more production but a different kind of country, one in which a farmer in the West, a factory in the East, and a consumer in a small town could belong to the same economic system.</p><p class="lead">This section asks how a collection of separate technologies produced a single national economy, and what that economy demanded of the people and institutions inside it. Part 1 follows the railroad and the standard clock it imposed on the country. Part 2 turns to the materials and power, steel, coal, oil, and electricity, that drove the new industrial order. Part 3 examines the communications networks and mass-production methods that completed the national market.</p>
@@ -446,7 +533,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.1 · PART 1</span><b>A Nation Bound by Rail</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 8.1 · PART 1</span><b>A Nation Bound by Rail</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Before the new economy could take shape, the country’s geography had to be overcome. The completion of the first transcontinental line in 1869, made possible by the land grants and government support of the Pacific Railway Act of 1862, tied the East, the Mississippi Valley, and the Pacific Coast into a single commercial network and sharply reduced the cost of moving goods. The railroads also changed daily life in a way that no one had planned: in 1883 the companies replaced a patchwork of local sun-based times with standard time zones. The three subsections below trace how rail conquered distance, built a national market, and taught Americans to live by a common clock.</p>
@@ -457,7 +544,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Conquest of Geography</h3>
+    <h3 class="head" id="s1-h2">The Conquest of Geography</h3>
     <div class="pair">
       <div class="body">
         <p>In the years immediately following the Civil War, the United States remained a nation defined by its immense and often forbidding geography. While the political union had been preserved by force of arms, the economic union was still fragmented by vast distances, impassable mountain ranges, and the slow pace of travel. A shoe manufacturer in Massachusetts had little practical way to sell his wares to a farmer in California; a cattle rancher in Texas faced an arduous journey to get his beef to the hungry cities of the East. The sheer size of the continent acted as a brake on economic growth, isolating regions into local economies rather than a single, cohesive whole.</p>
@@ -472,7 +559,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Iron Spine: The Transcontinental Railroad</h3>
+    <h3 class="head" id="s1-h3">The Iron Spine: The Transcontinental Railroad</h3>
     <div class="pair">
       <div class="body">
         <p>The most visible symbol of this new industrial age was the railroad. Before the 1860s, rail lines were largely confined to the East and Midwest, often serving as short connectors between waterways rather than a comprehensive transportation network. The dream of a rail line spanning the entire continent---a <dfn id="t-transcontinental-railroad">Transcontinental Railroad</dfn>---had been discussed for decades, but sectional tensions between North and South had paralyzed funding and route selection. With the South absent from Congress during the Civil War, the federal government moved forward, passing the Pacific Railway Act in 1862. This legislation granted huge tracts of public land and government loans to two companies: the Union Pacific and the Central Pacific.</p>
@@ -500,7 +587,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Bending Time: The Creation of Standard Time Zones</h3>
+    <h3 class="head" id="s1-h4">Bending Time: The Creation of Standard Time Zones</h3>
     <div class="pair">
       <div class="body">
         <p>As the railroads knitted the country together, they collided with a concept that had governed human life for millennia: solar time. Until the 1880s, every town in the United States set its clocks based on the position of the sun at high noon. When it was noon in Boston, it was roughly 11:48 A.M. in New York City and 11:44 A.M. in Philadelphia. For a farmer traveling by horse to a neighboring village, these small differences mattered little. But for a railroad trying to coordinate the movement of trains moving at 50 miles per hour across hundreds of miles, the patchwork of local times was a recipe for disaster.</p>
@@ -527,7 +614,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 8.1 · PART 2</span><b>The Materials and Power of an Industrial Age</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 8.1 · PART 2</span><b>The Materials and Power of an Industrial Age</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Rails, bridges, and machines required materials and energy on a scale the nineteenth century had never known. Cheap, durable steel replaced iron in rails, machinery, and construction; coal fed steam engines; and refined oil supplied kerosene for lighting and lubrication for moving parts. Electricity then loosened the factory’s dependence on riverbanks and steam, as Thomas Edison’s laboratory at Menlo Park and his Pearl Street power station of 1882 demonstrated. Together, the three subsections that follow explain how raw materials and new energy sources became the foundation of an economy that could operate day and night.</p>
@@ -538,7 +625,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Age of Steel</h3>
+    <h3 class="head" id="s1-h5">The Age of Steel</h3>
     <div class="pair">
       <div class="body">
         <p>If the railroad was the spine of the new industrial economy, steel was its bone and muscle. Before the mid-19th century, iron was the dominant metal used for construction and machinery. Iron, however, had significant limitations: it was brittle, prone to rusting, and could buckle under immense weight or heat. Steel, an alloy of iron and carbon, was far superior---lighter, stronger, and more flexible---but it was agonizingly difficult and expensive to produce in large quantities. It was considered a luxury metal, used chiefly for swords and small tools, not for bridges or rails.</p>
@@ -564,7 +651,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Homestead%20Steel%20Hearth%203.jpg?width=1200" alt="A photograph of the inside of a steel mill, with furnaces and equipment in a large hall." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Making steel</span>A steel hearth at the Homestead Steel Works near Pittsburgh, photographed in 1915 by William J. Gaughan.<span class="credit">Image: William J. Gaughan / <a href="https://commons.wikimedia.org/wiki/File:Homestead_Steel_Hearth_3.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Fueling the Fire: Oil and Coal</h3>
+    <h3 class="head" id="s1-h6">Fueling the Fire: Oil and Coal</h3>
     <div class="pair">
       <div class="body">
         <p>While steel provided the materials for industrialization, the machine needed fuel. For centuries, humans had relied on whale oil or tallow candles for light and wood for heat. In the 1840s, Americans began using kerosene, refined from coal or oil shale, to light their lamps. However, the extraction of oil was inefficient, largely limited to skimming it from surface pools or creeks where it naturally seeped from the ground.</p>
@@ -585,7 +672,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Electric Spark</h3>
+    <h3 class="head" id="s1-h7">The Electric Spark</h3>
     <div class="pair">
       <div class="body">
         <p>If steam was the power of the early industrial revolution, electricity was the force that defined the modern age. The harnessing of electricity was not the work of a single moment, but the result of tireless experimentation by inventors who sought to turn this mysterious force into a practical utility. Standing above them all was <b>Thomas Edison</b>.</p>
@@ -607,7 +694,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.1 · PART 3</span><b>Communication, Mass Production, and the National Market</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 8.1 · PART 3</span><b>Communication, Mass Production, and the National Market</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Moving goods was only half of integration; moving information and organizing production were the other half. The telegraph, in use since the 1840s, and the telephone, patented by Alexander Graham Bell in 1876, let prices, orders, and news cross the country in seconds. At the same time, factories divided work into simple, repetitive tasks, and the managers who adopted Frederick Winslow Taylor’s scientific management treated the worker as one more part of the machine. National mail-order catalogs then carried the products of these factories to rural households that had once depended on the local general store. The two subsections that close this section show how information networks and mass production completed the national market.</p>
@@ -618,7 +705,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Death of Distance: The Communications Revolution</h3>
+    <h3 class="head" id="s1-h8">The Death of Distance: The Communications Revolution</h3>
     <div class="pair">
       <div class="body">
         <p>As railroads moved goods and electricity powered machines, a parallel revolution was taking place in the movement of information. The telegraph had already existed since the 1840s, sending Morse code pulses across wires, but it was a medium for specialists. The next leap forward came in 1876, when <b>Alexander Graham Bell</b> and his assistant Thomas Watson unveiled the telephone.</p>
@@ -636,7 +723,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Mass Production and the National Market</h3>
+    <h3 class="head" id="s1-h9">Mass Production and the National Market</h3>
     <div class="pair">
       <div class="body">
         <p>The convergence of these technologies---railroads, steel, oil, electricity, and communication---gave birth to <dfn id="t-mass-production">mass production</dfn>. Factory owners could now build immense facilities, power them with electricity, fill them with specialized machinery made of steel, and staff them with thousands of workers. They could source raw materials from across the continent via rail and sell their finished products to a nationwide customer base.</p>
@@ -706,10 +793,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 8.2: The Titans who Reshaped America</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 8 · THE RISE OF INDUSTRY</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 8.2: The Titans who Reshaped America">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>8.2</b></div>
     <h2>The Titans who Reshaped America</h2>
@@ -720,7 +808,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Titans, Trusts, and the Question of Power</h3>
+    <h3 class="head" id="s2-h1">Titans, Trusts, and the Question of Power</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The technologies of the previous section did not assemble themselves. They were financed, organized, and consolidated by a small group of businessmen whose methods made them heroes to some Americans and villains to others. Andrew Carnegie rose from a bobbin boy in a cotton mill to the head of the nation’s largest steel enterprise. John D. Rockefeller built Standard Oil into a near-monopoly of oil refining. J.P. Morgan, who bought Carnegie out in 1901 to form U.S. Steel, showed that control of money could be as powerful as control of factories. Their success raised a basic question for a republic founded on the ideal of equality: how much concentrated economic power can a free society tolerate, and who has the right to limit it?</p><p class="lead">This section follows that question in three Parts. Part 1 examines how Carnegie and Rockefeller built their empires through vertical and horizontal integration. Part 2 turns to Morgan’s finance capitalism and to Social Darwinism, the ideology that defended the new inequality. Part 3 considers the public outcry, the Sherman Antitrust Act of 1890, and the mixed legacy of the titans’ philanthropy.</p>
@@ -731,7 +819,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.2 · PART 1</span><b>Building Empires: Carnegie and Rockefeller</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 8.2 · PART 1</span><b>Building Empires: Carnegie and Rockefeller</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The titans of the Gilded Age succeeded less through invention than through organization. Carnegie bought and controlled each stage of steelmaking, from ore and coal to transportation and mills, a strategy known as vertical integration that cut out middlemen and allowed him to undersell his rivals. Rockefeller pursued the opposite course, horizontal integration, merging with or buying competing refineries and using secret railroad rebates to squeeze those that remained. Both men relied on rigorous cost accounting and on new methods of corporate control. The three subsections below show how these strategies worked and why they unsettled so many Americans.</p>
@@ -742,7 +830,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architects of the Gilded Age</h3>
+    <h3 class="head" id="s2-h2">The Architects of the Gilded Age</h3>
     <div class="pair">
       <div class="body">
         <p>While the technological breakthroughs of the late nineteenth century provided the tools for industrialization, it was a new breed of aggressive, visionary businessmen who provided the organizational genius to build the modern American economy. This era, often called the Gilded Age, was defined by the rise of the massive corporation---a business entity that could raise vast amounts of capital, operate on a continental scale, and exert influence that sometimes rivaled the power of the federal government itself. The transition from small, family-owned workshops to sprawling industrial empires was not a natural or peaceful process. It was a period of intense competition, ruthless deal-making, and profound social change.</p>
@@ -758,7 +846,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Andrew Carnegie and the Gospel of Steel</h3>
+    <h3 class="head" id="s2-h3">Andrew Carnegie and the Gospel of Steel</h3>
     <div class="pair">
       <div class="body">
         <p><b>Andrew Carnegie</b> embodied the quintessential American “rags-to-riches” story. Born in Scotland to a poor family of weavers, he immigrated to Pennsylvania at the age of twelve. His first job was as a bobbin boy in a cotton mill, earning $1.20 a week. However, Carnegie possessed a sharp mind and a relentless drive. He taught himself the telegraph and caught the eye of Thomas A. Scott, a regional manager for the Pennsylvania Railroad. Under Scott’s mentorship, Carnegie learned the intricacies of the railroad business and the power of smart investments.</p>
@@ -779,7 +867,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">John D. Rockefeller and the Standard Oil Empire</h3>
+    <h3 class="head" id="s2-h4">John D. Rockefeller and the Standard Oil Empire</h3>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig" data-q2="1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Standard%20Oil%20Company%201889%20CP04381%20-%20DPLA%20-%20032e381bb16b1a45abecfd1a6a86ae3a.jpg?width=900" alt="A black-and-white photograph of a sprawling oil refinery with storage tanks and smokestacks releasing smoke." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A Standard Oil refinery</span>A Standard Oil Company refinery photographed in 1889, when the company controlled most of the nation’s oil refining.<span class="credit">Image: Unknown photographer (1889), via DPLA / <a href="https://commons.wikimedia.org/wiki/File:Standard_Oil_Company_1889_CP04381_-_DPLA_-_032e381bb16b1a45abecfd1a6a86ae3a.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
@@ -801,7 +889,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Standard%20Oil%20Company%201889%20CP04381%20-%20DPLA%20-%20032e381bb16b1a45abecfd1a6a86ae3a.jpg?width=1600" alt="A black-and-white photograph of a refinery with rows of tanks and smokestacks on flat ground." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A Standard Oil refinery</span>A Standard Oil Company refinery, photographed in 1889. Rockefeller’s company grew by absorbing its competitors.<span class="credit">Image: Unknown photographer / <a href="https://commons.wikimedia.org/wiki/File:Standard_Oil_Company_1889_CP04381_-_DPLA_-_032e381bb16b1a45abecfd1a6a86ae3a.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 8.2 · PART 2</span><b>Finance Capitalism and Its Defenders</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 8.2 · PART 2</span><b>Finance Capitalism and Its Defenders</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the end of the century, industrial power was shifting from the men who built factories to the bankers who financed and merged them. J.P. Morgan, unlike Carnegie and Rockefeller, was born into wealth, and he gained influence by investing in growing firms and taking a hand in their management, arguing that centralized financial control brought stability to a hypercompetitive economy. Wealth concentrated on this scale needed a justification in a republic that prized equality, and many Americans found one in Social Darwinism, which applied the language of biological evolution to human society. The two subsections that follow examine the new world of finance and the ideas used to defend it.</p>
@@ -812,7 +900,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">J.P. Morgan and the Rise of Finance Capitalism</h3>
+    <h3 class="head" id="s2-h5">J.P. Morgan and the Rise of Finance Capitalism</h3>
     <div class="pair">
       <div class="body">
         <p>As the nineteenth century drew to a close, the focus of industrial power began to shift from the men who built factories to the men who managed money. This new era was dominated by investment bankers, the most prominent of whom was <b>J.P. Morgan</b>. Morgan did not invent a product or discover a resource; he specialized in “reorganizing” industries to ensure stability and profit. He believed that competition was wasteful and that consolidation was the only way to protect the American economy from the cycles of boom and bust.</p>
@@ -849,7 +937,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ideology of Inequality: Social Darwinism</h3>
+    <h3 class="head" id="s2-h6">The Ideology of Inequality: Social Darwinism</h3>
     <div class="pair">
       <div class="body">
         <p>The extreme concentration of wealth in the hands of the industrial titans required a powerful justification. After all, the United States was a republic founded on the ideal of equality. How could a society justify a system where a single man earned tens of millions of dollars a year while his workers lived in squalid tenements and earned barely enough to survive? The answer came from a misapplication of science known as <dfn id="t-social-darwinism"><strong>Social Darwinism</strong></dfn>.</p>
@@ -866,7 +954,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.2 · PART 3</span><b>Backlash and Legacy</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 8.2 · PART 3</span><b>Backlash and Legacy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Concentrated power provoked a reaction. Farmers, small business owners, and reformers condemned monopoly, and in 1890 Congress passed the Sherman Antitrust Act, which targeted combinations that restrained trade. The law proved weak in its early years, however, and it would be revived only later, in the Progressive Era. Meanwhile the titans sought to shape their own legacies through philanthropy, funding libraries, universities, and other institutions with fortunes that critics believed had been built on ruthless methods. The two final subsections weigh the public outcry and the law against the mixed legacy of that generosity.</p>
@@ -877,7 +965,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Public Outcry and the Sherman Antitrust Act</h3>
+    <h3 class="head" id="s2-h7">The Public Outcry and the Sherman Antitrust Act</h3>
     <div class="pair">
       <div class="body">
         <p>By the late 1880s, the public’s fascination with industrial progress was being overtaken by fear of corporate power. Farmers complained about discriminatory railroad rates; small business owners saw their livelihoods destroyed by the Standard Oil “Octopus”; and workers grew increasingly angry as they watched corporate profits soar while their wages remained stagnant. The term “Robber Baron” became a staple of political cartoons, depicting industrialist giants as medieval lords who extracted “tribute” from the common people.</p>
@@ -905,7 +993,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mixed Legacy of Philanthropy</h3>
+    <h3 class="head" id="s2-h8">The Mixed Legacy of Philanthropy</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the ruthlessness of their business practices, many of the Gilded Age titans sought to leave a positive legacy through <b>Philanthropy</b>. Rockefeller, for instance, gave away over $500 million during his lifetime, establishing the Rockefeller Foundation and funding the University of Chicago. He viewed his wealth as a gift from God and believed he had a duty to use it to solve social problems, particularly in the fields of medicine and education.</p>
@@ -928,10 +1016,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 8.1: Rail, Steel, and the Making of Modern America</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 8.3: Blood, Bread, and Bargaining</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 8 · THE RISE OF INDUSTRY</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 8.3: Blood, Bread, and Bargaining">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>8.3</b></div>
     <h2>Blood, Bread, and Bargaining</h2>
@@ -942,7 +1031,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Human Price of Progress</h3>
+    <h3 class="head" id="s3-h1">The Human Price of Progress</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Every railroad, steel mill, and refinery described in the previous sections depended on the labor of millions of people, and their experience of the new economy was very different from that of the men who owned it. Factory work meant long hours, low wages, and dangerous machinery. Children worked alongside adults, and families that had once labored together on farms now depended on wages to survive. When workers tried to organize, they confronted employers who were backed, at critical moments, by courts, militias, and the army.</p><p class="lead">This section asks how workers responded to industrial conditions and what that response cost them. Part 1 describes the conditions of industrial work and their effect on the family. Part 2 compares the competing strategies of the Knights of Labor and the American Federation of Labor. Part 3 follows the great strikes from 1877 to 1894 and the role government played in ending them. Part 4 examines the tactics of resistance, the part women played in them, and the Triangle Shirtwaist Fire of 1911, a tragedy that turned public opinion toward reform.</p>
@@ -953,7 +1042,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.3 · PART 1</span><b>Work, Wages, and the Family</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 8.3 · PART 1</span><b>Work, Wages, and the Family</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Industrialization moved work from farms and small workshops into factories governed by the clock and the machine. The hours were long, the wages low, and the dangers constant, and the burden fell on children as well as adults. Boys who sorted slate from coal in Pennsylvania’s mines, and the children who tended machines in mills and factories, earned a fraction of an adult’s pay while facing the risk of injury or death. The two subsections below describe these conditions and the way they transformed the American family.</p>
@@ -964,7 +1053,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Human Cost of Progress</h3>
+    <h3 class="head" id="s3-h2">The Human Cost of Progress</h3>
     <div class="pair">
       <div class="body">
         <p>While the titans of industry were amassing fortunes and the nation’s infrastructure was expanding at a dizzying pace, the daily reality for the millions of people who actually operated the machines was one of grueling toil, physical danger, and economic insecurity. The industrial revolution did not just create new products; it created a new kind of human experience---the life of the industrial wage earner. For many who moved from the predictable, if difficult, rhythms of the farm to the relentless schedule of the factory, the transition was jarring. The “independence” that had long been the pride of the American artisan was replaced by the rigid discipline of the time clock and the overseer.</p>
@@ -981,7 +1070,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Industrial Family and the Burden of Toil</h3>
+    <h3 class="head" id="s3-h3">The Industrial Family and the Burden of Toil</h3>
     <div class="pair">
       <div class="body">
         <p>The rise of the factory system fundamentally reshaped the American family. In the agrarian past, the family was a unit of production where everyone contributed to the farm. In the industrial era, the family became a unit of survival, dependent on multiple wages. Because adult male wages were often insufficient to support a household, women and children were pulled into the industrial workforce in massive numbers. By 1890, the number of women working for wages had doubled, and by 1910, approximately 20 percent of all boys and 10 percent of all girls under the age of fifteen held full-time jobs.</p>
@@ -997,7 +1086,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.3 · PART 2</span><b>Two Visions of Organized Labor</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 8.3 · PART 2</span><b>Two Visions of Organized Labor</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The first national response to these conditions was organization, but workers disagreed about what form it should take. The Knights of Labor, founded in 1869, welcomed skilled and unskilled workers, women, and African Americans into a single inclusive movement, and its membership surpassed 700,000 at its peak. The American Federation of Labor, founded in 1886 under Samuel Gompers, took the opposite approach, organizing skilled workers around practical goals such as wages, hours, and working conditions. The two subsections below compare the idealism of the Knights with the pragmatism of the AFL.</p>
@@ -1008,7 +1097,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Early Organizing: The Knights of Labor</h3>
+    <h3 class="head" id="s3-h4">Early Organizing: The Knights of Labor</h3>
     <div class="pair">
       <div class="body">
         <p>The first major effort to organize all workers on a national scale was the <dfn id="t-knights-of-labor"><strong>Knights of Labor</strong></dfn>. Founded in 1869 by Uriah Stephens and later led by Terence Powderly, the Knights were an idealistic and inclusive organization. Unlike earlier craft unions that represented only skilled workers (like carpenters or cigar makers), the Knights opened their doors to everyone “who toiled,” regardless of skill level, race, or gender. They welcomed African Americans and women, believing that all laborers shared a common interest against the “monopolies” of capital.</p>
@@ -1025,7 +1114,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Pragmatism of the AFL</h3>
+    <h3 class="head" id="s3-h5">The Pragmatism of the AFL</h3>
     <div class="pair">
       <div class="body">
         <p>As the Knights of Labor began to decline, a new organization emerged with a very different philosophy: the <dfn id="t-american-federation-of-labor-afl">American Federation of Labor (AFL)</dfn>. Founded in 1886, the AFL was led by <b>Samuel Gompers</b>, a Jewish immigrant and cigar maker who had a deep distrust of idealistic social engineering. Gompers believed that unions should focus on “bread and butter” issues---wages, hours, and working conditions---rather than trying to change the entire structure of society.</p>
@@ -1061,7 +1150,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 8.3 · PART 3</span><b>Industrial Warfare, 1877–1894</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 8.3 · PART 3</span><b>Industrial Warfare, 1877–1894</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When organizing met resistance, the conflict between labor and capital repeatedly turned violent. In 1877 a wave of railroad strikes spread across the country until President Hayes sent in federal troops. In 1886 a bomb exploded at a rally in Haymarket Square in Chicago, and public alarm over radicalism damaged the labor movement for years afterward. At Homestead in 1892 a battle between strikers and Pinkerton detectives shook the steel industry, and in 1894 the Pullman Strike ended with federal intervention and the jailing of its leader, Eugene V. Debs. The four subsections below examine each conflict and ask why employers and government so often prevailed.</p>
@@ -1072,7 +1161,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Industrial Warfare: The Great Railroad Strike of 1877</h3>
+    <h3 class="head" id="s3-h6">Industrial Warfare: The Great Railroad Strike of 1877</h3>
     <div class="pair">
       <div class="body">
         <p>The tension between labor and capital frequently exploded into open warfare. The first of these great collisions was the <dfn id="t-great-railroad-strike-of-1877"><strong>Great Railroad Strike of 1877</strong></dfn>. Following the Panic of 1873, the nation was in a deep depression. Railroad companies, facing declining profits, slashed workers’ wages for the second time in a year. In July 1877, workers for the Baltimore and Ohio (B&amp;O) Railroad stopped work to protest the cuts.</p>
@@ -1089,7 +1178,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Haymarket Affair and the Fear of Radicalism</h3>
+    <h3 class="head" id="s3-h7">The Haymarket Affair and the Fear of Radicalism</h3>
     <div class="pair">
       <div class="body">
 
@@ -1109,7 +1198,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head"><dfn id="t-homestead-strike">Homestead</dfn> and the Power of the Pinkertons</h3>
+    <h3 class="head" id="s3-h8"><dfn id="t-homestead-strike">Homestead</dfn> and the Power of the Pinkertons</h3>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig" data-q2="1"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Homestead%20riot%20harpers%203c26046v.jpg?width=900" alt="A magazine page headed Harper’s Weekly with a drawing of men in work clothes watching men in dark clothes file off riverboats." loading="lazy" style="height:auto"><figcaption><span class="phlabel">After the Homestead battle</span>Pinkerton men leave the barges after surrendering to the strikers at Homestead. W. P. Snyder drew the scene after a photograph, for Harper’s Weekly of July 16, 1892.<span class="credit">Image: W. P. Snyder, after a photograph by Dabbs / <a href="https://commons.wikimedia.org/wiki/File:Homestead_riot_harpers_3c26046v.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
@@ -1141,7 +1230,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Pullman Strike and Eugene V. Debs</h3>
+    <h3 class="head" id="s3-h9">The Pullman Strike and Eugene V. Debs</h3>
     <div class="pair">
       <div class="body">
 
@@ -1160,7 +1249,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 8.3 · PART 4</span><b>Resistance, Women, and the Turn Toward Reform</b></div>
+    <div class="act" id="s3-p4"><span>SECTION 8.3 · PART 4</span><b>Resistance, Women, and the Turn Toward Reform</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Beyond the strike, workers developed other forms of resistance, and women played a prominent part in them. These efforts gained a terrible urgency from the Triangle Shirtwaist Fire of 1911, in which 146 people, most of them young immigrant women, died in a New York factory. The fire galvanized public support for workplace safety laws, and it marks the turn from industrial conflict toward the reform politics of the Progressive Era. The two subsections below examine the workers’ tactics and the fire’s consequences.</p>
@@ -1171,7 +1260,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Tactics of Resistance and the Role of Women</h3>
+    <h3 class="head" id="s3-h10">Tactics of Resistance and the Role of Women</h3>
     <div class="pair">
       <div class="body">
         <p>In the face of overwhelming corporate and government power, workers developed their own tactics of resistance. Employers used the <b>Yellow-Dog Contract</b>, a legal agreement where a worker promised <i>not</i> to join a union as a condition of employment. Those who were caught organizing were often fired and placed on a <b>Blacklist</b>. To combat these tactics, workers used secret societies, “wildcat” strikes (strikes not authorized by union leadership), and the power of public sympathy.</p>
@@ -1186,7 +1275,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Triangle Shirtwaist Fire: A Tragic Turning Point</h3>
+    <h3 class="head" id="s3-h11">The Triangle Shirtwaist Fire: A Tragic Turning Point</h3>
     <div class="pair">
       <div class="body">
 
@@ -1211,11 +1300,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 8.2: The Titans who Reshaped America</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: The Price of Progress: Voices, 1886–1911</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 8 · THE RISE OF INDUSTRY</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: The Price of Progress: Voices, 1886–1911">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The Price of Progress</h2>
@@ -1223,7 +1313,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Price of Progress</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Price of Progress</h3>
       <p>Chapter 8 follows the building of the national market, the rise of giant corporations, and the workers’ struggle to organize. Each source below comes from a different part of that story: a law that tried to limit corporate power, a union’s call for reform, and a labor leader’s speech after a factory disaster.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 8. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1259,11 +1349,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 8.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 8.3: Blood, Bread, and Bargaining</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 8 · THE RISE OF INDUSTRY</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>8</b></div><h2>Chapter 8 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D6A746" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4E9D8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4E9D8" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1276,12 +1367,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.2, 11.2.1, 11.2.5, 11.2.6, 11.2.7, 11.1.4).</li><li>Sherman Antitrust Act, July 2, 1890, ch. 647, 26 Stat. 209 (15 U.S.C. § 1). Wording checked at the Legal Information Institute, Cornell Law School: <a href="https://www.law.cornell.edu/uscode/text/15/1">law.cornell.edu/uscode/text/15/1</a></li><li>Preamble and Declaration of Principles of the Knights of Labor (1886), The Samuel Gompers Papers, University of Maryland: <a href="https://gompers.umd.edu/KOL%20preamble.htm">gompers.umd.edu</a></li><li>Rose Schneiderman, speech at the Metropolitan Opera House, April 2, 1911, in <i>The Survey</i>, April 8, 1911, as reproduced by the Kheel Center, Cornell University: <a href="https://trianglefire.ilr.cornell.edu">trianglefire.ilr.cornell.edu</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: The Price of Progress: Voices, 1886–1911</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 8 · THE RISE OF INDUSTRY</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

@@ -367,19 +367,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 12 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 4 · The Projection of Power</a>
+<div class="sn-chap"><span class="n">12</span><div><small>CHAPTER</small><b>The Great War</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 12.1</span><span class="h">Neutrality Under Fire</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">A Neutrality That Could Not Hold</a></li><li><a class="part" href="#s1-p1">PART 1<i>From Sarajevo to Neutrality</i></a></li><li><a href="#s1-h2">The Foundations of Global Conflict</a></li><li><a href="#s1-h3">The Sarajevo Spark</a></li><li><a href="#s1-h4">The American Stance on Neutrality</a></li><li><a class="part" href="#s1-p2">PART 2<i>The War at Sea</i></a></li><li><a href="#s1-h5">The Maritime Conflict and the British Blockade</a></li><li><a href="#s1-h6">Escalation: The U-boat Crisis</a></li><li><a href="#s1-h7">The Return to Unrestricted Warfare</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Road to the Declaration</i></a></li><li><a href="#s1-h8">The Final Straw: The Zimmermann Note</a></li><li><a href="#s1-h9">The Russian Revolution and the “War for Democracy”</a></li><li><a href="#s1-h10">The April 1917 Declaration</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-12.1/section-12-1-order-and-explain.html">Order and Explain: From Sarajevo to War, 1914–1917</a></li><li><a class="act-link" href="section-12.1/section-12-1-case-file.html">Case File: From Neutrality to War, 1915–1917</a></li><li><a class="act-link" href="section-12.1/section-12-1-voice-check.html">Voice Check: La Follette Asks Who Pays for War</a></li><li><a class="act-link" href="section-12.1/section-12-1-caption-and-defend.html">Caption and Defend: The Zimmermann Telegram, Decoded</a></li><li><a class="act-link" href="section-12.1/section-12-1-showdown.html">Showdown: Wilson’s 1914 Appeal vs. the Peace Without Victory Speech</a></li><li><a class="act-link" href="section-12.1/section-12-1-chronicle-clip.html">Voices of the Era Clip: The Telegram That Pushed the Nation Toward War</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 12.2</span><span class="h">Forging Victory</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">Total War at Home</a></li><li><a class="part" href="#s2-p1">PART 1<i>Mobilizing the Economy</i></a></li><li><a href="#s2-h2">The Expansion of Federal Power</a></li><li><a href="#s2-h3">Regulating Labor and Food</a></li><li><a class="part" href="#s2-p2">PART 2<i>Consent and Dissent</i></a></li><li><a href="#s2-h4">The Committee on Public Information</a></li><li><a href="#s2-h5">The Rise of Anti-German Sentiment</a></li><li><a href="#s2-h6">The Suppression of Dissent</a></li><li><a href="#s2-h7">Schenck v. United States</a></li><li><a class="part" href="#s2-p3">PART 3<i>A Home Front in Motion</i></a></li><li><a href="#s2-h8">Social Shifts on the Homefront</a></li><li><a href="#s2-h9">Women and the War Effort</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-12.2/section-12-2-order-and-explain.html">Order and Explain: Mobilizing the Home Front, 1917–1920</a></li><li><a class="act-link" href="section-12.2/section-12-2-case-file.html">Case File: War Aims and Free Speech at Home, 1917–1919</a></li><li><a class="act-link" href="section-12.2/section-12-2-voice-check.html">Voice Check: Debs Says the People Never Declare War</a></li><li><a class="act-link" href="section-12.2/section-12-2-caption-and-defend.html">Caption and Defend: “Fight or Buy Bonds,” 1918</a></li><li><a class="act-link" href="section-12.2/section-12-2-showdown.html">Showdown: Two 1919 Court Opinions on Speech: Debs and Abrams</a></li><li><a class="act-link" href="section-12.2/section-12-2-chronicle-clip.html">Chronicle Clip: The Bond Family Leaves Mississippi for Chicago</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 12.3</span><span class="h">Breaking the Stalemate</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">Fresh Troops and Industrial War</a></li><li><a class="part" href="#s3-p1">PART 1<i>Raising and Deploying an Army</i></a></li><li><a href="#s3-h2">The Logistics of Intervention</a></li><li><a href="#s3-h3">The Arrival of the Doughboys</a></li><li><a href="#s3-h4">The Struggle for Independent Command</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Industrial Battlefield</i></a></li><li><a href="#s3-h5">The Nature of Industrial Warfare</a></li><li><a href="#s3-h6">New Technologies and the Changing Battlefield</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Final Offensives</i></a></li><li><a href="#s3-h7">Stopping the German Tide: Château-Thierry and Belleau Wood</a></li><li><a href="#s3-h8">The Climax: The Meuse-Argonne Offensive</a></li><li><a href="#s3-h9">The Harlem Hellfighters</a></li><li><a href="#s3-h10">The Armistice and the End of the Great War</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-12.3/section-12-3-order-and-explain.html">Order and Explain: From Tanks to the Armistice, 1916–1918</a></li><li><a class="act-link" href="section-12.3/section-12-3-case-file.html">Case File: Duty, Mud, and Democracy on the Western Front, 1915–1918</a></li><li><a class="act-link" href="section-12.3/section-12-3-voice-check.html">Voice Check: Du Bois Lists What Black Veterans Came Home To</a></li><li><a class="act-link" href="section-12.3/section-12-3-caption-and-defend.html">Caption and Defend: Telephone Operators of the Signal Corps, 1918</a></li><li><a class="act-link" href="section-12.3/section-12-3-showdown.html">Showdown: Du Bois on Black Soldiers: “Close Ranks” vs. “Returning Soldiers”</a></li><li><a class="act-link" href="section-12.3/section-12-3-chronicle-clip.html">Chronicle Clip: The Tank Crews Behind the “Miracle” at Cambrai</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 12.4</span><span class="h">The Failed Peace</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">Idealism and Its Limits</a></li><li><a class="part" href="#s4-p1">PART 1<i>Wilson’s Blueprint</i></a></li><li><a href="#s4-h2">A Blueprint for a New World</a></li><li><a href="#s4-h3">The Principle of Self-Determination</a></li><li><a href="#s4-h4">The League of Nations</a></li><li><a class="part" href="#s4-p2">PART 2<i>Paris, 1919</i></a></li><li><a href="#s4-h5">The Paris Peace Conference</a></li><li><a href="#s4-h6">Retribution vs. Idealism</a></li><li><a href="#s4-h7">The Punishment of Germany</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Fight in the Senate</i></a></li><li><a href="#s4-h8">The Domestic Battle Begins</a></li><li><a href="#s4-h9">The Factions of Opposition</a></li><li><a href="#s4-h10">The Refusal to Compromise</a></li><li><a class="part" href="#s4-p4">PART 4<i>Collapse and Rejection</i></a></li><li><a href="#s4-h11">The Physical and Political Collapse</a></li><li><a href="#s4-h12">The Stroke and Stewardship</a></li><li><a href="#s4-h13">The Rejection of the Treaty</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-12.4/section-12-4-order-and-explain.html">Order and Explain: From the Fourteen Points to the Separate Peace, 1918–1921</a></li><li><a class="act-link" href="section-12.4/section-12-4-case-file.html">Case File: Ideals, Punishment, and Sovereignty, 1917–1919</a></li><li><a class="act-link" href="section-12.4/section-12-4-voice-check.html">Voice Check: Vietnamese Activists Ask the Peace Conference for Self-Determination</a></li><li><a class="act-link" href="section-12.4/section-12-4-caption-and-defend.html">Caption and Defend: The Hall of Mirrors at Versailles</a></li><li><a class="act-link" href="section-12.4/section-12-4-showdown.html">Showdown: Open Diplomacy vs. Reparations: Wilson’s Points and Article 232</a></li><li><a class="act-link" href="section-12.4/section-12-4-chronicle-clip.html">Power and Personality Clip: Why Wilson and Lodge Could Not Compromise</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">The War, Liberty, and the Peace: Voices, 1917–1919</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Debate over War and Peace</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-12-the-great-war.html"><small>LECTURE SLIDES</small>The Great War</a><a href="chapter-12-review.html"><small>CHAPTER REVIEW</small>From Neutrality to the Failed Peace</a><a href="american-chronicles-the-ghost-ship-of-the-great-migration.html"><small>AMERICAN CHRONICLES</small>The Ghost Ship of the Great Migration</a><a href="american-chronicles-the-miracle-of-the-tanks.html"><small>AMERICAN CHRONICLES</small>The Miracle of the Tanks</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 12 · THE GREAT WAR</span>
-  <a href="#opener">Opener</a><a href="#s1">12.1 Neutrality Under Fire</a><a href="#s2">12.2 Forging Victory</a><a href="#s3">12.3 Breaking the Stalemate</a><a href="#s4">12.4 The Failed Peace</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 12 · THE GREAT WAR</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mark%20IV%20Tank%20Cambrai%20Ans%2005297-022-AL-FL.jpg?width=2000" alt="A black-and-white photograph of a large, boxy British tank with soldiers standing near it on a town street in France." style="object-position:50% 40%"></div>
   <div class="opener-head">
     <div class="chapnum">12</div>
@@ -418,9 +506,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 12.1: Neutrality Under Fire</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 12.1: Neutrality Under Fire">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>12.1</b></div>
     <h2>Neutrality Under Fire</h2>
@@ -430,7 +519,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Neutrality That Could Not Hold</h3>
+    <h3 class="head" id="s1-h1">A Neutrality That Could Not Hold</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In August 1914 Americans watched Europe go to war across an ocean and assumed the ocean would keep them safe. Within three years that assumption was gone. Section 12.1 asks how a nation that declared itself neutral in 1914, and whose president ran for re-election in 1916 on the claim that he had kept the country out of war, found itself at war in April 1917. The answer is not a single event but an accumulation of pressures. The assassination at Sarajevo on June 28, 1914 set a rigid alliance system in motion, and Woodrow Wilson responded by urging Americans to be impartial in thought as well as in action, a request that a country of immigrants with divided loyalties could never fully meet.</p>
@@ -443,7 +532,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 12.1 · PART 1</span><b>From Sarajevo to Neutrality</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 12.1 · PART 1</span><b>From Sarajevo to Neutrality</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Europe’s alliance system turned a single assassination into a continental war, and Americans first greeted the news as someone else’s quarrel. Wilson’s declaration of neutrality in 1914 asked citizens to be impartial in thought as well as in action, but a population that included millions of first- and second-generation immigrants was never of one mind. This part examines the structure of the crisis in Europe and the shape of American opinion.</p>
@@ -455,7 +544,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Foundations of Global Conflict</h3>
+    <h3 class="head" id="s1-h2">The Foundations of Global Conflict</h3>
     <div class="pair">
       <div class="body">
         <p>In the summer of 1914, the European continent appeared to be the pinnacle of human progress. It was an era of grand empires, industrial marvels, and cultural achievements that seemed to promise a future of endless peace. However, beneath this polished surface, a volatile mix of political and military forces was preparing to tear the world apart. Historians typically categorize the underlying causes of what would become known as the Great War using the acronym MAIN: Militarism, Alliances, Imperialism, and Nationalism. Each of these forces acted as dry timber in a forest, waiting for a single spark to ignite a conflagration that would eventually consume even the distant United States.</p>
@@ -481,7 +570,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Sarajevo Spark</h3>
+    <h3 class="head" id="s1-h3">The Sarajevo Spark</h3>
     <div class="pair">
       <div class="body">
         <p>The spark that finally lit the fuse occurred on June 28, 1914, in the Bosnian city of Sarajevo. <b>Archduke Franz Ferdinand</b>, the heir to the Austro-Hungarian throne, was visiting the city to inspect military maneuvers. As he and his wife, Sophie, rode in an open car through the streets, they were assassinated by Gavrilo Princip, a 19-year-old member of the Black Hand, a Serbian nationalist group. Princip believed that the assassination would help liberate the Slavs from Austrian rule and pave the way for a unified Slavic state.</p>
@@ -504,7 +593,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The American Stance on Neutrality</h3>
+    <h3 class="head" id="s1-h4">The American Stance on Neutrality</h3>
     <div class="pair">
       <div class="body">
         <p>When the news of the outbreak of war reached the United States, most Americans were shocked but felt that the conflict was a distant European affair that did not concern them. President <b>Woodrow Wilson</b> immediately issued a formal proclamation of <b>Neutrality</b>. He urged Americans to be “impartial in thought as well as in action.” For the majority of the population, this policy made perfect sense. The United States had a long-standing tradition, dating back to George Washington’s Farewell Address, of avoiding “entangling alliances” and staying out of the “corrupt” politics of the Old World. Americans took pride in their isolation, protected by two vast oceans.</p>
@@ -529,7 +618,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     
-    <div class="act"><span>SECTION 12.1 · PART 2</span><b>The War at Sea</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 12.1 · PART 2</span><b>The War at Sea</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The ocean that seemed to isolate the United States also tied it to the war, because American trade flowed toward the Allies while the British blockade cut off Germany. Germany answered with U-boats, and the sinking of the Lusitania on May 7, 1915 killed 1,198 passengers, 128 of them Americans. This part follows the contest over neutral rights from the blockade through the Sussex Pledge of 1916 to Germany’s return to unrestricted warfare.</p>
@@ -539,7 +628,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Maritime Conflict and the British Blockade</h3>
+    <h3 class="head" id="s1-h5">The Maritime Conflict and the British Blockade</h3>
     <div class="pair">
       <div class="body">
         <p>Control of the seas was essential to winning a war of attrition. Great Britain, utilizing its massive Royal Navy, established a naval blockade of Germany. The British declared the entire North Sea a military area and began seizing merchant ships—including those from neutral nations like the U.S.—that were carrying goods they deemed “contraband.” Over time, the British expanded the definition of contraband to include food, intending to starve the German population into submission.</p>
@@ -553,7 +642,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Escalation: The U-boat Crisis</h3>
+    <h3 class="head" id="s1-h6">Escalation: The U-boat Crisis</h3>
     <div class="pair">
       <div class="body">
 
@@ -571,7 +660,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Return to Unrestricted Warfare</h3>
+    <h3 class="head" id="s1-h7">The Return to Unrestricted Warfare</h3>
     <div class="pair">
       <div class="body">
         <p>The reprieve was short-lived. By the end of 1916, the situation for the Central Powers was becoming desperate. The British blockade was causing mass starvation; in Germany, the winter of 1916-1917 became known as the “Turnip Winter” because there was little else to eat. German military leaders, led by General Erich Ludendorff and Paul von Hindenburg, reached a fateful conclusion: the only way to win the war was to cut off all supplies to Great Britain and starve the British into submission within six months.</p>
@@ -585,7 +674,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.1 · PART 3</span><b>The Road to the Declaration</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 12.1 · PART 3</span><b>The Road to the Declaration</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In early 1917 three developments removed the arguments for staying out. Germany resumed unrestricted submarine warfare on February 1, the intercepted Zimmermann Telegram revealed an offer of an alliance to Mexico, and the March revolution in Russia toppled the Tsar and removed a moral objection to fighting beside the Allies. This part ends with Wilson’s war message on April 2 and the vote of Congress on April 6.</p>
@@ -595,7 +684,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Final Straw: The Zimmermann Note</h3>
+    <h3 class="head" id="s1-h8">The Final Straw: The Zimmermann Note</h3>
     <div class="pair">
       <div class="body">
         <p>While Wilson waited for “overt acts,” the British government handed him a diplomatic bombshell. In January 1917, British intelligence had intercepted and decoded a secret telegram from the German Foreign Minister, Arthur Zimmermann, to the German ambassador in Mexico. Known as the <dfn id="t-zimmermann-note"><strong>Zimmermann Note</strong></dfn>, the telegram proposed a formal alliance between Germany and Mexico in the event that the United States entered the war.</p>
@@ -611,7 +700,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Russian Revolution and the “War for Democracy”</h3>
+    <h3 class="head" id="s1-h9">The Russian Revolution and the “War for Democracy”</h3>
     <div class="pair">
       <div class="body">
         <p>As public opinion shifted, a major political event in Europe removed the last moral obstacle to American intervention. In March 1917, a revolution in Russia overthrew the autocratic Czar Nicholas II and established a provisional representative government. This was a critical development for Woodrow Wilson’s rhetoric.</p>
@@ -625,7 +714,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The April 1917 Declaration</h3>
+    <h3 class="head" id="s1-h10">The April 1917 Declaration</h3>
     <div class="pair">
       <div class="body">
         <p>On the rainy evening of April 2, 1917, Woodrow Wilson arrived at the Capitol to address a joint session of Congress. The atmosphere was heavy with the weight of history. Wilson, the former professor and man of peace, was now asking for a declaration of war against the German Empire. His speech, however, did not focus on material gain or national interest. Instead, he spoke of high-minded ideals and the “rights of mankind.”</p>
@@ -667,10 +756,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 12.2: Forging Victory</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 12.2: Forging Victory">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>12.2</b></div>
     <h2>Forging Victory</h2>
@@ -680,7 +770,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Total War at Home</h3>
+    <h3 class="head" id="s2-h1">Total War at Home</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The war that Americans fought in France was prepared and paid for at home, and it changed the relationship between citizens and their government. Section 12.2 asks what the United States gave up, and what it gained, in order to mobilize for total war. Its argument is that the federal government expanded in three directions at once: over the economy, over public opinion, and over the everyday lives of workers who moved into new jobs and new places.</p>
@@ -693,7 +783,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 12.2 · PART 1</span><b>Mobilizing the Economy</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 12.2 · PART 1</span><b>Mobilizing the Economy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When the United States entered the war, its factories, farms and railroads had to be turned toward a single purpose. Agencies such as the War Industries Board and the Food Administration directed raw materials, contracts and consumption, while the National War Labor Board, created in April 1918, traded union rights and an eight-hour day for a no-strike pledge. This part shows how voluntary appeals and federal authority were combined to run an industrial economy at war.</p>
@@ -705,7 +795,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Expansion of Federal Power</h3>
+    <h3 class="head" id="s2-h2">The Expansion of Federal Power</h3>
     <div class="pair">
       <div class="body">
         <p>When the United States declared war in April 1917, the nation faced a challenge of staggering proportions. Mobilizing for a modern, industrial conflict required more than just raising an army; it required the complete reorganization of American society. For over a century, the United States had operated under a system of relatively limited government and free-market capitalism. However, the sheer scale of the Great War made it clear that the “invisible hand” of the market would be too slow and too disorganized to meet the urgent needs of the military. To win the war, the federal government had to take unprecedented control over the economy, a process that would fundamentally alter the relationship between the citizen and the state.</p>
@@ -720,7 +810,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Regulating Labor and Food</h3>
+    <h3 class="head" id="s2-h3">Regulating Labor and Food</h3>
     <div class="pair">
       <div class="body">
         <p>The government’s reach extended far beyond the factory floor. To prevent labor disputes from disrupting production, Wilson established the <b>National War Labor Board</b> in 1918. The board’s purpose was to mediate conflicts between workers and management. During the war, union membership climbed from about 2.5 million to more than 4 million. Workers who refused to obey board decisions, however, faced the threat of losing their draft exemptions. The board’s famous slogan was “Work or Fight.” At the same time, the board pushed for improvements that would keep workers productive: it advocated for the eight-hour workday, promoted safety inspections, and pressured manufacturers to observe the right to collective bargaining.</p>
@@ -756,7 +846,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.2 · PART 2</span><b>Consent and Dissent</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 12.2 · PART 2</span><b>Consent and Dissent</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A government that asked millions to fight also needed them to believe in the fight. George Creel’s Committee on Public Information used speakers, posters and films to build support, and the same campaign fed hostility toward Germans. The Espionage and Sedition Acts then turned disagreement into a crime, and in Schenck v. United States the Supreme Court upheld the Espionage Act under a “clear and present danger” test. This part asks where the line between wartime security and free speech should fall.</p>
@@ -766,7 +856,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Committee on Public Information</h3>
+    <h3 class="head" id="s2-h4">The Committee on Public Information</h3>
     <div class="pair">
       <div class="body">
         <p>While the government organized the economy, it also sought to organize the American mind. President Wilson knew that a nation of immigrants, many of whom had ties to the Central Powers, would need to be convinced of the necessity of the war. To achieve this, he created the <dfn id="t-committee-on-public-information"><strong>Committee on Public Information (CPI)</strong></dfn>, the nation’s first formal propaganda agency. Propaganda is information, often of a biased or misleading nature, used to promote a particular political cause or point of view.</p>
@@ -790,7 +880,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Anti-German Sentiment</h3>
+    <h3 class="head" id="s2-h5">The Rise of Anti-German Sentiment</h3>
     <div class="pair">
       <div class="body">
         <p>The CPI’s campaign was highly successful in drummed up enthusiasm for the war, but it also had a dark side. By portraying the enemy in such extreme, dehumanizing terms, the government unleashed a wave of hysteria and prejudice against anything German. This “100 percent Americanism” movement targeted German-American citizens, who were often fired from their jobs or physically attacked. In some towns, German-language books were burned, and schools stopped teaching the German language.</p>
@@ -803,7 +893,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Suppression of Dissent</h3>
+    <h3 class="head" id="s2-h6">The Suppression of Dissent</h3>
     <div class="pair">
       <div class="body">
         <p>As the government worked to manufacture consensus, it also moved to silence those who disagreed. In 1917 and 1918, Congress passed the <dfn id="t-espionage-and-sedition-acts"><strong>Espionage and Sedition Acts</strong></dfn>. These laws made it a crime to interfere with the war effort, obstruct the sale of government bonds, or say anything “disloyal, profane, scurrilous, or abusive” about the government or the war effort. The penalties were severe: fines of up to $10,000 and prison sentences of up to 20 years.</p>
@@ -817,7 +907,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Schenck v. United States</h3>
+    <h3 class="head" id="s2-h7">Schenck v. United States</h3>
     <div class="pair">
       <div class="body">
         <p>The constitutionality of these laws was eventually challenged in the Supreme Court. In the landmark 1919 case of <b>Schenck v. United States</b>, Charles Schenck, an official of the Socialist Party, had distributed leaflets comparing the draft to “slavery” and urging draftees to resist. He was convicted under the Espionage Act. Schenck argued that his actions were protected by the First Amendment.</p>
@@ -840,7 +930,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     
-    <div class="act"><span>SECTION 12.2 · PART 3</span><b>A Home Front in Motion</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 12.2 · PART 3</span><b>A Home Front in Motion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Mobilization also moved people. Hundreds of thousands of African Americans left the South for northern industrial cities in search of defense jobs, and women entered war work in large numbers, in factories, on railroads and on farms. This part examines these shifts and asks how lasting they proved.</p>
@@ -850,7 +940,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Social Shifts on the Homefront</h3>
+    <h3 class="head" id="s2-h8">Social Shifts on the Homefront</h3>
     <div class="pair">
       <div class="body">
         <p>The war acted as a massive catalyst for social change, pulling millions of people into new roles and new regions. One of the most significant of these shifts was the <dfn id="t-great-migration">Great Migration</dfn>. This was the large-scale movement of hundreds of thousands of African Americans from the rural South to the industrial cities of the North. The migration had begun before the war, but it accelerated dramatically between 1916 and 1919.</p>
@@ -883,7 +973,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Women and the War Effort</h3>
+    <h3 class="head" id="s2-h9">Women and the War Effort</h3>
     <div class="pair">
       <div class="body">
 
@@ -924,10 +1014,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 12.1: Neutrality Under Fire</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 12.3: Breaking the Stalemate</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 12.3: Breaking the Stalemate">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>12.3</b></div>
     <h2>Breaking the Stalemate</h2>
@@ -937,7 +1028,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Fresh Troops and Industrial War</h3>
+    <h3 class="head" id="s3-h1">Fresh Troops and Industrial War</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By April 1917 the Allied armies had been bleeding for nearly three years, and the United States had to raise a mass army through conscription before it could take part in the fighting. Section 12.3 asks how a country that built its force from scratch could still change the course of the war before it ended. The answer lies in numbers, morale and timing. The Selective Service Act of 1917 registered some 22 million men and drafted about 2.8 million, giving General John J. Pershing the manpower that the exhausted Allies needed.</p>
@@ -950,7 +1041,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 12.3 · PART 1</span><b>Raising and Deploying an Army</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 12.3 · PART 1</span><b>Raising and Deploying an Army</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The first task was to turn civilians into soldiers and move them across an ocean patrolled by U-boats. The Selective Service Act of 1917 produced a draft army, and General Pershing’s insistence on an independent American command shaped how that army was used. This part follows the logistics of intervention and the diplomatic struggle with the British and French over command.</p>
@@ -962,7 +1053,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Logistics of Intervention</h3>
+    <h3 class="head" id="s3-h2">The Logistics of Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>When the United States officially declared war in April 1917, the European continent had been bleeding for nearly three years. The Allied powers—Great Britain, France, and Italy—were reaching a point of total exhaustion. Their treasuries were empty, their populations were starving due to blockades, and an entire generation of young men had been decimated in a series of futile offensives. To make matters worse, the Eastern Front was collapsing. Russia, gripped by internal revolution, was in the process of withdrawing from the conflict. This allowed Germany to move dozens of veteran divisions from the East to the West, preparing for one final, massive blow intended to win the war before American weight could be felt.</p>
@@ -989,7 +1080,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Arrival of the Doughboys</h3>
+    <h3 class="head" id="s3-h3">The Arrival of the Doughboys</h3>
     <div class="pair">
       <div class="body">
         <p>The first American troops arrived in France in June 1917, though they were initially few in number. These fresh soldiers were nicknamed <b>Doughboys</b>. While the origin of the term is debated—some say it came from the white dust that covered soldiers on dusty marches, others from the dumpling-like brass buttons on their uniforms—it came to symbolize the youth, energy, and perceived “softness” of the American troops compared to the hardened veterans of Europe.</p>
@@ -1003,7 +1094,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Struggle for Independent Command</h3>
+    <h3 class="head" id="s3-h4">The Struggle for Independent Command</h3>
     <div class="pair">
       <div class="body">
         <p>As the American presence in France grew, a major diplomatic and military conflict erupted between the United States and its allies. The British and French commanders, who were desperately short on manpower, demanded a policy known as “amalgamation.” They wanted to take American soldiers as they arrived at the ports and plug them directly into existing British and French units as individual replacements. They argued that the Americans lacked experienced senior officers and that this was the most efficient way to get “boots on the ground” to stop the expected German spring offensive.</p>
@@ -1029,7 +1120,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     
-    <div class="act"><span>SECTION 12.3 · PART 2</span><b>The Industrial Battlefield</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 12.3 · PART 2</span><b>The Industrial Battlefield</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Doughboys entered a war that no training camp could fully simulate. By 1917 the Western Front was a system of trenches, machine guns and heavy artillery, and new weapons were beginning to change how battles were fought. This part describes the nature of industrial warfare and the technologies that defined it.</p>
@@ -1039,7 +1130,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Nature of Industrial Warfare</h3>
+    <h3 class="head" id="s3-h5">The Nature of Industrial Warfare</h3>
     <div class="pair">
       <div class="body">
         <p>The world the Doughboys entered was one of industrial-scale slaughter that no training camp in Kansas or Georgia could have truly prepared them for. By 1917, the Western Front had settled into a horrific pattern of <dfn id="t-trench-warfare"><strong>Trench Warfare</strong></dfn>. Two vast systems of zigzagging ditches stretched for 475 miles from the Swiss border to the North Sea. These trenches were often filled with waist-deep mud, infested with rats the size of cats, and plagued by lice.</p>
@@ -1056,7 +1147,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">New Technologies and the Changing Battlefield</h3>
+    <h3 class="head" id="s3-h6">New Technologies and the Changing Battlefield</h3>
     <div class="pair">
       <div class="body">
 
@@ -1073,7 +1164,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.3 · PART 3</span><b>The Final Offensives</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 12.3 · PART 3</span><b>The Final Offensives</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In 1918 American troops moved from supporting roles to major operations. Marines helped halt a German drive toward Paris at Belleau Wood in June, and over one million American soldiers took part in the Meuse-Argonne Offensive that began in September. This part follows these battles, the service of units such as the 369th Infantry, and the Armistice that took effect on November 11, 1918.</p>
@@ -1083,7 +1174,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Stopping the German Tide: Château-Thierry and Belleau Wood</h3>
+    <h3 class="head" id="s3-h7">Stopping the German Tide: Château-Thierry and Belleau Wood</h3>
     <div class="pair">
       <div class="body">
         <p>In the spring of 1918, the German High Command launched the <i>Kaiserschlacht</i> (Kaiser’s Battle), a desperate final offensive intended to win the war before the AEF was fully deployed. Using specialized “stormtrooper” tactics, the German army broke through the Allied lines and advanced rapidly toward Paris. By May, they had reached the Marne River, only 50 miles from the French capital.</p>
@@ -1108,7 +1199,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Climax: The Meuse-Argonne Offensive</h3>
+    <h3 class="head" id="s3-h8">The Climax: The Meuse-Argonne Offensive</h3>
     <div class="pair">
       <div class="body">
         <p>The most significant American contribution to the Allied victory was the <dfn id="t-meuseargonne-offensive"><strong>Meuse-Argonne Offensive</strong></dfn>, which began on September 26, 1918. This was the largest and bloodiest military operation in American history to that point, involving 1.2 million U.S. troops. The objective was to cut the main German supply railroad at Sedan and push the enemy out of France and Belgium entirely. The terrain was incredibly difficult—a nightmare of dense forests, steep ridges, and heavy German fortifications known as the Hindenburg Line.</p>
@@ -1122,7 +1213,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Harlem Hellfighters</h3>
+    <h3 class="head" id="s3-h9">The Harlem Hellfighters</h3>
     <div class="pair">
       <div class="body">
         <p>The Meuse-Argonne Offensive also highlighted the vital service of minority units, who fought for a democracy they were often denied at home. The 369th Infantry Regiment, an African American unit known as the <b>Harlem Hellfighters</b>, spent more time in continuous combat—191 days—than any other American regiment. Because of racial prejudice within the AEF, the 369th was assigned to fight under French command.</p>
@@ -1136,7 +1227,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Armistice and the End of the Great War</h3>
+    <h3 class="head" id="s3-h10">The Armistice and the End of the Great War</h3>
     <div class="pair">
       <div class="body">
         <p>On the eleventh hour of the eleventh day of the eleventh month of 1918, an <b>Armistice (11/11/1918)</b> went into effect. The guns finally fell silent across the Western Front. For the first time in over four years, men could stand up in the trenches without being shot. In cities across the Allied nations, massive celebrations erupted. In New York and London, crowds filled the streets, believing that they had just witnessed the “war to end all wars.”</p>
@@ -1198,10 +1289,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 12.2: Forging Victory</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 12.4: The Failed Peace</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 12.4: The Failed Peace">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>12.4</b></div>
     <h2>The Failed Peace</h2>
@@ -1211,7 +1303,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Idealism and Its Limits</h3>
+    <h3 class="head" id="s4-h1">Idealism and Its Limits</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The Armistice ended the fighting but not the argument over what the war had been for. Woodrow Wilson had asked Congress to make the world safe for democracy, and he hoped to turn military victory into a lasting peace built on self-determination and collective security. Section 12.4 asks why that peace failed to take hold, both in Europe and in the United States.</p>
@@ -1224,7 +1316,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 12.4 · PART 1</span><b>Wilson’s Blueprint</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 12.4 · PART 1</span><b>Wilson’s Blueprint</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Before the guns fell silent, Wilson had already set out his war aims. The Fourteen Points called for open diplomacy, freedom of the seas, arms reductions, national self-determination and a League of Nations. This part examines the principles behind the plan and the League that Wilson regarded as its most important element.</p>
@@ -1236,7 +1328,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Blueprint for a New World</h3>
+    <h3 class="head" id="s4-h2">A Blueprint for a New World</h3>
     <div class="pair">
       <div class="body">
         <p>Even before the guns of the Great War fell silent, President Woodrow Wilson was looking toward the future. He believed that the United States had entered the conflict not for territory or riches, but to ensure that such a catastrophe would never happen again. In January 1918, nearly a year before the armistice, Wilson delivered a speech to Congress outlining his plan for a “just and lasting peace.” This plan became known as the <dfn id="t-fourteen-points"><strong>Fourteen Points</strong></dfn>.</p>
@@ -1249,7 +1341,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Principle of Self-Determination</h3>
+    <h3 class="head" id="s4-h3">The Principle of Self-Determination</h3>
     <div class="pair">
       <div class="body">
         <p>The heart of Wilson’s plan involved the sixth through thirteenth points, which dealt with specific territorial settlements. Central to these points was the concept of <dfn id="t-selfdetermination"><strong>self-determination</strong></dfn>. This was the idea that ethnic groups and nationalities should have the right to form their own independent nations and decide their own forms of government. For centuries, much of Europe and the Middle East had been ruled by large, multi-ethnic empires like the Austro-Hungarian and Ottoman Empires. Wilson believed that if these groups were allowed to govern themselves, the ethnic tensions that had sparked the war in the Balkans would finally be resolved.</p>
@@ -1272,7 +1364,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The League of Nations</h3>
+    <h3 class="head" id="s4-h4">The League of Nations</h3>
     <div class="pair">
       <div class="body">
         <p>The final and most important of the Fourteen Points was the creation of a <dfn id="t-league-of-nations"><strong>League of Nations</strong></dfn>. This was to be an international organization where nations could gather to resolve disputes through diplomacy rather than combat. Wilson envisioned a system of “collective security,” where a threat to one member was treated as a threat to all. He believed this body would be the ultimate safeguard against future global conflicts, acting as a “parliament of mankind.”</p>
@@ -1285,7 +1377,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.4 · PART 2</span><b>Paris, 1919</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 12.4 · PART 2</span><b>Paris, 1919</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Wilson arrived in Europe to enormous public acclaim, but the Allied leaders at the table wanted security and compensation more than idealism. The treaty signed on June 28, 1919 reflected that gap, including Article 231, which Germans came to see as a war guilt clause. This part follows the negotiations and the terms imposed on Germany.</p>
@@ -1295,7 +1387,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Paris Peace Conference</h3>
+    <h3 class="head" id="s4-h5">The Paris Peace Conference</h3>
     <div class="pair">
       <div class="body">
         <p>When Wilson arrived in Europe for the peace negotiations in early 1919, he was met with unprecedented adulation. Crowds in Paris, Rome, and London cheered him as a “God of Peace.” However, the atmosphere inside the negotiating rooms at the Palace of Versailles was far different. The negotiations were dominated by the <b>Big Four</b>: Woodrow Wilson of the United States, <b>Georges Clemenceau</b> of France, <b>David Lloyd George</b> of Great Britain, and Vittorio Orlando of Italy.</p>
@@ -1318,7 +1410,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Retribution vs. Idealism</h3>
+    <h3 class="head" id="s4-h6">Retribution vs. Idealism</h3>
     <div class="pair">
       <div class="body">
         <p>The European leaders were not interested in “peace without victory.” They wanted a peace that reflected Germany’s defeat. While Wilson talked about the League of Nations and self-determination, Clemenceau and Lloyd George focused on security and compensation. They demanded that Germany be stripped of its military power and forced to pay for the damage caused by the conflict.</p>
@@ -1334,7 +1426,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Punishment of Germany</h3>
+    <h3 class="head" id="s4-h7">The Punishment of Germany</h3>
     <div class="pair">
       <div class="body">
         <p>Perhaps most devastating were the military and economic restrictions. Germany’s army was limited to 100,000 men, and it was forbidden from having an air force. Furthermore, the Allies included the <b>War Guilt Clause (Article 231)</b>, which forced Germany to accept sole responsibility for starting the war. This clause served as the legal basis for the Allies to demand <dfn id="t-reparations"><strong>reparations</strong></dfn>—massive financial payments to cover the costs of the war. The final bill was eventually set at $33 billion, a sum that the German economy was in no position to pay.</p>
@@ -1347,7 +1439,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.4 · PART 3</span><b>The Fight in the Senate</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 12.4 · PART 3</span><b>The Fight in the Senate</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A treaty needs a two-thirds vote in the Senate, and the opposition was organized. Loyal supporters, Reservationists led by Henry Cabot Lodge, and Irreconcilables who rejected the treaty entirely divided the chamber, and neither Wilson nor Lodge was willing to bend. This part examines the factions and the clash of personalities that shaped the outcome.</p>
@@ -1357,7 +1449,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Domestic Battle Begins</h3>
+    <h3 class="head" id="s4-h8">The Domestic Battle Begins</h3>
     <div class="pair">
       <div class="body">
         <p>While Wilson was negotiating in Paris, a separate war was brewing at home. The U.S. Constitution requires that any treaty be approved by a two-thirds majority of the Senate. However, Wilson had made a critical tactical error: he did not include any prominent Republicans in his peace delegation. This snub deeply offended the Republican-controlled Senate, particularly Senator <b>Henry Cabot Lodge</b> of Massachusetts.</p>
@@ -1370,7 +1462,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Factions of Opposition</h3>
+    <h3 class="head" id="s4-h9">The Factions of Opposition</h3>
     <div class="pair">
       <div class="body">
         <p>As the treaty moved toward a vote, the Senate split into three distinct camps. The first camp consisted of Wilson’s loyal supporters, mostly Democrats, who wanted the treaty ratified exactly as written. The second camp was known as the <dfn id="t-irreconcilables"><strong>Irreconcilables</strong></dfn>. These senators, led by William Borah of Idaho, were staunch isolationists. They believed that any entanglement in European affairs would lead to the corruption of American democracy. They were prepared to vote “no” on any version of the treaty that included the League of Nations.</p>
@@ -1393,7 +1485,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Refusal to Compromise</h3>
+    <h3 class="head" id="s4-h10">The Refusal to Compromise</h3>
     <div class="pair">
       <div class="body">
         <p>The battle between Wilson and Lodge was as much about personality as it was about policy. Both men were stubborn and possessed large egos. Wilson viewed Lodge’s reservations as a personal attack on his vision. He famously stated that the League was the “heart of the Covenant” and that any change would “break the heart of the world.”</p>
@@ -1406,7 +1498,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     
-    <div class="act"><span>SECTION 12.4 · PART 4</span><b>Collapse and Rejection</b></div>
+    <div class="act" id="s4-p4"><span>SECTION 12.4 · PART 4</span><b>Collapse and Rejection</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In September 1919 Wilson set out on a grueling rail tour to win public support for the treaty, and he collapsed and suffered a stroke. The Senate rejected the treaty in November 1919 and again in March 1920, and the United States never joined the League. This part follows Wilson’s breakdown and the final defeat of the treaty.</p>
@@ -1416,7 +1508,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Physical and Political Collapse</h3>
+    <h3 class="head" id="s4-h11">The Physical and Political Collapse</h3>
     <div class="pair">
       <div class="body">
         <p>In September 1919, President Wilson embarked on a grueling cross-country <b>Wilson’s Tour</b>. He planned to deliver dozens of speeches in a matter of weeks, traveling thousands of miles by train. The pace was punishing, especially for a man who had already suffered from poor health during the long months of negotiations in Paris. Wilson ignored the pleas of his doctors and his wife, Edith, believing that the fate of the world rested on his shoulders.</p>
@@ -1429,7 +1521,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Stroke and Stewardship</h3>
+    <h3 class="head" id="s4-h12">The Stroke and Stewardship</h3>
     <div class="pair">
       <div class="body">
         <p>Wilson was rushed back to Washington, where he suffered a massive, debilitating <b>The Stroke</b> that left him partially paralyzed on his left side. For months, the President was a recluse in the White House, unable to perform his duties. During this time, Edith Wilson exercised a controversial “stewardship,” deciding which papers and visitors reached her husband. The public remained largely unaware of how incapacitated the President truly was.</p>
@@ -1442,7 +1534,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rejection of the Treaty</h3>
+    <h3 class="head" id="s4-h13">The Rejection of the Treaty</h3>
     <div class="pair">
       <div class="body">
         <p>The results were catastrophic for Wilson’s vision. In November 1919, and again in March 1920, the Senate voted on the treaty. On both occasions, the combination of Irreconcilables (who wanted no League) and Wilson’s loyalists (who followed his order to reject the reservations) led to the <b>Rejection of the Treaty</b>. The United States, the very nation that had proposed the League of Nations, would never join it.</p>
@@ -1481,11 +1573,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 12.3: Breaking the Stalemate</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: The War, Liberty, and the Peace: Voices, 1917–1919</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: The War, Liberty, and the Peace: Voices, 1917–1919">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The War, Liberty, and the Peace</h2>
@@ -1493,7 +1586,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Debate over War and Peace</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Debate over War and Peace</h3>
       <p>Chapter 12 follows the United States from neutrality to war, through a home front that expanded federal power, to a peace that the Senate refused to join. Each source below comes from a different moment: a president explaining why the nation should fight, a court explaining why some speech could be punished, and a senator explaining why the nation should stay out of the League.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 12. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1529,11 +1622,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 12.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 12.4: The Failed Peace</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>12</b></div><h2>Chapter 12 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#DBB158" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F6EDE1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F6EDE1" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1546,13 +1640,71 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.4, 11.4.5).</li><li>Woodrow Wilson, Address to a Joint Session of Congress, April 2, 1917, National Archives: <a href="https://www.archives.gov/milestone-documents/address-to-congress-declaration-of-war-against-germany">archives.gov</a></li><li><i>Schenck v. United States</i>, 249 U.S. 47 (1919), Legal Information Institute, Cornell Law School: <a href="https://www.law.cornell.edu/supremecourt/text/249/47">law.cornell.edu</a></li><li>Henry Cabot Lodge, “League of Nations,” 1919, Library of Congress, as reproduced by Ruhr-Universität Bochum: <a href="https://www.ruhr-uni-bochum.de/gna/Quellensammlung/07/07_henryclodgeleagueofnations_1919.html">ruhr-uni-bochum.de</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: The War, Liberty, and the Peace: Voices, 1917–1919</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
-</script>
 <!--qc2-->
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
+</script>
 </body>
 </html>

@@ -367,19 +367,107 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 5 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 2 · Expansion and Exclusion</a>
+<div class="sn-chap"><span class="n">5</span><div><small>CHAPTER</small><b>The Broken South</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 5.1</span><span class="h">The Battle Over Plans</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Defining the Peace</a></li><li><a class="part" href="#s1-p1">PART 1<i>Competing Blueprints for Restoration</i></a></li><li><a href="#s1-h2">The Challenge of a Broken Union</a></li><li><a href="#s1-h3">Lincoln’s Early Vision</a></li><li><a href="#s1-h4">The Rise of Andrew Johnson</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Struggle for Control and Civil Rights</i></a></li><li><a href="#s1-h5">The Return of the Old Guard</a></li><li><a href="#s1-h6">The Congressional Response</a></li><li><a href="#s1-h7">The Radical Takeover</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Radical Revolution and the Constitutional Crisis</i></a></li><li><a href="#s1-h8">The Reconstruction Act</a></li><li><a href="#s1-h9">The Impeachment Crisis</a></li><li><a href="#s1-h10">The Legacy of the Conflict</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-5.1/section-5-1-order-and-explain.html">Order and Explain: From the Ten Percent Plan to Johnson’s Trial, 1863–1868</a></li><li><a class="act-link" href="section-5.1/section-5-1-case-file.html">Case File: Who Rules the South? Laws and Protests, 1865–1866</a></li><li><a class="act-link" href="section-5.1/section-5-1-voice-check.html">Voice Check: Frederick Douglass: “Give to Every Loyal Citizen the Elective Franchise,” 1866</a></li><li><a class="act-link" href="section-5.1/section-5-1-caption-and-defend.html">Caption and Defend: The Senate Sits as a Court, 1868</a></li><li><a class="act-link" href="section-5.1/section-5-1-showdown.html">Showdown: Lincoln’s Ten Percent Plan vs. the Reconstruction Act of 1867</a></li><li><a class="act-link" href="section-5.1/section-5-1-chronicle-clip.html">American Chronicle Clip: A One-Vote Finish: The Senate Trial of Andrew Johnson, 1868</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 5.2</span><span class="h">The Meaning of Freedom</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Unfinished Revolution of Emancipation</a></li><li><a class="part" href="#s2-p1">PART 1<i>Reclaiming Humanity through Family, Faith, and Education</i></a></li><li><a href="#s2-h2">The Euphoria and Reality of Emancipation</a></li><li><a href="#s2-h3">The Search for Kinship</a></li><li><a href="#s2-h4">Building an Independent Community</a></li><li><a href="#s2-h5">The Hunger for Education</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Economic Struggle and the Trap of Bondage</i></a></li><li><a href="#s2-h6">The Role of the Freedmen’s Bureau</a></li><li><a href="#s2-h7">The Struggle for Economic Independence</a></li><li><a href="#s2-h8">The Rise of the Sharecropping System</a></li><li><a href="#s2-h9">Debt Peonage and Tenant Farming</a></li><li><a href="#s2-h10">The Legacy of the Social Revolution</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-5.2/section-5-2-order-and-explain.html">Order and Explain: From Sherman’s Land Order to a Cotton South in Debt, 1865–1870s</a></li><li><a class="act-link" href="section-5.2/section-5-2-case-file.html">Case File: Land, Work, and Freedom in the South, 1865</a></li><li><a class="act-link" href="section-5.2/section-5-2-voice-check.html">Voice Check: Booker T. Washington Remembers a Whole Race Going to School</a></li><li><a class="act-link" href="section-5.2/section-5-2-caption-and-defend.html">Caption and Defend: The Freedmen’s Bureau Agent Between Two Sides, 1868</a></li><li><a class="act-link" href="section-5.2/section-5-2-showdown.html">Showdown: Johnson’s Amnesty vs. Howard’s Reply: What Hope for Land?</a></li><li><a class="act-link" href="section-5.2/section-5-2-chronicle-clip.html">American Experience Clip: “Lost Friends”: How Freedpeople Searched for Their Families</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 5.3</span><span class="h">The Constitutional Revolution</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Second Founding</a></li><li><a class="part" href="#s3-p1">PART 1<i>Dismantling the Old Order</i></a></li><li><a href="#s3-h2">Rewriting the Fundamental Law</a></li><li><a href="#s3-h3">The Foundation: The 13th Amendment</a></li><li><a href="#s3-h4">The Fourteenth Amendment: The Heart of the Revolution</a></li><li><a class="part" href="#s3-p2">PART 2<i>Political Enfranchisement and its Limits</i></a></li><li><a href="#s3-h5">The Fifteenth Amendment: The Right to Vote</a></li><li><a href="#s3-h6">The Limits of Suffrage</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Experiment of Biracial Democracy</i></a></li><li><a href="#s3-h7">Black Political Power in Action</a></li><li><a href="#s3-h8">The “Black Legislatures”</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-5.3/section-5-3-order-and-explain.html">Order and Explain: From the 13th Amendment to U.S. v. Reese, 1865–1876</a></li><li><a class="act-link" href="section-5.3/section-5-3-case-file.html">Case File: Rights on Paper: Law, Speeches, and Courts, 1865–1876</a></li><li><a class="act-link" href="section-5.3/section-5-3-voice-check.html">Voice Check: Hiram Revels Argues Against Prejudice in the Senate</a></li><li><a class="act-link" href="section-5.3/section-5-3-caption-and-defend.html">Caption and Defend: The First Black Senator and Representatives, 1872</a></li><li><a class="act-link" href="section-5.3/section-5-3-showdown.html">Showdown: Stanton vs. Douglass: Whose Claim to the Ballot Came First?</a></li><li><a class="act-link" href="section-5.3/section-5-3-chronicle-clip.html">Voices of the Era Clip: “I Claim the Rights of a Man”: Robert Elliott Speaks, 1874</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 5.4</span><span class="h">The Collapse of Reconstruction</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Retreat from Equality</a></li><li><a class="part" href="#s4-p1">PART 1<i>The War After the War: White Supremacist Violence</i></a></li><li><a href="#s4-h2">The Counter-Revolution Begins</a></li><li><a href="#s4-h3">The Ku Klux Klan</a></li><li><a href="#s4-h4">The White League and Paramilitary Violence</a></li><li><a class="part" href="#s4-p2">PART 2<i>Northern Apathy</i></a></li><li><a href="#s4-h5">The Waning of Northern Resolve</a></li><li><a href="#s4-h6">The Panic of 1873</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Dawn of the Solid South</i></a></li><li><a href="#s4-h7">The Election of 1876</a></li><li><a href="#s4-h8">The Crisis and the Compromise</a></li><li><a href="#s4-h9">The Betrayal and the Legacy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-5.4/section-5-4-order-and-explain.html">Order and Explain: From the Klan’s Start to the Compromise of 1877</a></li><li><a class="act-link" href="section-5.4/section-5-4-case-file.html">Case File: Terror, Courts, and Politics: Rights Lost, 1871–1876</a></li><li><a class="act-link" href="section-5.4/section-5-4-voice-check.html">Voice Check: Henry Adams Explains Why He Left, 1880</a></li><li><a class="act-link" href="section-5.4/section-5-4-caption-and-defend.html">Caption and Defend: A Truce, Not a Compromise: Thomas Nast, 1877</a></li><li><a class="act-link" href="section-5.4/section-5-4-showdown.html">Showdown: Grant vs. Hayes: Which President Promised More Protection?</a></li><li><a class="act-link" href="section-5.4/section-5-4-chronicle-clip.html">American Chronicle Clip: The Great Exodus: Black Families Leave the South for Kansas, 1879</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Freedom’s Promise and Its Limits</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading Freedom’s Promise</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-5-the-broken-south.html"><small>LECTURE SLIDES</small>The Broken South</a><a href="chapter-5-review.html"><small>CHAPTER REVIEW</small>Freedom on Paper, Freedom in Practice</a><a href="american-chronicles-the-great-exodus.html"><small>AMERICAN CHRONICLES</small>The Great Exodus</a><a href="american-chronicles-the-hottest-ticket-in-history.html"><small>AMERICAN CHRONICLES</small>The Hottest Ticket in History</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 5 · THE BROKEN SOUTH</span>
-  <a href="#opener">Opener</a><a href="#s1">5.1 The Battle Over Plans</a><a href="#s2">5.2 The Meaning of Freedom</a><a href="#s3">5.3 The Constitutional Revolution</a><a href="#s4">5.4 The Collapse of Reconstruction</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 5 · THE BROKEN SOUTH</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Freedman%20bureau%20harpers%20cartoon.jpg?width=2000" alt="A Harper’s Weekly engraving in which a Freedmen’s Bureau agent stands between a group of armed white men and a group of freedpeople." style="object-position:50% 8%"></div>
   <div class="opener-head">
     <div class="chapnum">5</div>
@@ -418,9 +506,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 5.1: The Battle Over Plans</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 5.1: The Battle Over Plans">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>5.1</b></div>
     <h2>The Battle Over Plans</h2>
@@ -431,7 +520,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Defining the Peace</h3>
+    <h3 class="head" id="s1-h1">Defining the Peace</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The conclusion of the Civil War in 1865 left the United States at a critical crossroads, facing the monumental task of rebuilding a physically and economically ruined South. This period, known as Reconstruction, forced policy makers to grapple with how to readmit Confederate states, what to do with rebel leaders, and how to define the status of four million formerly enslaved people. The struggle for the nation’s future was characterized by a profound conflict between the executive branch’s desire for rapid reconciliation and the legislative branch’s demand for a fundamental social transformation. Ultimately, this era was not merely a political dispute but a “Battle Over Plans” that would test the very foundations of American democracy and the limits of federal power.</p>
@@ -442,7 +531,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.1 · PART 1</span><b>Competing Blueprints for Restoration</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 5.1 · PART 1</span><b>Competing Blueprints for Restoration</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the end of hostilities, the federal government struggled to find a unified strategy to reintegrate the eleven states that had seceded. President Abraham Lincoln initially proposed a merciful path back to the Union based on the belief that secession was constitutionally impossible and that the war was a rebellion of individuals rather than states. However, this leniency was challenged by those who felt the South required a more rigorous restructuring to protect the rights of freedmen. The transition of power following Lincoln’s assassination further complicated matters, as his successor sought to implement a vision that prioritized states’ rights over social justice for the formerly enslaved.</p>
@@ -454,7 +543,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Challenge of a Broken Union</h3>
+    <h3 class="head" id="s1-h2">The Challenge of a Broken Union</h3>
     <div class="pair">
       <div class="body">
         <p>The end of the Civil War in April 1865 brought an end to the fighting, but it did not resolve the deeper questions that had torn the United States apart. The North had won a military victory, but the “peace” remained uncertain. Policy makers in Washington D.C. faced three massive problems. First, they had to decide how to readmit the eleven Confederate states back into the Union. Should they be treated as conquered provinces or as wayward siblings? Second, they had to decide what to do with the leaders of the Confederacy. Should they be executed for treason or pardoned to encourage national healing? Finally, and most importantly, they had to determine the status of four million formerly enslaved people. Were they now full citizens with the right to vote and own property, or were they something less?</p>
@@ -469,7 +558,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Lincoln’s Early Vision</h3>
+    <h3 class="head" id="s1-h3">Lincoln’s Early Vision</h3>
     <div class="pair">
       <div class="body">
         <p>Even before the war ended, President Abraham Lincoln began planning for the peace. Lincoln believed that the Confederate states had never actually left the Union because secession was constitutionally impossible. In his view, the war was a rebellion of individuals, not states. Therefore, his goal was to make the path back to the Union as easy as possible to encourage the South to surrender quickly. In 1863, he announced his Proclamation of Amnesty and Reconstruction, often called the <b>10% Plan</b>. Under this plan, the government would pardon all Confederates—except high-ranking officials and those accused of crimes against prisoners of war—who would swear an allegiance to the Union. Once ten percent of those on the 1860 voting lists took this oath, a Confederate state could form a new state government and regain representation in Congress.</p>
@@ -484,7 +573,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Andrew Johnson</h3>
+    <h3 class="head" id="s1-h4">The Rise of Andrew Johnson</h3>
     <div class="pair">
       <div class="body">
         <p>The assassination of Lincoln in April 1865 suddenly thrust Vice President <b>Andrew Johnson</b> into the presidency. Johnson was a complicated and abrasive figure. A former tailor from Tennessee, he was the only senator from a Confederate state to remain loyal to the Union when his state seceded. He was a “War Democrat” who had been added to Lincoln’s ticket in 1864 to show national unity. While he hated the wealthy Southern planter class, whom he blamed for dragging poor whites into a “rich man’s war,” he was also a staunch believer in states’ rights and held deeply racist views. He famously stated that “white men alone must manage the South” and showed little interest in the plight of the freedmen.</p>
@@ -499,7 +588,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.1 · PART 2</span><b>The Struggle for Control and Civil Rights</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 5.1 · PART 2</span><b>The Struggle for Control and Civil Rights</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As Southern states began to re-form under executive guidance, they implemented restrictive legal systems designed to maintain white supremacy and a stable labor force. These actions, which mirrored the old plantation system, incensed many in the North and led to a direct confrontation between President and Congress. Legislators took aggressive steps to protect the rights of African Americans, only to be met by a defiant executive who utilized his authority to block their progress. This deadlock eventually shifted the momentum of Reconstruction into the hands of a legislative majority determined to override presidential opposition.</p>
@@ -510,7 +599,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Return of the Old Guard</h3>
+    <h3 class="head" id="s1-h5">The Return of the Old Guard</h3>
     <div class="pair">
       <div class="body">
         <p>When the new Southern state governments formed under Johnson’s watch, they immediately acted to restrict the freedom of the formerly enslaved people. They did this by passing <dfn id="t-black-codes"><strong>Black Codes</strong></dfn>. These were discriminatory laws that severely limited the lives of African Americans. While the codes technically acknowledged that slavery was over—freedmen could now marry and own some property—they created a legal system that looked very similar to the old one. The intent was clear: to maintain a cheap, stable labor force and keep African Americans in a position of social and political inferiority.</p>
@@ -524,7 +613,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Congressional Response</h3>
+    <h3 class="head" id="s1-h6">The Congressional Response</h3>
     <div class="pair">
       <div class="body">
         <p>When the 39th Congress convened in December 1865, the Radical Republicans were in a state of fury. They refused to seat the newly elected Southern representatives, arguing that the states had not been properly reconstructed. Instead, they formed a Joint Committee on Reconstruction to investigate conditions in the South. In early 1866, Congress voted to continue and enlarge the Freedmen’s Bureau, an agency established by Lincoln to help former slaves and poor whites by providing food, clothing, and hospitals. The bureau also worked to settle freedmen on abandoned lands and protect their legal rights in labor disputes.</p>
@@ -537,7 +626,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Radical Takeover</h3>
+    <h3 class="head" id="s1-h7">The Radical Takeover</h3>
     <div class="pair">
       <div class="body">
         <p>The battle between Johnson and Congress reached a turning point in mid-1866. Angered by Johnson’s obstruction, moderate Republicans joined forces with the Radicals to take control of the Reconstruction process. For the first time in American history, Congress overrode a presidential veto to pass the Civil Rights Act of 1866. They followed this by drafting the Fourteenth Amendment, which provided a constitutional basis for the Civil Rights Act by guaranteeing that all persons born or naturalized in the United States were citizens and were entitled to “equal protection of the laws.” This amendment was designed to ensure that even if the Civil Rights Act were repealed by a future Congress, the rights of black citizens would be protected by the Constitution itself.</p>
@@ -550,7 +639,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.1 · PART 3</span><b>The Radical Revolution and the Constitutional Crisis</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 5.1 · PART 3</span><b>The Radical Revolution and the Constitutional Crisis</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">With a “veto-proof” majority, the legislative branch seized control of the Reconstruction process, imposing much stricter requirements on the South and utilizing the military to enforce social change. This expansion of federal power was justified by the theory that rebellious states had forfeited their rights and were now subject to congressional authority. The toxic relationship between the branches finally culminated in a historic legal showdown as the House sought to remove the President for his continued obstruction. While the executive branch narrowly survived, the trial established the legislature as the dominant force in Washington for the decade to follow.</p>
@@ -561,7 +650,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reconstruction Act</h3>
+    <h3 class="head" id="s1-h8">The Reconstruction Act</h3>
     <div class="pair">
       <div class="body">
         <p>With their new “veto-proof” majority, Republicans passed the <b>Reconstruction Act of 1867</b>. This act completely swept away the state governments formed under Johnson’s Presidential Reconstruction. It divided the ten former Confederate states (excluding Tennessee, which had ratified the Fourteenth Amendment and been readmitted) into five <b>Military Districts</b>, each headed by a Union general. The military was given the authority to protect the rights of freedmen and maintain order while new state governments were formed.</p>
@@ -588,7 +677,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Impeachment Crisis</h3>
+    <h3 class="head" id="s1-h9">The Impeachment Crisis</h3>
     <div class="pair">
       <div class="body">
         <p>As Congress took control of Reconstruction, the relationship between President Johnson and the Radicals turned toxic. The President continued to obstruct the military generals in the South, and the Radicals looked for a way to remove him from office entirely. They knew they could not remove him simply because they disagreed with his policies; the Constitution requires “treason, bribery, or other high crimes and misdemeanors.” To trap him into a legal violation, they passed the <b>Tenure of Office Act</b> in 1867. This law stated that the president could not remove cabinet officers—who had been appointed with the “advice and consent” of the Senate—without the Senate’s approval.</p>
@@ -618,7 +707,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Conflict</h3>
+    <h3 class="head" id="s1-h10">The Legacy of the Conflict</h3>
     <div class="pair">
       <div class="body">
         <p>The battle over plans left a deep scar on the American political system. It demonstrated the incredible power of a unified Congress to override a president, but it also showed the limits of that power. While the Radicals succeeded in passing the Fourteenth and later the Fifteenth Amendments, the enforcement of these laws in a hostile South remained difficult. The impeachment trial served as a warning: the struggle to define the “new” United States would be fought in the courts, in the halls of Congress, and in the streets of the South for years to come.</p>
@@ -666,10 +755,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 5.2: The Meaning of Freedom</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 5.2: The Meaning of Freedom">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>5.2</b></div>
     <h2>The Meaning of Freedom</h2>
@@ -680,7 +770,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Unfinished Revolution of Emancipation</h3>
+    <h3 class="head" id="s2-h1">The Unfinished Revolution of Emancipation</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The end of the Civil War brought a moment of profound spiritual euphoria for four million formerly enslaved people, who viewed their liberation as a divine answer to generations of desperate prayers. However, this “day of jubilee” quickly gave way to a sobering reality, as the newly freed possessed no land, money, or homes after a lifetime of unpaid labor. True freedom was not a passive state but an active, daily struggle to secure the foundational pillars of family, independent institutions, and land ownership. This chapter explores how African Americans fought to define their own humanity and citizenship while navigating a Southern landscape defined by deep hostility and systemic economic traps.</p>
@@ -691,7 +781,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.2 · PART 1</span><b>Reclaiming Humanity through Family, Faith, and Education</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 5.2 · PART 1</span><b>Reclaiming Humanity through Family, Faith, and Education</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">For the formerly enslaved, the first acts of freedom were deeply personal and communal, centered on healing the traumas of the internal slave trade. Thousands took to the roads to find lost kin, legalizing marriages to protect their families from future separation and establishing the domestic structures necessary for a new community. Simultaneously, African Americans withdrew from white-controlled congregations to form their own spiritual homes, such as the <b>African Methodist Episcopal (AME) Church</b>, which became the bedrock of political and social organization. This drive for autonomy extended into the classroom, where an unprecedented “hunger for letters” led to a collaborative effort to build schools and establish the first <b>HBCUs</b> to train a new generation of black professionals.</p>
@@ -703,7 +793,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Euphoria and Reality of Emancipation</h3>
+    <h3 class="head" id="s2-h2">The Euphoria and Reality of Emancipation</h3>
     <div class="pair">
       <div class="body">
         <p>When the news of the Union victory and the end of slavery finally reached the plantations of the Deep South, the immediate reaction was one of overwhelming joy and disbelief. For many, freedom was viewed as a profound spiritual event, an answer to generations of desperate prayers. Union General William T. Sherman recounted meeting formerly enslaved people who described themselves as being “free as a bird.” Emancipation was celebrated with night-long prayer meetings, the singing of spirituals that had once been forbidden, and a collective casting off of the immediate symbols of bondage. However, once the initial euphoria faded, the four million people released from bondage faced a staggering, almost terrifying reality. They were legally free, but they possessed absolutely nothing. They had no land, no money, no homes, and no tools. In the words of one freedman reflecting on the moment, they were “turned out like a dog” after a lifetime of unpaid labor that had built the wealth of the nation.</p>
@@ -718,7 +808,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Search for Kinship</h3>
+    <h3 class="head" id="s2-h3">The Search for Kinship</h3>
     <div class="pair">
       <div class="body">
         <p>The absolute first and most urgent priority for many freedpeople was the reunification of families that had been ruthlessly torn apart by the internal slave trade. Under the laws of slavery, the marriages of enslaved people had no legal standing, and children were routinely sold away from their parents to settle a master’s debts or to divide an estate. The trauma of these separations haunted the enslaved community. As soon as the war ended and movement became possible, thousands of African Americans took to the roads. Some walked hundreds of miles across state lines, following faint rumors or decades-old memories of where a spouse, sibling, or child might have been taken.</p>
@@ -733,7 +823,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Building an Independent Community</h3>
+    <h3 class="head" id="s2-h4">Building an Independent Community</h3>
     <div class="pair">
       <div class="body">
         <p>With the family unit legally secured, African Americans immediately turned to the creation of independent social and cultural institutions. Under the oppressive system of slavery, their lives, movements, and gatherings had been strictly monitored by white masters and armed slave patrols. Now, they sought to build spaces where they could govern themselves, free from white surveillance. The most important and influential of these institutions was the church. During the antebellum era, many enslaved people had been forced to attend white-led churches where they sat in segregated balconies and listened to curated sermons emphasizing obedience to earthly masters. Following emancipation, African Americans withdrew from these white-controlled congregations in massive numbers to form their own independent religious denominations.</p>
@@ -749,7 +839,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mother%20Bethel%20Philly%20a.JPG?width=1400" alt="A tall red-brick church with a stone front and arched windows on a city street." loading="lazy" style="height:auto"><figcaption><span class="phlabel">An AME church today</span>Mother Bethel African Methodist Episcopal Church in Philadelphia, photographed in 2014. It is called the mother church of the AME denomination. This is a modern photograph, not an image from Reconstruction.<span class="credit">Photo: Smallbones / <a href="https://commons.wikimedia.org/wiki/File:Mother_Bethel_Philly_a.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Hunger for Education</h3>
+    <h3 class="head" id="s2-h5">The Hunger for Education</h3>
     <div class="pair">
       <div class="body">
         <p>Alongside the foundational rock of the church, education was universally seen as the “great equalizer” and the true key to unlocking the promises of freedom. To many freedpeople, the ability to read the Bible and write their own names was the ultimate, tangible proof of their liberation. Under slavery, almost every Southern state had passed draconian laws making it a severe crime to teach an enslaved person to read or write, as literacy was correctly viewed by masters as a dangerous tool for rebellion and independence. After the war, this pent-up “hunger for letters” was unleashed with intense force. Teachers traveling through the South reported seeing students of all ages—from young toddlers to elderly grandparents—crammed into makeshift schoolrooms, abandoned warehouses, and even out in the open air. Many adult laborers, after working a grueling twelve-hour day in the fields, would gather by candlelight at night to learn the alphabet.</p>
@@ -764,7 +854,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jubilee%20Hall%2C%20Fisk%20University.jpg?width=1400" alt="A large Victorian brick building with a tall central tower and many windows, seen across a lawn." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Jubilee Hall at Fisk</span>Jubilee Hall at Fisk University in Nashville, Tennessee, shown in an image printed in a 1910 book. Fisk is one of the HBCUs named in this section.<span class="credit">Image: Unknown photographer (image from a 1910 book) / <a href="https://commons.wikimedia.org/wiki/File:Jubilee_Hall,_Fisk_University.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 5.2 · PART 2</span><b>The Economic Struggle and the Trap of Bondage</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 5.2 · PART 2</span><b>The Economic Struggle and the Trap of Bondage</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the federal government attempted to manage the transition from slavery through the <dfn id="t-freedmens-bureau">Freedmen’s Bureau</dfn>, a bitter conflict emerged over the control of Southern land. Despite the initial promise of <b>Special Field Orders No. 15</b>, which offered the hope of independent land ownership, President Andrew Johnson’s pardons returned property to former Confederates, leaving African Americans landless and betrayed. This lack of capital forced many into <dfn id="t-sharecropping">Sharecropping</dfn> and <b>Tenant Farming</b>, systems that used the <dfn id="t-croplien-system">Crop-Lien System</dfn> to create a cycle of permanent, inescapable debt. Ultimately, these economic structures led to a state of <b>Debt Peonage</b>, revealing that without land ownership, the political rights granted during Reconstruction remained tragically fragile.</p>
@@ -776,7 +866,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Role of the Freedmen’s Bureau</h3>
+    <h3 class="head" id="s2-h6">The Role of the Freedmen’s Bureau</h3>
     <div class="pair">
       <div class="body">
         <p>Recognizing the massive, unprecedented humanitarian crisis unfolding in the devastated South, the federal Congress established the Bureau of Refugees, Freedmen, and Abandoned Lands, commonly known as the <b>Freedmen’s Bureau</b>, in March 1865. Commanded by Union General <b>Oliver Otis Howard</b>, the bureau was an extraordinary experiment; it was essentially the first federal social welfare agency in American history. It was given a massive, almost impossible mandate: to provide emergency food, clothing, and medical care to both black and white refugees displaced by the war; to establish and fund schools; to negotiate and supervise labor contracts between freedmen and planters; and to manage abandoned or confiscated Confederate land.</p>
@@ -793,7 +883,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Agreement%20of%20Labor%20for%20Truss%20B.%20Hall%20-%20NARA%20-%20595055.jpg?width=1400" alt="A handwritten labor contract on a printed form from the Bureau of Refugees, Freedmen, and Abandoned Lands, with a signature line and a witness line at the bottom." loading="lazy" style="height:auto"><figcaption><span class="phlabel">A Freedmen’s Bureau labor contract</span>A labor agreement signed through the Bureau of Refugees, Freedmen, and Abandoned Lands for Robeson County, North Carolina, at Lumberton, on August 28, 1865. The worker was to be paid $4.00 per month. A Bureau agent signed as witness. The Bureau’s job was to supervise contracts like this one.<span class="credit">Image: Bureau of Refugees, Freedmen, and Abandoned Lands (National Archives) / <a href="https://commons.wikimedia.org/wiki/File:Agreement_of_Labor_for_Truss_B._Hall_-_NARA_-_595055.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Struggle for Economic Independence</h3>
+    <h3 class="head" id="s2-h7">The Struggle for Economic Independence</h3>
     <div class="pair">
       <div class="body">
         <p>While the achievements in securing family and building educational institutions were vital, the vast majority of African Americans firmly believed that true, sustainable freedom was impossible without the ownership of land. Ownership of land meant the ability to grow one’s own food, build one’s own permanent house, and completely escape the coercive control of white employers. During the final months of the war, a massive glimmer of hope had appeared in the form of <b>Special Field Orders No. 15</b>. Issued by General William T. Sherman in January 1865 to address the thousands of refugees following his army, this military order set aside a massive strip of fertile coastline stretching from Charleston, South Carolina, down into Florida exclusively for the settlement of black families. Under this order, each family was promised a plot of land—famously remembered as <dfn id="t-40-acres-and-a-mule">“40 Acres and a Mule.”</dfn></p>
@@ -818,7 +908,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the Sharecropping System</h3>
+    <h3 class="head" id="s2-h8">The Rise of the Sharecropping System</h3>
     <div class="pair">
       <div class="body">
 
@@ -847,7 +937,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Debt Peonage and Tenant Farming</h3>
+    <h3 class="head" id="s2-h9">Debt Peonage and Tenant Farming</h3>
     <div class="pair">
       <div class="body">
         <p>This insidious economic trap quickly led to a legal condition known as <b>Debt Peonage</b>. In many Southern states, conservative legislatures passed strict laws that made it a criminal offense for a sharecropper to leave a farm or seek work elsewhere if they still owed a debt to the landowner or merchant. Because the sharecropper almost always ended the year in debt due to the rigged crop-lien system, this effectively tied the worker and their family to the same plot of land year after year, reducing them to a status closely resembling medieval serfs.</p>
@@ -872,7 +962,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Social Revolution</h3>
+    <h3 class="head" id="s2-h10">The Legacy of the Social Revolution</h3>
     <div class="pair">
       <div class="body">
         <p>The social and cultural changes of early Reconstruction were both incredibly profound and tragically incomplete. In a few short, chaotic years, a people who had been legally defined as “things” had successfully built a massive, nationwide network of independent churches, schools, and civic organizations from scratch. They had demonstrated a remarkable, undeniable capacity for self-governance, community organization, and a deep, abiding commitment to the core American ideals of education and family stability. The slow but steady rise of a black middle class—composed of dedicated teachers, educated ministers, and small business owners—was a direct, enduring result of this era’s incredible institutional building.</p>
@@ -901,10 +991,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 5.1: The Battle Over Plans</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 5.3: The Constitutional Revolution</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 5.3: The Constitutional Revolution">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>5.3</b></div>
     <h2>The Constitutional Revolution</h2>
@@ -915,7 +1006,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Second Founding</h3>
+    <h3 class="head" id="s3-h1">The Second Founding</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the conclusion of the Civil War, Radical Republicans realized that a military victory alone was insufficient to secure a lasting peace or protect the rights of formerly enslaved people. They embarked on what historians call the “Constitutional Revolution,” fundamentally rewriting the nation’s social contract through three transformative amendments. This era shifted the federal government’s role from a passive observer of state laws to an active guardian of individual liberties against state-level discrimination. By establishing national citizenship and enfranchising black men, the “Second Founding” attempted to bridge the gap between the original Constitution’s ambiguities and the reality of a post-slavery America.</p>
@@ -926,7 +1017,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.3 · PART 1</span><b>Dismantling the Old Order</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 5.3 · PART 1</span><b>Dismantling the Old Order</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The legal structure of the early Republic was a patchwork of state laws that provided no shield for the rights of the enslaved, culminating in the dehumanizing *Dred Scott* decision. To rectify this, the Reconstruction era launched a fundamental rewriting of the American social contract, moving away from state sovereignty and toward a unified national identity. This transformation began with the abolition of slavery and the establishment of a “shield” of citizenship that placed civil rights beyond the reach of local majorities.</p>
@@ -938,7 +1029,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Rewriting the Fundamental Law</h3>
+    <h3 class="head" id="s3-h2">Rewriting the Fundamental Law</h3>
     <div class="pair">
       <div class="body">
         <p>By 1866, it had become clear to the Radical Republicans that winning the war on the battlefield was not enough. The legal structure of the United States, as it had existed since 1787, was insufficient to secure the peace. The original Constitution had made oblique references to slavery (the “three-fifths” clause, the “migration or importation” clause), but it had largely left the definition of citizenship and civil rights to the individual states. This ambiguity had allowed the institution of slavery to thrive and had ultimately led to the *Dred Scott* decision of 1857, in which the Supreme Court ruled that African Americans—enslaved or free—could never be citizens of the United States.</p>
@@ -952,7 +1043,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Foundation: The 13th Amendment</h3>
+    <h3 class="head" id="s3-h3">The Foundation: The 13th Amendment</h3>
     <div class="pair">
       <div class="body">
         <p>The first step in this revolution was the <b>13th Amendment</b>, ratified in December 1865. To understand why this amendment was necessary, one must look at the legal precariousness of emancipation in early 1865. The Emancipation Proclamation, issued by Abraham Lincoln in 1863, was technically a “war measure” based on the President’s power as Commander-in-Chief. It applied only to territories in open rebellion and did not free enslaved people in the loyal border states of Kentucky, Delaware, Maryland, and Missouri. Legal scholars at the time feared that once the war officially ended, the Proclamation would expire or be struck down by the Supreme Court, potentially forcing those freed by the army back into bondage.</p>
@@ -968,7 +1059,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fourteenth Amendment: The Heart of the Revolution</h3>
+    <h3 class="head" id="s3-h4">The Fourteenth Amendment: The Heart of the Revolution</h3>
     <div class="pair">
       <div class="body">
         <p>In response to the Black Codes and the violence in the South, Congress drafted the <b>14th Amendment</b> in 1866 and sent it to the states for ratification. This amendment is arguably the most important addition to the Constitution since the Bill of Rights. It was a direct repudiation of the pre-war legal order and a comprehensive definition of what it meant to be an American.</p>
@@ -985,7 +1076,7 @@ figure.chart{overflow-x:auto}
     </div>
 
 
-    <div class="act"><span>SECTION 5.3 · PART 2</span><b>Political Enfranchisement and its Limits</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 5.3 · PART 2</span><b>Political Enfranchisement and its Limits</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the 14th Amendment defined citizenship, it did not explicitly guarantee the right to vote, leading to the ratification of the 15th Amendment in 1870. This amendment was both a moral and political necessity for Republicans, who sought to empower freedmen and secure their own party’s future in the South. However, the amendment’s specific focus on race left legal loopholes—such as literacy tests and poll taxes—that states would later exploit to disenfranchise voters, while also causing a deep rift in the historic alliance between abolitionists and women’s suffrage advocates.</p>
@@ -997,7 +1088,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fifteenth Amendment: The Right to Vote</h3>
+    <h3 class="head" id="s3-h5">The Fifteenth Amendment: The Right to Vote</h3>
     <div class="pair">
       <div class="body">
         <p>The final pillar of the Constitutional Revolution was the <b>15th Amendment</b>, ratified in 1870. The necessity for this amendment was both moral and political. By 1868, it was clear that the “neutral” approach to voting rights was failing. Southern states were using violence and intimidation to keep African Americans from the polls. Furthermore, the Republican Party realized a hard political truth: they could not win national elections without the black vote. In the election of 1868, Ulysses S. Grant won the popular vote by a slim margin of only 300,000 votes—and more than 400,000 votes had been cast by newly enfranchised freedmen in the South. Without black suffrage, the Democrats (the party of the former Confederacy) would likely retake control of the government.</p>
@@ -1025,7 +1116,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Limits of Suffrage</h3>
+    <h3 class="head" id="s3-h6">The Limits of Suffrage</h3>
     <div class="pair">
       <div class="body">
         <p>However, the amendment had significant limitations. The Radical Republicans had originally wanted a stronger amendment that would have guaranteed the right to vote and hold office regardless of “race, color, nativity, property, education, or creed”. This version was defeated by moderate Republicans and Northern states, many of whom (like California and Massachusetts) wanted to retain the right to restrict voting based on literacy or property ownership. By prohibiting discrimination based <b>only</b> on race, color, or previous servitude, the final version left the door open for states to use other means to disqualify voters. In later years, Southern states would exploit this loophole by implementing literacy tests, poll taxes, and property requirements—ostensibly “color-blind” measures that were designed to target black voters.</p>
@@ -1050,7 +1141,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 5.3 · PART 3</span><b>The Experiment of Biracial Democracy</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 5.3 · PART 3</span><b>The Experiment of Biracial Democracy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">For a brief, historic window, the protections of the new amendments and the presence of federal troops enabled African Americans to hold office at every level of government. From the U.S. Senate seats filled by men like Hiram Revels and Blanche K. Bruce to the first state-funded public school systems in the South, black political participation achieved remarkable progress. Despite accusations of corruption from opponents, these “Black Legislatures” rewrote state constitutions and expanded civil rights until the federal government’s commitment to enforcement began to wane in the mid-1870s.</p>
@@ -1062,7 +1153,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Black Political Power in Action</h3>
+    <h3 class="head" id="s3-h7">Black Political Power in Action</h3>
     <div class="pair">
       <div class="body">
         <p>With the protection of the federal army and the new Constitutional amendments, African Americans began to participate in government for the first time. The spectacle of formerly enslaved men sitting in the halls of power was shocking to white Southerners and inspiring to the world. Between 1868 and 1876, some 2,000 African Americans held public office, ranging from local school boards to the United States Senate.</p>
@@ -1079,7 +1170,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The “Black Legislatures”</h3>
+    <h3 class="head" id="s3-h8">The “Black Legislatures”</h3>
     <div class="pair">
       <div class="body">
         <p>At the state level, African Americans formed the majority of the House of Representatives in South Carolina and held significant power in Louisiana and Florida. Contrary to the myths later spread by opponents of Reconstruction—who depicted these governments as incompetent and corrupt—these legislatures achieved remarkable progress. They established the South’s first state-funded public school systems, open to both black and white children. They rewrote antiquated state constitutions, abolished imprisonment for debt, and expanded rights for women.</p>
@@ -1115,10 +1206,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 5.2: The Meaning of Freedom</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 5.4: The Collapse of Reconstruction</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 5.4: The Collapse of Reconstruction">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>5.4</b></div>
     <h2>The Collapse of Reconstruction</h2>
@@ -1129,7 +1221,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Retreat from Equality</h3>
+    <h3 class="head" id="s4-h1">The Retreat from Equality</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the monumental legal achievements of early Reconstruction, the United States faced a brutal backlash that tested the federal government’s commitment to civil rights. In the South, white supremacists waged a campaign of terror and intimidation to suppress the newly acquired political power of African Americans and their allies. Meanwhile, the North grew increasingly weary of military occupation, distracted by severe economic depressions and political scandals at the highest levels of government. Ultimately, this exhaustion culminated in a political backroom deal that withdrew federal troops, effectively abandoning the freedpeople to the oppressive policies of the “New South.” This chapter examines the violent, economic, and political forces that dismantled the era’s promise of a biracial democracy.</p>
@@ -1139,7 +1231,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.4 · PART 1</span><b>The War After the War: White Supremacist Violence</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 5.4 · PART 1</span><b>The War After the War: White Supremacist Violence</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the Republican Party worked to enforce the new constitutional amendments, reactionary forces in the South launched a violent counter-revolution to restore the old racial hierarchy. Groups of angry former Confederates, styling themselves as “Redeemers,” utilized both covert terrorism and open paramilitary warfare to dismantle biracial governments. Operating in the shadows with disguises or marching openly in the streets, these organizations systematically intimidated, assaulted, and murdered African American voters and their white allies, demonstrating a horrific willingness to commit atrocities to reclaim absolute power.</p>
@@ -1150,7 +1242,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Counter-Revolution Begins</h3>
+    <h3 class="head" id="s4-h2">The Counter-Revolution Begins</h3>
     <div class="pair">
       <div class="body">
         <p>By the early 1870s, the Republican Party had successfully rewritten the Constitution and readmitted the former Confederate states into the Union. On paper, the Reconstruction process was a success. However, beneath the surface of the new state governments, a violent counter-revolution was brewing. For many white Southerners, the sight of former slaves voting and holding office was a humiliation they could not accept. They viewed the Republican governments not as legitimate expressions of democracy, but as foreign occupations imposed by Northern “<dfn id="t-carpetbaggers">carpetbaggers</dfn>“ and supported by the “ignorant” votes of freedmen.</p>
@@ -1166,7 +1258,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ku Klux Klan</h3>
+    <h3 class="head" id="s4-h3">The Ku Klux Klan</h3>
     <div class="pair">
       <div class="body">
         <p>The most infamous instrument of this counter-revolution was the <dfn id="t-ku-klux-klan">Ku Klux Klan</dfn>. Founded in Tennessee in 1866 as a social club for Confederate veterans, it quickly transformed into a paramilitary terrorist organization. Under the leadership of its first Grand Wizard, the former Confederate cavalry general <b>Nathan Bedford Forrest</b>, the Klan spread rapidly across the South. Its goal was simple: to destroy the Republican Party, throw out the Reconstruction governments, and restore the racial hierarchy of the antebellum era.</p>
@@ -1182,7 +1274,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The White League and Paramilitary Violence</h3>
+    <h3 class="head" id="s4-h4">The White League and Paramilitary Violence</h3>
     <div class="pair">
       <div class="body">
         <p>As the 1870s wore on, the violence shifted from secret, hooded night rides to open, organized warfare. Groups like the <b>White League</b> in Louisiana and the Red Shirts in Mississippi operated openly as the military arm of the Democratic Party. Unlike the Klan, they did not hide their faces. They drilled in public, disrupted Republican political rallies, and used force to drive elected officials from office. Their manifesto explicitly stated their purpose: to maintain a government of “white men, for the benefit of white men.”</p>
@@ -1209,7 +1301,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 5.4 · PART 2</span><b>Northern Apathy</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 5.4 · PART 2</span><b>Northern Apathy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While violence plagued the South, the Northern public’s dedication to the ideals of Reconstruction began to severely falter. The emotional resonance of Civil War sacrifices faded as a new generation focused on industrial expansion and the settling of the West, while severe political scandals eroded trust in the federal government’s moral authority. The devastating economic collapse triggered by an international banking panic proved to be the final blow, shifting national priorities away from expensive Southern interventions and toward desperate domestic recovery, effectively signaling the end of the “Radical” phase of Reconstruction.</p>
@@ -1220,7 +1312,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Waning of Northern Resolve</h3>
+    <h3 class="head" id="s4-h5">The Waning of Northern Resolve</h3>
     <div class="pair">
       <div class="body">
         <p>While violence was consuming the South, the North was growing tired of the “Southern Question.” For a decade, the Republican Party had successfully campaigned by <b>“Waving the Bloody Shirt”</b>—a political tactic of reminding Northern voters that the Democrats were the party of rebellion and treason. However, as the memories of the war faded, this appeal began to lose its emotional power. A new generation of voters was more concerned with the rapid industrialization of the country, the expansion of the West, and their own economic security.</p>
@@ -1235,7 +1327,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Panic of 1873</h3>
+    <h3 class="head" id="s4-h6">The Panic of 1873</h3>
     <div class="pair">
       <div class="body">
         <p>The final blow to Northern resolve was the <dfn id="t-panic-of-1873"><strong>Panic of 1873</strong></dfn>. Triggered by the bankruptcy of a major railroad financing firm, this economic crisis plunged the nation into a five-year depression. Banks failed, businesses closed, and unemployment skyrocketed to 15 percent. In the face of such economic hardship, Northern voters lost interest in the expensive and seemingly endless task of Reconstruction. They grew weary of paying taxes to support federal troops in the South or to prop up Southern state governments.</p>
@@ -1249,7 +1341,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 5.4 · PART 3</span><b>The Dawn of the Solid South</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 5.4 · PART 3</span><b>The Dawn of the Solid South</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The final collapse of Reconstruction was sealed not on a battlefield, but in the halls of Washington following a highly disputed presidential election. Facing a constitutional crisis over conflicting electoral votes, politicians engineered a compromise that handed the presidency to the Republican candidate in exchange for the complete withdrawal of federal troops from the South. This political bargain abandoned the remaining Republican state governments, ushering in an era of unchecked Democratic dominance and mass disenfranchisement that tragically reversed the progress of the previous decade.</p>
@@ -1260,7 +1352,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1876</h3>
+    <h3 class="head" id="s4-h7">The Election of 1876</h3>
     <div class="pair">
       <div class="body">
         <p>By 1876, the “Redeemers” had regained control of all but three Southern states: South Carolina, Florida, and Louisiana. In these three states, Republican governments still held on, but only because they were backed by federal bayonets. The presidential election of 1876 would decide their fate. The Republicans nominated <b>Rutherford B. Hayes</b>, the governor of Ohio, a man known for his honesty and moderate views. The Democrats nominated <b>Samuel Tilden</b>, the governor of New York, who had gained fame by fighting corruption in New York City.</p>
@@ -1280,7 +1372,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/1876%20Electoral%20Map.png?width=1400" alt="A map of the United States in 1876 with states shaded red for the Republican candidate and blue for the Democratic candidate." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The Electoral Map of 1876</span>The Electoral College result of 1876. On this map red marks states won by the Republican candidate, Hayes, and blue marks states won by the Democratic candidate, Tilden. Hayes won with 185 electoral votes to Tilden’s 184. The map is a modern graphic made by the U.S. Geological Survey.<span class="credit">Image: U.S. Geological Survey / <a href="https://commons.wikimedia.org/wiki/File:1876_Electoral_Map.png">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Crisis and the Compromise</h3>
+    <h3 class="head" id="s4-h8">The Crisis and the Compromise</h3>
     <div class="pair">
       <div class="body">
         <p>The Constitution had no clear provision for resolving a dispute involving competing sets of electoral votes from the same state. The nation faced a constitutional crisis that threatened to reignite the Civil War. “Tilden or Blood” became a rallying cry for Democrats, who felt the election was being stolen from them. To resolve the impasse, Congress appointed a special Electoral Commission composed of senators, representatives, and Supreme Court justices.</p>
@@ -1308,7 +1400,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Betrayal and the Legacy</h3>
+    <h3 class="head" id="s4-h9">The Betrayal and the Legacy</h3>
     <div class="pair">
       <div class="body">
         <p>The Compromise of 1877 marked the formal end of Reconstruction. Within months of taking office, President Hayes ordered the soldiers back to their barracks. Without military protection, the last Republican governments in South Carolina, Florida, and Louisiana collapsed. The Redeemers took total control, promising to restore <b>Home Rule</b>. In reality, Home Rule meant the dismantling of the progress made over the previous decade.</p>
@@ -1374,11 +1466,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 5.3: The Constitutional Revolution</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Freedom’s Promise and Its Limits</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Freedom’s Promise and Its Limits">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Freedom’s Promise and Its Limits</h2>
@@ -1386,7 +1479,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading Freedom’s Promise</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading Freedom’s Promise</h3>
       <p>Chapter 5 follows Reconstruction from the argument over the terms of readmission to the withdrawal of federal troops in 1877. The three documents below come from different points on that path. A freedman answers his former enslaver’s request to return to work. A Black legislator describes the violence used to take power back. Organizers invite Black families to leave the South altogether.</p>
       <p>Read the three primary source documents. As you read, consider how each document connects to the themes and objectives of Chapter 5. Answer the analysis questions that follow each document, and then complete the culminating Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1424,11 +1517,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 5.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 5.4: The Collapse of Reconstruction</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>5</b></div><h2>Chapter 5 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#C89B37" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4E8D6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4E8D6" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1441,12 +1535,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.1.3, 11.1.4).</li><li>Jourdon Anderson to Colonel P. H. Anderson, Dayton, Ohio, August 7, 1865, first printed in the <i>New York Daily Tribune</i>, August 22, 1865.</li><li>Abram Colby, testimony, <i>Report of the Joint Select Committee to Inquire into the Condition of Affairs in the Late Insurrectionary States</i>, Georgia volume (Washington, D.C., 1872).</li><li>Benjamin Singleton, “Ho for Kansas!” handbill, Nashville, Tennessee, 1878 (Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Exoduster_handbill.jpg">Exoduster handbill.jpg</a>).</li><li>Mississippi, “An Act to Confer Civil Rights on Freedmen” (1865), as excerpted in the Chapter 5 Assessment.</li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Freedom’s Promise and Its Limits</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 5 · THE BROKEN SOUTH</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

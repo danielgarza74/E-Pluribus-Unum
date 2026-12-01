@@ -368,19 +368,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 22 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 7 · The Global Era</a>
+<div class="sn-chap"><span class="n">22</span><div><small>CHAPTER</small><b>The Bridge to the 21st Century (1992–2000)</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 22.1</span><span class="h">The Clinton Presidency</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Navigating the Center</a></li><li><a class="part" href="#s1-p1">PART 1<i>A New Kind of Democrat: Clinton’s Rise and Political Philosophy</i></a></li><li><a href="#s1-h2">The Election of 1992 and the Shifting Political Landscape</a></li><li><a href="#s1-h3">Defining the “New Democrat”</a></li><li><a class="part" href="#s1-p2">PART 2<i>Governing from the Center: Economic Policy and the Globalization Debate</i></a></li><li><a href="#s1-h4">Fiscal Policy and the Balanced Budget</a></li><li><a href="#s1-h5">Globalization and the NAFTA Debate</a></li><li><a class="part" href="#s1-p3">PART 3<i>Revolution and Resistance: The Republican Congress and the Battles Over Government</i></a></li><li><a href="#s1-h6">The Contract with America</a></li><li><a href="#s1-h7">The Government Shutdowns and Centrist Compromise</a></li><li><a class="part" href="#s1-p4">PART 4<i>Prosperity and Peril: Scandal, Impeachment, and the Fracturing of American Politics</i></a></li><li><a href="#s1-h8">Whitewater and Monica Lewinsky</a></li><li><a href="#s1-h9">The Impeachment Trial and Its Lasting Political Legacy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-22.1/section-22-1-order-and-explain.html">Order and Explain: From the Election of 1992 to the Impeachment Vote, 1992–1998</a></li><li><a class="act-link" href="section-22.1/section-22-1-case-file.html">Case File: Trade, Government, and Welfare in the Clinton Years, 1993–1996</a></li><li><a class="act-link" href="section-22.1/section-22-1-voice-check.html">Voice Check: The Zapatistas Say “Enough Is Enough” on the Eve of NAFTA</a></li><li><a class="act-link" href="section-22.1/section-22-1-caption-and-defend.html">Caption and Defend: Trucks at the Border: The World Trade Crossing, Laredo, Texas</a></li><li><a class="act-link" href="section-22.1/section-22-1-showdown.html">Showdown: The House Debates Impeaching a President, December 1998</a></li><li><a class="act-link" href="section-22.1/section-22-1-chronicle-clip.html">Leadership Clip: Gingrich and Clinton: A Fight Over the Center of American Politics</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 22.2</span><span class="h">A New World Order</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">Navigating the Post-Cold War Landscape</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Challenge of Global Peacekeeping</i></a></li><li><a href="#s2-h2">Defining the New World Order</a></li><li><a href="#s2-h3">Humanitarian Interventions: Somalia and Haiti</a></li><li><a href="#s2-h4">The Balkans Crisis and NATO Intervention</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Rise of Domestic Extremism</i></a></li><li><a href="#s2-h5">Anti-Government Sentiment in the 1990s</a></li><li><a href="#s2-h6">The Tragedy of the Oklahoma City Bombing</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Controversies of Global Economic Integration</i></a></li><li><a href="#s2-h7">The World Trade Organization and the Global Economy</a></li><li><a href="#s2-h8">The Battle of Seattle and Anti-Globalization</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-22.2/section-22-2-order-and-explain.html">Order and Explain: From the “New World Order” Speech to the Battle of Seattle, 1991–1999</a></li><li><a class="act-link" href="section-22.2/section-22-2-case-file.html">Case File: Power and Voice in the New World Order, 1991–1999</a></li><li><a class="act-link" href="section-22.2/section-22-2-voice-check.html">Voice Check: Developing Countries Say They Were Shut Out in Seattle</a></li><li><a class="act-link" href="section-22.2/section-22-2-caption-and-defend.html">Caption and Defend: An F-117 Nighthawk Leaves for a Strike on Serbia, 1999</a></li><li><a class="act-link" href="section-22.2/section-22-2-showdown.html">Showdown: Two Reasons for Sending Troops: Haiti 1994 and Kosovo 1999</a></li><li><a class="act-link" href="section-22.2/section-22-2-chronicle-clip.html">Mapping History Clip: How the Breakup of Yugoslavia Pulled in the United States</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 22.3</span><span class="h">The Information Economy</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Dawn of the Digital Age</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Rise of the New Economy</i></a></li><li><a href="#s3-h2">The Personal Computer and the Internet</a></li><li><a href="#s3-h3">The Dot-com Boom and NASDAQ Crash</a></li><li><a class="part" href="#s3-p2">PART 2<i>Restructuring the American Workforce</i></a></li><li><a href="#s3-h4">Deindustrialization and the Service Sector</a></li><li><a href="#s3-h5">The Digital Divide and Telecommuting</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-22.3/section-22-3-order-and-explain.html">Order and Explain: The Rise and Fall of the Dot-com Boom, 1991–2002</a></li><li><a class="act-link" href="section-22.3/section-22-3-case-file.html">Case File: Who Wins and Who Is Left Behind in the Information Age, 1994–1999</a></li><li><a class="act-link" href="section-22.3/section-22-3-voice-check.html">Voice Check: A Mill Clerk Remembers the Day the Steel Mill Closed</a></li><li><a class="act-link" href="section-22.3/section-22-3-caption-and-defend.html">Caption and Defend: The ARPANET Map of 1977: Where the Internet Began</a></li><li><a class="act-link" href="section-22.3/section-22-3-showdown.html">Showdown: Who Should Control the Internet? February 8, 1996</a></li><li><a class="act-link" href="section-22.3/section-22-3-chronicle-clip.html">Data Analysis Clip: The Anatomy of a Tech Bubble: What the NASDAQ Graph Shows</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 22.4</span><span class="h">Popular Culture of the 1990s</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Fragmentation of American Culture</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Sounds of a New Generation</i></a></li><li><a href="#s4-h2">Generation X and the Grunge Movement</a></li><li><a href="#s4-h3">The Ascendance of Hip Hop and Gangsta Rap</a></li><li><a class="part" href="#s4-p2">PART 2<i>The Evolution of the Small Screen</i></a></li><li><a href="#s4-h4">The Peak of the Mainstream Sitcom</a></li><li><a href="#s4-h5">The Genesis of Reality Television</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Digital Revolution in Media</i></a></li><li><a href="#s4-h6">Digital Media and the Y2K Anxiety</a></li><li><a href="#s4-h7">File-Sharing and the Copyright Wars</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-22.4/section-22-4-order-and-explain.html">Order and Explain: From Nevermind to Napster: Pop Culture Changes, 1991–2000</a></li><li><a class="act-link" href="section-22.4/section-22-4-case-file.html">Case File: Who Should Decide What America Watches and Hears? 1994–1997</a></li><li><a class="act-link" href="section-22.4/section-22-4-voice-check.html">Voice Check: A Rapper Tells Congress Why He Gave Music Away Online</a></li><li><a class="act-link" href="section-22.4/section-22-4-caption-and-defend.html">Caption and Defend: Compact Discs for Sale, 1983: The Format Napster Would Challenge</a></li><li><a class="act-link" href="section-22.4/section-22-4-showdown.html">Showdown: Who Should Decide What Happens to Music Online? July 2000</a></li><li><a class="act-link" href="section-22.4/section-22-4-chronicle-clip.html">American Chronicle Clip: The Y2K Panic: Why Did People Build Bunkers?</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">The 1990s: Documents of a Changing Nation</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Documents of the 1990s</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-22-the-bridge-to-the-21st-century.html"><small>LECTURE SLIDES</small>The Bridge to the 21st Century</a><a href="chapter-22-review.html"><small>CHAPTER REVIEW</small>Disruption Decade: Clinton, the Web, and Grunge</a><a href="american-chronicles-panic-in-the-arcades.html"><small>AMERICAN CHRONICLES</small>Panic in the Arcades</a><a href="american-chronicles-the-trial-of-the-century.html"><small>AMERICAN CHRONICLES</small>The Trial of the Century</a><a href="american-chronicles-the-y2k-panic-and-the-bunker-builders.html"><small>AMERICAN CHRONICLES</small>The Y2K Panic and the Bunker Builders</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 22 · THE BRIDGE TO THE 21ST CENTURY</span>
-  <a href="#opener">Opener</a><a href="#s1">22.1 The Clinton Presidency</a><a href="#s2">22.2 A New World Order</a><a href="#s3">22.3 The Information Economy</a><a href="#s4">22.4 Popular Culture of the 1990s</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 22 · THE BRIDGE TO THE 21ST CENTURY</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Seattle%20from%20Space%20Needle%20June%202018%20003.jpg?width=2000" alt="A panoramic view of the Seattle skyline from the Space Needle, with towers in the foreground and the city stretching toward the water." style="object-position:50% 50%"></div>
   <div class="opener-head">
     <div class="chapnum">22</div>
@@ -429,9 +517,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 22.1: The Clinton Presidency</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 22.1: The Clinton Presidency">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>22.1</b></div>
     <h2>The Clinton Presidency</h2>
@@ -442,7 +531,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Navigating the Center</h3>
+    <h3 class="head" id="s1-h1">Navigating the Center</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1990s opened with a paradox at the heart of American political life: the Cold War had been won, yet a quiet anxiety gripped the nation as factories shuttered, wages stagnated, and the national debt swelled. Into this uncertain moment stepped Bill Clinton, a charismatic Arkansas governor who promised to rebuild America from the inside out, redefining what it meant to be a Democrat in the process. His presidency would deliver remarkable prosperity — a balanced budget, record-low unemployment, and a booming economy — even as it was consumed by the fiercest partisan warfare Washington had seen in generations. The story of the Clinton years is ultimately a story about the costs of governing in a fractured democracy: how one man’s ambition to forge a sensible center was met, at every turn, by forces determined to destroy it.</p>
@@ -453,7 +542,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 22.1 · PART 1</span><b>A New Kind of Democrat: Clinton’s Rise and Political Philosophy</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 22.1 · PART 1</span><b>A New Kind of Democrat: Clinton’s Rise and Political Philosophy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The America that elected Bill Clinton in 1992 was searching for something it could not quite name — a politics that felt honest about the economy, skeptical of ideological extremes, and focused squarely on the struggles of ordinary people. Clinton arrived with a ready answer in the form of the “New Democrat” philosophy, a calculated repositioning of the Democratic Party that traded the language of the Great Society for the vocabulary of fiscal discipline, personal responsibility, and private-sector growth. His coalition was as improbable as his candidacy: suburban moderates alongside loyal minorities, working-class voters alongside college-educated professionals. Understanding how he assembled that coalition — and the fierce internal tensions it produced — is essential to understanding everything that followed.</p>
@@ -466,7 +555,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1992 and the Shifting Political Landscape</h3>
+    <h3 class="head" id="s1-h2">The Election of 1992 and the Shifting Political Landscape</h3>
     <div class="pair">
       <div class="body">
         <p>As the United States entered the 1990s, the political landscape was undergoing a profound transformation. The end of the Cold War had fundamentally altered the expectations of the American public. For nearly half a century, foreign policy and the global struggle against the Soviet Union had dominated presidential politics, often providing a decisive advantage to candidates who projected military strength and international expertise. Following the swift and decisive victory of the United States and its coalition allies in the Persian Gulf War in 1991, President George H.W. Bush enjoyed soaring public approval ratings. However, the triumph abroad masked deep and growing anxieties at home. The American economy slipped into a recession in the early 1990s, characterized by sluggish economic growth, rising unemployment, and a mounting national debt. For the average American family, the geopolitical victories of the Cold War provided little comfort when confronted with factory closures, stagnant wages, and job insecurity.</p>
@@ -491,7 +580,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Defining the “New Democrat”</h3>
+    <h3 class="head" id="s1-h3">Defining the “New Democrat”</h3>
     <div class="pair">
       <div class="body">
         <p>To fully understand Bill Clinton’s political strategy, it is necessary to examine the historical struggles of the Democratic Party during the preceding decades. Throughout the 1970s and 1980s, the Democratic Party had suffered a series of devastating electoral defeats at the presidential level. Candidates such as George McGovern, Jimmy Carter, Walter Mondale, and Michael Dukakis were frequently portrayed by their Republican opponents as being too far to the political left. Critics branded the Democratic Party as the party of “tax and spend” policies, arguing that it favored massive government bureaucracies, burdensome economic regulations, and a weak stance on national defense and criminal justice. This perception alienated a crucial segment of the electorate: middle-class, blue-collar workers and suburban voters, many of whom had defected to vote for Ronald Reagan in the 1980s.</p>
@@ -516,7 +605,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.1 · PART 2</span><b>Governing from the Center: Economic Policy and the Globalization Debate</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 22.1 · PART 2</span><b>Governing from the Center: Economic Policy and the Globalization Debate</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Winning the White House was one thing; governing from it proved far more treacherous. Clinton’s first term was defined by a series of high-stakes wagers on fiscal policy and international trade — decisions that would generate both the decade’s greatest prosperity and its most bitter political divisions. His 1993 budget plan, passed without a single Republican vote, set the administration on a path toward a balanced budget that few believed achievable. At the same time, his aggressive embrace of free trade, embodied in the battle over NAFTA, placed him in direct conflict with organized labor and the populist wing of his own party. These choices illuminated, in sharp relief, the tensions buried at the core of the “New Democrat” project.</p>
@@ -528,7 +617,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Fiscal Policy and the Balanced Budget</h3>
+    <h3 class="head" id="s1-h4">Fiscal Policy and the Balanced Budget</h3>
     <div class="pair">
       <div class="body">
         <p>Upon taking office, President Clinton faced the immediate and daunting challenge of addressing a mounting federal deficit while simultaneously trying to stimulate a sluggish economy. His primary solution was the <b>Omnibus Budget Reconciliation Act of 1993</b>, a high-stakes legislative gamble that combined significant spending cuts with tax increases specifically targeting corporations and the wealthiest Americans. This approach was met with absolute resistance from Republicans in Congress, who argued that such tax hikes would stifle the fragile economic recovery and lead to widespread job loss. The battle was so contentious that the bill passed without a single Republican vote, requiring Vice President Al Gore to cast a historic tie-breaking vote in the Senate.</p>
@@ -543,7 +632,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Globalization and the NAFTA Debate</h3>
+    <h3 class="head" id="s1-h5">Globalization and the NAFTA Debate</h3>
     <div class="pair">
       <div class="body">
         <p>Beyond domestic taxation and spending, the Clinton administration embraced the broader historical trend of <b>Globalization</b>. Globalization refers to the increasing interconnectedness of national economies, cultures, and populations, driven by international trade, foreign investment, and rapid advancements in communication technology. The Clinton White House believed that the United States must actively participate in and lead the global economic system. They argued that tearing down international trade barriers would open vast new markets for American exports, lower prices for American consumers, and foster diplomatic stability through economic interdependence.</p>
@@ -562,7 +651,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 22.1 · PART 3</span><b>Revolution and Resistance: The Republican Congress and the Battles Over Government</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 22.1 · PART 3</span><b>Revolution and Resistance: The Republican Congress and the Battles Over Government</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the autumn of 1994, the political ground had shifted dramatically beneath the Clinton White House. The collapse of the administration’s ambitious healthcare initiative handed Republicans a powerful weapon, and Newt Gingrich wielded it with devastating precision. The midterm elections that followed produced a seismic realignment — a “Republican Revolution” that swept Democrats from control of Congress for the first time in forty years and elevated Gingrich to a national prominence rarely associated with the Speaker’s chair. What followed was a period of open ideological warfare between two branches of government, reaching its dramatic climax in the government shutdowns of 1995 and 1996, and ultimately producing a landmark welfare reform bill that split the Democratic Party and cemented Clinton’s identity as a centrist willing to govern against the grain of his own base.</p>
@@ -575,7 +664,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Contract with America</h3>
+    <h3 class="head" id="s1-h6">The Contract with America</h3>
     <div class="pair">
       <div class="body">
         <p>While President Clinton achieved early legislative victories with the budget and NAFTA, his administration suffered a devastating political defeat in its attempt to overhaul the American healthcare system. Placed under the leadership of First Lady Hillary Clinton, the administration proposed a complex plan designed to provide universal health coverage to all Americans. The initiative faced immediate and intense opposition from the healthcare industry, insurance companies, and conservative politicians, who successfully branded the plan as a massive, bureaucratic government takeover of private medicine. The healthcare bill ultimately died in Congress without a vote, leaving the administration looking politically weakened and out of touch with the American public’s reluctance toward expanding government bureaucracies.</p>
@@ -591,7 +680,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Government Shutdowns and Centrist Compromise</h3>
+    <h3 class="head" id="s1-h7">The Government Shutdowns and Centrist Compromise</h3>
     <div class="pair">
       <div class="body">
         <p>The ideological collision between the Clinton White House and the Gingrich-led Congress reached its climax during the budget battles of late 1995 and early 1996. The Republican Congress presented President Clinton with a federal budget that included massive cuts to social programs, education, and environmental protection, arguing that these reductions were absolutely necessary to eliminate the deficit. Clinton, asserting his role as the defender of essential social safety nets, refused to sign the budget, arguing that the proposed cuts were draconian and would harm vulnerable Americans.</p>
@@ -618,7 +707,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.1 · PART 4</span><b>Prosperity and Peril: Scandal, Impeachment, and the Fracturing of American Politics</b></div>
+    <div class="act" id="s1-p4"><span>SECTION 22.1 · PART 4</span><b>Prosperity and Peril: Scandal, Impeachment, and the Fracturing of American Politics</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Even as the American economy soared to heights unseen in a generation, the second Clinton term descended into a constitutional crisis that would consume the presidency and permanently alter the character of American political life. What began as a real estate inquiry in Arkansas metastasized, through the relentless investigations of independent counsel Kenneth Starr, into a scandal rooted in the president’s private conduct. The revelation of Clinton’s affair with a White House intern, and his denial of it under oath, handed his enemies precisely the weapon they had long sought. The impeachment that followed in December 1998 transfixed the nation, forced a reckoning with the meaning of “high crimes and misdemeanors,” and laid bare the depth of the partisan chasm that had been widening throughout the decade.</p>
@@ -630,7 +719,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Whitewater and Monica Lewinsky</h3>
+    <h3 class="head" id="s1-h8">Whitewater and Monica Lewinsky</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the remarkable economic prosperity of the late 1990s—characterized by low unemployment, soaring stock markets, and the achievement of a federal budget surplus—the second term of the Clinton presidency was overshadowed by intense political scandal and a historic constitutional crisis. The hyper-partisan atmosphere that had developed during the battles over the Contract with America and the government shutdowns created a deeply hostile environment in Washington. Republican opponents, convinced of the administration’s corruption, relentlessly investigated the president and his associates.</p>
@@ -644,7 +733,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Impeachment Trial and Its Lasting Political Legacy</h3>
+    <h3 class="head" id="s1-h9">The Impeachment Trial and Its Lasting Political Legacy</h3>
     <div class="pair">
       <div class="body">
         <p>The independent counsel, Kenneth Starr, subsequently submitted a graphic and detailed report to the House of Representatives, arguing that the president’s actions constituted grounds for <dfn id="t-impeachment">Impeachment</dfn>. Impeachment is the formal constitutional process by which the House of Representatives brings charges against a federal official. The Starr Report alleged that the president had committed <b>Perjury</b> (the crime of lying under oath) and had obstructed justice by attempting to conceal the affair and influence the testimony of witnesses.</p>
@@ -717,10 +806,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 22.2: A New World Order</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 22.2: A New World Order">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>22.2</b></div>
     <h2>A New World Order</h2>
@@ -731,7 +821,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Navigating the Post-Cold War Landscape</h3>
+    <h3 class="head" id="s2-h1">Navigating the Post-Cold War Landscape</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The collapse of the Soviet Union at the dawn of the 1990s left the United States as the world’s sole remaining superpower, ushering in an era of unprecedented global influence. However, the anticipated era of perpetual peace proved elusive. Without the stabilizing, albeit terrifying, binary structure of the Cold War, long-suppressed ethnic, religious, and regional conflicts violently erupted across the globe. Concurrently, rapid technological advancements accelerated the integration of the global economy, bringing immense wealth but also sparking fierce debates over national sovereignty and economic inequality. As the United States attempted to police this chaotic international environment, it simultaneously grappled with the terrifying rise of violent, anti-government extremism within its own borders, forcing Americans to confront vulnerabilities they had never before imagined.</p>
@@ -743,7 +833,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 22.2 · PART 1</span><b>The Challenge of Global Peacekeeping</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 22.2 · PART 1</span><b>The Challenge of Global Peacekeeping</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Throughout the 1990s, the United States struggled to define a coherent foreign policy doctrine to replace Cold War containment. Presidents George H.W. Bush and Bill Clinton frequently deployed American military forces not to fight rival empires, but to alleviate human suffering and restore order in collapsed states. However, these noble intentions frequently collided with the complex, violent realities of local civil wars, leading to profound debates about the limits of American power and the criteria for risking American lives abroad.</p>
@@ -755,7 +845,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Defining the New World Order</h3>
+    <h3 class="head" id="s2-h2">Defining the New World Order</h3>
     <div class="pair">
       <div class="body">
         <p>In the immediate aftermath of the Cold War and the swift allied victory in the 1991 Persian Gulf War, President George H.W. Bush articulated a vision for a <b>New World Order</b>. This concept suggested a paradigm shift in international relations where the rule of law, rather than the law of the jungle, would govern global affairs. In this envisioned order, the United States, working cooperatively through international organizations like the United Nations, would act to deter aggression, promote democratic values, and ensure global stability. It was an optimistic framework that assumed the defeat of communism meant the ultimate triumph of liberal democracy and international cooperation.</p>
@@ -770,7 +860,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Humanitarian Interventions: Somalia and Haiti</h3>
+    <h3 class="head" id="s2-h3">Humanitarian Interventions: Somalia and Haiti</h3>
     <div class="pair">
       <div class="body">
         <p>One of the defining features of 1990s foreign policy was the rise of <dfn id="t-humanitarian-intervention"><strong>Humanitarian Intervention</strong></dfn>—the use of military force to protect civilian populations from starvation, genocide, or gross human rights violations. The most agonizing test of this policy occurred in <b>Somalia (Mogadishu)</b>. In 1992, Somalia descended into brutal civil war and mass famine, exacerbated by warlords who hoarded international food aid. In response to horrifying television images of starving children, President Bush dispatched U.S. troops to ensure the safe delivery of relief supplies. When President Clinton inherited the mission, the objective gradually expanded from simply feeding the populace to actively attempting to capture the powerful warlord Mohammed Farah Aidid and rebuild the Somali state.</p>
@@ -787,7 +877,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Balkans Crisis and NATO Intervention</h3>
+    <h3 class="head" id="s2-h4">The Balkans Crisis and NATO Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>The most complex and protracted foreign policy challenge of the 1990s emerged in Eastern Europe with the <b>Balkans Crisis</b>. Following the death of its communist dictator Josip Broz Tito and the subsequent collapse of the Soviet bloc, the multi-ethnic nation of Yugoslavia disintegrated into several distinct republics along ethno-religious lines. As regions like Slovenia, Croatia, and Bosnia-Herzegovina declared independence, Serbian nationalist leader Slobodan Milosevic attempted to forcefully carve out a “Greater Serbia.” What followed was the most horrific violence Europe had seen since World War II.</p>
@@ -814,7 +904,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.2 · PART 2</span><b>The Rise of Domestic Extremism</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 22.2 · PART 2</span><b>The Rise of Domestic Extremism</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the United States projected its military and diplomatic power internationally, a dangerous ideological movement was festering at home. The 1990s saw a surge in radical, anti-government sentiment, fueled by a toxic combination of economic displacement, conspiracy theories, and anger over federal law enforcement actions. This domestic radicalization culminated in the deadliest act of homegrown terrorism in American history, shattering the nation’s sense of security and altering the trajectory of domestic law enforcement.</p>
@@ -826,7 +916,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Anti-Government Sentiment in the 1990s</h3>
+    <h3 class="head" id="s2-h5">Anti-Government Sentiment in the 1990s</h3>
     <div class="pair">
       <div class="body">
         <p>During the 1990s, a potent and dangerous subculture of anti-government extremism gained traction across the United States. This movement, often manifesting in the formation of armed, right-wing “militias,” was driven by a deep-seated paranoia that the federal government was a tyrannical entity intent on stripping citizens of their constitutional liberties. Several factors fueled this sentiment. Economic restructuring and the decline of family farming had devastated many rural communities, breeding resentment toward political elites in Washington. Furthermore, the passage of strict federal gun control measures, such as the Brady Handgun Violence Prevention Act of 1993 and the 1994 Assault Weapons Ban, were viewed by these extremist groups as the first steps toward a forced disarmament of the American populace by a “New World Order” global government.</p>
@@ -840,7 +930,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Tragedy of the Oklahoma City Bombing</h3>
+    <h3 class="head" id="s2-h6">The Tragedy of the Oklahoma City Bombing</h3>
     <div class="pair">
       <div class="body">
         <p>The escalating rhetoric of the anti-government movement violently manifested on the morning of April 19, 1995—the second anniversary of the fiery conclusion to the Waco siege. <b>Timothy McVeigh</b>, a decorated Gulf War veteran who had become deeply immersed in radical right-wing and white supremacist literature, sought to avenge Waco and ignite a revolution against the federal government. Along with his co-conspirator Terry Nichols, McVeigh parked a rented Ryder truck containing nearly 5,000 pounds of agricultural fertilizer and racing fuel directly in front of the Alfred P. Murrah Federal Building in downtown Oklahoma City.</p>
@@ -868,7 +958,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.2 · PART 3</span><b>The Controversies of Global Economic Integration</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 22.2 · PART 3</span><b>The Controversies of Global Economic Integration</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the 1990s progressed, the geopolitical focus expanded beyond military interventions and domestic security to encompass the explosive growth of international commerce. The Clinton administration championed the creation of powerful new international bodies designed to tear down trade barriers and integrate the world’s economies. While this globalization generated immense wealth and technological advancement, it also provoked a fierce, diverse coalition of critics who argued that international corporate power was subverting democratic sovereignty, labor rights, and environmental protections.</p>
@@ -881,7 +971,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The World Trade Organization and the Global Economy</h3>
+    <h3 class="head" id="s2-h7">The World Trade Organization and the Global Economy</h3>
     <div class="pair">
       <div class="body">
         <p>Building upon the successful ratification of NAFTA, the Clinton administration relentlessly pursued the expansion of global free trade. Policymakers argued that the integration of international markets was both inevitable and highly beneficial. According to this economic philosophy, removing tariffs, standardizing regulations, and protecting international intellectual property would lift millions out of poverty in developing nations while simultaneously opening vast, untapped markets for American technology and services. The ultimate institutional realization of this philosophy was the creation of the <dfn id="t-world-trade-organization-wto"><strong>World Trade Organization (WTO)</strong></dfn> in 1995.</p>
@@ -908,7 +998,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle of Seattle and Anti-Globalization</h3>
+    <h3 class="head" id="s2-h8">The Battle of Seattle and Anti-Globalization</h3>
     <div class="pair">
       <div class="body">
         <p>The simmering tensions regarding the rapid acceleration of the global economy erupted spectacularly onto the streets in late 1999. In November of that year, the World Trade Organization convened a major ministerial conference in Seattle, Washington, intended to launch a new round of global trade negotiations. Unbeknownst to the political and corporate elite attending the summit, a massive, highly organized grassroots movement had descended upon the city to disrupt the proceedings. This event became known as the <dfn id="t-antiglobalization-protests-battle-of-seattle"><strong>Anti-Globalization Protests (Battle of Seattle)</strong></dfn>.</p>
@@ -952,10 +1042,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 22.1: The Clinton Presidency</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 22.3: The Information Economy</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 22.3: The Information Economy">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>22.3</b></div>
     <h2>The Information Economy</h2>
@@ -966,7 +1057,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Dawn of the Digital Age</h3>
+    <h3 class="head" id="s3-h1">The Dawn of the Digital Age</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1990s witnessed an economic transformation as profound and disruptive as the Industrial Revolution of the nineteenth century. The American economy rapidly transitioned from an industrial base reliant on the production of heavy manufactured goods to a digital base focused on the creation, manipulation, and distribution of information. This era, characterized by breathtaking technological innovation and the commercialization of personal computing, fundamentally reshaped how Americans worked, communicated, and consumed media. While this digital frontier generated unprecedented wealth and birthed massive global industries, it also accelerated the decline of traditional manufacturing and created deep new socioeconomic divisions based on access to technology.</p>
@@ -977,7 +1068,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 22.3 · PART 1</span><b>The Rise of the New Economy</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 22.3 · PART 1</span><b>The Rise of the New Economy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The foundation of the 1990s economic boom was built on silicon microchips and fiber-optic cables. The decade saw the remarkable transformation of computers from massive, highly specialized machines used exclusively by government agencies and massive corporations into essential, everyday household appliances. This technological democratization, driven by visionary entrepreneurs and a favorable economic climate, unleashed a tidal wave of speculative investment and created entirely new paradigms for global commerce and communication.</p>
@@ -989,7 +1080,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Personal Computer and the Internet</h3>
+    <h3 class="head" id="s3-h2">The Personal Computer and the Internet</h3>
     <div class="pair">
       <div class="body">
         <p>To understand the economic explosion of the 1990s, one must look at the convergence of two distinct technological developments: the personal computer and global networking. For decades, the United States had been steadily moving toward an <dfn id="t-information-age"><strong>Information Age</strong></dfn>—a historical period where the control and manipulation of information became the primary driver of economic value, surpassing physical manufacturing or agricultural production. The catalyst for this era was the microprocessor, which allowed engineers to shrink computers down to a size that could fit on a desk. By the early 1990s, personal computers were becoming ubiquitous in offices and were rapidly making their way into middle-class homes. A major driving force behind this accessibility was the development of user-friendly software. Entrepreneurs like <b>Bill Gates</b>, the co-founder of Microsoft, recognized that the true profit in the Information Age lay not in building the physical computer hardware, but in writing the operating systems and software programs that made the machines easy for ordinary people to use. By licensing the Windows operating system to almost every major hardware manufacturer, Gates built a global monopoly that made him the wealthiest private citizen in the world and established software development as a pillar of the American economy.</p>
@@ -1007,7 +1098,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Dot-com Boom and NASDAQ Crash</h3>
+    <h3 class="head" id="s3-h3">The Dot-com Boom and NASDAQ Crash</h3>
     <div class="pair">
       <div class="body">
         <p>As the internet gained widespread popularity among American consumers, Wall Street and the broader financial sector took notice. Investors recognized that the World Wide Web offered a completely new frontier for retail, advertising, and corporate services. This realization triggered the <dfn id="t-dotcom-boom"><strong>Dot-com Boom</strong></dfn> (named after the “.com” domain suffix used by commercial websites), a period of extreme speculative investment in internet-based businesses that dominated the late 1990s. Venture capitalists eagerly poured billions of dollars into virtually any startup company that promised to harness the power of the internet, often without demanding a clear plan for how the company would actually generate a profit.</p>
@@ -1033,7 +1124,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.3 · PART 2</span><b>Restructuring the American Workforce</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 22.3 · PART 2</span><b>Restructuring the American Workforce</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As billions of dollars flowed into the technology sector and the stock market soared, the day-to-day reality of the American worker was undergoing a quiet but drastic structural shift. The long-standing dominance of the American factory worker was steadily giving way to the office worker, the retail clerk, and the IT professional. This profound restructuring of the labor market brought incredible flexibility and new wealth for some, but profound economic insecurity for others, permanently reshaping the political and geographic landscape of the nation.</p>
@@ -1045,7 +1136,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Deindustrialization and the Service Sector</h3>
+    <h3 class="head" id="s3-h4">Deindustrialization and the Service Sector</h3>
     <div class="pair">
       <div class="body">
         <p>The technological advancements of the 1990s accelerated a painful, decades-long economic process known as <dfn id="t-deindustrialization"><strong>Deindustrialization</strong></dfn>. This refers to the systemic decline of traditional heavy manufacturing industries—such as steelmaking, automobile assembly, and textile production—as a proportion of the national economy. Deindustrialization was driven by a combination of powerful forces. Advancements in computer technology and robotics allowed factory owners to automate assembly lines, drastically reducing the number of human workers required to manufacture goods. Simultaneously, as discussed in the previous section regarding NAFTA and the WTO, globalization encouraged multinational corporations to close their American factories and relocate production facilities to developing nations where labor costs were significantly lower and environmental regulations were less strict.</p>
@@ -1073,7 +1164,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Digital Divide and Telecommuting</h3>
+    <h3 class="head" id="s3-h5">The Digital Divide and Telecommuting</h3>
     <div class="pair">
       <div class="body">
         <p>While the shift toward an information-based economy presented challenges for industrial workers, it revolutionized the environment for white-collar professionals. The widespread adoption of personal computers, email, and mobile phones untethered workers from traditional office spaces. A significant development of this era was the rise of <b>Telecommuting</b>, a labor practice where employees utilize telecommunications technology to work from home or other remote locations instead of commuting to a centralized office. Telecommuting offered workers unprecedented flexibility, allowing them to better balance their professional and personal lives, while saving corporations millions of dollars in commercial real estate and overhead costs. It changed the very definition of the “workplace,” transforming it from a physical location into a digital network.</p>
@@ -1125,10 +1216,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 22.2: A New World Order</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 22.4: Popular Culture of the 1990s</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 22.4: Popular Culture of the 1990s">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>22.4</b></div>
     <h2>Popular Culture of the 1990s</h2>
@@ -1139,7 +1231,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Fragmentation of American Culture</h3>
+    <h3 class="head" id="s4-h1">The Fragmentation of American Culture</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1990s is frequently remembered as a decade of unprecedented peace and economic prosperity, situated comfortably between the end of the Cold War and the dawn of the War on Terror. However, the popular culture of the era reflected a much more complex, anxious, and fragmented society. Reacting against the perceived superficiality, intense consumerism, and glossy pop culture of the 1980s, American youth embraced new, raw forms of artistic expression. Simultaneously, the explosion of cable television and the birth of the consumer internet fractured the traditional “mass media” audience into hundreds of niche markets. The resulting decade was defined by a profound tension between underground rebellion and massive corporate commercialization, as revolutionary underground sounds and subversive ideas were rapidly absorbed into the mainstream global marketplace.</p>
@@ -1150,7 +1242,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 22.4 · PART 1</span><b>The Sounds of a New Generation</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 22.4 · PART 1</span><b>The Sounds of a New Generation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The musical landscape of the early 1990s was radically transformed by demographic shifts and a deep sense of cultural disillusionment. The children born in the late 1960s and 1970s came of age in an era defined by rising divorce rates, the AIDS crisis, and the economic recessions of the 1970s and early 1990s. They produced artistic movements that gave voice to their unique anxieties, permanently altering the sound and look of global popular culture.</p>
@@ -1162,7 +1254,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Generation X and the Grunge Movement</h3>
+    <h3 class="head" id="s4-h2">Generation X and the Grunge Movement</h3>
     <div class="pair">
       <div class="body">
         <p>The primary driving force behind the cultural shifts of the early 1990s was <dfn id="t-generation-x"><strong>Generation X</strong></dfn>. This demographic cohort, broadly defined as those born between 1965 and 1980, followed the massive and culturally dominant Baby Boomer generation. Growing up in the shadow of the Boomers, Generation X was frequently characterized by sociologists and the media as cynical, apathetic, and disillusioned. Many were “latchkey kids” who grew up in households where both parents worked or were divorced. As they entered adulthood, they faced a sluggish early-1990s economy that offered fewer high-paying, secure career opportunities than their parents had enjoyed. This economic reality, combined with a rejection of the optimistic, heavily commercialized culture of the Reagan era, fueled a desire for authenticity and raw emotional expression.</p>
@@ -1178,7 +1270,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Ascendance of Hip Hop and Gangsta Rap</h3>
+    <h3 class="head" id="s4-h3">The Ascendance of Hip Hop and Gangsta Rap</h3>
     <div class="pair">
       <div class="body">
         <p>While grunge was capturing the suburban anxieties of Generation X, an equally revolutionary musical movement was rising from America’s urban centers. <b>Hip Hop</b> culture, encompassing DJing, breakdancing, graffiti art, and MCing (rapping), had originated in the Bronx borough of New York City during the 1970s. Throughout the 1980s, pioneers like Run-D.M.C. and Public Enemy pushed the genre into the national consciousness. However, it was during the 1990s that Hip Hop evolved from an underground urban subculture into the dominant, driving force of global popular culture, fundamentally reshaping music, fashion, and language.</p>
@@ -1202,7 +1294,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.4 · PART 2</span><b>The Evolution of the Small Screen</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 22.4 · PART 2</span><b>The Evolution of the Small Screen</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Throughout the 1990s, the television landscape underwent a slow but radical transition. At the start of the decade, a few massive broadcast networks completely dominated American viewership, creating shared national cultural moments through highly produced sitcoms. By the end of the decade, the proliferation of cable channels and shifting economic realities birthed entirely new, cheaper formats of programming that blurred the line between entertainment and reality, setting the stage for the modern media environment.</p>
@@ -1214,7 +1306,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Peak of the Mainstream Sitcom</h3>
+    <h3 class="head" id="s4-h4">The Peak of the Mainstream Sitcom</h3>
     <div class="pair">
       <div class="body">
         <p>Before the internet fractured media consumption, television in the 1990s represented the last era of a true national “monoculture,” where tens of millions of Americans tuned in simultaneously to watch the exact same program. This era was dominated by the broadcast network sitcom. Unlike the family-oriented sitcoms of the 1980s (such as <i>The Cosby Show</i> or <i>Family Ties</i>), the biggest hits of the 1990s frequently focused on groups of single, childless young adults navigating careers and dating in major cities.</p>
@@ -1228,7 +1320,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Genesis of Reality Television</h3>
+    <h3 class="head" id="s4-h5">The Genesis of Reality Television</h3>
     <div class="pair">
       <div class="body">
         <p>While highly polished, scripted sitcoms dominated the major broadcast networks, the rapidly expanding universe of cable television required a constant stream of new content to fill a 24-hour broadcasting schedule. Cable channels, operating with significantly smaller budgets than the major networks, needed programming that was inexpensive to produce but highly engaging. This economic necessity led to the creation of a revolutionary new genre: <dfn id="t-reality-television"><strong>Reality Television</strong></dfn>.</p>
@@ -1251,7 +1343,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 22.4 · PART 3</span><b>The Digital Revolution in Media</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 22.4 · PART 3</span><b>The Digital Revolution in Media</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the 1990s drew to a close, the cultural shifts in music and television were eclipsed by a profound technological transformation. The transition from physical media formats to digital files, coupled with the rapid expansion of the internet, fundamentally disrupted how information and entertainment were created, distributed, and consumed. This digital frontier promised unprecedented global connectivity but also generated deep anxieties about societal dependence on fragile computer networks and sparked massive legal battles over the ownership of digital art.</p>
@@ -1263,7 +1355,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Digital Media and the Y2K Anxiety</h3>
+    <h3 class="head" id="s4-h6">Digital Media and the Y2K Anxiety</h3>
     <div class="pair">
       <div class="body">
 
@@ -1280,7 +1372,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">File-Sharing and the Copyright Wars</h3>
+    <h3 class="head" id="s4-h7">File-Sharing and the Copyright Wars</h3>
     <div class="pair">
       <div class="body">
         <p>The shift to digital media and the expansion of the internet collided spectacularly in the final year of the decade, permanently disrupting the traditional business model of the entertainment industry. For decades, the music industry had generated immense profits by forcing consumers to purchase full physical albums (vinyl, cassettes, or CDs) even if they only wanted to listen to one specific song. However, in the late 1990s, the development of the MP3 digital audio format allowed users to compress music into relatively small digital files that could easily be shared over the internet.</p>
@@ -1360,11 +1452,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 22.3: The Information Economy</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: The 1990s: Documents of a Changing Nation</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: The 1990s: Documents of a Changing Nation">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The Bridge to the 21st Century</h2>
@@ -1372,7 +1465,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Documents of the 1990s</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of the 1990s</h3>
       <p>Chapter 22 explores the United States during the 1990s, a transformative decade bridging the end of the Cold War and the dawn of the twenty-first century. It examines the centrist political strategies of the Clinton administration, the acceleration of global trade, and the profound economic and cultural disruptions caused by the rise of the internet and the information economy.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 22. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1408,11 +1501,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 22.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 22.4: Popular Culture of the 1990s</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>22</b></div><h2>Chapter 22 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D39C2B" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F3E9D9" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F3E9D9" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1425,12 +1519,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.8, 11.9, 11.11).</li><li>Bill Clinton, Address Before a Joint Session of the Congress on the State of the Union, January 23, 1996, The American Presidency Project: <a href="https://www.presidency.ucsb.edu/documents/address-before-joint-session-the-congress-the-state-the-union-10">presidency.ucsb.edu</a></li><li>Bill Clinton, Remarks by the President in NAFTA Bill Signing Ceremony, December 8, 1993, Clinton White House Archives: <a href="https://clintonwhitehouse6.archives.gov/1993/12/1993-12-08-remarks-by-the-president-in-nafta-bill-signing-ceremony.text.html">clintonwhitehouse6.archives.gov</a></li><li>John Perry Barlow, A Declaration of the Independence of Cyberspace, February 8, 1996, Electronic Frontier Foundation: <a href="https://www.eff.org/cyberspace-independence">eff.org</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: The 1990s: Documents of a Changing Nation</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 22 · THE BRIDGE TO THE 21ST CENTURY</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

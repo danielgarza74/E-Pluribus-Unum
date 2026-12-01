@@ -370,19 +370,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
 <meta name="qc2-notes" content="data-qc2-notes">
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 19 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 6 · The Postwar Order and the Politics of Protest</a>
+<div class="sn-chap"><span class="n">19</span><div><small>CHAPTER</small><b>The Sixties and the Cultural Revolution</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 19.1</span><span class="h">The Great Society and Vietnam</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Domestic Dreams and Foreign Nightmares</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Great Society</i></a></li><li><a href="#s1-h2">The Master of the Senate Takes the Presidency</a></li><li><a href="#s1-h3">The Legislative Avalanche</a></li><li><a href="#s1-h4">Reshaping the Nation’s Demographics</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Vietnam War</i></a></li><li><a href="#s1-h5">The Gulf of Tonkin Incident</a></li><li><a href="#s1-h6">The Strategy of Attrition</a></li><li><a href="#s1-h7">The Working-Class War</a></li><li><a class="part" href="#s1-p3">PART 3<i>1968: America Reaches the Breaking Point</i></a></li><li><a href="#s1-h8">The Rise of the Antiwar Movement</a></li><li><a href="#s1-h9">The Shock of the Tet Offensive</a></li><li><a href="#s1-h10">A Season of Assassinations and Riots</a></li><li><a href="#s1-h11">The Chaos in Chicago</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-19.1/section-19-1-order-and-explain.html">Order and Explain: From Kennedy’s Death to the Chicago Convention, 1963–1968</a></li><li><a class="act-link" href="section-19.1/section-19-1-case-file.html">Case File: Power, Protest, and Trust in the Johnson Years, 1964–1968</a></li><li><a class="act-link" href="section-19.1/section-19-1-voice-check.html">Voice Check: Ho Chi Minh Quotes the American Declaration, 1945</a></li><li><a class="act-link" href="section-19.1/section-19-1-caption-and-defend.html">Caption and Defend: President Johnson Signs the Medicare Bill, 1965</a></li><li><a class="act-link" href="section-19.1/section-19-1-showdown.html">Showdown: Westmoreland’s Promise vs. Cronkite’s Report, 1967–1968</a></li><li><a class="act-link" href="section-19.1/section-19-1-chronicle-clip.html">Chronicle Clip: A Draft Lottery Decides Who Goes to Vietnam, 1969</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 19.2</span><span class="h">The Counterculture</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Great Generational Divide</a></li><li><a class="part" href="#s2-p1">PART 1<i>Disillusionment and the Rise of the New Left</i></a></li><li><a href="#s2-h2">The Baby Boom Comes of Age</a></li><li><a href="#s2-h3">Rejecting The Establishment</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Alternative Society and Personal Liberation</i></a></li><li><a href="#s2-h4">The Architecture of the Counterculture</a></li><li><a href="#s2-h5">The Epicenter in San Francisco</a></li><li><a href="#s2-h6">Relaxing the Moral Code</a></li><li><a class="part" href="#s2-p3">PART 3<i>Artistic Revolution and the Sound of Protest</i></a></li><li><a href="#s2-h7">The Rise of Pop Art</a></li><li><a href="#s2-h8">The Evolution of Rock and Roll</a></li><li><a class="part" href="#s2-p4">PART 4<i>The Peak, the Fall, and the Backlash</i></a></li><li><a href="#s2-h9">The Climax and the Decline</a></li><li><a href="#s2-h10">The Silent Majority Strikes Back</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-19.2/section-19-2-order-and-explain.html">Order and Explain: From the Pill to Altamont, 1960–1969</a></li><li><a class="act-link" href="section-19.2/section-19-2-case-file.html">Case File: Rebels, Rules, and the Silent Majority, 1962–1969</a></li><li><a class="act-link" href="section-19.2/section-19-2-voice-check.html">Voice Check: Mario Savio Tells Students to Stop “the Machine,” 1964</a></li><li><a class="act-link" href="section-19.2/section-19-2-caption-and-defend.html">Caption and Defend: Hippies on Haight Street in a 1967 Newspaper</a></li><li><a class="act-link" href="section-19.2/section-19-2-showdown.html">Showdown: Griswold and Humanae Vitae: Two Views of Private Life, 1965–1968</a></li><li><a class="act-link" href="section-19.2/section-19-2-chronicle-clip.html">American Experience Clip: Woodstock, 1969: A Free Festival Becomes a Muddy City</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 19.3</span><span class="h">Women&#x27;s Liberation</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Problem That Has No Name</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Awakening and the Struggle for Workplace Equity</i></a></li><li><a href="#s3-h2">The Post-War Domestic Illusion</a></li><li><a href="#s3-h3">Betty Friedan and the Spark of the Second Wave</a></li><li><a href="#s3-h4">The Creation of NOW</a></li><li><a href="#s3-h5">Shattering the Glass Ceiling</a></li><li><a class="part" href="#s3-p2">PART 2<i>Radical Voices and Legal Transformations</i></a></li><li><a href="#s3-h6">The Radicalization of the Movement</a></li><li><a href="#s3-h7">Gloria Steinem and Ms. Magazine</a></li><li><a href="#s3-h8">Leveling the Educational Playing Field</a></li><li><a href="#s3-h9">The Battle for Bodily Autonomy</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Constitutional Battle and the Conservative Counter-Revolution</i></a></li><li><a href="#s3-h10">The Equal Rights Amendment</a></li><li><a href="#s3-h11">Phyllis Schlafly and the STOP ERA Movement</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-19.3/section-19-3-order-and-explain.html">Order and Explain: The Second Wave of Feminism, 1963–1982</a></li><li><a class="act-link" href="section-19.3/section-19-3-case-file.html">Case File: Equal Rights for Women, Demands and Pushback, 1966–1972</a></li><li><a class="act-link" href="section-19.3/section-19-3-voice-check.html">Voice Check: Redstockings Say Women Are “an Oppressed Class,” 1969</a></li><li><a class="act-link" href="section-19.3/section-19-3-caption-and-defend.html">Caption and Defend: Women March for Equal Rights, 1970</a></li><li><a class="act-link" href="section-19.3/section-19-3-showdown.html">Showdown: Roe v. Wade, 1973: The Court’s Opinion and a Dissent</a></li><li><a class="act-link" href="section-19.3/section-19-3-chronicle-clip.html">Competing Visions Clip: Steinem and Schlafly Argue Over the ERA</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 19.4</span><span class="h">Power to the People</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">A Blueprint for Liberation</a></li><li><a class="part" href="#s4-p1">PART 1<i>Labor Rights and the Chicano Awakening</i></a></li><li><a href="#s4-h2">The Exploitation of the Fields</a></li><li><a href="#s4-h3">The United Farm Workers</a></li><li><a href="#s4-h4">El Movimiento</a></li><li><a class="part" href="#s4-p2">PART 2<i>Tribal Sovereignty and the Red Power Movement</i></a></li><li><a href="#s4-h5">The Devastation of Termination</a></li><li><a href="#s4-h6">Alcatraz and the Trail of Broken Treaties</a></li><li><a href="#s4-h7">The Standoff at Wounded Knee</a></li><li><a class="part" href="#s4-p3">PART 3<i>LGBTQ+ Visibility and an Expanded Democracy</i></a></li><li><a href="#s4-h8">The Era of the Closet</a></li><li><a href="#s4-h9">The Spark at Stonewall</a></li><li><a href="#s4-h10">Out of the Closets and Into the Streets</a></li><li><a href="#s4-h11">A Fractured but Expanded Democracy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-19.4/section-19-4-order-and-explain.html">Order and Explain: New Movements Demand Power, 1962–1973</a></li><li><a class="act-link" href="section-19.4/section-19-4-case-file.html">Case File: Who Holds Power? Government and Protest, 1953–1970</a></li><li><a class="act-link" href="section-19.4/section-19-4-voice-check.html">Voice Check: The Young Lords Demand Self-Determination for Puerto Ricans, 1970</a></li><li><a class="act-link" href="section-19.4/section-19-4-caption-and-defend.html">Caption and Defend: “The Day They Took Them to Jail for Shouting ‘Huelga,’” 1965</a></li><li><a class="act-link" href="section-19.4/section-19-4-showdown.html">Showdown: The Plan of Delano and the Plan of Aztlán, 1966–1969</a></li><li><a class="act-link" href="section-19.4/section-19-4-chronicle-clip.html">Chronicle Clip: East L.A. Students Walk Out for a Better Education, 1968</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Power and Protest: Documents of the Sixties and Seventies, 1964–1969</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Documents of Power and Protest</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-19-the-sixties-and-the-cultural-revolution.html"><small>LECTURE SLIDES</small>The Sixties and the Cultural Revolution</a><a href="chapter-19-review.html"><small>CHAPTER REVIEW</small>Reform, Rebellion, and Backlash in the Vietnam Era</a><a href="american-chronicles-the-east-la-blowouts.html"><small>AMERICAN CHRONICLES</small>The East L.A. Blowouts</a><a href="american-chronicles-the-lottery-of-fate.html"><small>AMERICAN CHRONICLES</small>The Lottery of Fate</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</span>
-  <a href="#opener">Opener</a><a href="#s1">19.1 The Great Society and Vietnam</a><a href="#s2">19.2 The Counterculture</a><a href="#s3">19.3 Women’s Liberation</a><a href="#s4">19.4 Power to the People</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Public%20Reactions%2C%20The%20March%20on%20the%20Pentagon%20-%20NARA%20-%20192602.tif?width=2000" alt="Antiwar marchers walk down a city street carrying signs, including one that reads Bring our GIs home, and an American flag." style="object-position:50% 30%"></div>
   <div class="opener-head">
     <div class="chapnum">19</div>
@@ -434,9 +522,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 19.1: The Great Society and Vietnam</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 19.1: The Great Society and Vietnam">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>19.1</b></div>
     <h2>The Great Society and Vietnam</h2>
@@ -447,7 +536,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Domestic Dreams and Foreign Nightmares</h3>
+    <h3 class="head" id="s1-h1">Domestic Dreams and Foreign Nightmares</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the wake of a national tragedy, the United States embarked on an era of unprecedented social transformation that promised to finish the work of the New Deal and secure a more equitable future for all citizens. President Lyndon B. Johnson sought to leverage the mourning for his predecessor and his own formidable political skills to build a “Great Society” that would eradicate poverty and racial injustice. However, even as the federal government launched revolutionary health and education programs, the nation was being pulled into an escalating and increasingly controversial conflict in the jungles of Vietnam. This collision between ambitious domestic reform and a grueling Cold War military intervention would eventually fracture the American political consensus and define the limits of executive power. The following sections explore how this era of soaring hope and deep division fundamentally reshaped the American experiment.</p>
@@ -458,11 +547,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.1 · PART 1</span><b>The Great Society</b></div><div class="solo">
+    <div class="act" id="s1-p1"><span>SECTION 19.1 · PART 1</span><b>The Great Society</b></div><div class="solo">
         <p class="lead">The early years of the Johnson presidency were marked by a flurry of legislative activity that fundamentally expanded the role of the federal government in American life. Driven by a belief that a wealthy nation had a moral obligation to care for its most vulnerable, the administration launched a comprehensive assault on the root causes of inequality. This period of reform sought to modernize the nation’s healthcare system, provide a head start for impoverished children, and open America’s doors to a more diverse global population.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Master of the Senate Takes the Presidency</h3>
+    <h3 class="head" id="s1-h2">The Master of the Senate Takes the Presidency</h3>
     <div class="pair">
       <div class="body">
         <p>On November 22, 1963, the United States was plunged into profound trauma by the assassination of President John F. Kennedy in Dallas, Texas. Aboard Air Force One, standing beside a blood-stained and grieving Jacqueline Kennedy, Vice President <b>Lyndon B. Johnson</b> took the oath of office, assuming the presidency in a moment of unparalleled national crisis. Johnson, a towering, fiercely ambitious politician from the Texas Hill Country, was vastly different from his predecessor in both style and background. While Kennedy was wealthy, Harvard-educated, and polished for the television cameras, Johnson was a product of rural poverty. He had spent his early adulthood teaching impoverished Mexican-American children in a segregated school in Cotulla, Texas. That experience left an indelible mark on his conscience, forging a deep, lifelong belief that the immense wealth of the federal government could, and should, be used to uplift the poorest and most marginalized citizens of the nation.</p>
@@ -478,7 +567,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legislative Avalanche</h3>
+    <h3 class="head" id="s1-h3">The Legislative Avalanche</h3>
     <div class="pair">
       <div class="body">
         <p>Following a massive landslide victory in the 1964 presidential election, Johnson enjoyed huge Democratic majorities in both houses of Congress. He seized this unprecedented political capital to push through a staggering avalanche of reform legislation. Between 1964 and 1966, Congress passed over two hundred major pieces of Great Society legislation, fundamentally transforming the role of the federal government in the daily lives of American citizens. The sheer volume of these programs rivaled the furious pace of Roosevelt’s New Deal during the Great Depression.</p>
@@ -494,7 +583,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Reshaping the Nation’s Demographics</h3>
+    <h3 class="head" id="s1-h4">Reshaping the Nation’s Demographics</h3>
     <div class="pair">
       <div class="body">
         <p>While the War on Poverty programs dominated the domestic headlines, perhaps the most profoundly transformative piece of Great Society legislation was the <b>Immigration Act of 1965</b>. Since the 1920s, the United States immigration system had been governed by strict “national origins quotas.” These quotas deliberately heavily favored immigrants from Northern and Western Europe while severely restricting immigration from Southern and Eastern Europe, and effectively banning immigration from Asia and Africa altogether. The quota system was explicitly designed to preserve the existing ethnic and racial majority of the United States.</p>
@@ -518,7 +607,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 19.1 · PART 2</span><b>The Vietnam War</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 19.1 · PART 2</span><b>The Vietnam War</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Even as the Great Society took shape, the shadow of the Cold War lengthened over the Johnson presidency. The administration’s commitment to the policy of containment led to a steady and eventually explosive increase in military involvement in Southeast Asia. This section examines the pivotal moments that transformed a regional conflict into a massive American war, the strategies employed by military leadership, and the profound domestic repercussions of the draft.</p>
@@ -532,7 +621,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Gulf of Tonkin Incident</h3>
+    <h3 class="head" id="s1-h5">The Gulf of Tonkin Incident</h3>
     <div class="pair">
       <div class="body">
         <p>As President Johnson worked frantically to build his Great Society at home, his presidency was steadily consumed by a growing crisis halfway across the globe in the jungles of Southeast Asia. Following the defeat of the French colonial forces in 1954, the nation of Vietnam had been temporarily divided into a communist North, led by Ho Chi Minh, and a non-communist South, supported by the United States. Driven by the Cold War “domino theory”—the belief that if one nation fell to communism, its neighbors would inevitably follow—the United States had poured millions of dollars and thousands of military advisors into South Vietnam to prop up its corrupt and highly unpopular government. When Johnson assumed the presidency, the South Vietnamese army was rapidly losing ground to the Vietcong, a communist guerrilla force operating within the South, supported by the North Vietnamese army.</p>
@@ -550,7 +639,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Strategy of Attrition</h3>
+    <h3 class="head" id="s1-h6">The Strategy of Attrition</h3>
     <div class="pair">
       <div class="body">
 
@@ -579,7 +668,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Working-Class War</h3>
+    <h3 class="head" id="s1-h7">The Working-Class War</h3>
     <div class="pair">
       <div class="body">
         <p>As the demand for troops in Vietnam skyrocketed, the United States government increasingly relied on the Selective Service System, commonly known as the draft, to fill the ranks of the military. Under the draft system, all young men were required to register with their local draft boards upon turning eighteen. However, the system was riddled with loopholes and deferments that deeply favored the wealthy and the educated. Young men who were enrolled in college or university were granted automatic educational deferments, delaying their military service as long as they remained full-time students. Those with financial resources could also easily obtain medical exemptions from sympathetic family doctors.</p>
@@ -593,11 +682,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.1 · PART 3</span><b>1968: America Reaches the Breaking Point</b></div><div class="solo">
+    <div class="act" id="s1-p3"><span>SECTION 19.1 · PART 3</span><b>1968: America Reaches the Breaking Point</b></div><div class="solo">
         <p class="lead">The year 1968 stands as one of the most volatile and traumatic periods in modern American history. A series of political, military, and social shocks converged to destroy the public’s confidence in its leadership and its future. From the surprise of a massive communist offensive to the deaths of iconic leaders, the events of 1968 forced the nation to confront the reality of an unwinnable war and a deeply fractured domestic society.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the Antiwar Movement</h3>
+    <h3 class="head" id="s1-h8">The Rise of the Antiwar Movement</h3>
     <div class="pair">
       <div class="body">
         <p>The fundamental inequalities of the draft, combined with growing moral outrage over the sheer brutality of the conflict, gave rise to a massive and highly vocal antiwar movement. The early centers of this movement were college campuses. Organizations like Students for a Democratic Society (SDS) organized massive “teach-ins” where professors and students gathered to critique American foreign policy. As the war escalated, the protests became increasingly direct and confrontational. Young men engaged in highly publicized acts of civil disobedience, publicly burning their draft cards or fleeing across the border into Canada to avoid military service. Massive antiwar marches drew hundreds of thousands of protesters to Washington, D.C., and New York, chanting slogans like, “Hey, hey, LBJ, how many kids did you kill today?”</p>
@@ -611,7 +700,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shock of the Tet Offensive</h3>
+    <h3 class="head" id="s1-h9">The Shock of the Tet Offensive</h3>
     <div class="pair">
       <div class="body">
         <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vietnam%20Memorial%20Wall%20with%20Washington%20Monument.jpg?width=1400" alt="Names carved into the black granite wall of the Vietnam Veterans Memorial, with the Washington Monument reflected in the polished stone." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The Vietnam Veterans Memorial</span>The Vietnam Veterans Memorial Wall in Washington, D.C., dedicated in 1982. Its black granite panels list the names of Americans killed or missing in the war.<span class="credit">Photo: David J. Jackson / <a href="https://commons.wikimedia.org/wiki/File:Vietnam_Memorial_Wall_with_Washington_Monument.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
@@ -626,7 +715,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Season of Assassinations and Riots</h3>
+    <h3 class="head" id="s1-h10">A Season of Assassinations and Riots</h3>
     <div class="pair">
       <div class="body">
         <p>The shock of Johnson’s withdrawal was immediately followed by profound national tragedy. On April 4, 1968, Martin Luther King Jr., who had become a fierce critic of the Vietnam War and was organizing a massive campaign against poverty, was assassinated by a white supremacist in Memphis, Tennessee. The murder of the nation’s premier apostle of nonviolence ignited an explosion of grief and rage in urban ghettos across the country. Over one hundred American cities went up in flames, resulting in thousands of injuries and massive property destruction, requiring the deployment of thousands of National Guard troops to restore order.</p>
@@ -639,7 +728,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Chaos in Chicago</h3>
+    <h3 class="head" id="s1-h11">The Chaos in Chicago</h3>
     <div class="pair">
       <div class="body">
         <p>The trauma and rage of 1968 culminated in August at the <b>1968 Democratic National Convention</b> in Chicago. Following the withdrawal of Johnson and the murder of Kennedy, the Democratic Party establishment prepared to nominate Vice President Hubert Humphrey, a staunch supporter of Johnson’s Vietnam policies. Furious over the continued prosecution of the war, thousands of antiwar protesters, students, and counterculture activists descended on Chicago to demand an end to the conflict.</p>
@@ -701,10 +790,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 19.2: The Counterculture</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 19.2: The Counterculture">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>19.2</b></div>
     <h2>The Counterculture</h2>
@@ -715,7 +805,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Great Generational Divide</h3>
+    <h3 class="head" id="s2-h1">The Great Generational Divide</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1960s witnessed an explosive cultural rebellion driven by the demographic reality of the “baby boom” generation reaching adulthood. Raised in unprecedented postwar prosperity yet shadowed by the existential dread of the Cold War, these young Americans began to find the suburban conformity of their parents’ lives spiritually unfulfilling. This era saw a fundamental clash of worldviews where traditional pillars of society—hard work, authority, and patriotism—were increasingly viewed by the youth as mechanisms of oppression. As the civil rights movement and the Vietnam War intensified, this generational friction ignited a movement that sought to dismantle old norms and replace them with a new ethos of peace and individuality.</p>
@@ -726,11 +816,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.2 · PART 1</span><b>Disillusionment and the Rise of the New Left</b></div><div class="solo">
+    <div class="act" id="s2-p1"><span>SECTION 19.2 · PART 1</span><b>Disillusionment and the Rise of the New Left</b></div><div class="solo">
         <p class="lead">The transition from the stable 1950s to the turbulent 1960s was marked by a deep psychological disconnect between those who survived the Great Depression and their children. While the older generation valued security and institutional loyalty, the youth movement began to identify a common enemy in the deeply entrenched networks of power governing American life. This conflict was accelerated by the moral catalysts of racial injustice and an escalating foreign war, leading many to believe that the existing system was too morally bankrupt to be reformed from within.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Baby Boom Comes of Age</h3>
+    <h3 class="head" id="s2-h2">The Baby Boom Comes of Age</h3>
     <div class="pair">
       <div class="body">
         <p>To understand the explosive cultural rebellion of the 1960s, one must first look at the demographic realities of post-World War II America. Following the end of the war in 1945, the United States experienced an unprecedented spike in birth rates known as the “baby boom.” By the mid-1960s, this massive generation of children was reaching adolescence and young adulthood. Because of their sheer numbers, they exerted an enormous influence over American culture, the economy, and the educational system. Unlike their parents, who had lived through the crushing poverty of the Great Depression and the global trauma of the Second World War, the baby boomers were raised in an era of unparalleled economic prosperity. They grew up in newly built suburban homes, surrounded by televisions, automobiles, and modern appliances.</p>
@@ -746,7 +836,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Rejecting The Establishment</h3>
+    <h3 class="head" id="s2-h3">Rejecting The Establishment</h3>
     <div class="pair">
       <div class="body">
         <p>As the 1960s progressed, the civil rights movement and the escalating war in Vietnam provided a moral catalyst for this generational discontent. Many young, white, middle-class college students had traveled to the South to participate in voter registration drives, where they witnessed firsthand the brutal realities of racial injustice and the hypocrisy of American democratic ideals. Simultaneously, the escalation of the Vietnam War forced thousands of young men to face the prospect of fighting and dying in a conflict they did not understand or support.</p>
@@ -760,11 +850,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.2 · PART 2</span><b>The Alternative Society and Personal Liberation</b></div><div class="solo">
+    <div class="act" id="s2-p2"><span>SECTION 19.2 · PART 2</span><b>The Alternative Society and Personal Liberation</b></div><div class="solo">
         <p class="lead">Disillusioned with mainstream values, a radical faction of youth dropped out of traditional society to build a new way of living centered on communal harmony and personal freedom. This period saw the rise of a distinct aesthetic characterized by long hair, vibrant fashion, and a rejection of material wealth. This liberation extended into the private sphere, where new medical technologies and changing ideologies fundamentally altered traditional views on human intimacy, domestic life, and gender norms.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architecture of the Counterculture</h3>
+    <h3 class="head" id="s2-h4">The Architecture of the Counterculture</h3>
     <div class="pair">
       <div class="body">
         <p>The movement made up mostly of white, middle-class college youths who had grown disillusioned with the Vietnam War and injustices in America during the 1960s became known as the <dfn id="t-counterculture"><strong>Counterculture</strong></dfn>. Instead of challenging the system through traditional political lobbying, they attempted to establish a completely new society based on peace, love, and individual freedom. The participants in this movement became universally known as <b>Hippies</b>. The term originally derived from the word “hip,” meaning someone who was tuned in to the latest cultural trends, but it quickly became the label for an entire generation of cultural rebels.</p>
@@ -789,7 +879,7 @@ figure.chart{overflow-x:auto}
         <p>A central, and highly controversial, pillar of the counterculture was the widespread use of mind-altering drugs, specifically marijuana and the powerful hallucinogen LSD (lysergic acid diethylamide). For the hippies, drugs were not simply a means of recreation; they were viewed as profound spiritual tools that could expand human consciousness, break down the psychological walls built by The Establishment, and reveal the hidden, interconnected truths of the universe. The most prominent advocate for this psychedelic philosophy was <b>Timothy Leary</b>, a former psychology professor at Harvard University who had been dismissed for conducting controversial experiments with LSD on his students. Leary became the high priest of the counterculture, touring the country and encouraging young people to break free from societal programming with his famous, hypnotic catchphrase: “Turn on, tune in, drop out.”</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Epicenter in San Francisco</h3>
+    <h3 class="head" id="s2-h5">The Epicenter in San Francisco</h3>
     <div class="pair">
       <div class="body">
 
@@ -806,7 +896,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Relaxing the Moral Code</h3>
+    <h3 class="head" id="s2-h6">Relaxing the Moral Code</h3>
     <div class="pair">
       <div class="body">
         <p>The counterculture’s rebellion against the rules of The Establishment extended deeply into the most private spheres of American life. During the 1950s, mainstream American society adhered to incredibly strict, conservative codes of intimate behavior. Television shows featured married couples sleeping in separate twin beds, and discussions of human sexuality were largely banished from polite conversation. Premarital sex, while it certainly occurred, was highly stigmatized, and cohabitation before marriage was socially unacceptable and frequently illegal.</p>
@@ -821,11 +911,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.2 · PART 3</span><b>Artistic Revolution and the Sound of Protest</b></div><div class="solo">
+    <div class="act" id="s2-p3"><span>SECTION 19.2 · PART 3</span><b>Artistic Revolution and the Sound of Protest</b></div><div class="solo">
         <p class="lead">The rebellion against traditional norms swept through the creative world, redefining the boundaries of visual art and popular music. Artists turned everyday consumer objects into provocative social commentary, while musicians evolved from simple pop stars into political figures. This period saw music become a vital weapon of protest, with rock and roll serving as the primary vehicle for youth rebellion and the experimental ethos of the era.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Pop Art</h3>
+    <h3 class="head" id="s2-h7">The Rise of Pop Art</h3>
     <div class="pair">
       <div class="body">
         <p>The rebellion against traditional norms also swept through the visual arts. The defining artistic movement of the 1960s was <b>Pop Art</b>, a brilliant, controversial style that both celebrated and mocked the hyper-commercialized reality of American life. Pop artists rejected the abstract, highly intellectual painting styles that had dominated the art world in the 1950s. Instead, they drew their inspiration from the most mundane, everyday objects of mass consumerism: comic books, soup cans, neon advertisements, and celebrity photographs. Pop Art argued that in a society obsessed with buying and selling, commercial packaging was the truest reflection of American culture.</p>
@@ -839,7 +929,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Evolution of Rock and Roll</h3>
+    <h3 class="head" id="s2-h8">The Evolution of Rock and Roll</h3>
     <div class="pair">
       <div class="body">
         <p>If the counterculture had a nervous system, it was the music. During the 1960s, rock and roll evolved from a simple, teenage entertainment into a highly sophisticated, deeply political art form that served as the primary vehicle for youth rebellion. The transformation began with the British Invasion, spearheaded by <b>The Beatles</b>. When the band first arrived in America in 1964, they were clean-cut youths in matching tailored suits, singing innocent pop anthems like “I Want to Hold Your Hand.” However, as the decade progressed, The Beatles evolved alongside their audience. They grew their hair long, traveled to India to study transcendental meditation, and began experimenting with mind-altering drugs and complex studio recording techniques. By 1967, their groundbreaking album <i>Sgt. Pepper’s Lonely Hearts Club Band</i> featured surreal, psychedelic lyrics and heavily layered instrumentation, perfectly capturing the experimental ethos of the era.</p>
@@ -853,11 +943,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.2 · PART 4</span><b>The Peak, the Fall, and the Backlash</b></div><div class="solo">
+    <div class="act" id="s2-p4"><span>SECTION 19.2 · PART 4</span><b>The Peak, the Fall, and the Backlash</b></div><div class="solo">
         <p class="lead">The cultural revolution reached a massive, peaceful crescendo in the fields of upstate New York, briefly validating the dream of a cooperative society. However, this peak was quickly followed by a descent into drug-related tragedy and horrific violence that shattered the illusion of a hippie utopia. These failures, coupled with a perceived assault on the nation’s moral fabric, mobilized a “silent majority” of conservative Americans. This backlash ultimately shifted the political landscape, favoring a return to law and order over the chaos of the cultural rebe</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Climax and the Decline</h3>
+    <h3 class="head" id="s2-h9">The Climax and the Decline</h3>
     <div class="pair">
       <div class="body">
         <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/1969%20Woodstock%20Monument.jpg?width=1400" alt="A stone monument in a green field marking the site of the 1969 Woodstock festival." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Woodstock monument</span>A monument marks the site of the 1969 Woodstock Music and Arts Festival in Bethel, New York. The festival ran August 15–18, 1969, on a dairy farm.<span class="credit">Photo: Marc Holstein / <a href="https://commons.wikimedia.org/wiki/File:1969_Woodstock_Monument.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
@@ -871,7 +961,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Silent Majority Strikes Back</h3>
+    <h3 class="head" id="s2-h10">The Silent Majority Strikes Back</h3>
     <div class="pair">
       <div class="body">
         <p>While the youth movement dominated the television screens and magazine covers of the 1960s, a massive, powerful segment of the American population watched the cultural revolution with growing horror and deep resentment. Millions of working-class families, World War II veterans, and rural citizens viewed the counterculture not as a liberation movement, but as a terrifying assault on the fundamental moral fabric of the nation. To these older, conservative Americans, the hippies were spoiled, ungrateful children who were disrespecting the country that had provided them with unparalleled prosperity. They were appalled by the open drug use, the sexual revolution, and the blatant disrespect for the American flag and the military.</p>
@@ -922,10 +1012,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 19.1: The Great Society and Vietnam</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 19.3: Women&#x27;s Liberation</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 19.3: Women&#x27;s Liberation">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>19.3</b></div>
     <h2>Women’s Liberation</h2>
@@ -936,7 +1027,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Problem That Has No Name</h3>
+    <h3 class="head" id="s3-h1">The Problem That Has No Name</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By the early 1960s, the shiny veneer of American suburban life began to crack as millions of women realized that domestic comfort did not equate to personal fulfillment. This era marked the transition from the “quiet desperation” of the household to a loud, public demand for institutional change across every sector of society. The resulting “Second Wave” of feminism sought to dismantle the legal and cultural barriers that had long restricted women to a secondary status in public life. From corporate boardrooms to the steps of the Supreme Court, women challenged the status quo to redefine what it meant to be a citizen in the modern era.</p>
@@ -949,11 +1040,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.3 · PART 1</span><b>The Awakening and the Struggle for Workplace Equity</b></div><div class="solo">
+    <div class="act" id="s3-p1"><span>SECTION 19.3 · PART 1</span><b>The Awakening and the Struggle for Workplace Equity</b></div><div class="solo">
         <p class="lead">The return to domesticity following World War II created a restrictive environment that prioritized the suburban housewife as the ultimate feminine ideal. However, activists soon identified this cultural narrative as a source of profound psychological distress, leading to the formation of political organizations that demanded economic parity. These early efforts focused on legal protections against discrimination and the removal of invisible barriers that blocked women from high-level professional achievements.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Post-War Domestic Illusion</h3>
+    <h3 class="head" id="s3-h2">The Post-War Domestic Illusion</h3>
     <div class="pair">
       <div class="body">
         <p>To comprehend the explosive rise of the women’s liberation movement in the 1960s, it is necessary to examine the restrictive social environment of the 1950s. During World War II, millions of American women had entered the industrial workforce, taking on physically demanding jobs to support the war effort while men fought overseas. However, when the war ended in 1945, these women were systematically pushed out of the factories and told to return to their traditional domestic roles. As the United States entered an era of unprecedented economic prosperity and suburban expansion, a powerful cultural narrative took hold. This narrative dictated that a woman’s ultimate fulfillment and patriotic duty lay solely in marriage, motherhood, and the meticulous maintenance of a modern suburban home.</p>
@@ -967,7 +1058,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Betty Friedan and the Spark of the Second Wave</h3>
+    <h3 class="head" id="s3-h3">Betty Friedan and the Spark of the Second Wave</h3>
     <div class="pair">
       <div class="body">
         <p>This silent suffering was finally given a voice by a freelance journalist and mother of three named <b>Betty Friedan</b>. In 1957, Friedan was asked to conduct a survey of her former classmates from Smith College, an elite women’s institution, for their fifteen-year reunion. She expected to find a group of women who were thriving in their roles as wives and mothers. Instead, she received hundreds of responses detailing profound unhappiness, severe anxiety, and a feeling of lost identity. Friedan realized that this was not an isolated, individual psychological problem, but a massive, systemic societal crisis. She spent the next five years conducting extensive interviews with housewives across the country, researching psychology, and analyzing the media’s portrayal of women.</p>
@@ -981,7 +1072,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Creation of NOW</h3>
+    <h3 class="head" id="s3-h4">The Creation of NOW</h3>
     <div class="pair">
       <div class="body">
         <p>As women’s consciousness began to awaken, the focus of the movement quickly shifted from personal dissatisfaction to organized political action. The initial catalyst for this shift was a piece of legislation intended for a completely different purpose. When Congress was debating the Civil Rights Act of 1964, a conservative Southern congressman named Howard Smith introduced an amendment to add the word “sex” to Title VII, the section of the bill that prohibited employment discrimination based on race, religion, and national origin. Smith actually introduced this amendment as a joke, hoping that the idea of granting equal rights to women was so absurd that it would cause his colleagues to vote against the entire Civil Rights Act. To his shock, female lawmakers like Representative Martha Griffiths championed the addition, and the Civil Rights Act passed with the protection against sex discrimination intact.</p>
@@ -997,7 +1088,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Shattering the Glass Ceiling</h3>
+    <h3 class="head" id="s3-h5">Shattering the Glass Ceiling</h3>
     <div class="pair">
       <div class="body">
         <p>One of the primary targets of NOW and the broader feminist movement was the systemic economic inequality embedded in the American workplace. Even when women managed to secure employment outside the home, they were routinely confined to a narrow range of professions deemed “women’s work”—such as nursing, teaching, secretarial work, and retail sales. These jobs were notoriously undervalued and severely underpaid compared to male-dominated professions. Furthermore, women who attempted to climb the corporate ladder or enter male-dominated fields like law, medicine, or finance faced intense hostility and discrimination.</p>
@@ -1011,11 +1102,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.3 · PART 2</span><b>Radical Voices and Legal Transformations</b></div><div class="solo">
+    <div class="act" id="s3-p2"><span>SECTION 19.3 · PART 2</span><b>Radical Voices and Legal Transformations</b></div><div class="solo">
         <p class="lead">As the movement matured, younger activists pushed for a more radical restructuring of society, targeting not just laws but the underlying patriarchal culture. Through the power of the press and landmark judicial rulings, the movement successfully revolutionized the landscape of American education and secured a constitutional right to reproductive privacy. These victories fundamentally shifted the relationship between women and the state, emphasizing personal autonomy as a core component of civil rights.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Radicalization of the Movement</h3>
+    <h3 class="head" id="s3-h6">The Radicalization of the Movement</h3>
     <div class="pair">
       <div class="body">
         <p>While Betty Friedan and the members of NOW focused on legal reforms, lobbying, and integrating women into the existing corporate structure, a younger, more radical faction of the women’s movement began to emerge in the late 1960s. Many of these young women had spent the decade organizing voter registration drives for the civil rights movement or protesting against the Vietnam War alongside the New Left. However, within these progressive organizations, they found themselves facing the exact same sexism they experienced in mainstream society. Male activist leaders routinely assigned women to make coffee, type memos, and clean the offices, while the men gave the speeches and made the strategic decisions.</p>
@@ -1039,7 +1130,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Gloria Steinem and Ms. Magazine</h3>
+    <h3 class="head" id="s3-h7">Gloria Steinem and Ms. Magazine</h3>
     <div class="pair">
       <div class="body">
 
@@ -1056,7 +1147,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Leveling the Educational Playing Field</h3>
+    <h3 class="head" id="s3-h8">Leveling the Educational Playing Field</h3>
     <div class="pair">
       <div class="body">
         <p>The relentless activism of both liberal and radical feminists throughout the late 1960s and early 1970s resulted in a series of monumental legal and legislative triumphs. One of the most profound victories occurred in the realm of public education. Prior to the 1970s, many public schools and universities operated under blatantly sexist policies. Major universities strictly limited the number of women they would admit, medical and law schools frequently rejected female applicants outright, and funding for female athletics in high schools and colleges was practically nonexistent.</p>
@@ -1072,7 +1163,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle for Bodily Autonomy</h3>
+    <h3 class="head" id="s3-h9">The Battle for Bodily Autonomy</h3>
     <div class="pair">
       <div class="body">
         <p>While workplace and educational equality were vital goals, the most intensely fought, emotionally charged, and deeply controversial battleground of the Second Wave was the issue of reproductive rights. Radical feminists argued that true equality could never be achieved if women did not have absolute, legal control over their own bodies and their own reproductive destinies. In the 1960s, access to birth control was still heavily restricted in many states, particularly for unmarried women. Furthermore, abortion was strictly illegal in almost every state, unless the mother’s life was in imminent danger. Because the procedure was criminalized, desperate women often resorted to highly dangerous, unsanitary, “back-alley” abortions, resulting in thousands of severe injuries and deaths every year.</p>
@@ -1087,11 +1178,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.3 · PART 3</span><b>The Constitutional Battle and the Conservative Counter-Revolution</b></div><div class="solo">
+    <div class="act" id="s3-p3"><span>SECTION 19.3 · PART 3</span><b>The Constitutional Battle and the Conservative Counter-Revolution</b></div><div class="solo">
         <p class="lead">The ultimate goal of the movement was to codify gender equality within the United States Constitution through a permanent amendment. While initially enjoying broad support, this effort eventually collided with a powerful grassroots conservative movement that feared the erosion of traditional family structures and special protections. This ideological clash defined the late 1970s, resulting in a stalemate that highlighted deep cultural divisions over gender roles and the future of the American family.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Equal Rights Amendment</h3>
+    <h3 class="head" id="s3-h10">The Equal Rights Amendment</h3>
     <div class="pair">
       <div class="body">
         <p>Bolstered by the victories of Title VII, Title IX, and <i>Roe v. Wade</i>, the feminist movement set its sights on the ultimate legal prize: amending the United States Constitution itself. For decades, activists had championed the <dfn id="t-equal-rights-amendment-era"><strong>Equal Rights Amendment (ERA)</strong></dfn>, a proposed constitutional amendment originally authored by suffragist Alice Paul in 1923. The text of the amendment was incredibly straightforward: “Equality of rights under the law shall not be denied or abridged by the United States or by any State on account of sex.”</p>
@@ -1104,7 +1195,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Phyllis Schlafly and the STOP ERA Movement</h3>
+    <h3 class="head" id="s3-h11">Phyllis Schlafly and the STOP ERA Movement</h3>
     <div class="pair">
       <div class="body">
         <p>However, as the amendment moved into the more conservative states of the South and the Midwest, it encountered a highly organized, deeply passionate, and ultimately devastating counter-movement. The conservative backlash was spearheaded by <b>Phyllis Schlafly</b>, a brilliant, articulate, and fiercely conservative political organizer and lawyer. Schlafly viewed the feminist movement not as a campaign for equality, but as a direct, dangerous assault on the traditional American family, the institution of marriage, and the moral fabric of the nation.</p>
@@ -1167,10 +1258,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 19.2: The Counterculture</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 19.4: Power to the People</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 19.4: Power to the People">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>19.4</b></div>
     <h2>Power to the People</h2>
@@ -1181,7 +1273,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Blueprint for Liberation</h3>
+    <h3 class="head" id="s4-h1">A Blueprint for Liberation</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The African American civil rights movement of the 1950s and 1960s did not occur in a vacuum; it served as a profound catalyst for a broader awakening across the United States. The images of courageous students sitting at lunch counters, the legal victories won by the NAACP, and the soaring moral rhetoric of Martin Luther King Jr. demonstrated that entrenched, systemic oppression could be challenged and defeated. For millions of Americans who had long suffered in the shadows of society—including Latinos, Native Americans, and LGBTQ+ individuals—the black freedom struggle provided a tactical blueprint for liberation. They observed the effectiveness of nonviolent direct action, the power of grassroots organizing, and the necessity of leveraging national media to force federal intervention.</p>
@@ -1193,11 +1285,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.4 · PART 1</span><b>Labor Rights and the Chicano Awakening</b></div><div class="solo">
+    <div class="act" id="s4-p1"><span>SECTION 19.4 · PART 1</span><b>Labor Rights and the Chicano Awakening</b></div><div class="solo">
         <p class="lead">The success of the black freedom struggle demonstrated that systemic oppression could be challenged and defeated, leading other marginalized groups to adopt similar strategies of resistance. In the agricultural fields of the Southwest, Mexican American workers faced brutal conditions and economic exploitation, often lacking the legal right to unionize or access to basic necessities like clean water. Through the leadership of activists who utilized nonviolent philosophies and national consumer boycotts, the labor movement forced powerful growers to grant farmworkers higher pay and protections. This victory in the fields ignited a wider cultural and political awakening that demanded educational reform, such as bilingual instruction, and the establishment of independent political power.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Exploitation of the Fields</h3>
+    <h3 class="head" id="s4-h2">The Exploitation of the Fields</h3>
     <div class="pair">
       <div class="body">
         <p>In the 1960s, the Latino population in the United States was highly diverse, encompassing Mexican Americans in the Southwest, Puerto Ricans in the Northeast, and Cuban Americans in Florida. While each group faced unique challenges, Mexican Americans, who made up the largest segment of the Latino population, endured profound economic exploitation and systemic discrimination, particularly in the agricultural sector. Throughout the mid-twentieth century, the vast corporate farms of California and the Southwest relied heavily on the labor of Mexican and Mexican American migrant workers.</p>
@@ -1212,7 +1304,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The United Farm Workers</h3>
+    <h3 class="head" id="s4-h3">The United Farm Workers</h3>
     <div class="pair">
       <div class="body">
         <p>The monumental task of organizing these highly vulnerable, impoverished workers fell to two brilliant and determined activists: <b>Cesar Chavez</b> and <b>Dolores Huerta</b>. Chavez, a former migrant worker who had served in the U.S. Navy, possessed a deep, quiet charisma and a profound commitment to the Catholic faith. He was deeply influenced by the nonviolent philosophies of Mohandas Gandhi and Martin Luther King Jr. Huerta, a former elementary school teacher, had witnessed the devastating effects of poverty on her students. She left the classroom, realizing she could do more to help the children by organizing their parents. Huerta was a fearless, relentless negotiator and a brilliant tactician who shattered the traditional, passive expectations of Mexican American women.</p>
@@ -1228,7 +1320,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">El Movimiento</h3>
+    <h3 class="head" id="s4-h4">El Movimiento</h3>
     <div class="pair">
       <div class="body">
         <p>The UFW’s victory in the fields ignited a broader cultural and political awakening among young Mexican Americans, who began to refer to themselves proudly as Chicanos. The <dfn id="t-chicano-movement"><strong>Chicano Movement</strong></dfn> (or <i>El Movimiento</i>) was the Latino equivalent of the Black Power movement. Young activists rejected the assimilationist mindset of previous generations and proudly embraced their indigenous and Mexican heritage. In cities like Los Angeles, militant groups such as the Brown Berets organized against police brutality and systemic racism in urban barrios.</p>
@@ -1241,11 +1333,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.4 · PART 2</span><b>Tribal Sovereignty and the Red Power Movement</b></div><div class="solo">
+    <div class="act" id="s4-p2"><span>SECTION 19.4 · PART 2</span><b>Tribal Sovereignty and the Red Power Movement</b></div><div class="solo">
         <p class="lead">Native Americans faced a unique existential crisis caused by federal “Termination” policies that dismantled tribal recognition and pushed people into urban ghettos. Unlike other groups seeking integration, the Native American movement demanded the recognition of tribal sovereignty and the fulfillment of historical treaties. Through the American Indian Movement (AIM), activists used confrontational, media-savvy tactics to reclaim stolen lands and protest the Bureau of Indian Affairs. These efforts, ranging from the occupation of abandoned federal property to high-stakes armed standoffs, forced the federal government to abandon Termination and grant tribes greater control over their own affairs.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Devastation of Termination</h3>
+    <h3 class="head" id="s4-h5">The Devastation of Termination</h3>
     <div class="pair">
       <div class="body">
         <p>While Latinos fought for labor rights and bilingual education, Native Americans faced an entirely different legal and existential crisis. In the 1950s, the federal government had instituted a disastrous policy known as “Termination.” The goal of this policy was to rapidly assimilate Native Americans into mainstream society by entirely dismantling federal recognition of Native American tribes, terminating their legal status as sovereign, independent nations, and withdrawing federal support for reservations. Simultaneously, the government aggressively encouraged Native Americans to relocate from their reservations to inner-city slums, promising them job training and housing.</p>
@@ -1262,7 +1354,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Alcatraz and the Trail of Broken Treaties</h3>
+    <h3 class="head" id="s4-h6">Alcatraz and the Trail of Broken Treaties</h3>
     <div class="pair">
       <div class="body">
 
@@ -1279,7 +1371,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Standoff at Wounded Knee</h3>
+    <h3 class="head" id="s4-h7">The Standoff at Wounded Knee</h3>
     <div class="pair">
       <div class="body">
         <p>The most dramatic and violent confrontation of the Native American movement occurred in 1973 at <b>Wounded Knee (1973)</b>, a small village on the Pine Ridge Indian Reservation in South Dakota. The location possessed immense, tragic historical resonance; it was the site of the infamous 1890 massacre where the U.S. cavalry slaughtered over three hundred unarmed Sioux men, women, and children. In February 1973, AIM activists, led by Russell Means, seized control of the village to protest the corrupt, federally backed tribal government and the deplorable, impoverished living conditions on the reservation.</p>
@@ -1296,11 +1388,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 19.4 · PART 3</span><b>LGBTQ+ Visibility and an Expanded Democracy</b></div><div class="solo">
+    <div class="act" id="s4-p3"><span>SECTION 19.4 · PART 3</span><b>LGBTQ+ Visibility and an Expanded Democracy</b></div><div class="solo">
         <p class="lead">In the 1950s and 1960s, LGBTQ+ individuals lived in an “era of the closet,” facing criminalization, psychiatric institutionalization, and systematic government purges known as the “Lavender Scare”. This period of secrecy ended in the summer of 1969 when marginalized patrons of an underground bar resisted a police raid, sparking several nights of violent protest. This resistance transformed the movement into a militant crusade for liberation, emphasizing that “coming out” was a revolutionary political act. By building coalitions and achieving political breakthroughs, the movement successfully dismantled discriminatory medical labels and expanded the American definition of “We the People”.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Era of the Closet</h3>
+    <h3 class="head" id="s4-h8">The Era of the Closet</h3>
     <div class="pair">
       <div class="body">
         <p>While racial and ethnic minorities waged highly visible battles for equality, another group of Americans was engaged in a desperate struggle simply to exist without fear of imprisonment or institutionalization. In the 1950s and 1960s, the environment for lesbian, gay, bisexual, transgender, and queer (LGBTQ+) individuals in the United States was fiercely oppressive and legally dangerous. Homosexuality was criminalized in almost every state; sodomy laws were strictly enforced, and police vice squads actively entrapped and arrested gay men. During the McCarthy era, the federal government initiated the “Lavender Scare,” systematically purging thousands of suspected gay and lesbian employees from government jobs, claiming they were moral degenerates and security risks.</p>
@@ -1313,7 +1405,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Spark at Stonewall</h3>
+    <h3 class="head" id="s4-h9">The Spark at Stonewall</h3>
     <div class="pair">
       <div class="body">
 
@@ -1330,7 +1422,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Out of the Closets and Into the Streets</h3>
+    <h3 class="head" id="s4-h10">Out of the Closets and Into the Streets</h3>
     <div class="pair">
       <div class="body">
         <p>In the immediate aftermath of Stonewall, the movement transformed overnight. Activists abandoned the apologetic tone of the Mattachine Society and embraced the radical militancy of the era. They formed organizations like the Gay Liberation Front, adopting the slogan “Out of the closets and into the streets!” They argued that the psychological damage inflicted by secrecy was toxic, and that the most revolutionary, powerful political act a gay person could take was to publicly “come out” and declare their identity. Within a year of the Stonewall Riots, activists organized the first Christopher Street Liberation Day march, the precursor to modern Pride parades, drawing thousands of openly gay men and women marching proudly through the streets of New York.</p>
@@ -1345,7 +1437,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Fractured but Expanded Democracy</h3>
+    <h3 class="head" id="s4-h11">A Fractured but Expanded Democracy</h3>
     <div class="pair">
       <div class="body">
         <p>The 1960s and 1970s fundamentally and permanently altered the social fabric of the United States. The era began with the unified, moral clarity of the African American struggle against legalized segregation in the South. However, as that movement exposed the deeper, systemic inequalities embedded in American society, it fractured and multiplied, inspiring a spectacular explosion of new social movements.</p>
@@ -1416,11 +1508,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 19.3: Women&#x27;s Liberation</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Power and Protest: Documents of the Sixties and Seventies, 1964–1969</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Power and Protest: Documents of the Sixties and Seventies, 1964–1969">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Power and Protest</h2>
@@ -1428,7 +1521,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Documents of Power and Protest</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of Power and Protest</h3>
       <p>Chapter 19 follows a decade in which power was handed over, demanded, and seized. Each source below was written at a different moment: when Congress gave the president wide authority in Vietnam, when women who had found the government unwilling to enforce its own law formed an organization to push it, and when Native American activists landed on an abandoned island to claim it.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 19. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1464,11 +1557,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 19.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 19.4: Power to the People</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>19</b></div><h2>Chapter 19 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#DCDE58" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#E5EFEC" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#E5EFEC" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1481,12 +1575,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.8–11.11).</li><li>Gulf of Tonkin Resolution, August 7, 1964, National Archives Milestone Documents: <a href="https://www.archives.gov/milestone-documents/tonkin-gulf-resolution">archives.gov</a></li><li>National Organization for Women, Statement of Purpose, 1966: <a href="https://now.org/about/history/statement-of-purpose/">now.org</a></li><li>Indians of All Tribes, Alcatraz Proclamation, 1969, Teaching American History: <a href="https://teachingamericanhistory.org/document/alcatraz-proclamation/">teachingamericanhistory.org</a></li><li>Selective Service System, Vietnam Lotteries: <a href="https://sss.gov/history-and-records/vietnam-lotteries">sss.gov</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Power and Protest: Documents of the Sixties and Seventies, 1964–1969</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 19 · THE SIXTIES AND THE CULTURAL REVOLUTION</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

@@ -368,19 +368,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
 <meta name="qc2-notes" content="data-qc2-notes">
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 18 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 6 · The Postwar Order and the Politics of Protest</a>
+<div class="sn-chap"><span class="n">18</span><div><small>CHAPTER</small><b>Breaking Jim Crow</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 18.1</span><span class="h">Undoing Plessy&#x27;s Legacy</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Architect of Equality</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Architecture of Segregation</i></a></li><li><a href="#s1-h2">The Foundations of Legal Inequality</a></li><li><a href="#s1-h3">The Legacy of the Jim Crow Era</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Legal War of Attrition</i></a></li><li><a href="#s1-h4">The Formation of a Legal Resistance</a></li><li><a href="#s1-h5">The Campaign in Higher Education</a></li><li><a href="#s1-h6">Shifting the Target to Public Schools</a></li><li><a class="part" href="#s1-p3">PART 3<i>Social Science and the Bench</i></a></li><li><a href="#s1-h7">The Doll Test</a></li><li><a href="#s1-h8">The Warren Court’s Decision</a></li><li><a class="part" href="#s1-p4">PART 4<i>The Crisis of Enforcement</i></a></li><li><a href="#s1-h9">“All Deliberate Speed”</a></li><li><a href="#s1-h10">The Southern Manifesto</a></li><li><a href="#s1-h11">Crisis in Little Rock</a></li><li><a href="#s1-h12">The Federal Intervention</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-18.1/section-18-1-order-and-explain.html">Order and Explain: From Plessy to Federal Troops in Little Rock, 1896–1957</a></li><li><a class="act-link" href="section-18.1/section-18-1-case-file.html">Case File: From “Separate but Equal” to Little Rock, 1896–1957</a></li><li><a class="act-link" href="section-18.1/section-18-1-voice-check.html">Voice Check: Minnijean Brown Trickey Tells the Chili Incident in Her Own Words</a></li><li><a class="act-link" href="section-18.1/section-18-1-caption-and-defend.html">Caption and Defend: Soldiers Escort the Little Rock Nine to Central High, 1957</a></li><li><a class="act-link" href="section-18.1/section-18-1-showdown.html">Showdown: Harlan’s Dissent vs. Eisenhower’s Address on Little Rock</a></li><li><a class="act-link" href="section-18.1/section-18-1-chronicle-clip.html">Chronicle Clip: Minnijean Brown and the Cost of Staying Nonviolent at Central High, 1957</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 18.2</span><span class="h">Taking the Struggle to the Streets</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Shift to Direct Action</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Spark in Montgomery</i></a></li><li><a href="#s2-h2">The Reality of Segregated Transit</a></li><li><a href="#s2-h3">The Power of the Boycott</a></li><li><a href="#s2-h4">Organizing the Southern Christian Leadership Conference</a></li><li><a href="#s2-h5">The Mechanics of Nonviolent Resistance</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Student Awakening</i></a></li><li><a href="#s2-h6">The Greensboro Four</a></li><li><a href="#s2-h7">The Formation of SNCC</a></li><li><a class="part" href="#s2-p3">PART 3<i>Testing the Limits of Federal Power</i></a></li><li><a href="#s2-h8">Challenging Interstate Segregation</a></li><li><a href="#s2-h9">The Bloodbath in Alabama</a></li><li><a href="#s2-h10">SNCC Reinforcements and Federal Intervention</a></li><li><a href="#s2-h11">The Battle of Ole Miss</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-18.2/section-18-2-order-and-explain.html">Order and Explain: From Rosa Parks’s Arrest to James Meredith at Ole Miss, 1955–1962</a></li><li><a class="act-link" href="section-18.2/section-18-2-case-file.html">Case File: Protest, Resistance, and Federal Power, 1955–1962</a></li><li><a class="act-link" href="section-18.2/section-18-2-voice-check.html">Voice Check: Jo Ann Robinson Warns the Mayor of Montgomery, 1954</a></li><li><a class="act-link" href="section-18.2/section-18-2-caption-and-defend.html">Caption and Defend: Freedom Riders Watch the Greyhound Bus Burn Near Anniston, 1961</a></li><li><a class="act-link" href="section-18.2/section-18-2-showdown.html">Showdown: Ella Baker’s Report vs. Franklin McCain’s Memory of the Sit-Ins</a></li><li><a class="act-link" href="section-18.2/section-18-2-chronicle-clip.html">Chronicle Clip: The Green Book and Black Families on the Open Road Under Jim Crow</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 18.3</span><span class="h">Winning the Battle in Washington</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">Forcing the Federal Hand</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Birmingham Crisis and the Demand for Equality</i></a></li><li><a href="#s3-h2">Project C and the Ultimate Target</a></li><li><a href="#s3-h3">The Philosophy of the Jail Cell</a></li><li><a href="#s3-h4">The Children’s Crusade</a></li><li><a class="part" href="#s3-p2">PART 2<i>The National Stage and the End of Legal Segregation</i></a></li><li><a href="#s3-h5">The March on Washington</a></li><li><a href="#s3-h6">Breaking the Filibuster</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Fight for the Franchise in the Deep South</i></a></li><li><a href="#s3-h7">The Impenetrable State of Mississippi</a></li><li><a href="#s3-h8">The MFDP and the Convention Compromise</a></li><li><a href="#s3-h9">“Bloody Sunday”</a></li><li><a href="#s3-h10">The Voting Rights Act of 1965</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-18.3/section-18-3-order-and-explain.html">Order and Explain: From Birmingham to the Voting Rights Act, 1963–1965</a></li><li><a class="act-link" href="section-18.3/section-18-3-case-file.html">Case File: Order, Conscience, and the Right to Vote, 1963–1965</a></li><li><a class="act-link" href="section-18.3/section-18-3-voice-check.html">Voice Check: Three Birmingham Students Remember the Children’s Crusade</a></li><li><a class="act-link" href="section-18.3/section-18-3-caption-and-defend.html">Caption and Defend: President Johnson Signs the Civil Rights Act, 1964</a></li><li><a class="act-link" href="section-18.3/section-18-3-showdown.html">Showdown: The Civil Rights Act of 1964 vs. the Voting Rights Act of 1965</a></li><li><a class="act-link" href="section-18.3/section-18-3-chronicle-clip.html">Data and Debate Clip: Black Voter Registration Before and After the Voting Rights Act, 1960–1968</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 18.4</span><span class="h">From Civil Rights to Black Power</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">A Movement Divided</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Urban Crisis and the Limits of Legislation</i></a></li><li><a href="#s4-h2">The Reality of Northern Segregation</a></li><li><a href="#s4-h3">The Explosion of Urban Unrest</a></li><li><a class="part" href="#s4-p2">PART 2<i>The Rise of Black Nationalism</i></a></li><li><a href="#s4-h4">The Nation of Islam and Malcolm X</a></li><li><a href="#s4-h5">By Any Means Necessary</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Fracturing of the Coalition</i></a></li><li><a href="#s4-h6">The March Against Fear</a></li><li><a href="#s4-h7">Redefining the Movement</a></li><li><a class="part" href="#s4-p4">PART 4<i>Militancy and the End of an Era</i></a></li><li><a href="#s4-h8">The Black Panthers</a></li><li><a href="#s4-h9">The Assassination of a Dream</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-18.4/section-18-4-order-and-explain.html">Order and Explain: From Malcolm X’s Death to King’s Assassination, 1965–1968</a></li><li><a class="act-link" href="section-18.4/section-18-4-case-file.html">Case File: Anger, Order, and Black Power in the Cities, 1964–1968</a></li><li><a class="act-link" href="section-18.4/section-18-4-voice-check.html">Voice Check: Taylor Rogers Remembers the Memphis Sanitation Strike</a></li><li><a class="act-link" href="section-18.4/section-18-4-caption-and-defend.html">Caption and Defend: Three Buildings Burn on Avalon Boulevard in Watts, 1965</a></li><li><a class="act-link" href="section-18.4/section-18-4-showdown.html">Showdown: Carmichael’s “Black Power” vs. Johnson’s Call to Stop the Violence, 1966–1967</a></li><li><a class="act-link" href="section-18.4/section-18-4-chronicle-clip.html">Chronicle Clip: Smith, Carlos, and the Silent Stand at the 1968 Olympics</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Law, Conscience, and Power: Voices of the Movement, 1954–1965</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Voices of the Movement</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-18-breaking-jim-crow.html"><small>LECTURE SLIDES</small>Breaking Jim Crow</a><a href="chapter-18-review.html"><small>CHAPTER REVIEW</small>From Separate but Equal to Black Power</a><a href="american-chronicles-a-silent-stand.html"><small>AMERICAN CHRONICLES</small>A Silent Stand</a><a href="american-chronicles-the-chili-incident-at-central-high.html"><small>AMERICAN CHRONICLES</small>The “Chili Incident” at Central High</a><a href="american-chronicles-the-guide-to-survival.html"><small>AMERICAN CHRONICLES</small>The Guide to Survival</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 18 · BREAKING JIM CROW</span>
-  <a href="#opener">Opener</a><a href="#s1">18.1 Undoing Plessy’s Legacy</a><a href="#s2">18.2 Taking the Struggle to the Streets</a><a href="#s3">18.3 Winning the Battle in Washington</a><a href="#s4">18.4 From Civil Rights to Black Power</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 18 · BREAKING JIM CROW</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Edmund%20Pettus%20Bridge%2003.jpg?width=2000" alt="The steel arch of the Edmund Pettus Bridge crossing a river under a blue sky in Selma, Alabama." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">18</div>
@@ -426,9 +514,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 18.1: Undoing Plessy&#x27;s Legacy</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 18.1: Undoing Plessy&#x27;s Legacy">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>18.1</b></div>
     <h2>Undoing Plessy’s Legacy</h2>
@@ -439,7 +528,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Architect of Equality</h3>
+    <h3 class="head" id="s1-h1">The Architect of Equality</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The struggle to dismantle Jim Crow was a decades-long effort to repair a structural flaw in the American Republic. Following the end of Reconstruction, the “blueprints” of the nation were redrawn by a legal system that permitted racial segregation under the banner of equality. This period tested the resilience of the Fourteenth Amendment, as activists and lawyers sought to prove that a social contract based on separation was inherently broken. By targeting the schoolhouse and the courtroom, a new generation of reformers forced the federal government to confront the human cost of its legal precedents, eventually leading to a dramatic assertion of federal power that would redefine American citizenship in the twentieth century.</p>
@@ -452,7 +541,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.1 · PART 1</span><b>The Architecture of Segregation</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 18.1 · PART 1</span><b>The Architecture of Segregation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">To understand the monumental legal battles of the mid-twentieth century, one must first look back to the close of the nineteenth century. Following the end of Reconstruction in 1877, Southern state legislatures systematically dismantled the political and social gains made by African Americans. This era saw the emergence of a restrictive legal environment that sought to restore an antebellum social order without the formal institution of slavery, utilizing state power to enforce a rigid racial hierarchy that would endure for generations.</p>
@@ -464,7 +553,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Foundations of Legal Inequality</h3>
+    <h3 class="head" id="s1-h2">The Foundations of Legal Inequality</h3>
     <div class="pair">
       <div class="body">
         <p>The ultimate constitutional sanction for a system of racial apartheid came in 1896 with the landmark Supreme Court decision in <i><dfn id="t-plessy-v-ferguson">Plessy v. Ferguson</dfn></i>. In the <i>Plessy</i> case, the Supreme Court ruled that a Louisiana law requiring segregated seating on passenger trains did not violate the Fourteenth Amendment’s guarantee of equal protection under the law. The Court’s majority argued that as long as the segregated facilities provided to each race were relatively similar in quality, the practice of legal separation was perfectly constitutional.</p>
@@ -480,7 +569,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Jim Crow Era</h3>
+    <h3 class="head" id="s1-h3">The Legacy of the Jim Crow Era</h3>
     <div class="pair">
       <div class="body">
         <p>Through a complex web of local and state statutes known as Jim Crow laws, Southern governments legally mandated the separation of the races in almost every aspect of public life. African Americans were forced to use separate railway cars, separate waiting rooms, separate public restrooms, and separate drinking fountains. This system was not merely about separation; it was a deliberate strategy to enforce a racial hierarchy that positioned white citizens at the top while systematically denying Black citizens the resources needed for social and economic mobility.</p>
@@ -505,7 +594,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.1 · PART 2</span><b>The Legal War of Attrition</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 18.1 · PART 2</span><b>The Legal War of Attrition</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Recognizing that the political process in the South was entirely closed to African Americans due to voter disenfranchisement tactics like poll taxes and literacy tests, civil rights advocates realized that their only viable avenue for dismantling Jim Crow was through the federal court system. In 1909, a coalition of Black and white activists founded the National Association for the Advancement of Colored People (NAACP). From its inception, the organization was dedicated to achieving full equality and eradicating racial prejudice, utilizing its legal department as its most potent weapon in a campaign to recalibrate the American legal system.</p>
@@ -517,7 +606,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Formation of a Legal Resistance</h3>
+    <h3 class="head" id="s1-h4">The Formation of a Legal Resistance</h3>
     <div class="pair">
       <div class="body">
         <p>The early legal efforts of the NAACP were methodical and cautious, reflecting a deep understanding of the conservative nature of the Supreme Court. The attorneys understood that asking the Court to abruptly overturn the <i>Plessy</i> precedent was unlikely to succeed in the existing political climate. Instead, they adopted a brilliant, incremental strategy conceived largely by Charles Hamilton Houston, the dean of Howard University Law School. Houston’s plan was to force Southern states to strictly adhere to the “equal” provision of the “separate but equal” doctrine.</p>
@@ -541,7 +630,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Campaign in Higher Education</h3>
+    <h3 class="head" id="s1-h5">The Campaign in Higher Education</h3>
     <div class="pair">
       <div class="body">
         <p>The legal team deliberately chose to begin their campaign by targeting graduate and professional schools. They reasoned that judges—who were themselves lawyers and graduates of elite institutions—would readily understand the severe disadvantages faced by black students denied access to a state’s premier law or medical schools. Furthermore, integrating graduate programs involved a small number of adult students, making it less likely to trigger the massive, hysterical public backlash that would undoubtedly accompany the integration of elementary schools. The strategy yielded significant victories in the late 1930s and 1940s. In cases like <i>Missouri ex rel. Gaines v. Canada</i> (1938), the Supreme Court ruled that states could not simply pay for black students to attend out-of-state law schools to avoid admitting them to the all-white state university.</p>
@@ -554,7 +643,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Shifting the Target to Public Schools</h3>
+    <h3 class="head" id="s1-h6">Shifting the Target to Public Schools</h3>
     <div class="pair">
       <div class="body">
         <p>At the same time, the Supreme Court ruled in <i>McLaurin v. Oklahoma State Regents</i> that a university could not admit a black student but then physically segregate him within the campus. George McLaurin had been admitted to the University of Oklahoma to pursue a doctorate, but he was forced to sit in a designated “colored” row in classrooms, eat at a separate table in the cafeteria, and use a restricted desk in the library. The Court ruled that these internal segregations severely impaired McLaurin’s ability to study and engage in meaningful discussions with his peers, violating his right to equal protection.</p>
@@ -579,7 +668,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.1 · PART 3</span><b>Social Science and the Bench</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 18.1 · PART 3</span><b>Social Science and the Bench</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When Thurgood Marshall presented the consolidated <i>Brown</i> case to the Supreme Court, he introduced a revolutionary approach by incorporating modern social science into his constitutional argument. Marshall brought forward expert testimony from psychologists and sociologists to prove that the very act of separating children based on their race caused profound, irreversible psychological damage. This strategy shifted the debate from physical disparities to the “intangible” effects of state-sanctioned discrimination on the human mind, challenging the Court to see the human impact of its rulings.</p>
@@ -593,13 +682,13 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Doll Test</h3><div class="solo">
+    <h3 class="head" id="s1-h7">The Doll Test</h3><div class="solo">
         <p>The most famous and impactful evidence of psychological damage was the Doll Test conducted by Kenneth and Mamie Clark. In this experiment, African American children were presented with identical dolls—some with white skin and yellow hair, and others with brown skin and black hair. When asked which doll was “nice” or “bad,” the majority of the Black children overwhelmingly preferred the white dolls and attributed negative characteristics to the brown dolls. Marshall used this data to argue that segregation branded Black children with a “stamp of inferiority.”</p>
         <p>Even more devastatingly, when asked which doll looked most like them, many of the children broke down in tears. This heartbreaking evidence demonstrated that segregation generated a deeply ingrained sense of racial inferiority in the minds of Black children, a burden that no amount of equal funding could ever erase. By bringing this data into the courtroom, Marshall forced the justices to look beyond the blueprints of school buildings and consider the human cost of the Jim Crow system on the development of future citizens.</p>
         <p>The use of social science was a calculated risk that challenged traditional legal reasoning, suggesting that the law should be informed by the lived experiences and psychological realities of the people it governed. This approach aimed to prove that “separate” could never be “equal” because the very act of separation was a statement of hierarchy that damaged the self-esteem and educational development of an entire generation. It reframed the desegregation debate as a matter of psychological health and social survival rather than just a budget dispute.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Warren Court’s Decision</h3>
+    <h3 class="head" id="s1-h8">The Warren Court’s Decision</h3>
     <div class="pair">
       <div class="body">
         <p>The decision before the Supreme Court was monumental, and the justices were intensely divided during their initial conferences. Several felt bound by the precedent of <i>Plessy</i>, while others feared that outlawing segregation would spark violent rebellion across the South. The turning point occurred with the sudden death of Chief Justice Fred Vinson in 1953, who was replaced by Earl Warren. Warren recognized immediately that a split decision on such a volatile issue would be disastrous, as it would provide segregationists with political ammunition to resist the ruling.</p>
@@ -623,11 +712,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.1 · PART 4</span><b>The Crisis of Enforcement</b></div><div class="solo">
+    <div class="act" id="s1-p4"><span>SECTION 18.1 · PART 4</span><b>The Crisis of Enforcement</b></div><div class="solo">
         <p class="lead">While the <i>Brown</i> decision was a landmark victory, the transition from legal principle to social reality was fraught with delay and defiance. Recognizing the deep-seated cultural resistance the ruling would provoke, the Supreme Court delayed issuing specific orders for implementation. This period tested the federal government’s willingness to enforce its own laws and set the stage for a dramatic confrontation between state and federal authority that would require the deployment of the American military to protect the rights of high school students.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">“All Deliberate Speed”</h3>
+    <h3 class="head" id="s1-h9">“All Deliberate Speed”</h3>
     <div class="pair">
       <div class="body">
         <p>A year after the Brown decision, in 1955, the Court issued a second ruling, known as <i>Brown II</i>, which vaguely ordered that the desegregation of public schools should proceed “with all deliberate speed.” This ambiguous phrasing was intended to give Southern communities time to adjust, but local politicians interpreted it as an invitation to delay integration indefinitely.</p>
@@ -640,7 +729,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Southern Manifesto</h3>
+    <h3 class="head" id="s1-h10">The Southern Manifesto</h3>
     <div class="pair">
       <div class="body">
         <p>This grassroots resistance was bolstered by the highest levels of Southern political leadership. In 1956, over one hundred Southern members of Congress signed a document known as the <dfn id="t-southern-manifesto"><strong>Southern Manifesto</strong></dfn>. This aggressive declaration denounced the <i>Brown</i> decision as a “clear abuse of judicial power” and accused the Supreme Court of violating the principle of states’ rights. The signers pledged to use all lawful means to resist the implementation of integration and reverse the Court’s ruling. The Manifesto provided a powerful political endorsement for defiance, signaling to local school boards and city councils that their refusal to obey federal law would be supported and protected by their elected representatives in Washington.</p>
@@ -665,7 +754,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Crisis in Little Rock</h3>
+    <h3 class="head" id="s1-h11">Crisis in Little Rock</h3>
     <div class="pair">
       <div class="body">
 
@@ -681,7 +770,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Federal Intervention</h3>
+    <h3 class="head" id="s1-h12">The Federal Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>For three weeks, Governor Faubus defied federal court orders, keeping the National Guard in place and the students out of the school. The crisis presented a massive political and constitutional dilemma for President Dwight D. Eisenhower. Privately, Eisenhower had disagreed with the <i>Brown</i> decision, believing that laws could not change the hearts of men, and he had steadfastly refused to publicly endorse the Supreme Court’s ruling. However, as a former five-star general, Eisenhower held a deep reverence for the chain of command and the rule of law. He recognized that Faubus’s use of state military forces to actively defy a federal court order was a direct threat to the authority of the United States government and a constitutional crisis that could not be ignored.</p>
@@ -728,10 +817,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 18.2: Taking the Struggle to the Streets</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 18.2: Taking the Struggle to the Streets">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>18.2</b></div>
     <h2>Taking the Struggle to the Streets</h2>
@@ -742,7 +832,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Shift to Direct Action</h3>
+    <h3 class="head" id="s2-h1">The Shift to Direct Action</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">While landmark court rulings established the legal foundation for racial equality, dismantling the deeply entrenched system of segregation required a new, confrontational approach. The civil rights movement evolved from strategic courtroom battles to massive, public demonstrations in the streets of Southern cities. Ordinary citizens, driven by deep moral convictions and organized by innovative new leadership, began to directly challenge the daily humiliations of Jim Crow through disciplined, nonviolent resistance. By placing their bodies on the line against deeply rooted white supremacy, these activists exposed the brutal realities of segregation to the nation and forced the federal government to intervene.</p>
@@ -755,7 +845,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.2 · PART 1</span><b>The Spark in Montgomery</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 18.2 · PART 1</span><b>The Spark in Montgomery</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The transition toward mass mobilization began with a targeted economic challenge to the systemic indignities of municipal segregation. By leveraging the collective economic power of the African American community, civil rights organizers demonstrated that entrenched systems of white supremacy could be fractured through sustained, highly organized civilian boycotts, setting the stage for a coordinated, region-wide struggle.</p>
@@ -769,7 +859,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reality of Segregated Transit</h3>
+    <h3 class="head" id="s2-h2">The Reality of Segregated Transit</h3>
     <div class="pair">
       <div class="body">
         <p>While the NAACP’s legal victory in <i>Brown v. Board of Education</i> dealt a fatal blow to the constitutional doctrine of “separate but equal,” the reality of daily life for African Americans in the Jim Crow South remained largely unchanged. In cities across the region, public transportation was a daily site of humiliation and racial subjugation. In Montgomery, Alabama, the municipal bus system enforced a rigid, degrading code of segregation. African American passengers, who made up roughly 75 percent of the bus system’s ridership, were required to pay their fares at the front door, disembark, and then re-enter through the rear door to sit in the designated “colored” section at the back of the bus. If the white section in the front filled up, bus drivers held the sweeping authority to force black passengers to surrender their seats, stand in the aisle, or leave the bus entirely. This system was not merely inconvenient; it was a daily, psychological assault designed to reinforce white supremacy.</p>
@@ -786,7 +876,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Power of the Boycott</h3>
+    <h3 class="head" id="s2-h3">The Power of the Boycott</h3>
     <div class="pair">
       <div class="body">
         <p>The initial one-day strike was an overwhelming, astonishing success. Buses rolled through the streets of Montgomery completely empty of black passengers. Recognizing the power of their collective economic weight, the community’s ministers and civic leaders formed the Montgomery Improvement Association (MIA) to manage a long-term boycott. To lead this newly formed organization, they selected a charismatic, twenty-six-year-old pastor who had recently arrived to lead the Dexter Avenue Baptist Church: <b>Martin Luther King Jr.</b> In his very first address to the MIA, King delivered a soaring, passionate speech that captured the moral urgency of their cause. He told the massive crowd that they were not merely boycotting a bus system, but rather fighting for the fundamental principles of American democracy and the Christian faith. “If we are wrong,” King thundered from the pulpit, “the Supreme Court of this nation is wrong. If we are wrong, the Constitution of the United States is wrong. If we are wrong, God Almighty is wrong.”</p>
@@ -812,7 +902,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Organizing the Southern Christian Leadership Conference</h3>
+    <h3 class="head" id="s2-h4">Organizing the Southern Christian Leadership Conference</h3>
     <div class="pair">
       <div class="body">
         <p>The triumph in Montgomery propelled Martin Luther King Jr. to national prominence and fundamentally shifted the tactical focus of the civil rights movement. While the NAACP continued its vital, methodical work in the courtrooms, a new consensus emerged that the courts alone could not change the daily reality of the South. The laws might change on paper, but enforcing those laws required mass mobilization and public pressure. To harness the momentum generated by the bus boycott, King and dozens of other African American ministers and civil rights leaders gathered in Atlanta in 1957 to found the <dfn id="t-sclc-southern-christian-leadership-conference"><strong>SCLC (Southern Christian Leadership Conference)</strong></dfn>.</p>
@@ -837,7 +927,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Mechanics of Nonviolent Resistance</h3>
+    <h3 class="head" id="s2-h5">The Mechanics of Nonviolent Resistance</h3>
     <div class="pair">
       <div class="body">
         <p>The philosophical bedrock of the SCLC was a strategy that King frequently referred to as <dfn id="t-soul-force"><strong>Soul Force</strong></dfn>. This was not a passive acceptance of injustice, but rather a highly active, militant, yet strictly nonviolent method of confronting systemic racism. King’s philosophy was a brilliant synthesis of several intellectual and spiritual traditions. From the teachings of Jesus of Nazareth, King drew the moral imperative to love one’s enemies and to refuse to return hatred with hatred. From the nineteenth-century American writer Henry David Thoreau, he took the concept of civil disobedience—the idea that citizens have a moral obligation to peacefully refuse to obey unjust laws and to willingly accept the legal consequences, including imprisonment. From the labor leader A. Philip Randolph, he adopted the practical techniques of organizing massive public demonstrations to leverage political power.</p>
@@ -852,7 +942,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.2 · PART 2</span><b>The Student Awakening</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 18.2 · PART 2</span><b>The Student Awakening</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While adult-led organizations built infrastructure, a younger generation grew increasingly dissatisfied with the cautious pace of change. High school and college students revolutionized the movement by taking direct, spontaneous action to integrate public spaces, forming new organizational structures that prioritized grassroots organizing and fearless confrontation over traditional political negotiation.</p>
@@ -866,7 +956,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Greensboro Four</h3><div class="solo">
+    <h3 class="head" id="s2-h6">The Greensboro Four</h3><div class="solo">
         <p>Despite the creation of the SCLC, the late 1950s saw a frustratingly slow pace of change. Desegregation of schools proceeded at a glacial pace, and voting rights remained severely restricted. This stagnation bred intense frustration, particularly among young African Americans who were no longer willing to wait for the courts or for cautious adult leaders to negotiate their freedom. In early 1960, this simmering impatience erupted into a new, aggressive phase of the civil rights struggle, led almost entirely by college students.</p>
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Greensboro%20sit-in%20lunch%20counter.jpg?width=1400" alt="A preserved lunch counter with stools in front of it inside a museum." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The Greensboro lunch counter</span>Part of the Woolworth lunch counter where four students began the Greensboro sit-in on February 1, 1960, preserved in the former store in Greensboro, North Carolina, now the International Civil Rights Center and Museum.<span class="credit">Photo: RadioFan / <a href="https://commons.wikimedia.org/wiki/File:Greensboro_sit-in_lunch_counter.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></figcaption></figure>
@@ -885,7 +975,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Formation of SNCC</h3>
+    <h3 class="head" id="s2-h7">The Formation of SNCC</h3>
     <div class="pair">
       <div class="body">
         <p>Recognizing the raw power and potential of this spontaneous student uprising, veteran civil rights organizer <b>Ella Baker</b> took steps to harness their energy. Baker, who was serving as the executive director of the SCLC, convinced Martin Luther King Jr. to fund an Easter weekend conference at Shaw University in Raleigh, North Carolina, inviting student leaders from across the region. While many older ministers within the SCLC hoped to absorb the student movement into their own organization, Baker fiercely advocated for the students to remain independent. She believed that the movement needed the radical, uncompromising energy of the youth, warning the students not to let adult leaders dilute their activism with cautious political compromises.</p>
@@ -898,11 +988,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.2 · PART 3</span><b>Testing the Limits of Federal Power</b></div><div class="solo">
+    <div class="act" id="s2-p3"><span>SECTION 18.2 · PART 3</span><b>Testing the Limits of Federal Power</b></div><div class="solo">
         <p class="lead">As student-led protests intensified, civil rights groups intentionally shifted their targets to arenas governed by federal law, daring the federal government to enforce its own mandates. By exposing the extreme violence utilized by Southern states to maintain segregation, activists successfully forced the hands of reluctant presidents and mobilized federal military power to protect civil rights.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Challenging Interstate Segregation</h3>
+    <h3 class="head" id="s2-h8">Challenging Interstate Segregation</h3>
     <div class="pair">
       <div class="body">
         <p>By 1961, the student movement was prepared to take on a larger, infinitely more dangerous target: the system of segregation governing interstate travel. Although the Supreme Court had ruled in 1960 (<i>Boynton v. Virginia</i>) that segregation in interstate bus terminals, waiting rooms, and restaurants was unconstitutional, Southern states entirely ignored the ruling. To force the federal government to enforce the law, the civil rights organization <b>CORE (Congress of Racial Equality)</b>, led by James Farmer, organized a daring campaign known as the <dfn id="t-freedom-riders"><strong>Freedom Riders</strong></dfn>.</p>
@@ -915,7 +1005,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Bloodbath in Alabama</h3>
+    <h3 class="head" id="s2-h9">The Bloodbath in Alabama</h3>
     <div class="pair">
       <div class="body">
         <p>The journey through the Upper South was relatively peaceful, but as the buses crossed into Alabama in May 1961, the Freedom Riders encountered a nightmare. Outside the town of Anniston, a heavily armed mob of Ku Klux Klansmen surrounded the Greyhound bus, slashed its tires, and threw a firebomb through a shattered window. As the bus filled with toxic, blinding smoke and burst into flames, the mob held the doors shut, attempting to burn the riders alive. When the riders finally forced their way out of the burning wreckage, they were beaten mercilessly with iron pipes and baseball bats until state highway patrolmen finally intervened.</p>
@@ -930,7 +1020,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">SNCC Reinforcements and Federal Intervention</h3>
+    <h3 class="head" id="s2-h10">SNCC Reinforcements and Federal Intervention</h3>
     <div class="pair">
       <div class="body">
         <p>The segregationists believed they had successfully crushed the Freedom Rides with terrorism. However, Diane Nash and the student activists of SNCC in Nashville realized that if the rides were stopped by violence, the entire strategy of nonviolent direct action would be defeated. “We can’t let them stop us with violence,” Nash declared. “If they do, the movement is dead.” Nash organized a fresh wave of student volunteers to travel to Birmingham and take up the mantle of the Freedom Rides. When the SNCC students arrived, an infuriated Bull Connor had them arrested and physically dumped them back across the Tennessee state line in the middle of the night. Undeterred, the students immediately found a way back to Birmingham and occupied the bus terminal, demanding a bus to Montgomery.</p>
@@ -954,7 +1044,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle of Ole Miss</h3>
+    <h3 class="head" id="s2-h11">The Battle of Ole Miss</h3>
     <div class="pair">
       <div class="body">
         <p>While the sit-ins and Freedom Rides demonstrated the power of mass student action, the battle to integrate higher education in the Deep South required the direct, forceful intervention of the federal military. In September 1962, a twenty-nine-year-old African American Air Force veteran named <b>James Meredith</b> won a federal court order guaranteeing his right to enroll at the all-white University of Mississippi, affectionately known as “Ole Miss.” The university was deeply intertwined with the cultural identity of the white South, and the prospect of its integration sparked furious resistance from state politicians.</p>
@@ -1003,10 +1093,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 18.1: Undoing Plessy&#x27;s Legacy</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 18.3: Winning the Battle in Washington</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 18.3: Winning the Battle in Washington">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>18.3</b></div>
     <h2>Winning the Battle in Washington</h2>
@@ -1017,7 +1108,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Forcing the Federal Hand</h3>
+    <h3 class="head" id="s3-h1">Forcing the Federal Hand</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The early 1960s witnessed a dramatic escalation in the struggle for African American civil rights, shifting the battleground from local municipalities to the highest corridors of power in Washington, D.C. After years of localized boycotts and student-led sit-ins, civil rights leaders recognized that the total destruction of Jim Crow required sweeping, decisive action from the federal government. Through a series of highly orchestrated, nonviolent confrontations in the most dangerous bastions of the Deep South, activists intentionally provoked crises that the nation could no longer ignore. By projecting the brutal realities of white supremacy onto the television screens of millions of Americans, the movement forced a reluctant Congress and President to finally dismantle the legal architectures of segregation and disenfranchisement.</p>
@@ -1030,7 +1121,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.3 · PART 1</span><b>The Birmingham Crisis and the Demand for Equality</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 18.3 · PART 1</span><b>The Birmingham Crisis and the Demand for Equality</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">To shatter the complacency of the national government, civil rights organizers targeted the most rigidly segregated industrial center in the South. By deliberately inviting confrontation and enduring extreme violence with disciplined nonviolence, the movement successfully laid bare the moral rot of segregation, forcing a national reckoning that could not be dismissed as a mere regional dispute.</p>
@@ -1044,7 +1135,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Project C and the Ultimate Target</h3>
+    <h3 class="head" id="s3-h2">Project C and the Ultimate Target</h3>
     <div class="pair">
       <div class="body">
         <p>By early 1963, the civil rights movement had achieved significant regional victories, but the overarching system of white supremacy across the Deep South remained remarkably intact. The Southern Christian Leadership Conference (SCLC), led by Martin Luther King Jr., realized that piecemeal desegregation of individual bus lines or lunch counters was not enough. To break the back of Jim Crow, the movement needed a sweeping federal law that would categorically ban segregation nationwide. To force the federal government into action, the SCLC decided to launch a massive, provocative campaign in the most fiercely segregated city in the United States: Birmingham, Alabama.</p>
@@ -1058,7 +1149,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Philosophy of the Jail Cell</h3>
+    <h3 class="head" id="s3-h3">The Philosophy of the Jail Cell</h3>
     <div class="pair">
       <div class="body">
         <p>While confined to a narrow, dimly lit cell, King read an open letter published in a local newspaper by eight prominent, moderate white clergymen. The clergymen criticized the protests as “unwise and untimely,” arguing that the battle for civil rights should be fought solely in the courts, not in the streets, and condemning King as an “outside agitator.” Incensed by their complacency, King began writing a response on the margins of the newspaper, which was later smuggled out by his lawyers and typed up. This document, the <dfn id="t-letter-from-birmingham-jail"><strong>Letter from Birmingham Jail</strong></dfn>, became one of the most important political and philosophical texts in American history.</p>
@@ -1084,7 +1175,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Children’s Crusade</h3>
+    <h3 class="head" id="s3-h4">The Children’s Crusade</h3>
     <div class="pair">
       <div class="body">
         <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/16th%20Street%20Baptist%20Church.JPG?width=1400" alt="The red-brick front of the 16th Street Baptist Church in Birmingham with twin towers and arched windows." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The 16th Street Baptist Church</span>The 16th Street Baptist Church in Birmingham, Alabama, photographed in 2005. On September 15, 1963, a Klan bomb exploded here, killing four girls.<span class="credit">Photo: John Morse / <a href="https://commons.wikimedia.org/wiki/File:16th_Street_Baptist_Church.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a></span></figcaption></figure>
@@ -1108,7 +1199,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.3 · PART 2</span><b>The National Stage and the End of Legal Segregation</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 18.3 · PART 2</span><b>The National Stage and the End of Legal Segregation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">With the horrors of Jim Crow exposed on a national scale, civil rights leaders pivoted to Washington to demand comprehensive legislation. Through massive public demonstrations and skillful political maneuvering in the wake of a national tragedy, the federal government finally outlawed the legal framework of public segregation that had defined the South since the end of Reconstruction.</p>
@@ -1122,7 +1213,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The March on Washington</h3>
+    <h3 class="head" id="s3-h5">The March on Washington</h3>
     <div class="pair">
       <div class="body">
         <p>The televised horrors of Birmingham convinced President John F. Kennedy that the federal government could no longer remain a passive observer. In June 1963, Alabama’s fiercely segregationist governor, <b>George Wallace</b>, staged a highly publicized stunt, standing in the doorway of the University of Alabama to physically block the enrollment of two black students. Kennedy federalized the National Guard to force Wallace aside, and that evening, the President addressed the nation on television. Framing civil rights as a profound moral issue, Kennedy announced that he was sending a comprehensive civil rights bill to Congress that would mandate the desegregation of all public accommodations across the United States.</p>
@@ -1161,7 +1252,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Breaking the Filibuster</h3>
+    <h3 class="head" id="s3-h6">Breaking the Filibuster</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the massive success of the March on Washington, Kennedy’s civil rights bill stalled in Congress, trapped by the entrenched power of Southern politicians. Tragically, President Kennedy was assassinated in Dallas, Texas, in November 1963, before the bill could be brought to a vote. His successor, President Lyndon B. Johnson, a master legislative tactician from Texas, immediately took up the cause. Johnson utilized the intense national mourning over Kennedy’s death to propel the legislation forward, telling Congress that no memorial could more eloquently honor Kennedy’s memory than the swift passage of the civil rights bill.</p>
@@ -1185,7 +1276,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.3 · PART 3</span><b>The Fight for the Franchise in the Deep South</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 18.3 · PART 3</span><b>The Fight for the Franchise in the Deep South</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While segregation in public spaces had been legally defeated, the vast majority of African Americans in the South remained entirely excluded from the democratic process. Recognizing that true power required the ballot, activists turned their attention to the dangerous work of dismantling voter suppression, culminating in a historic federal intervention that fundamentally reshaped American politics.</p>
@@ -1199,7 +1290,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Impenetrable State of Mississippi</h3>
+    <h3 class="head" id="s3-h7">The Impenetrable State of Mississippi</h3>
     <div class="pair">
       <div class="body">
         <p>While the Civil Rights Act of 1964 was a monumental triumph in the realm of public accommodations, it did very little to address the other major pillar of white supremacy: the systematic denial of the right to vote. Across the Deep South, millions of African American citizens were entirely locked out of the democratic process. In 1964, the ratification of the <b>24th Amendment</b> officially abolished the use of poll taxes in federal elections, removing one financial barrier to voting. However, Southern registrars continued to use incredibly difficult and highly subjective literacy tests to disqualify black applicants. Nowhere was this disenfranchisement more absolute than in Mississippi, where only about 5 percent of the eligible African American population was registered to vote.</p>
@@ -1214,7 +1305,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The MFDP and the Convention Compromise</h3>
+    <h3 class="head" id="s3-h8">The MFDP and the Convention Compromise</h3>
     <div class="pair">
       <div class="body">
         <p>Because the official Democratic Party in Mississippi entirely excluded African Americans from participating in its primary elections or attending its conventions, the organizers of Freedom Summer created an alternative political structure: the <b>MFDP (Mississippi Freedom Democratic Party)</b>. The MFDP was open to citizens of all races. They elected their own delegates and traveled to the Democratic National Convention in Atlantic City, New Jersey, in August 1964, demanding to be seated as the true, democratically elected representatives of Mississippi, rather than the all-white segregationist delegation.</p>
@@ -1228,7 +1319,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">“Bloody Sunday”</h3>
+    <h3 class="head" id="s3-h9">“Bloody Sunday”</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the sacrifices of Freedom Summer, the vast majority of African Americans in the Deep South remained disenfranchised. Martin Luther King Jr. and the SCLC decided that a major, highly visible confrontation was necessary to force Congress to pass a comprehensive federal voting rights law. In early 1965, they selected <b>Selma, Alabama</b>, as the focal point for their new campaign. Selma was a city where African Americans made up more than half the population, yet accounted for barely 2 percent of the registered voters. The county sheriff, Jim Clark, was notorious for his violent temper and his eagerness to use force against peaceful demonstrators, making him the perfect foil for the SCLC’s strategy of nonviolent provocation.</p>
@@ -1243,7 +1334,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Voting Rights Act of 1965</h3>
+    <h3 class="head" id="s3-h10">The Voting Rights Act of 1965</h3>
     <div class="pair">
       <div class="body">
         <p>The brutal, unprovoked violence on the Edmund Pettus Bridge served as the final catalyst for federal action. Tens of thousands of Americans, including hundreds of religious leaders, flooded into Selma to support the marchers. Two weeks later, protected by thousands of federalized National Guard troops ordered by President Johnson, Martin Luther King Jr. successfully led a massive crowd of 25,000 people on the triumphant march into Montgomery.</p>
@@ -1291,10 +1382,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 18.2: Taking the Struggle to the Streets</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 18.4: From Civil Rights to Black Power</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 18.4: From Civil Rights to Black Power">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>18.4</b></div>
     <h2>From Civil Rights to Black Power</h2>
@@ -1305,7 +1397,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Movement Divided</h3>
+    <h3 class="head" id="s4-h1">A Movement Divided</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the monumental legislative victories of 1964 and 1965, the civil rights movement entered a new, deeply complex phase. As the primary focus shifted from the legally mandated segregation of the South to the entrenched economic and systemic inequalities of Northern and Western cities, the traditional philosophies of nonviolence and integration faced fierce, mounting criticism. Frustrated by persistent poverty, unchecked police brutality, and the agonizingly slow pace of systemic change, a younger generation of activists embraced the militant rhetoric of Black Nationalism and self-defense. This ideological fracturing fundamentally reshaped the struggle for racial justice, ending the era of a unified, national civil rights coalition and ushering in the radical, uncompromising age of Black Power.</p>
@@ -1316,7 +1408,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.4 · PART 1</span><b>The Urban Crisis and the Limits of Legislation</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 18.4 · PART 1</span><b>The Urban Crisis and the Limits of Legislation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the legal scaffolding of Southern segregation was dismantled by federal law, civil rights activists confronted a more insidious form of racism deeply embedded in the geography, real estate, and economy of Northern cities. The failure of federal legislation to alleviate profound urban poverty and targeted police harassment ultimately ignited a wave of devastating uprisings across the nation, forcing the country to reckon with systemic inequality outside the South.</p>
@@ -1328,7 +1420,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Reality of Northern Segregation</h3>
+    <h3 class="head" id="s4-h2">The Reality of Northern Segregation</h3>
     <div class="pair">
       <div class="body">
         <p>The passage of the Civil Rights Act of 1964 and the Voting Rights Act of 1965 represented the crowning legislative achievements of the civil rights movement. However, as the celebrations in Washington subsided, the harsh realities of life for millions of African Americans living outside the Deep South remained entirely unchanged. The Southern civil rights campaigns had been specifically designed to target and dismantle the legal, statutory framework of Jim Crow. This system of legally mandated separation was known as <i>de jure</i> segregation—segregation by law. When the federal government outlawed segregation in public accommodations and banned literacy tests, <i>de jure</i> segregation was effectively destroyed.</p>
@@ -1354,7 +1446,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Explosion of Urban Unrest</h3>
+    <h3 class="head" id="s4-h3">The Explosion of Urban Unrest</h3>
     <div class="pair">
       <div class="body">
         <p>The simmering frustrations of the urban ghettos finally exploded in the mid-1960s, fundamentally altering the trajectory of the civil rights movement. In August 1965, just five days after President Lyndon B. Johnson signed the historic Voting Rights Act into law, one of the most destructive urban riots in American history erupted in Watts, a predominantly black neighborhood in Los Angeles. The spark was a routine traffic stop. A white police officer pulled over a young African American man named Marquette Frye on suspicion of driving while intoxicated. As a crowd gathered to watch the arrest, tensions escalated, an altercation broke out, and rumors rapidly spread through the community that the police had assaulted pregnant black women.</p>
@@ -1390,7 +1482,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 18.4 · PART 2</span><b>The Rise of Black Nationalism</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 18.4 · PART 2</span><b>The Rise of Black Nationalism</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Disillusioned by the persistent violence and economic deprivation facing Black Americans, new leaders emerged from the urban North who rejected the fundamental premises of the Southern movement. Championing self-reliance, racial pride, and the absolute right to self-defense, these voices offered a radical, militant alternative to the politics of peaceful integration.</p>
@@ -1402,7 +1494,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Nation of Islam and Malcolm X</h3>
+    <h3 class="head" id="s4-h4">The Nation of Islam and Malcolm X</h3>
     <div class="pair">
       <div class="body">
         <p>As the limitations of the Southern, nonviolent movement became glaringly apparent in the North, a new generation of African Americans began to seek out leaders who spoke directly to their anger, their economic disenfranchisement, and their desire for immediate, radical change. Foremost among these voices was a brilliant and controversial minister named <b>Malcolm X</b>. Born Malcolm Little in Omaha, Nebraska, his early life was marred by profound tragedy and systemic racism. His father, an outspoken Baptist minister and civil rights activist, was allegedly murdered by white supremacists, and his mother eventually suffered a mental breakdown, resulting in Malcolm and his siblings being dispersed into the foster care system. Dropping out of school, Malcolm gravitated to the criminal underworlds of Boston and New York, eventually landing in a Massachusetts prison for burglary.</p>
@@ -1416,7 +1508,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">By Any Means Necessary</h3>
+    <h3 class="head" id="s4-h5">By Any Means Necessary</h3>
     <div class="pair">
       <div class="body">
         <p>Malcolm X’s philosophy stood in stark, deliberate contrast to the teachings of Martin Luther King Jr. While King preached the transformative power of “Soul Force” and agape love, urging his followers to peacefully endure violence to awaken the conscience of the oppressor, Malcolm X dismissed nonviolence as a humiliating philosophy of submission. He argued that it was unnatural and psychologically damaging to teach oppressed people to love those who were actively brutalizing them. Instead, Malcolm X advocated for the fundamental right of armed self-defense. If the federal government could not or would not protect African Americans from the violence of the Ku Klux Klan or abusive police forces, he argued, then African Americans had a moral obligation to protect themselves “by any means necessary.”</p>
@@ -1440,7 +1532,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.4 · PART 3</span><b>The Fracturing of the Coalition</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 18.4 · PART 3</span><b>The Fracturing of the Coalition</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The ideological tensions simmering beneath the surface of the movement finally erupted into public view during a perilous march through Mississippi. As exhaustion and anger over unpunished racial violence mounted, young activists openly broke with the established leadership, redefining the movement’s goals and deliberately excluding white allies from their ranks to foster independent political power.</p>
@@ -1452,7 +1544,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The March Against Fear</h3>
+    <h3 class="head" id="s4-h6">The March Against Fear</h3>
     <div class="pair">
       <div class="body">
         <p>The philosophical rift between the old guard of the civil rights movement and the rising, militant youth became a highly public spectacle in the summer of 1966. The crisis began when James Meredith, the civil rights hero who had integrated the University of Mississippi four years earlier, embarked on a solitary, 220-mile “March Against Fear” from Memphis, Tennessee, to Jackson, Mississippi. Meredith’s goal was to encourage African Americans to register to vote and to demonstrate that they could walk through the Deep South without fear of violence. However, on just the second day of his journey, Meredith was ambushed by a white supremacist sniper and hospitalized with dozens of shotgun pellets in his back and legs.</p>
@@ -1466,7 +1558,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Redefining the Movement</h3>
+    <h3 class="head" id="s4-h7">Redefining the Movement</h3>
     <div class="pair">
       <div class="body">
         <p>The crowd electrified, echoing the chant of “Black Power!” over and over into the Mississippi night. The phrase sent shockwaves through the national media and deeply terrified the white political establishment. To many white Americans, who had grown accustomed to the accommodating, peaceful rhetoric of Martin Luther King Jr., the slogan sounded like a terrifying call for reverse racism and armed insurrection. King himself was deeply dismayed by the phrase. He pleaded with Carmichael to stop using it, arguing that its aggressive tone would alienate vital white allies in Congress, provoke a violent backlash, and fracture the fragile coalition that had achieved the legislative victories of 1964 and 1965.</p>
@@ -1490,7 +1582,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 18.4 · PART 4</span><b>Militancy and the End of an Era</b></div>
+    <div class="act" id="s4-p4"><span>SECTION 18.4 · PART 4</span><b>Militancy and the End of an Era</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The final years of the 1960s witnessed the emergence of highly organized, militant groups demanding structural change, alongside the tragic, violent loss of the movement’s most recognizable leader. As the federal government cracked down on radical dissent and violence consumed American cities, the unified crusade for civil rights came to a definitive and heartbreaking close.</p>
@@ -1504,7 +1596,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Black Panthers</h3>
+    <h3 class="head" id="s4-h8">The Black Panthers</h3>
     <div class="pair">
       <div class="body">
         <p>The philosophy of Black Power found its most radical, militant, and highly visible expression in the formation of the <dfn id="t-black-panthers"><strong>Black Panthers</strong></dfn>. Founded in October 1966 in Oakland, California, by two young college students, <b>Huey Newton</b> and <b>Bobby Seale</b>, the Black Panther Party for Self-Defense was created specifically to address the daily realities of police brutality and economic exploitation in Northern and Western ghettos. Deeply influenced by the writings of Malcolm X and international Marxist revolutionaries, Newton and Seale crafted a comprehensive manifesto known as the <b>Ten-Point Program</b>. This document outlined the fundamental demands of the party, which included full employment, decent housing, an education system that taught the true history of African Americans, an immediate end to police brutality, and the exemption of all black men from the military draft, arguing they should not fight in Vietnam for a country that oppressed them at home.</p>
@@ -1518,7 +1610,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Assassination of a Dream</h3>
+    <h3 class="head" id="s4-h9">The Assassination of a Dream</h3>
     <div class="pair">
       <div class="body">
         <p>As the Black Panthers gained prominence in the cities, Martin Luther King Jr. was quietly undergoing his own radical evolution. While he steadfastly refused to abandon the philosophy of nonviolence or embrace the separatist rhetoric of Black Power, King recognized that the movement had to shift its focus from legal rights to economic justice. He understood that the right to sit at an integrated lunch counter was meaningless if a person did not earn a living wage to purchase a hamburger. In late 1967, King began organizing the “Poor People’s Campaign,” a massive, multiracial initiative designed to bring thousands of impoverished Americans—black, white, Hispanic, and Native American—to Washington, D.C., to demand a federal guarantee of jobs and a guaranteed national income.</p>
@@ -1570,11 +1662,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 18.3: Winning the Battle in Washington</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Law, Conscience, and Power: Voices of the Movement, 1954–1965</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Law, Conscience, and Power: Voices of the Movement, 1954–1965">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Law, Conscience, and Power</h2>
@@ -1582,7 +1675,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Voices of the Movement</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of the Movement</h3>
       <p>Chapter 18 follows a movement that changed American law by changing American minds. Each source below shows a different tool: a court ruling that struck down segregation in schools, a moral argument written from a jail cell, and a federal statute that protected the right to vote.</p><p>Read the three primary source documents below. Use the Analyze questions to study each one, then complete the Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1618,11 +1711,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 18.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 18.4: From Civil Rights to Black Power</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>18</b></div><h2>Chapter 18 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D7D95C" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#EBF3F0" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#EBF3F0" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1635,12 +1729,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.10, HSS-11.11).</li><li>Brown v. Board of Education of Topeka, 347 U.S. 483 (1954), National Archives: <a href="https://www.archives.gov/milestone-documents/brown-v-board-of-education">archives.gov</a></li><li>Martin Luther King Jr., “Letter from Birmingham Jail,” April 16, 1963, University of Pennsylvania African Studies Center: <a href="https://www.africa.upenn.edu/Articles_Gen/Letter_Birmingham.html">africa.upenn.edu</a></li><li>Voting Rights Act of 1965, National Archives: <a href="https://www.archives.gov/milestone-documents/voting-rights-act">archives.gov</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Law, Conscience, and Power: Voices of the Movement, 1954–1965</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 6 · THE POSTWAR ORDER &amp; THE POLITICS OF PROTEST | CHAPTER 18 · BREAKING JIM CROW</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

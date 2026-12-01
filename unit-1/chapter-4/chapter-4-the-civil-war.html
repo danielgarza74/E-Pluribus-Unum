@@ -367,19 +367,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 4 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 1 · The Forging of the Union</a>
+<div class="sn-chap"><span class="n">4</span><div><small>CHAPTER</small><b>The Civil War</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 4.1</span><span class="h">The Hard Hand of War: Resources, Strategy, and Total War</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">From Romance to Reality</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Shattered Illusion</i></a></li><li><a href="#s1-h2">The Illusion of a Short War</a></li><li><a href="#s1-h3">The Balance of Power: Industrial Mobilization</a></li><li><a class="part" href="#s1-p2">PART 2<i>Geographic Strangulation and Social Frictions</i></a></li><li><a href="#s1-h4">The Anaconda Plan</a></li><li><a href="#s1-h5">Dissent and the Draft</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Grinding Path to Total Destruction</i></a></li><li><a href="#s1-h6">The War of Attrition: Grant, Sherman, and the End of Chivalry</a></li><li><a href="#s1-h7">The March to the Sea</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-4.1/section-4-1-order-and-explain.html">Order and Explain: From Fort Sumter to the March to the Sea, 1861–1864</a></li><li><a class="act-link" href="section-4.1/section-4-1-case-file.html">Case File: Blockade, Habeas Corpus, and Total War, 1861–1864</a></li><li><a class="act-link" href="section-4.1/section-4-1-voice-check.html">Voice Check: Garrison Frazier and Savannah’s Black Ministers Tell Sherman What Freedom Means, 1865</a></li><li><a class="act-link" href="section-4.1/section-4-1-caption-and-defend.html">Caption and Defend: The Ruins of the Depot in Atlanta, 1864</a></li><li><a class="act-link" href="section-4.1/section-4-1-showdown.html">Showdown: The Confederate Exemption Law vs. the Union Enrollment Act, 1862–1863</a></li><li><a class="act-link" href="section-4.1/section-4-1-chronicle-clip.html">American Chronicle Clip: The Great Locomotive Chase and the Railroad War</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 4.2</span><span class="h">The Eagle on the Button: Emancipation, Black Service, and Citizenship</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Transformation of the Union Cause</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Evolution of Freedom and Strategic Necessity</i></a></li><li><a href="#s2-h2">The Political Tightrope</a></li><li><a href="#s2-h3">The Contraband Policy</a></li><li><a href="#s2-h4">The Strategic Logic of Emancipation</a></li><li><a class="part" href="#s2-p2">PART 2<i>Valor, Politics, and the Constitutional Mandate</i></a></li><li><a href="#s2-h5">“Men of Color, to Arms!”: The United States Colored Troops</a></li><li><a href="#s2-h6">The Path to the 13th Amendment and the 1864 Election</a></li><li><a href="#s2-h7">The Radical Vision and the Meaning of Liberty</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-4.2/section-4-2-order-and-explain.html">Order and Explain: From Fort Monroe to the Second Inaugural, 1861–1865</a></li><li><a class="act-link" href="section-4.2/section-4-2-case-file.html">Case File: From Property to Citizen: Four Voices on Freedom, 1861–1864</a></li><li><a class="act-link" href="section-4.2/section-4-2-voice-check.html">Voice Check: Susie King Taylor Teaches Soldiers to Read and Cares for the Sick</a></li><li><a class="act-link" href="section-4.2/section-4-2-caption-and-defend.html">Caption and Defend: “Come and Join Us Brothers”: A Recruiting Poster for Black Regiments</a></li><li><a class="act-link" href="section-4.2/section-4-2-showdown.html">Showdown: The Cornerstone Speech vs. the Second Inaugural Address, 1861 and 1865</a></li><li><a class="act-link" href="section-4.2/section-4-2-chronicle-clip.html">American Experience Clip: The Black Soldier: A War Within a War</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 4.3</span><span class="h">The Breaking Point: Antietam, Gettysburg, and Vicksburg</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Pivot Toward Union Triumph</a></li><li><a class="part" href="#s3-p1">PART 1<i>Political Shifts and Tactical Masterpieces</i></a></li><li><a href="#s3-h2">The Gambles of 1862 |The Blood of Antietam</a></li><li><a href="#s3-h3">The Masterpiece and the Loss: Chancellorsville</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Decisive Summer of 1863</i></a></li><li><a href="#s3-h4">The High Water Mark: Gettysburg</a></li><li><a href="#s3-h5">Breaking the Backbone: Vicksburg and the River War</a></li><li><a class="part" href="#s3-p3">PART 3<i>Total War</i></a></li><li><a href="#s3-h6">The War of Attrition: Grant vs. Lee</a></li><li><a href="#s3-h7">The Final Collapse</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-4.3/section-4-3-order-and-explain.html">Order and Explain: From Antietam to Appomattox, 1862–1865</a></li><li><a class="act-link" href="section-4.3/section-4-3-case-file.html">Case File: Invasion, Siege, and Freedom: Four Documents from 1862 to 1863</a></li><li><a class="act-link" href="section-4.3/section-4-3-voice-check.html">Voice Check: Mary Ann Loughborough Lives in a Cave During the Siege of Vicksburg</a></li><li><a class="act-link" href="section-4.3/section-4-3-caption-and-defend.html">Caption and Defend: Crowd Gathered at Gettysburg for the Dedication, November 1863</a></li><li><a class="act-link" href="section-4.3/section-4-3-showdown.html">Showdown: Two Letters from Vicksburg: A Union Soldier and a Confederate Chaplain, July 1863</a></li><li><a class="act-link" href="section-4.3/section-4-3-chronicle-clip.html">American Chronicle Clip: Wilmer McLean: The Man Who Lived the War</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 4.4</span><span class="h">The Republic of Suffering: Death, Disease, Captivity, and Federal Duty</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Transformation of Mourning</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Reality of Industrial Warfare</i></a></li><li><a href="#s4-h2">The Shattered Ideal: The Good Death vs. Industrial Slaughter</a></li><li><a href="#s4-h3">The Unseen Enemy: Disease and the Medical Crisis</a></li><li><a href="#s4-h4">The Horrors of Captivity: Andersonville and Elmira</a></li><li><a class="part" href="#s4-p2">PART 2<i>The New National Responsibility</i></a></li><li><a href="#s4-h5">The Bureaucracy of Death: A New National Responsibility</a></li><li><a href="#s4-h6">From Trenches to Ledgers: Nationalizing the Dead</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-4.4/section-4-4-order-and-explain.html">Order and Explain: How the Nation Learned to Count Its Dead, 1846–1890s</a></li><li><a class="act-link" href="section-4.4/section-4-4-case-file.html">Case File: Death, Care, and Duty: Four Documents from 1862 to 1865</a></li><li><a class="act-link" href="section-4.4/section-4-4-voice-check.html">Voice Check: Elisabeth Wright Asks for Her Husband’s Army Pay, 1865</a></li><li><a class="act-link" href="section-4.4/section-4-4-caption-and-defend.html">Caption and Defend: Andersonville Prison, August 1864</a></li><li><a class="act-link" href="section-4.4/section-4-4-showdown.html">Showdown: Alcott’s Hospital and Gibson’s Prison: Two Kinds of Suffering, 1863–1864</a></li><li><a class="act-link" href="section-4.4/section-4-4-chronicle-clip.html">Agents of Change Clip: Angels of the Battlefield: How Nurses Changed Care</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">The Union Cause: Emancipation, 1858–1863</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Union Cause</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-4-the-civil-war.html"><small>LECTURE SLIDES</small>The Civil War</a><a href="chapter-4-review.html"><small>CHAPTER REVIEW</small>From Union Saved to Freedom Redefined</a><a href="american-chronicles-the-great-locomotive-chase.html"><small>AMERICAN CHRONICLES</small>The Great Locomotive Chase</a><a href="american-chronicles-the-man-who-lived-the-war.html"><small>AMERICAN CHRONICLES</small>The Man Who Lived the War: Wilmer McLean</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 4 · THE CIVIL WAR</span>
-  <a href="#opener">Opener</a><a href="#s1">4.1 The Hard Hand of War</a><a href="#s2">4.2 The Eagle on the Button</a><a href="#s3">4.3 The Breaking Point</a><a href="#s4">4.4 The Republic of Suffering</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 4 · THE CIVIL WAR</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thure%20de%20Thulstrup%20-%20L.%20Prang%20and%20Co.%20-%20Battle%20of%20Gettysburg%20-%20Restoration%20by%20Adam%20Cuerden.jpg?width=2000" alt="A color lithograph of Union soldiers defending a ridge at Gettysburg under heavy fire, with smoke and flags above the battle line." style="object-position:50% 45%;transform:scale(1.07)"></div>
   <div class="opener-head">
     <div class="chapnum">4</div>
@@ -418,9 +506,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 4.1: The Hard Hand of War: Resources, Strategy, and Total War</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 4.1: The Hard Hand of War: Resources, Strategy, and Total War">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>4.1</b></div>
     <h2>The Hard Hand of War: Resources, Strategy, and Total War</h2>
@@ -431,7 +520,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">From Romance to Reality</h3>
+    <h3 class="head" id="s1-h1">From Romance to Reality</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In April 1861, a wave of patriotic fervor swept across the divided nation, masking the terrifying reality of the struggle to come. Both Northern “shopkeepers” and Southern “cavaliers” initially viewed the war as a short-lived adventure, believing that a single, decisive engagement would settle the issue. However, the early shock of combat soon revealed that this “house divided” would only be mended through an agonizing process of industrial and human sacrifice. This chapter explores how the Civil War evolved from a limited insurrection into a “total war” of exhaustion that fundamentally redefined the American state.</p>
@@ -442,7 +531,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.1 · PART 1</span><b>The Shattered Illusion</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 4.1 · PART 1</span><b>The Shattered Illusion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The war’s opening act was characterized by a naive belief in a swift victory, but the bloody debacle at <b>Bull Run</b> served as a sobering rebuke to these fantasies, proving that the rebellion could not be suppressed in a mere ninety days. As the conflict transitioned into a long-term contest of organizational capacity, the North’s superior <dfn id="t-industrial-mobilization">Industrial Mobilization</dfn> became the true engine of Union power, converting sewing machine factories into armories and utilizing vast railroad networks to project force deep into the South. While the Confederacy relied on the defensive advantages of its rugged geography and the tactical brilliance of its leadership to negate numerical disparities, the war rapidly transformed into a modern “clash of civilizations” defined by material output and logistical reach.</p>
@@ -454,7 +543,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Illusion of a Short War</h3>
+    <h3 class="head" id="s1-h2">The Illusion of a Short War</h3>
     <div class="pair">
       <div class="body">
         <p>When the cannons fell silent at Fort Sumter in April 1861, a wave of patriotic hysteria swept across both the North and the South, masking the terrifying reality of the struggle to come. In Northern city squares and Southern village greens, bands played brassy anthems, flags waved from every window, and young men rushed to enlistment offices in a feverish competition for glory. Many were terrified that the fighting would be over before they could see “the elephant”—a common soldiers’ slang for experiencing the visceral reality of combat. This romanticized view of war as a gallant, short-lived adventure was shared by the highest levels of government. Abraham Lincoln initially called for only 75,000 volunteers to serve for a mere ninety days, a timeline that reflected the naive belief that the southern “rebellion” was a localized insurrection that could be suppressed by a single, decisive police action.</p>
@@ -481,7 +570,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Balance of Power: Industrial Mobilization</h3>
+    <h3 class="head" id="s1-h3">The Balance of Power: Industrial Mobilization</h3>
     <div class="pair">
       <div class="body">
         <p>As the initial shock of Bull Run faded, the conflict settled into a contest of resources and organizational capacity. On paper, the disparity between the two sides was staggering, representing a “clash of civilizations” between an industrializing, modernizing North and a static, agrarian South. The Union possessed every material advantage necessary to wage a modern war. The North had a population of 22 million, compared to the South’s 9 million—and of that Southern population, nearly 4 million were enslaved people who, at the war’s outset, were seen by the Confederacy only as labor, not as potential soldiers. This demographic weight meant the North could sustain horrific losses and still field fresh armies, while every Confederate casualty was a blow that could not be easily replaced.</p>
@@ -496,7 +585,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.1 · PART 2</span><b>Geographic Strangulation and Social Frictions</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 4.1 · PART 2</span><b>Geographic Strangulation and Social Frictions</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">To win a prolonged conflict, Northern strategists adopted the <dfn id="t-anaconda-plan">Anaconda Plan</dfn>, a grand blueprint designed to slowly strangulate the Southern economy through a massive naval blockade and the seizure of the Mississippi River. This period of geographic siege also sparked a technological revolution on the water, as the first clash of <b>Ironclads (Monitor vs. Merrimack)</b> signaled the end of the age of wooden warships. However, the mounting human cost of these strategies strained the social fabric of both regions, leading to the implementation of unpopular <dfn id="t-conscription">Conscription</dfn> laws and violent domestic unrest. To maintain order amidst this internal dissent, President Lincoln took the controversial step of suspending the writ of <b>Habeas Corpus</b>, illustrating how the pressures of modern war began to erode traditional boundaries of American governance.</p>
@@ -508,7 +597,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Anaconda Plan</h3>
+    <h3 class="head" id="s1-h4">The Anaconda Plan</h3>
     <div class="pair">
       <div class="body">
         <p>The North’s grand strategy was formulated early in the war by General Winfield Scott, the aging hero of the Mexican-American War. Scott was one of the few leaders who foresaw the length and brutality of the coming conflict. He argued against a direct, head-on invasion of the South, which he believed would result in a bloody stalemate. Instead, he proposed a method of economic and geographic strangulation known as the <b>Anaconda Plan</b>. Like the giant snake that slowly squeezes the life out of its prey, Scott’s plan aimed to isolate the Confederacy from the rest of the world and then crush it from within.</p>
@@ -564,7 +653,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Dissent and the Draft</h3>
+    <h3 class="head" id="s1-h5">Dissent and the Draft</h3>
     <div class="pair">
       <div class="body">
 
@@ -603,7 +692,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.1 · PART 3</span><b>The Grinding Path to Total Destruction</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 4.1 · PART 3</span><b>The Grinding Path to Total Destruction</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By 1864, the conflict had discarded the last vestiges of 18th-century chivalry in favor of a brutal, industrialized struggle. General <b>Ulysses S. Grant</b> implemented a relentless <b>War of Attrition</b>, leveraging the North’s population advantage to continuously engage <b>Robert E. Lee</b> and the <b>Army of Northern Virginia</b> in high-casualty battles that the South could not afford. Simultaneously, <b>William Tecumseh Sherman</b> unleashed a new philosophy of <dfn id="t-total-war">Total War</dfn>, targeting not just enemy soldiers but the very infrastructure of the Southern home front. Through his devastating <b>March to the Sea</b>, Sherman brought the “hard hand of war” to the civilian population, shattering the Southern economy and proving that the Confederate government was powerless to protect its citizens.</p>
@@ -615,7 +704,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The War of Attrition: Grant, Sherman, and the End of Chivalry</h3>
+    <h3 class="head" id="s1-h6">The War of Attrition: Grant, Sherman, and the End of Chivalry</h3>
     <div class="pair">
       <div class="body">
         <p>By 1864, the war had evolved into a brutal, industrialized struggle that discarded the last vestiges of 18th-century chivalry. Abraham Lincoln finally found the commander he needed in <b>Ulysses S. Grant</b>, whom he promoted to general-in-chief. Grant was a “modern” general who understood a grim mathematical reality: the North could replace its losses, while the South could not. He launched a coordinated, relentless offensive across all theaters of war, designed to engage the Confederate armies simultaneously so they could not reinforce each other.</p>
@@ -630,7 +719,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The March to the Sea</h3>
+    <h3 class="head" id="s1-h7">The March to the Sea</h3>
     <div class="pair">
       <div class="body">
         <p>In late 1864, Sherman began his famous <b>March to the Sea</b>. He cut his own supply lines and led 60,000 veteran troops on a 285-mile trek from Atlanta to the coastal city of Savannah. Along a path sixty miles wide, Sherman’s troops lived off the land, confiscating livestock, burning cotton gins, and destroying anything of military or economic value. They tore up railroad tracks, heating the iron rails over bonfires and twisting them around trees—creating “Sherman’s neckties” that rendered the tracks useless. By bringing the “hard hand of war” to the civilian population, Sherman sought to prove that the Confederate government was powerless to protect its citizens.</p>
@@ -684,10 +773,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 4.2: The Eagle on the Button: Emancipation, Black Service, and Citizenship</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 4.2: The Eagle on the Button: Emancipation, Black Service, and Citizenship">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>4.2</b></div>
     <h2>The Eagle on the Button: Emancipation, Black Service, and Citizenship</h2>
@@ -698,7 +788,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Transformation of the Union Cause</h3>
+    <h3 class="head" id="s2-h1">The Transformation of the Union Cause</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">At the onset of the Civil War, the North’s primary objective was a conservative legal struggle to suppress an internal insurrection and preserve the Union as it existed . However, the war’s character fundamentally shifted as enslaved people took the initiative to seek freedom within Union lines, forcing a change in federal policy . This grassroots movement, combined with strategic military needs, compelled President Lincoln to expand the war’s purpose into a moral crusade against the institution of slavery. Through the recruitment of black soldiers and the pursuit of permanent constitutional change, the United States began to forge a new national identity rooted in universal liberty. This chapter explores how the “eagle on the button” came to symbolize the revolutionary transition from property to citizen</p>
@@ -709,7 +799,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.2 · PART 1</span><b>The Evolution of Freedom and Strategic Necessity</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 4.2 · PART 1</span><b>The Evolution of Freedom and Strategic Necessity</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the early years of the conflict, President Lincoln navigated a treacherous political landscape, balancing the military necessity of keeping the slaveholding Border States loyal while managing the growing demand for abolition. The tidy legal boundaries of the war were soon dismantled by the “<dfn id="t-contrabands">contraband</dfn>“ policy, which allowed the Union to seize the labor force of the rebellion as a military resource. This strategic shift eventually led to the Emancipation Proclamation, a masterstroke of political calculation that redefined the Union’s mission and effectively ended the threat of European intervention on behalf of the Confederacy.</p>
@@ -721,7 +811,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Political Tightrope</h3>
+    <h3 class="head" id="s2-h2">The Political Tightrope</h3>
     <div class="pair">
       <div class="body">
         <p>In the spring of 1861, as the first regiments of Northern volunteers marched toward the front lines, the official purpose of the war was clear, singular, and conservative: the preservation of the Union. For President Abraham Lincoln, the conflict was primarily a legal and constitutional struggle to prove that a democratic government could survive an internal insurrection. In his First Inaugural Address, Lincoln had been careful to reassure Southerners that he had no intention of interfering with slavery where it already existed, stating explicitly that he had “no lawful right to do so, and I have no inclination to do so.” This position was not merely a personal preference but a calculated political necessity. The North was not a monolith of abolitionist sentiment; many Northern Democrats and conservative Republicans were willing to fight for the flag and the Constitution, but they were not yet prepared to fight for the social revolution of emancipation.</p>
@@ -735,7 +825,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Contraband Policy</h3>
+    <h3 class="head" id="s2-h3">The Contraband Policy</h3>
     <div class="pair">
       <div class="body">
         <p>The turning point occurred in May 1861 at Fort Monroe in Virginia. When three enslaved men fled to the fort, General Benjamin Butler—a former lawyer with a keen sense of legal irony—refused to return them. He argued that since the Confederacy claimed enslaved people as property and was using that property to build fortifications and grow food for their armies, the Union had the right to seize them as <b>Contrabands</b> of war. Just as the army could seize Confederate horses, wagons, or cannons, Butler argued, it could seize (and effectively free) the labor force of the rebellion.</p>
@@ -759,7 +849,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Strategic Logic of Emancipation</h3>
+    <h3 class="head" id="s2-h4">The Strategic Logic of Emancipation</h3>
     <div class="pair">
       <div class="body">
         <p>By the summer of 1862, the military situation for the Union had reached a dangerous crisis. In the East, the Army of the Potomac had been repulsed from the outskirts of Richmond during the Peninsular Campaign, and Southern morale was soaring. Lincoln realized that the “limited war” of 1861 was no longer sustainable. To win, the Union had to strike at the heart of the Southern social and economic system. Emancipation was no longer just a moral or humanitarian question; it had become a cold, strategic military necessity. By freeing the enslaved people in the South, the Union would destroy the Confederacy’s primary labor force, ignite internal chaos within the rebel states, and provide a new, vital source of manpower for the Northern armies. Furthermore, Lincoln recognized the profound diplomatic implications of such a move. Public opinion in Great Britain and France was strongly abolitionist. If the Union war effort became an explicit crusade for freedom, it would be politically impossible for the European powers to intervene on behalf of the Confederacy, despite their desperate desire for Southern cotton.</p>
@@ -776,7 +866,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.2 · PART 2</span><b>Valor, Politics, and the Constitutional Mandate</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 4.2 · PART 2</span><b>Valor, Politics, and the Constitutional Mandate</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The inclusion of African American soldiers into the Union ranks provided the indispensable manpower and moral weight needed to secure a total victory. Their service on the battlefield shattered racial stereotypes and provided the essential justification for a broader definition of American <dfn id="t-citizenship">citizenship</dfn>. As the war reached its climax, political triumphs in the Election of 1864 and the hard-won passage of the <dfn id="t-13th-amendment">13th Amendment</dfn> ensured that the destruction of slavery would be a permanent, legally unassailable reality rather than a temporary wartime measure .</p>
@@ -788,7 +878,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">“Men of Color, to Arms!”: The United States Colored Troops</h3>
+    <h3 class="head" id="s2-h5">“Men of Color, to Arms!”: The United States Colored Troops</h3>
     <div class="pair">
       <div class="body">
         <p>One of the most radical and far-reaching provisions of the Emancipation Proclamation was the authorization for African Americans to serve in the United States military. For decades, white American society had debated whether black men had the courage, the intelligence, or the discipline to fight as soldiers. <b>Frederick Douglass</b>, the nation’s leading black intellectual and a former runaway himself, understood that military service was the most direct and undeniable path to full <b>Citizenship</b>. He became a tireless recruiter, famously telling his fellow African Americans, “Once let the black man get upon his person the brass letter, U.S., let him get an eagle on his button, and a musket on his shoulder and bullets in his pocket, there is no power on earth that can deny that he has earned the right to citizenship.”</p>
@@ -809,7 +899,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The%20Storming%20of%20Ft%20Wagner-lithograph%20by%20Kurz%20and%20Allison%201890.jpg?width=1400" alt="A color lithograph of soldiers climbing the sloping earthen wall of a fort at night under fire, with a flag raised near the top." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Fort Wagner, as pictured in 1890</span>Kurz &amp; Allison’s 1890 lithograph, <i>The Storming of Fort Wagner</i>, pictures the July 1863 assault by the 54th Massachusetts. It is an artist’s view made twenty-seven years later.<span class="credit">Image: Kurz &amp; Allison / <a href="https://commons.wikimedia.org/wiki/File:The_Storming_of_Ft_Wagner-lithograph_by_Kurz_and_Allison_1890.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Path to the 13th Amendment and the 1864 Election</h3>
+    <h3 class="head" id="s2-h6">The Path to the 13th Amendment and the 1864 Election</h3>
         <figure class="chart">
       <p class="figlabel"><span>FIGURE 4.7</span>Black Men in Union Blue</p>
       <p class="figsub">Nearly 180,000 served in the Army and 19,000 in the Navy, according to Section 4.2.</p>
@@ -846,7 +936,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Radical Vision and the Meaning of Liberty</h3>
+    <h3 class="head" id="s2-h7">The Radical Vision and the Meaning of Liberty</h3>
     <div class="pair">
       <div class="body">
         <p>While the 13th Amendment ended the legal existence of slavery, it did not resolve the question of what “freedom” would actually look like for four million formerly enslaved people. For the <b>Radical Republicans</b>, emancipation was only the first step in a much larger project of national reconstruction. They envisioned a South where the old planter aristocracy was stripped of its power and where African Americans were granted full civil and political rights, including the right to own land and the right to vote. This vision of a “biracial democracy” was a radical departure from the American past and faced intense opposition from Southern whites who were determined to maintain racial hierarchy through other means.</p>
@@ -868,10 +958,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 4.1: The Hard Hand of War: Resources, Strategy, and Total War</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 4.3: The Breaking Point: Antietam, Gettysburg, and Vicksburg</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 4.3: The Breaking Point: Antietam, Gettysburg, and Vicksburg">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>4.3</b></div>
     <h2>The Breaking Point: Antietam, Gettysburg, and Vicksburg</h2>
@@ -882,7 +973,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Pivot Toward Union Triumph</h3>
+    <h3 class="head" id="s3-h1">The Pivot Toward Union Triumph</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">By late 1862, the Confederacy appeared to be defying its “mathematical” disadvantages through daring leadership and critical victories on the battlefield. However, the war soon reached a series of “breaking points” where military outcomes dictated the political and moral future of the nation. From the bloody fields of Maryland to the high bluffs of the Mississippi, the tide of the conflict shifted as the North leveraged its industrial might and adopted a relentless strategy of attrition. This chapter explores how these pivotal moments—both in combat and in the halls of government—transformed a struggle for territory into a crusade for human liberty and national reconciliation.</p>
@@ -893,7 +984,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.3 · PART 1</span><b>Political Shifts and Tactical Masterpieces</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 4.3 · PART 1</span><b>Political Shifts and Tactical Masterpieces</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">This section examines the transition of the Civil War from a conventional military struggle to a revolutionary conflict. While the Battle of <dfn id="t-battle-of-antietam">Antietam</dfn> provided the “intangible” political capital necessary for President Lincoln to issue the Emancipation Proclamation, subsequent Confederate tactical successes highlighted the ongoing lethality of the Southern resistance. These events underscored how the “intangible” factors of leadership and morale could often outweigh raw resource advantages, as seen in Lee’s brilliance at Chancellorsville—a victory that nonetheless came at a devastating personal and strategic cost to the Confederacy.</p>
@@ -906,7 +997,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Gambles of 1862 |The Blood of Antietam</h3>
+    <h3 class="head" id="s3-h2">The Gambles of 1862 |The Blood of Antietam</h3>
     <div class="pair">
       <div class="body">
         <p>By the late summer of 1862, the Confederacy seemed to be defying the “mathematical impossibility” of its situation. Despite the Union’s overwhelming lead in population and industry, Robert E. Lee’s Army of Northern Virginia had successfully defended Richmond during the Seven Days Battles and humiliated the Union at the Second Battle of Bull Run. Lee realized, however, that a purely defensive war would eventually lead to exhaustion. The Union blockade was beginning to squeeze the Southern economy, and the “Cotton Diplomacy” that the South relied upon to bring Britain into the war was failing to produce results. Lee needed a decisive masterstroke—a victory on Northern soil that would demoralize the Union public, provide much-needed supplies for his hungry troops from the rich farms of Maryland and Pennsylvania, and, most importantly, convince Great Britain and France that the Confederacy was a viable nation deserving of formal diplomatic recognition.</p>
@@ -934,7 +1025,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Masterpiece and the Loss: Chancellorsville</h3>
+    <h3 class="head" id="s3-h3">The Masterpiece and the Loss: Chancellorsville</h3>
     <div class="pair">
       <div class="body">
         <p>Even after the setback at Antietam, the Army of Northern Virginia remained a formidable and lethal instrument under Lee’s command. In the spring of 1863, Lee faced yet another Union commander, General Joseph “Fighting Joe” Hooker, who had reorganized the Army of the Potomac into a force of 130,000 men—nearly double the size of Lee’s army. Hooker boasted that his plans were perfect and that “God have mercy on General Lee, for I will have none.” At <b>Chancellorsville</b>, Virginia, Lee responded to this threat with what many historians consider his greatest tactical masterpiece.</p>
@@ -948,7 +1039,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.3 · PART 2</span><b>The Decisive Summer of 1863</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 4.3 · PART 2</span><b>The Decisive Summer of 1863</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">July 1863 stands as the most critical turning point of the American Civil War. In the East, the Union seized the high ground at <dfn id="t-battle-of-gettysburg">Gettysburg</dfn> to thwart Robert E. Lee’s second invasion of the North, ending his ability to conduct major offensive operations. Simultaneously, in the West, Ulysses S. Grant’s persistent campaign against the “Gibraltar of the West” finally secured the Mississippi River for the Union. Together, these simultaneous victories shattered the Confederacy’s strategic momentum and physically split the rebellion in two, isolating its western resources from the eastern battlefields.</p>
@@ -960,7 +1051,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The High Water Mark: Gettysburg</h3>
+    <h3 class="head" id="s3-h4">The High Water Mark: Gettysburg</h3>
     <div class="pair">
       <div class="body">
         <p>Determined to maintain the momentum and relieve the pressure on the Confederate interior—which was beginning to suffer from the Union blockade and internal dissent—Lee launched a second invasion of the North in the summer of 1863. He hoped a victory in the North would strengthen the Northern peace movement and force Lincoln to the negotiating table. He was pursued by the Army of the Potomac, now under the command of <b>General George Meade</b>. The two forces stumbled into each other at the crossroads town of Gettysburg on July 1, 1863.</p>
@@ -981,7 +1072,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gettysburg%20Address%20Bliss%20copy.jpg?width=1600" alt="Two pages of Lincoln’s handwriting, the Bliss copy of the Gettysburg Address." loading="lazy" style="height:auto"><figcaption><span class="phlabel">The Bliss copy</span>The Bliss copy of the Gettysburg Address, the fifth and final draft, which Lincoln wrote out in March 1864, about four months after he spoke at Gettysburg.<span class="credit">Image: Abraham Lincoln / <a href="https://commons.wikimedia.org/wiki/File:Gettysburg_Address_Bliss_copy.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Breaking the Backbone: <dfn id="t-siege-of-vicksburg">Vicksburg</dfn> and the River War</h3>
+    <h3 class="head" id="s3-h5">Breaking the Backbone: <dfn id="t-siege-of-vicksburg">Vicksburg</dfn> and the River War</h3>
     <div class="pair">
       <div class="body">
         <p>While the guns roared in Pennsylvania, a different but equally decisive drama was reaching its climax a thousand miles away on the <b>Mississippi River</b>. For nearly a year, <b>Ulysses S. Grant</b> had been obsessively focused on capturing the city of Vicksburg, Mississippi. Vicksburg was the last Confederate stronghold on the river; its high bluffs allowed Confederate batteries to control all traffic on the waterway, effectively splitting the Confederacy in two. As long as Vicksburg held, the Union could not fully implement the Anaconda Plan.</p>
@@ -995,7 +1086,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.3 · PART 3</span><b>Total War</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 4.3 · PART 3</span><b>Total War</b></div>
         <figure class="chart">
       <p class="figlabel"><span>FIGURE 4.10</span>Two Victories in Four Days, July 1863</p>
       <p class="figsub">The Union’s turning point in the East and the West, according to Section 4.3.</p>
@@ -1020,7 +1111,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The War of Attrition: Grant vs. Lee</h3>
+    <h3 class="head" id="s3-h6">The War of Attrition: Grant vs. Lee</h3>
     <div class="pair">
       <div class="body">
         <p>By 1864, the “intangible” factor of leadership had finally shifted in the Union’s favor. Lincoln appointed Grant as general-in-chief of all Union armies. Grant brought a new, relentless philosophy to the Eastern theater. He understood that the North’s material and demographic superiority allowed it to sustain a <b>War of Attrition</b> that the South could not survive. In a series of brutal engagements known as the Overland Campaign—the <b>Wilderness</b>, Spotsylvania, and Cold Harbor—Grant hurled his troops against Lee’s entrenched lines.</p>
@@ -1046,7 +1137,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Final Collapse</h3>
+    <h3 class="head" id="s3-h7">The Final Collapse</h3>
     <div class="pair">
       <div class="body">
         <p>While Grant held Lee in a death grip at Petersburg, General William Tecumseh Sherman completed his March to the Sea and turned north through the Carolinas, destroying the Confederacy’s economic heart and shattering the morale of the civilian population. By the spring of 1865, the Confederate home front had collapsed. Desertion rates in Lee’s army soared as soldiers received letters from home detailing the destruction wrought by Sherman’s troops and the starvation of their families.</p>
@@ -1109,10 +1200,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 4.2: The Eagle on the Button: Emancipation, Black Service, and Citizenship</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 4.4: The Republic of Suffering: Death, Disease, Captivity, and Federal Duty</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 4.4: The Republic of Suffering: Death, Disease, Captivity, and Federal Duty">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>4.4</b></div>
     <h2>The Republic of Suffering: Death, Disease, Captivity, and Federal Duty</h2>
@@ -1123,7 +1215,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Transformation of Mourning</h3>
+    <h3 class="head" id="s4-h1">The Transformation of Mourning</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The American Civil War brought a scale of carnage that shattered 19th-century expectations of a peaceful end. Before the conflict, families found solace in the “Good Death,” a ritualized passing at home, but the battlefield replaced this with anonymous, violent destruction. This unprecedented volume of death forced a total reorganization of American medicine, government responsibility, and the culture of grief. As the nation grappled with “ambiguous loss,” it birthed new institutions—from national cemeteries to professionalized nursing—that forever changed the relationship between the citizen and the state.</p>
@@ -1134,7 +1226,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.4 · PART 1</span><b>The Reality of Industrial Warfare</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 4.4 · PART 1</span><b>The Reality of Industrial Warfare</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The transition from the sentimental Victorian ideal of death to the brutal reality of the first “industrial” war marked a profound turning point in the American psyche. Technology like the Minie ball and the burgeoning medium of photography stripped away the romanticized glory of combat, bringing the visceral image of the bloated corpse directly into American parlors. While thousands fell in the screaming chaos of the battlefield, an even greater number succumbed to microscopic enemies—disease and infection—that claimed two lives for every one lost in combat. From the horrors of overcrowded prisoner-of-war camps to the psychological trauma of “Soldier’s Heart,” the war inflicted wounds that 19th-century society was desperately unprepared to heal.</p>
@@ -1146,7 +1238,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shattered Ideal: The Good Death vs. Industrial Slaughter</h3>
+    <h3 class="head" id="s4-h2">The Shattered Ideal: The Good Death vs. Industrial Slaughter</h3>
     <div class="pair">
       <div class="body">
         <p>To understand the trauma the Civil War inflicted on the American psyche, one must first understand how 19th-century Americans viewed the end of life. Deeply influenced by Victorian religious traditions, most Americans subscribed to the concept of <dfn id="t-the-good-death"><strong>The Good Death</strong></dfn>. In this ideal, death was not a cold, solitary event but a communal and spiritual ritual. A person was expected to die at home, surrounded by family members who would listen for “last words” that served as evidence of the dying person’s salvation. The family would then wash and prepare the body for burial in a local churchyard or a family plot. This process provided a sense of closure and ensured that the deceased remained part of the community’s memory. It was an essential part of the “ars moriendi”—the art of dying well.</p>
@@ -1163,7 +1255,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Unseen Enemy: Disease and the Medical Crisis</h3>
+    <h3 class="head" id="s4-h3">The Unseen Enemy: Disease and the Medical Crisis</h3>
     <div class="pair">
       <div class="body">
         <p>While the images of the battlefield were horrifying, the greatest killer in the Civil War was not the bullet or the bayonet; it was the microscopic world of bacteria and viruses. For every soldier who died of a combat wound, two died of disease. This 2:1 ratio reflected a massive “system failure” in 19th-century medical knowledge. When the war began, neither the Union nor the Confederacy understood the germ theory of disease. Doctors believed that “miasmas”—bad air or foul odors—caused sickness, and they had no concept of sterilization or basic hygiene.</p>
@@ -1204,7 +1296,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Horrors of Captivity: <dfn id="t-andersonville-prison">Andersonville</dfn> and Elmira</h3>
+    <h3 class="head" id="s4-h4">The Horrors of Captivity: <dfn id="t-andersonville-prison">Andersonville</dfn> and Elmira</h3>
     <div class="pair">
       <div class="body">
         <p>The breakdown of the system of prisoner exchanges in 1863 led to another catastrophic human cost: the rise of the massive prisoner of war (POW) camps. Earlier in the war, the two sides had operated under a “cartel” system where prisoners were regularly paroled or exchanged. However, when the Confederacy refused to exchange captured black soldiers—threatening instead to execute them or return them to slavery—the Lincoln administration suspended the exchanges. The result was a humanitarian disaster as both sides were forced to house tens of thousands of prisoners for which they were utterly unprepared.</p>
@@ -1249,7 +1341,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 4.4 · PART 2</span><b>The New National Responsibility</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 4.4 · PART 2</span><b>The New National Responsibility</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The catastrophic loss of life during the Civil War forced the United States government to assume an unprecedented role as the primary caretaker of the dead and the provider for survivors. No longer could the state remain a distant entity; it was now tasked with identifying the fallen through massive reburial programs and providing financial security for hundreds of thousands of widows and orphans. By establishing permanent landscapes of sacrifice and the nation’s first major social welfare program, the government transformed the anonymous slaughter of the war into a narrative of national purpose and shared responsibility</p>
@@ -1261,7 +1353,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Bureaucracy of Death: A New National Responsibility</h3>
+    <h3 class="head" id="s4-h5">The Bureaucracy of Death: A New National Responsibility</h3>
     <div class="pair">
       <div class="body">
         <p>The Civil War forced the United States government to assume a role it had never before imagined: the caretaker of the dead and the provider for the survivors. Before 1861, the federal government had no responsibility for the remains of its soldiers. If a man died in the Mexican-American War, he was buried where he fell, and his family was responsible for any marker or memorial. The scale of the Civil War made this individualist approach impossible. The nation faced a crisis of “unburied” and “unidentified” dead that threatened the social order and the morale of the citizenry.</p>
@@ -1276,7 +1368,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">From Trenches to Ledgers: Nationalizing the Dead</h3>
+    <h3 class="head" id="s4-h6">From Trenches to Ledgers: Nationalizing the Dead</h3>
         <figure class="chart">
       <p class="figlabel"><span>FIGURE 4.15</span>The Pension Bill, 1890s</p>
       <p class="figsub">The nation’s first major social welfare program, according to Section 4.4.</p>
@@ -1327,11 +1419,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 4.3: The Breaking Point: Antietam, Gettysburg, and Vicksburg</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: The Union Cause: Emancipation, 1858–1863</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: The Union Cause: Emancipation, 1858–1863">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The Union Cause</h2>
@@ -1339,7 +1432,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Union Cause</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Union Cause</h3>
       <p>Chapter 4 explores the era of the American Civil War, examining the conflict as the ultimate failure of the nation’s original political system. It traces how the deep structural divide over slavery widened until it snapped the country apart, shifting the war’s purpose from merely preserving the Union to fundamentally redefining the meaning of American freedom.</p>
       <p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 4. Answer the analysis questions that follow each document, and then complete the culminating Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1376,11 +1469,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 4.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 4.4: The Republic of Suffering: Death, Disease, Captivity, and Federal Duty</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>4</b></div><h2>Chapter 4 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#CDA70C" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5F1E6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5F1E6" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1393,12 +1487,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.1.3, 11.1.4).</li><li>Abraham Lincoln, Seventh Joint Debate with Stephen A. Douglas, Alton, Illinois, October 15, 1858 (National Park Service, Lincoln Home National Historic Site).</li><li>Emancipation Proclamation, January 1, 1863, The Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/19th_century/emancipa.asp">avalon.law.yale.edu/19th_century/emancipa.asp</a></li><li>James Henry Gooding to Abraham Lincoln, September 28, 1863, Freedmen and Southern Society Project, University of Maryland: <a href="https://freedmen.it-prod-webhosting.aws.umd.edu/gooding.htm">freedmen.it-prod-webhosting.aws.umd.edu/gooding.htm</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: The Union Cause: Emancipation, 1858–1863</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 4 · THE CIVIL WAR</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

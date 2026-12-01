@@ -367,19 +367,107 @@ figure.chart{overflow-x:auto}
 .sec-banner .num b{font-size:54px}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 16 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 5 · Boom, Bust, and War</a>
+<div class="sn-chap"><span class="n">16</span><div><small>CHAPTER</small><b>World War II at Home</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 16.1</span><span class="h">The Arsenal of Democracy</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Forging the Tools of Victory</a></li><li><a class="part" href="#s1-p1">PART 1<i>Mobilizing Industry and Innovation</i></a></li><li><a href="#s1-h2">The Industrial Giant Awakens</a></li><li><a href="#s1-h3">The War Production Board and Mass Production</a></li><li><a href="#s1-h4">The OSRD and Medical Miracles</a></li><li><a href="#s1-h5">Radar and the Atomic Threat</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Home Front</i></a></li><li><a href="#s1-h6">Shared Sacrifice and Daily Life</a></li><li><a href="#s1-h7">Victory Gardens, Bonds, and Conservation</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Economic and Social Legacy</i></a></li><li><a href="#s1-h8">The Military-Industrial Complex and the Changing Workforce</a></li><li><a href="#s1-h9">Industrial Dominance and the Post-War Legacy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-16.1/section-16-1-order-and-explain.html">Order and Explain: From Einstein’s Warning to 96,000 Aircraft, 1939–1944</a></li><li><a class="act-link" href="section-16.1/section-16-1-case-file.html">Case File: Government Power and Wartime Production, 1939–1961</a></li><li><a class="act-link" href="section-16.1/section-16-1-voice-check.html">Voice Check: Scientists Ask a Moral Question About the Atomic Bomb, 1945</a></li><li><a class="act-link" href="section-16.1/section-16-1-caption-and-defend.html">Caption and Defend: “Grow Your Own, Be Sure!”: A Victory Garden Poster, 1941–1945</a></li><li><a class="act-link" href="section-16.1/section-16-1-showdown.html">Showdown: Production Goals vs. Sacrifice: Roosevelt in 1942</a></li><li><a class="act-link" href="section-16.1/section-16-1-chronicle-clip.html">Data and Debate Clip: Out-Producing the Axis: The Miracle of Production</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 16.2</span><span class="h">Opportunity and Inequality in the Shadow of War</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Crucible of the Home Front</a></li><li><a class="part" href="#s2-p1">PART 1<i>Women in the Wartime Workforce and Military</i></a></li><li><a href="#s2-h2">Women and the Defense of the Nation</a></li><li><a href="#s2-h3">Women in Uniform</a></li><li><a class="part" href="#s2-p2">PART 2<i>African Americans and the Struggle for Equality</i></a></li><li><a href="#s2-h4">African Americans and the “Double V” Campaign</a></li><li><a href="#s2-h5">Federal Action, Migration, and Military Service</a></li><li><a class="part" href="#s2-p3">PART 3<i>Mexican American Experiences</i></a></li><li><a href="#s2-h6">Labor, Identity, and Conflict</a></li><li><a href="#s2-h7">The Zoot Suit Riots</a></li><li><a class="part" href="#s2-p4">PART 4<i>Urban Tensions</i></a></li><li><a href="#s2-h8">The Detroit Race Riot of 1943</a></li><li><a href="#s2-h9">The Legacy of Wartime Tensions</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-16.2/section-16-2-order-and-explain.html">Order and Explain: From Executive Order 8802 to the Detroit Riot, 1941–1943</a></li><li><a class="act-link" href="section-16.2/section-16-2-case-file.html">Case File: Jobs, Rights, and Violence on the Home Front, 1941–1943</a></li><li><a class="act-link" href="section-16.2/section-16-2-voice-check.html">Voice Check: A Telegram From Los Angeles During the Zoot Suit Riots, 1943</a></li><li><a class="act-link" href="section-16.2/section-16-2-caption-and-defend.html">Caption and Defend: “We Can Do It!”: A War Production Board Poster, 1942–1943</a></li><li><a class="act-link" href="section-16.2/section-16-2-showdown.html">Showdown: Two Executive Orders: Defense Jobs and the Women’s Army Corps</a></li><li><a class="act-link" href="section-16.2/section-16-2-chronicle-clip.html">American Chronicles Clip: The “Code Girls” Who Broke Axis Codes in Secret</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 16.3</span><span class="h">Prisoners in Their Own Land</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">From Pearl Harbor to Paranoia</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Descent into Hysteria</i></a></li><li><a href="#s3-h2">The Architecture of Suspicion</a></li><li><a href="#s3-h3">Life in the Relocation Centers</a></li><li><a class="part" href="#s3-p2">PART 2<i>Patriotism and the Legal Battle for Justice</i></a></li><li><a href="#s3-h4">Fighting for a Country That Denied Them Freedom</a></li><li><a href="#s3-h5">The Supreme Court and the Shadow of War</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-16.3/section-16-3-order-and-explain.html">Order and Explain: From Pearl Harbor to the Civil Liberties Act, 1941–1988</a></li><li><a class="act-link" href="section-16.3/section-16-3-case-file.html">Case File: Security, Race, and Rights for Japanese Americans, 1942–1988</a></li><li><a class="act-link" href="section-16.3/section-16-3-voice-check.html">Voice Check: The Japanese American Creed: A Nisei Pledge Before the Camps, 1941</a></li><li><a class="act-link" href="section-16.3/section-16-3-caption-and-defend.html">Caption and Defend: A Guard Tower at Manzanar, California</a></li><li><a class="act-link" href="section-16.3/section-16-3-showdown.html">Showdown: Black and Murphy: Two Opinions in Korematsu v. United States, 1944</a></li><li><a class="act-link" href="section-16.3/section-16-3-chronicle-clip.html">American Chronicles Clip: The 442nd Rescues the “Lost Battalion”</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 16.4</span><span class="h">The World America Made</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">Forging a New World Order from the Ashes of War</a></li><li><a class="part" href="#s4-p1">PART 1<i>Constructing a Global Peace Framework</i></a></li><li><a href="#s4-h2">The Architecture of International Peace</a></li><li><a href="#s4-h3">The Security Council and Human Rights</a></li><li><a class="part" href="#s4-p2">PART 2<i>Engineering a Stable Global Economy</i></a></li><li><a href="#s4-h4">The Bretton Woods System</a></li><li><a href="#s4-h5">Global Economic Stabilization</a></li><li><a class="part" href="#s4-p3">PART 3<i>Establishing International Law and Accountability</i></a></li><li><a href="#s4-h6">Individual Responsibility and the Nuremberg Trials</a></li><li><a href="#s4-h7">The Proceedings</a></li><li><a class="part" href="#s4-p4">PART 4<i>Domestic Transformations</i></a></li><li><a href="#s4-h8">The G.I. Bill of Rights</a></li><li><a href="#s4-h9">Economic Impacts and Inequities of the G.I. Bill</a></li><li><a class="part" href="#s4-p5">PART 5<i>The Atomic Age</i></a></li><li><a href="#s4-h10">The Origins of the Cold War</a></li><li><a href="#s4-h11">The Arms Race and the Architecture of Peace</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-16.4/section-16-4-order-and-explain.html">Order and Explain: Building the Postwar Order, 1944–1948</a></li><li><a class="act-link" href="section-16.4/section-16-4-case-file.html">Case File: Building a New Order: Veterans, Nations, and Human Rights, 1944–1948</a></li><li><a class="act-link" href="section-16.4/section-16-4-voice-check.html">Voice Check: Vietnam Quotes the American Declaration, 1945</a></li><li><a class="act-link" href="section-16.4/section-16-4-caption-and-defend.html">Caption and Defend: The Defendants at Nuremberg</a></li><li><a class="act-link" href="section-16.4/section-16-4-showdown.html">Showdown: Money and Justice: Two Postwar Rulebooks, 1944–1946</a></li><li><a class="act-link" href="section-16.4/section-16-4-chronicle-clip.html">Turning Points Clip: The Nuremberg Trial</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Executive Power and Civil Rights: Documents of the Home Front, 1941–1944</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Documents of the Home Front</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-16-world-war-ii-at-home.html"><small>LECTURE SLIDES</small>World War II at Home</a><a href="chapter-16-review.html"><small>CHAPTER REVIEW</small>Victory and Contradiction on the Home Front</a><a href="american-chronicles-go-for-broke.html"><small>AMERICAN CHRONICLES</small>“Go for Broke”: The Rescue of the Lost Battalion</a><a href="american-chronicles-the-invisible-army.html"><small>AMERICAN CHRONICLES</small>The Invisible Army: The “Code Girls” of World War II</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 16 · WORLD WAR II AT HOME</span>
-  <a href="#opener">Opener</a><a href="#s1">16.1 The Arsenal of Democracy</a><a href="#s2">16.2 Opportunity and Inequality in the Shadow of War</a><a href="#s3">16.3 Prisoners in Their Own Land</a><a href="#s4">16.4 The World America Made</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 16 · WORLD WAR II AT HOME</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Looking%20up%20one%20of%20the%20assembly%20lines%20at%20Ford%27s%20big%20Willow%20Run%20plant%2C%20where%20B-24E%20%28Liberator%29%20bombers%20are%20being%20made...%20-%20NARA%20-%20196389.jpg?width=2000" alt="A black-and-white photograph looking up at the long assembly line of B-24 Liberator bombers inside the vast Willow Run factory, with workers on platforms around the aircraft." style="object-position:50% 50%"></div>
   <div class="opener-head">
     <div class="chapnum">16</div>
@@ -422,9 +510,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 16.1: The Arsenal of Democracy</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 16.1: The Arsenal of Democracy">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>16.1</b></div>
     <h2>The Arsenal of Democracy</h2>
@@ -435,7 +524,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Forging the Tools of Victory</h3>
+    <h3 class="head" id="s1-h1">Forging the Tools of Victory</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the chilling winter of 1940, President Franklin D. Roosevelt warned the American people that they could no longer remain isolated from the world’s chaos, calling upon the nation to become the “great arsenal of democracy”. At that time, the U.S. military was relatively small, and the economy was still entangled in the Great Depression. However, through unprecedented government investment and total economic mobilization, the nation transformed into a global industrial powerhouse. This chapter explores how American factories, scientific laboratories, and civilian households united in a culture of shared sacrifice to overwhelm the Axis powers and secure an Allied victory.</p>
@@ -447,11 +536,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.1 · PART 1</span><b>Mobilizing Industry and Innovation</b></div><div class="solo">
+    <div class="act" id="s1-p1"><span>SECTION 16.1 · PART 1</span><b>Mobilizing Industry and Innovation</b></div><div class="solo">
         <p class="lead">To meet the demands of global warfare, the United States had to completely overhaul its stagnant economy and leverage its brightest minds. The federal government utilized massive deficit spending to stimulate industrial growth, effectively ending the Great Depression while establishing the War Production Board to oversee the rapid shift from civilian goods to military hardware. Simultaneously, the Office of Scientific Research and Development was created to give Allied forces a critical technological advantage, leading to groundbreaking developments like advanced radar systems, mass-produced penicillin, and the highly classified atomic bomb.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Industrial Giant Awakens</h3>
+    <h3 class="head" id="s1-h2">The Industrial Giant Awakens</h3>
     <div class="pair">
       <div class="body">
         <p>In the chilling winter of 1940, as Nazi Germany consolidated its grip on Europe and the Empire of Japan expanded its reach across Asia, President Franklin D. Roosevelt delivered one of the most consequential fireside chats of his presidency. He warned the American people that the United States could not remain an island of tranquility in a world of chaos. He famously declared that the nation must become the “great arsenal of democracy.” At that moment, however, the “arsenal” was largely a theoretical concept. The United States military was ranked eighteenth in the world, smaller than that of several minor European powers, and the economy was still entangled in the lingering web of the Great Depression. Millions remained unemployed, and the massive industrial infrastructure of the nation was geared toward the production of vacuum cleaners, refrigerators, and passenger cars rather than the tools of modern warfare.</p>
@@ -465,7 +554,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The War Production Board and Mass Production</h3>
+    <h3 class="head" id="s1-h3">The War Production Board and Mass Production</h3>
     <div class="pair">
       <div class="body">
         <p>The sheer scale of this economic reorientation required a centralized management system. To coordinate this Herculean effort, Roosevelt established the <dfn id="t-war-production-board-wpb">War Production Board (WPB)</dfn>. The WPB was granted sweeping authority over the American economy, acting as the primary architect of the nation’s industrial output. Its primary task was to oversee the conversion of existing peace-time industries into war-manufacturing centers. The board decided which materials—such as steel, aluminum, and rubber—would be prioritized for military use and which civilian industries would be forced to shut down or adapt. The most visible example of this conversion was the American automobile industry. In February 1942, the production of private passenger cars was halted entirely. Within months, the factories that had once produced civilian vehicles were churning out B-24 Liberator bombers, tanks, and armored scout cars. At the massive Willow Run plant in Michigan, Henry Ford applied his revolutionary assembly-line techniques to aviation, eventually producing one bomber every sixty-three minutes.</p>
@@ -494,7 +583,7 @@ figure.chart{overflow-x:auto}
         <p>Beyond shipbuilding and aviation, the WPB managed the distribution of raw materials to ensure no bottleneck could stall the front lines. This meant the government had to intervene in the very fabric of private enterprise, setting quotas and allocating resources like copper and rubber that were once freely traded. This intervention was the ultimate expression of “Total War,” where every resource of the state was harnessed for a single military objective. The result was an industrial output that the world had never seen. By 1944, American factories were producing more than twice as much war material as all the Axis nations—Germany, Italy, and Japan—combined. This massive disparity ensured that Allied commanders always had a surplus of equipment, allowing for the massive, material-heavy offensives that characterized the latter years of the war.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The OSRD and Medical Miracles</h3>
+    <h3 class="head" id="s1-h4">The OSRD and Medical Miracles</h3>
     <div class="pair">
       <div class="body">
         <p>While the assembly lines of the Midwest produced the steel and muscle of the war effort, the laboratories of American universities and secret government sites produced its “brain.” In 1941, Roosevelt created the <b>Office of Scientific Research and Development (OSRD)</b> to mobilize the nation’s scientific community. The OSRD was tasked with a singular goal: to ensure that American forces possessed a technological edge over the Axis powers. This collaboration between the military, private industry, and academia created advancements that would reshape the 20th century, ranging from life-saving medicines to the most destructive weapon in human history.</p>
@@ -507,7 +596,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Radar and the Atomic Threat</h3>
+    <h3 class="head" id="s1-h5">Radar and the Atomic Threat</h3>
     <div class="pair">
       <div class="body">
         <p>Technological innovations also revolutionized the way the war was fought in the air and at sea. The development and refinement of <b>radar</b> (Radio Detection and Ranging) allowed the Allies to “see” enemy aircraft and ships from great distances, regardless of weather conditions or time of day. Radar was instrumental in the Battle of Britain, allowing the Royal Air Force to intercept German bombers, and it later became a standard feature on American naval vessels. It helped hunt down Japanese carriers in the Pacific and German U-boats in the Atlantic. Similarly, sonar technology was improved to track submerged submarines using sound waves. These tools stripped the Axis of the element of surprise, turning the tide in the grueling Battle of the Atlantic and protecting the vital Liberty Ships that carried the nation’s industrial output. Without these “invisible” eyes, the Allied supply lines would have been severed by the German “wolf pack” submarine tactics.</p>
@@ -520,11 +609,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.1 · PART 2</span><b>The Home Front</b></div><div class="solo">
+    <div class="act" id="s1-p2"><span>SECTION 16.1 · PART 2</span><b>The Home Front</b></div><div class="solo">
         <p class="lead">The scale of World War II meant that the battle was fought just as fiercely in American kitchens and backyards as it was overseas. To sustain the immense industrial output required for victory, the federal government had to manage domestic consumption and call upon citizens to fund the war effort. This section examines the profound daily impact of the war on civilians, detailing the nationwide culture of shared sacrifice, the implementation of rationing, and the enthusiastic public participation in conservation and agricultural drives.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Shared Sacrifice and Daily Life</h3>
+    <h3 class="head" id="s1-h6">Shared Sacrifice and Daily Life</h3>
     <div class="pair">
       <div class="body">
         <p>The mobilization of the “Arsenal of Democracy” was not confined to factories and laboratories; it reached into every American kitchen, backyard, and wallet. For the civilian population, the war meant a complete departure from the “rugged individualism” of the past and a move toward a culture of shared sacrifice. Because the government was redirecting vast quantities of metal, fuel, and food to the military, the domestic market faced severe shortages. To manage this scarcity and prevent the economy from overheating, the federal government took unprecedented control over the daily lives of its citizens, essentially regulating what people could eat, where they could drive, and what they could wear.</p>
@@ -540,7 +629,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Victory Gardens, Bonds, and Conservation</h3>
+    <h3 class="head" id="s1-h7">Victory Gardens, Bonds, and Conservation</h3>
     <div class="pair">
       <div class="body">
 <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/"Grow%20Your%20Own%20Be%20Sure"%20-%20NARA%20-%20513660.jpg?width=900" alt="A World War II poster urging Americans to grow their own vegetables." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Grow your own</span>A U.S. government poster from the war years, titled “Grow Your Own, Be Sure,” encouraging Americans to plant victory gardens.<span class="credit">Image: U.S. government poster (NARA), Public domain / <a href="https://commons.wikimedia.org/wiki/File:"Grow%20Your%20Own%20Be%20Sure"%20-%20NARA%20-%20513660.jpg">Wikimedia Commons</a></span></figcaption></figure>
@@ -566,11 +655,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.1 · PART 3</span><b>The Economic and Social Legacy</b></div><div class="solo">
+    <div class="act" id="s1-p3"><span>SECTION 16.1 · PART 3</span><b>The Economic and Social Legacy</b></div><div class="solo">
         <p class="lead">The total mobilization of the American economy did more than just win the war; it permanently altered the nation’s social fabric and its future economic trajectory. The desperate need for wartime labor forced a re-evaluation of traditional roles, opening unprecedented opportunities for women and minorities on the factory floor. This section analyzes these dramatic demographic shifts, the rise of the military-industrial complex, and how America emerged from the conflict not just victorious, but as a dominant global economic superpower.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Military-Industrial Complex and the Changing Workforce</h3>
+    <h3 class="head" id="s1-h8">The Military-Industrial Complex and the Changing Workforce</h3>
     <div class="pair">
       <div class="body">
         <p>The total mobilization of the American economy for World War II did more than just win the war; it permanently transformed the relationship between the federal government and private industry. This era saw the emergence of what would later be called the “military-industrial complex,” a partnership where the government became the primary customer for the nation’s largest corporations. Because the need for war material was so urgent, the government favored companies that already possessed the infrastructure to scale up production rapidly. As a result, the top 100 American corporations received approximately two-thirds of all war contracts, leading to a significant consolidation of economic power that would persist in the post-war era. This concentration of wealth helped birth a new era of corporate dominance in American life.</p>
@@ -585,7 +674,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Industrial Dominance and the Post-War Legacy</h3>
+    <h3 class="head" id="s1-h9">Industrial Dominance and the Post-War Legacy</h3>
     <div class="pair">
       <div class="body">
         <p>By 1944, the United States was producing more than double the war material of all the Axis nations combined. This industrial dominance ensured that Allied commanders always had the equipment, fuel, and ammunition necessary to launch massive offensives like the invasion of Normandy. The sheer volume of material—from millions of rounds of ammunition to tens of thousands of trucks—overwhelmed the German and Japanese economies, which simply could not keep pace. When the war finally ended in 1945, the United States had transformed from a struggling, depressed nation into a global economic and military superpower. The “Arsenal of Democracy” had not only secured a victory over tyranny but had also laid the foundation for decades of American prosperity and global leadership in the second half of the 20th century. The mobilization had proved that American democracy, when pushed, possessed an industrial engine that no other system could match.</p>
@@ -627,10 +716,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 16.2: Opportunity and Inequality in the Shadow of War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 16.2: Opportunity and Inequality in the Shadow of War">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>16.2</b></div>
     <h2>Opportunity and Inequality in the Shadow of War</h2>
@@ -641,7 +731,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Crucible of the Home Front</h3>
+    <h3 class="head" id="s2-h1">The Crucible of the Home Front</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The onset of World War II created an unprecedented labor vacuum in the United States, forcing the nation to rapidly reconsider traditional gender and racial boundaries to keep the “Arsenal of Democracy” running. As millions of women and minorities stepped into high-paying industrial jobs and military roles, they fundamentally challenged the prevailing social norms of the early 20th century. However, this newfound economic mobility and social participation were frequently met with intense resistance, wage disparities, and violent racial backlash. Ultimately, the wartime home front became a deeply contested battlefield, setting the stage for the major cultural and civil rights conflicts that would define the post-war era.</p>
@@ -652,11 +742,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.2 · PART 1</span><b>Women in the Wartime Workforce and Military</b></div><div class="solo">
+    <div class="act" id="s2-p1"><span>SECTION 16.2 · PART 1</span><b>Women in the Wartime Workforce and Military</b></div><div class="solo">
         <p class="lead">Faced with a systemic crisis in industrial production, the federal government launched a massive propaganda campaign to normalize women performing heavy manufacturing work, effectively pulling millions into the defense sector. While women proved essential to the war effort as welders, shipfitters, and vital military auxiliary personnel, their advancement was meticulously framed as a temporary wartime necessity. Despite taking on double burdens and enduring skepticism, their unprecedented wartime autonomy planted the seeds for post-war cultural friction when they were expected to return to domesticity.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Women and the Defense of the Nation</h3>
+    <h3 class="head" id="s2-h2">Women and the Defense of the Nation</h3>
     <div class="pair">
       <div class="body">
         <p>The onset of World War II created a labor vacuum in the United States that was unlike any the nation had ever experienced in its industrial history. As millions of young men donned uniforms and shipped out to the European and Pacific theaters of combat, the massive industrial machinery of the “Arsenal of Democracy” faced a desperate, mounting shortage of workers. This was not a localized problem; it was a systemic crisis that threatened to stall the very assembly lines required to keep Allied armies in the field. To solve this existential threat to production, the federal government and private industry were forced to turn to a demographic that had previously been largely excluded from heavy industrial labor: American women. This shift was not merely a pragmatic change in the workforce; it represented a fundamental and often jarring challenge to the prevailing gender norms of the early 20th century, which dictated that a woman’s primary and natural sphere was strictly within the domestic home.</p>
@@ -674,7 +764,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Women in Uniform</h3>
+    <h3 class="head" id="s2-h3">Women in Uniform</h3>
     <div class="pair">
       <div class="body">
         <p>The military also opened its doors to women in unprecedented ways, leading to the creation of several female auxiliary units. The most prominent of these was the <b>WAACs (Women’s Army Auxiliary Corps)</b>, which was later granted full military status as the Women’s Army Corps (WAC). Under the leadership of Director Oveta Culp Hobby, women in the WAACs served in a wide array of non-combat roles, including nurses, radio operators, mechanics, and clerical staff. By taking over these essential behind-the-lines duties, women freed up hundreds of thousands of men for direct combat service. Similar programs were established in other branches, such as the Navy’s WAVES and the Coast Guard’s SPARS. Despite the professional and vital nature of their service, these women often faced intense skepticism, ridicule, and even harassment from male soldiers and officers who viewed the military as a sacred masculine space. The performance of these women, however, was exemplary, and their service paved the way for the eventual integration of women into the regular armed forces in the decades to come.</p>
@@ -687,11 +777,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.2 · PART 2</span><b>African Americans and the Struggle for Equality</b></div><div class="solo">
+    <div class="act" id="s2-p2"><span>SECTION 16.2 · PART 2</span><b>African Americans and the Struggle for Equality</b></div><div class="solo">
         <p class="lead">For African Americans, fighting fascism abroad highlighted the painful paradox of enduring systemic, state-sanctioned segregation at home. Utilizing the urgency of the global crisis, Black leaders and labor organizers strategically demanded immediate economic and civil rights, forcing the federal government to issue landmark executive protections against employment discrimination. This era of federal intervention and massive industrial opportunity accelerated demographic shifts and laid the crucial organizational groundwork—both in civilian activism and through the valor of segregated military units—for the future Civil Rights Movement.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">African Americans and the “Double V” Campaign</h3>
+    <h3 class="head" id="s2-h4">African Americans and the “Double V” Campaign</h3>
     <div class="pair">
       <div class="body">
         <p>For African Americans, World War II presented a profound and painful paradox that could not be ignored. While the United States was officially engaged in a global crusade to defeat the forces of fascism and racial supremacy in Europe and Asia, the nation continued to practice systemic, state-sanctioned segregation and brutal discrimination within its own borders. This glaring hypocrisy was at the center of the Black wartime experience. In response, African American leaders and the Black press launched the <dfn id="t-double-v-campaign"><strong>Double V Campaign</strong></dfn>. The “Double V” stood for “Victory over our enemies at home and victory over our enemies on the battlefields abroad.” This movement was a sophisticated political strategy that sought to use the urgency of the war effort and the nation’s rhetoric of freedom as leverage to demand immediate civil rights, economic equality, and an end to Jim Crow segregation.</p>
@@ -706,7 +796,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Federal Action, Migration, and Military Service</h3>
+    <h3 class="head" id="s2-h5">Federal Action, Migration, and Military Service</h3>
     <div class="pair">
       <div class="body">
         <p>The prospect of a massive racial protest in the nation’s capital during a global crisis was a nightmare for the Roosevelt administration. Roosevelt feared that such a demonstration would not only embarrass the United States on the world stage—providing ammunition for Axis propaganda—but would also lead to racial violence and disrupt vital war production. After intense negotiations, Randolph agreed to cancel the march in exchange for a major federal intervention. On June 25, 1941, Roosevelt issued <dfn id="t-executive-order-8802"><strong>Executive Order 8802</strong></dfn>, which prohibited “discrimination in the employment of workers in defense industries or government because of race, creed, color, or national origin.” This was a landmark moment in American history; it was the first time since the end of Reconstruction that the federal government had taken direct, executive action to protect the economic rights of African Americans.</p>
@@ -732,11 +822,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.2 · PART 3</span><b>Mexican American Experiences</b></div><div class="solo">
+    <div class="act" id="s2-p3"><span>SECTION 16.2 · PART 3</span><b>Mexican American Experiences</b></div><div class="solo">
         <p class="lead">The insatiable demand for labor profoundly disrupted the demographic landscape, drawing Mexican guest workers into American agriculture and fueling massive migrations into overcrowded industrial boomtowns. While marginalized groups found increased economic mobility and forged powerful new cultural identities, these shifts triggered severe, reactionary violence from white residents and military personnel. Devastating clashes in cities like Los Angeles and Detroit exposed the deep, volatile racial fissures within the United States, proving that social progress during the war was met with fierce and deadly opposition.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Labor, Identity, and Conflict</h3>
+    <h3 class="head" id="s2-h6">Labor, Identity, and Conflict</h3>
     <div class="pair">
       <div class="body">
         <p>The labor shortages of World War II also had a profound and complex impact on the Mexican American community, particularly in the Southwest and in rapidly growing urban centers. As the “Arsenal of Democracy” drained the rural workforce, the nation’s agricultural sector faced a crisis of production. To meet the desperate need for farm labor as American laborers joined the military or moved to high-paying factory jobs, the United States and Mexican governments negotiated a series of agreements known as the <dfn id="t-bracero-program"><strong>Bracero Program</strong></dfn> in 1942. Under this program, thousands of Mexican guest workers, known as <i>braceros</i>, were legally brought into the United States to work on farms and railroads. While the program was essential for maintaining the nation’s food supply during the war, the workers themselves often endured grueling physical conditions, substandard housing, and persistent racial discrimination from the local communities where they were stationed.</p>
@@ -750,7 +840,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Zoot Suit Riots</h3>
+    <h3 class="head" id="s2-h7">The Zoot Suit Riots</h3>
     <div class="pair">
       <div class="body">
         <p>To many white sailors and soldiers stationed in Los Angeles, however, the zoot suit was viewed as a symbol of delinquency and lack of patriotism. Because the suits used an excessive amount of fabric, they were seen as a deliberate violation of wartime wool rationing. This perception was encouraged by local newspapers that characterized “zoot-suiters” as dangerous gang members and draft dodgers. In the summer of 1943, these simmering tensions exploded into the <dfn id="t-zoot-suit-riots"><strong>Zoot Suit Riots</strong></dfn>. For several nights, mobs of white sailors, soldiers, and civilians roamed the streets of Los Angeles and surrounding neighborhoods like East L.A., seeking out anyone wearing a zoot suit. The attackers beat the youths, stripped them of their clothes, and in many cases, burned the suits in the street.</p>
@@ -773,11 +863,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.2 · PART 4</span><b>Urban Tensions</b></div><div class="solo">
+    <div class="act" id="s2-p4"><span>SECTION 16.2 · PART 4</span><b>Urban Tensions</b></div><div class="solo">
         <p class="lead">As hundreds of thousands of new residents poured into industrial “boomtowns,” extreme overcrowding and rigid housing segregation created a volatile “powder keg” atmosphere across the nation. These underlying racial prejudices ignited in deadly conflicts like the 1943 Detroit Race Riot, which required federal troops to suppress and highlighted the government’s inadequate response to systemic urban issues. Ultimately, the wartime period forced irreversible social transformations, proving that the path to a more inclusive democracy would be paved with intense struggle.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Detroit Race Riot of 1943</h3>
+    <h3 class="head" id="s2-h8">The Detroit Race Riot of 1943</h3>
     <div class="pair">
       <div class="body">
         <p>As the Second Great Migration accelerated, bringing hundreds of thousands of new residents into the nation’s industrial “boomtowns,” the social and physical infrastructure of these cities began to buckle under the sheer weight of the sudden population surge. The most critical and volatile issue was the lack of adequate housing. In cities like Detroit, which was heralded as the “city of the future” because of its staggering output of tanks and planes, the population grew so rapidly that there were simply not enough homes to accommodate the new arrivals. This led to extreme overcrowding, with many families forced to live in substandard, cramped conditions. Because of rigid housing segregation, Black and white workers were often forced into close proximity in neighborhoods that were not designed for such density. This overcrowding, combined with the stress of long work hours, the heat of the summer, and the underlying racial prejudices of the era, created a “powder keg” atmosphere.</p>
@@ -802,7 +892,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of Wartime Tensions</h3>
+    <h3 class="head" id="s2-h9">The Legacy of Wartime Tensions</h3>
     <div class="pair">
       <div class="body">
         <p>The government’s response to these urban tensions was often reactive and inadequate. While the FEPC continued to address discrimination in the workplace, there was almost no federal effort to solve the systemic issues of housing segregation, urban poverty, or police brutality that were the true root causes of the violence. The Detroit Race Riot was a sobering reminder that while the United States was united against external enemies like Hitler and Tojo, it remained deeply and dangerously divided by the internal enemy of racism. For many African Americans, the riots of 1943 were a sign that the promise of the “Double V” was still a distant and difficult reality. The violence underscored the fact that social progress during the war was not an inevitable byproduct of economic growth, but rather a series of hard-won and fragile victories that were met with fierce, often deadly, opposition.</p>
@@ -838,10 +928,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 16.1: The Arsenal of Democracy</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 16.3: Prisoners in Their Own Land</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 16.3: Prisoners in Their Own Land">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>16.3</b></div>
     <h2>Prisoners in Their Own Land</h2>
@@ -852,7 +943,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">From Pearl Harbor to Paranoia</h3>
+    <h3 class="head" id="s3-h1">From Pearl Harbor to Paranoia</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the traumatic aftermath of the attack on Pearl Harbor, the United States was consumed by a domestic panic that threatened the very foundations of its constitutional order. While the military scrambled to defend the Pacific, a war of perception and prejudice erupted on the home front. This climate of fear led to the systemic targeting and mass displacement of Japanese Americans, prioritizing perceived national security over fundamental civil liberties. Chapter 16, Section 3 explores how racial animosity and a failure of leadership resulted in one of the most profound constitutional crises in American history, leaving a lasting impact on the nation’s legal landscape.</p>
@@ -863,11 +954,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.3 · PART 1</span><b>The Descent into Hysteria</b></div><div class="solo">
+    <div class="act" id="s3-p1"><span>SECTION 16.3 · PART 1</span><b>The Descent into Hysteria</b></div><div class="solo">
         <p class="lead">Following the shock of December 7, deeply rooted racial prejudices and unfounded rumors of a treacherous hidden group transformed into a national security crisis. Fueled by panic and a failure of federal leadership, the government authorized the forced removal of approximately 120,000 Japanese Americans, stripping them of their homes, businesses, and civil liberties. These individuals, spanning both the immigrant and American-born generations, were sent to desolate internment camps where they endured grueling physical conditions and the profound psychological trauma of being imprisoned by their own country.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architecture of Suspicion</h3>
+    <h3 class="head" id="s3-h2">The Architecture of Suspicion</h3>
     <div class="pair">
       <div class="body">
         <p>In the traumatic months following the attack on Pearl Harbor, the United States was gripped by a level of domestic panic that threatened the very foundations of its constitutional order. While the military scrambled to defend the Pacific, a different kind of war was being waged on the home front—a war of perception and prejudice. This climate of fear was particularly acute on the West Coast, where a large and vibrant Japanese American community had lived for decades. However, this community was already operating within a landscape of systemic exclusion. Long before 1941, nativist groups, labor unions, and politicians had pushed for laws like the Gentlemen’s Agreement and the Immigration Act of 1924, which barred Japanese immigrants from attaining citizenship and restricted their ability to own land.</p>
@@ -886,7 +977,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Life in the Relocation Centers</h3>
+    <h3 class="head" id="s3-h3">Life in the Relocation Centers</h3>
     <div class="pair">
       <div class="body">
         <p>The 120,000 Japanese Americans removed from the West Coast were eventually settled into ten permanent <dfn id="t-internment-camps">Internment Camps</dfn> (officially called “relocation centers”) located in desolate, windsate regions across the American interior. Managed by the <b>War Relocation Authority</b>, these camps were essentially prison cities. Locations like <b>Manzanar</b> in the California desert, Poston in Arizona, and Topaz in Utah were chosen for their isolation. The camps were surrounded by barbed-wire fences and patrolled by armed guards in watchtowers. For the families living inside, the reality of their incarceration was inescapable; the guns in the towers were pointed inward, at the very people the government claimed it was “protecting.”</p>
@@ -901,11 +992,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.3 · PART 2</span><b>Patriotism and the Legal Battle for Justice</b></div><div class="solo">
+    <div class="act" id="s3-p2"><span>SECTION 16.3 · PART 2</span><b>Patriotism and the Legal Battle for Justice</b></div><div class="solo">
         <p class="lead">Even while their families were imprisoned behind barbed wire, thousands of Japanese American men demonstrated extraordinary patriotism by volunteering for military service, proving their loyalty on the battlefields of Europe and in the intelligence operations of the Pacific. Concurrently, the mass incarceration sparked a major legal showdown, challenging the Supreme Court to determine if military necessity could justify the suspension of constitutional rights based solely on ancestry. Ultimately, this tension between national security and civil liberties left a complex legacy, leading to decades of legal battles before the government formally apologized for its failure to uphold the rights of its citizens.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Fighting for a Country That Denied Them Freedom</h3>
+    <h3 class="head" id="s3-h4">Fighting for a Country That Denied Them Freedom</h3>
     <div class="pair">
       <div class="body">
         <p>In a profound act of irony and courage, thousands of Nisei men fought to join the very military that was guarding their families behind barbed wire. Initially, the U.S. government had classified Japanese Americans as “4-C” (enemy aliens), making them ineligible for the draft. However, by 1943, as the need for manpower grew and the government sought to demonstrate the “success” of its assimilation policies, it allowed for the creation of an all-Nisei combat unit. This decision led to the formation of the <b>442nd Regimental Combat Team</b>. For many Nisei, volunteering for this unit was a strategic choice; they believed that by shedding blood for the United States, they could prove their loyalty once and for all and secure a better future for their families.</p>
@@ -932,7 +1023,7 @@ figure.chart{overflow-x:auto}
         <p>The service of the Nisei was not limited to the front lines of Europe. Thousands also served in the Military Intelligence Service (MIS) in the Pacific. These soldiers used their knowledge of the Japanese language and culture to translate captured documents, interrogate prisoners, and intercept enemy communications. Their work was often conducted in secret and was essential to the Allied “island-hopping” strategy. Major General Charles Willoughby, General MacArthur’s intelligence chief, later estimated that the work of the Nisei in the MIS shortened the war in the Pacific by as much as two years and saved countless American lives. Despite their vital contributions, these soldiers often faced the threat of being misidentified as the enemy by their own fellow troops, adding another layer of danger to their service.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Supreme Court and the Shadow of War</h3>
+    <h3 class="head" id="s3-h5">The Supreme Court and the Shadow of War</h3>
     <div class="pair">
       <div class="body">
         <p>The internment of 120,000 people based on their race eventually led to a major constitutional showdown. The case that defined this struggle was <dfn id="t-korematsu-v-united-states"><strong>Korematsu v. United States</strong></dfn> (1944). It centered on <b>Fred Korematsu</b>, a 23-year-old Nisei who had refused to report to the assembly centers. Korematsu was a loyal American citizen who had tried to enlist in the Navy but was rejected for health reasons. When the evacuation orders were issued, he underwent minor plastic surgery and changed his name, hoping to stay with his girlfriend and continue his life in California. He was eventually arrested, and with the help of the ACLU, he challenged the constitutionality of Executive Order 9066.</p>
@@ -992,10 +1083,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 16.2: Opportunity and Inequality in the Shadow of War</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 16.4: The World America Made</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 16.4: The World America Made">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>16.4</b></div>
     <h2>The World America Made</h2>
@@ -1006,7 +1098,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Forging a New World Order from the Ashes of War</h3>
+    <h3 class="head" id="s4-h1">Forging a New World Order from the Ashes of War</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">As the devastation of World War II came to a close in 1945, the Allied powers faced the monumental task of rebuilding a shattered globe and preventing future global conflicts. Rejecting the isolationism and failed policies of the past, the United States emerged as a preeminent global superpower, taking the lead in designing a new architecture for international peace and economic stability. This era saw the creation of ambitious institutions like the United Nations to mediate disputes and protect human rights, alongside financial systems designed to foster global interdependence. Meanwhile, groundbreaking legal tribunals redefined international justice, and transformative domestic policies reshaped the American middle class. Together, these profound shifts established the foundational structures of the modern world, even as the dawn of the atomic age threatened a fragile new peace.</p>
@@ -1017,11 +1109,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.4 · PART 1</span><b>Constructing a Global Peace Framework</b></div><div class="solo">
+    <div class="act" id="s4-p1"><span>SECTION 16.4 · PART 1</span><b>Constructing a Global Peace Framework</b></div><div class="solo">
         <p class="lead">Following the widespread destruction of World War II, international leaders recognized the urgent need for a robust system of cooperation to replace the ineffective League of Nations. The United States spearheaded the creation of the United Nations, a dual-structured organization balancing the democratic voice of the General Assembly with the enforcement power of the Security Council. Beyond preventing war, this new framework sought to codify international moral standards, championing human rights and asserting that individual dignity was a matter of global concern.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architecture of International Peace</h3>
+    <h3 class="head" id="s4-h2">The Architecture of International Peace</h3>
     <div class="pair">
       <div class="body">
         <p>As the smoke cleared from the battlefields of Europe and the Pacific in 1945, the leaders of the Allied powers found themselves standing amidst a world that had been fundamentally shattered. Tens of millions were dead, entire cities had been reduced to rubble, and the global economy had collapsed. In this moment of profound crisis, there was a shared realization that the “old world” of secret treaties, colonial empires, and isolationism had failed. To prevent a third and potentially final world war, a new system of international cooperation was required. The United States, emerging from the conflict as the world’s preeminent <b>Superpower</b>, took the leading role in designing this new international framework. This was a radical departure from the post-World War I era, when the U.S. had retreated into isolationism, a move that many now believed had allowed the rise of Hitler and Mussolini.</p>
@@ -1035,7 +1127,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Security Council and Human Rights</h3>
+    <h3 class="head" id="s4-h3">The Security Council and Human Rights</h3>
     <div class="pair">
       <div class="body">
         <p>However, the true “teeth” of the United Nations resided in the <dfn id="t-un-security-council"><strong>UN Security Council</strong></dfn>. This body was granted the unique authority to investigate disputes, impose economic sanctions, and, most significantly, authorize the use of military force to repel aggression. The Security Council was composed of eleven members, five of whom held permanent seats: the United States, the Soviet Union, Great Britain, France, and China. These “Permanent Five” were granted the power of a veto over any substantive resolution. This veto was a pragmatic recognition that for the UN to succeed, the world’s major military powers had to be in agreement. If the U.S. or the USSR were opposed to a UN action, forcing it through would likely lead to a direct conflict between them, destroying the organization in the process. While the veto was often criticized for causing gridlock, it ensured that the UN remained a platform for negotiation among the most powerful states on Earth.</p>
@@ -1058,11 +1150,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.4 · PART 2</span><b>Engineering a Stable Global Economy</b></div><div class="solo">
+    <div class="act" id="s4-p2"><span>SECTION 16.4 · PART 2</span><b>Engineering a Stable Global Economy</b></div><div class="solo">
         <p class="lead">Convinced that the economic desperation of the Great Depression had fueled the rise of fascism, Allied leaders sought to build a cooperative international financial architecture. Meeting in 1944, delegates established a system that pegged global currencies to the gold-backed U.S. dollar, effectively positioning the American economy as the engine of worldwide recovery. To manage this new era of globalization, permanent institutions were created to provide emergency capital and fund long-term reconstruction, fostering an interdependent world heavily influenced by American capitalism.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Bretton Woods System</h3>
+    <h3 class="head" id="s4-h4">The Bretton Woods System</h3>
     <div class="pair">
       <div class="body">
         <p>Parallel to the political construction of the United Nations was an equally ambitious effort to rebuild and stabilize the global financial system. The Allied leaders believed that the Great Depression of the 1930s had been a primary driver of the war; economic collapse had created the desperation that allowed fascists to seize power through promises of work and national glory. To prevent a return to the “beggar-thy-neighbor” trade policies and currency devaluations that had crippled the pre-war economy, representatives from 44 nations gathered at a resort in New Hampshire in 1944. This meeting, known as the <dfn id="t-bretton-woods-system"><strong>Bretton Woods System</strong></dfn> conference, sought to create a new international financial architecture based on cooperation rather than competition.</p>
@@ -1078,7 +1170,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Global Economic Stabilization</h3>
+    <h3 class="head" id="s4-h5">Global Economic Stabilization</h3>
     <div class="pair">
       <div class="body">
         <p>To manage and protect this new system, the conference established two permanent international institutions: the <b>IMF (International Monetary Fund)</b> and the <b>World Bank</b>. The IMF was designed as a “lender of last resort.” Its primary mission was to provide short-term loans to countries experiencing sudden currency crises or trade deficits. By providing this emergency capital, the IMF prevented nations from having to resort to the protective tariffs and trade barriers that had proved so destructive during the 1930s. The World Bank, on the other hand, was focused on long-term reconstruction and development. Its initial priority was providing the massive amounts of capital needed to rebuild the shattered infrastructures of Western Europe and Japan. Later, it shifted its focus toward funding infrastructure projects in developing nations, such as dams, roads, and electrical grids.</p>
@@ -1101,11 +1193,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.4 · PART 3</span><b>Establishing International Law and Accountability</b></div><div class="solo">
+    <div class="act" id="s4-p3"><span>SECTION 16.4 · PART 3</span><b>Establishing International Law and Accountability</b></div><div class="solo">
         <p class="lead">The horrific discovery of Holocaust atrocities challenged the traditional boundaries of international law, which had historically shielded the actions of sovereign nations. In a revolutionary legal shift, Allied powers convened military tribunals to hold high-ranking officials personally accountable for their wartime actions, rejecting the defense of merely “following orders”. By relying on meticulous documentary evidence, these trials created an irrefutable historical record of systematic genocide and laid the critical groundwork for the modern international justice system.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Individual Responsibility and the Nuremberg Trials</h3>
+    <h3 class="head" id="s4-h6">Individual Responsibility and the Nuremberg Trials</h3>
     <div class="pair">
       <div class="body">
         <p>As the war ended and Allied troops entered the liberated concentration camps, the full, horrifying extent of Nazi atrocities became visible to the world. The discovery of millions of victims of the Holocaust presented a profound legal and moral challenge: how could the world hold the leaders of a sovereign state accountable for state-sponsored mass murder? Traditionally, international law focused on the behavior of nations, not individuals. Many of the captured Nazi officials argued that they could not be prosecuted because they were merely “following orders” that were legal under German law at the time. To address this unprecedented crisis of justice, the Allies established the International Military Tribunal to conduct the <b>Nuremberg Trials</b>.</p>
@@ -1119,7 +1211,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Proceedings</h3>
+    <h3 class="head" id="s4-h7">The Proceedings</h3>
     <div class="pair">
       <div class="body">
 
@@ -1145,11 +1237,11 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 16.4 · PART 4</span><b>Domestic Transformations</b></div><div class="solo">
+    <div class="act" id="s4-p4"><span>SECTION 16.4 · PART 4</span><b>Domestic Transformations</b></div><div class="solo">
         <p class="lead">While the United States was busy designing a new international order abroad, it was equally focused on maintaining social and economic stability at home. To prevent a return to the economic misery of the Great Depression, the government passed sweeping domestic legislation that provided returning veterans with unprecedented access to education and homeownership. This massive investment in human capital fundamentally reshaped the American landscape and built a vast middle class, though its implementation was marred by systemic discrimination that widened the racial wealth gap.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The G.I. Bill of Rights</h3>
+    <h3 class="head" id="s4-h8">The G.I. Bill of Rights</h3>
     <div class="pair">
       <div class="body">
         <p>While the United States was busy designing a new international order abroad, it was equally concerned with maintaining social and economic stability at home. The government faced a daunting task: successfully transitioning 16 million returning veterans back into civilian life. There was a widespread fear that the sudden return of so many men would lead to a massive surge in unemployment and a return to the economic misery of the Great Depression. To prevent this, Congress passed the Servicemen’s Readjustment Act of 1944, more popularly known as the <dfn id="t-gi-bill-of-rights"><strong>G.I. Bill of Rights</strong></dfn>. This legislation was perhaps the most successful and transformative social program in American history, serving as the domestic foundation for the post-war era.</p>
@@ -1163,7 +1255,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Economic Impacts and Inequities of the G.I. Bill</h3>
+    <h3 class="head" id="s4-h9">Economic Impacts and Inequities of the G.I. Bill</h3>
     <div class="pair">
       <div class="body">
         <p>The economic impact of the G.I. Bill was profound. By delaying the entry of millions of veterans into the job market and providing them with the purchasing power to buy homes and attend school, the government successfully reoriented the “Arsenal of Democracy” into a consumer-driven peace-time economy. This “spending power” acted as a massive stimulus, driving the growth of new industries and ensuring that the post-war years would be defined by prosperity rather than depression. However, the benefits of the G.I. Bill were not distributed equally. While the law was race-neutral on paper, its implementation was left to local banks and universities, which frequently practiced systemic discrimination. African American veterans often found themselves denied admission to white colleges or rejected for mortgages in the new “whites-only” suburbs, even with their government-backed guarantees. This disparity meant that while the G.I. Bill helped build a vast white middle class, it also contributed to a widening of the racial wealth gap that would persist for generations.</p>
@@ -1175,11 +1267,11 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 16.4 · PART 5</span><b>The Atomic Age</b></div><div class="solo">
+    <div class="act" id="s4-p5"><span>SECTION 16.4 · PART 5</span><b>The Atomic Age</b></div><div class="solo">
         <p class="lead">The final and most terrifying element of the new world order was the emergence of the United States as the world’s first and only nuclear power. This temporary atomic monopoly fractured the wartime alliance with the Soviet Union, plunging the two superpowers into a Cold War defined by proxy conflicts, economic competition, and a staggering nuclear arms race. Despite the constant shadow of mutual annihilation, the cooperative international institutions born in 1945—including the UN, the IMF, and the Nuremberg precedents—survived this intense rivalry, serving as the enduring foundation of our modern global society.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Origins of the Cold War</h3>
+    <h3 class="head" id="s4-h10">The Origins of the Cold War</h3>
     <div class="pair">
       <div class="body">
         <p>The final and most terrifying element of the new world order was the emergence of the United States as the world’s first and only nuclear power. The successful development of the atomic bomb had forced the surrender of Japan, but it also fundamentally and permanently changed the nature of global security. For several years, the U.S. held a nuclear monopoly, giving it an unprecedented level of military leverage. However, this “atomic diplomacy” created deep and immediate tensions with the Soviet Union, which had been a vital ally during the war but was now emerging as a primary rival for global influence. The leaders of the USSR, feeling threatened by the American nuclear advantage, accelerated their own secret research into atomic energy.</p>
@@ -1196,7 +1288,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Arms Race and the Architecture of Peace</h3>
+    <h3 class="head" id="s4-h11">The Arms Race and the Architecture of Peace</h3>
     <div class="pair">
       <div class="body">
         <p>The U.S. attempt to share control of atomic energy through the UN failed almost immediately, as both the U.S. and the USSR were unwilling to relinquish their security to an international body they did not fully control. This failure led to an arms race of staggering proportions, draining the resources of both nations and keeping the world on the brink of disaster. The “World America Made” was thus a study in deep contradictions: it was a time of unprecedented international cooperation, human rights expansion, and economic growth, yet it was also a time of profound fear and global rivalry that divided the world into two armed camps. The United States, having led the world to victory in a total war, now found itself the guardian of an uneasy and dangerous peace. The institutions and ideas born in 1945—the UN, the Bretton Woods system, and the Nuremberg precedents—remained the primary tools used to navigate this dangerous landscape, proving that even in the atomic age, the world still relied on the architecture of peace designed by the “Arsenal of Democracy.”</p>
@@ -1234,11 +1326,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 16.3: Prisoners in Their Own Land</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Executive Power and Civil Rights: Documents of the Home Front, 1941–1944</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Executive Power and Civil Rights: Documents of the Home Front, 1941–1944">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Executive Power and Civil Rights</h2>
@@ -1246,7 +1339,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Documents of the Home Front</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of the Home Front</h3>
       <p>Chapter 16 follows a nation that mobilized completely for war while its own ideals were tested at home. Each source below was written at a different moment in that struggle: when pressure from African American leaders produced a ban on job discrimination, when fear after Pearl Harbor produced the removal of Japanese Americans, and when a justice warned what the Supreme Court had just done.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 16. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1282,11 +1375,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 16.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 16.4: The World America Made</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>16</b></div><h2>Chapter 16 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#DBA61A" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F4EDE1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F4EDE1" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1299,12 +1393,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.7).</li><li>Franklin D. Roosevelt, Executive Order 8802, June 25, 1941, National Archives Milestone Documents: <a href="https://www.archives.gov/milestone-documents/executive-order-8802">archives.gov</a></li><li>Franklin D. Roosevelt, Executive Order 9066, February 19, 1942, National Archives Milestone Documents: <a href="https://www.archives.gov/milestone-documents/executive-order-9066">archives.gov</a></li><li><i>Korematsu v. United States</i>, 323 U.S. 214 (1944), Justice Jackson, dissenting, Legal Information Institute: <a href="https://www.law.cornell.edu/supremecourt/text/323/214">law.cornell.edu</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Executive Power and Civil Rights: Documents of the Home Front, 1941–1944</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 16 · WORLD WAR II AT HOME</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

@@ -367,19 +367,105 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
-</style></head>
+</style>
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
+</head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 6 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 2 · Expansion and Exclusion</a>
+<div class="sn-chap"><span class="n">6</span><div><small>CHAPTER</small><b>The Contested West</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 6.1</span><span class="h">Steel, Steam, and the Closing of the Range</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">Corporate Conquest</a></li><li><a class="part" href="#s1-p1">PART 1<i>The Industrialized Homestead</i></a></li><li><a href="#s1-h2">The Engine of Consolidation</a></li><li><a href="#s1-h3">The Agrarian Dream and Reality</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Enclosed Horizon</i></a></li><li><a href="#s1-h4">The Rise of the Cattle Kingdom</a></li><li><a href="#s1-h5">Closing the Frontier</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-6.1/section-6-1-order-and-explain.html">Order and Explain: From the Railway Act to the Hard Winters, 1862–1887</a></li><li><a class="act-link" href="section-6.1/section-6-1-case-file.html">Case File: Land, Rails, and Regulation: Who Controlled the West, 1869–1887</a></li><li><a class="act-link" href="section-6.1/section-6-1-voice-check.html">Voice Check: Henry Adams Explains Why Black Southerners Wanted to Leave, 1880</a></li><li><a class="act-link" href="section-6.1/section-6-1-caption-and-defend.html">Caption and Defend: Shaking Hands at Promontory Summit, 1869</a></li><li><a class="act-link" href="section-6.1/section-6-1-showdown.html">Showdown: The Railroad Land Grant vs. the Homestead Act, 1862</a></li><li><a class="act-link" href="section-6.1/section-6-1-chronicle-clip.html">Mapping History Clip: Why the Government Gave Railroads a Checkerboard of Land</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 6.2</span><span class="h">The Wars for the Plains</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Vanishing Frontier</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Broken Prairie</i></a></li><li><a href="#s2-h2">The Collision of Two Worlds</a></li><li><a href="#s2-h3">Flashpoints of Violence</a></li><li><a href="#s2-h4">The Strategy of Total War</a></li><li><a class="part" href="#s2-p2">PART 2<i>Subjugation and Cultural Transformation</i></a></li><li><a href="#s2-h5">The Crisis on the Northern Plains</a></li><li><a href="#s2-h6">The Politics of Assimilation</a></li><li><a href="#s2-h7">The Final Tragedy: Wounded Knee</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-6.2/section-6-2-order-and-explain.html">Order and Explain: From Sand Creek to Wounded Knee, 1864–1890</a></li><li><a class="act-link" href="section-6.2/section-6-2-case-file.html">Case File: Treaties, Testimony, and Assimilation: The Plains Nations, 1865–1892</a></li><li><a class="act-link" href="section-6.2/section-6-2-voice-check.html">Voice Check: Bear Tooth Protests the Slaughter of the Buffalo, 1867</a></li><li><a class="act-link" href="section-6.2/section-6-2-caption-and-defend.html">Caption and Defend: John Gast’s American Progress, 1872</a></li><li><a class="act-link" href="section-6.2/section-6-2-showdown.html">Showdown: Ten Bears and the Dawes Act: Free Prairie or Private Plots?</a></li><li><a class="act-link" href="section-6.2/section-6-2-chronicle-clip.html">Voices of the Era Clip: Chief Joseph’s Surrender and Zitkála-Šá’s First Day at Boarding School</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 6.3</span><span class="h">The Fractured Frontier</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Collision of Cultures</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Multiracial Borderland</i></a></li><li><a href="#s3-h2">The Myth and the Reality</a></li><li><a href="#s3-h3">The Cowboy and the Borderland</a></li><li><a class="part" href="#s3-p2">PART 2<i>Exclusion and Resistance</i></a></li><li><a href="#s3-h4">The “Chinese Question” and the Politics of Exclusion</a></li><li><a href="#s3-h5">Dispossession in the Southwest</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Closing of the Frontier?</i></a></li><li><a href="#s3-h6">The Census of 1890</a></li><li><a href="#s3-h7">Turner’s Frontier Thesis</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-6.3/section-6-3-order-and-explain.html">Order and Explain: From Guadalupe Hidalgo to the Frontier Thesis, 1848–1893</a></li><li><a class="act-link" href="section-6.3/section-6-3-case-file.html">Case File: Treaties, Laws, and Protest: Who Belonged in the West, 1848–1890</a></li><li><a class="act-link" href="section-6.3/section-6-3-voice-check.html">Voice Check: Frederick Douglass Argues for a Home for Asian Immigrants, 1867</a></li><li><a class="act-link" href="section-6.3/section-6-3-caption-and-defend.html">Caption and Defend: Chinese Mercantile Houses on Dupont Street, 1866</a></li><li><a class="act-link" href="section-6.3/section-6-3-showdown.html">Showdown: Yick Wo v. Hopkins vs. the Chinese Exclusion Case, 1886–1889</a></li><li><a class="act-link" href="section-6.3/section-6-3-chronicle-clip.html">American Chronicle Clip: The Bone Wars: Marsh, Cope, and the West as a Laboratory</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Who Was the West For?</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the West’s Promise and Its Price</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-6-the-contested-west.html"><small>LECTURE SLIDES</small>The Contested West</a><a href="chapter-6-review.html"><small>CHAPTER REVIEW</small>Opening the West, Closing the Door</a><a href="american-chronicles-the-bone-wars.html"><small>AMERICAN CHRONICLES</small>The Bone Wars: Science and Sabotage in the Wild West</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 6 · THE CONTESTED WEST</span>
-  <a href="#opener">Opener</a><a href="#s1">6.1 Steel, Steam, and the Closing of the Range</a><a href="#s2">6.2 The Wars for the Plains</a><a href="#s3">6.3 The Fractured Frontier</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 6 · THE CONTESTED WEST</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dale%20Creek%20Bridge%20Union%20Pacific%20Railroad%20Company%20by%20Andrew%20J%20Russell.jpg?width=2000" alt="A black-and-white photograph of a tall railroad trestle bridge crossing a rocky gorge." style="object-position:50% 50%"></div>
   <div class="opener-head">
     <div class="chapnum">6</div>
@@ -419,9 +505,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 6.1: Steel, Steam, and the Closing of the Range</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 6.1: Steel, Steam, and the Closing of the Range">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>6.1</b></div>
     <h2>Steel, Steam, and the Closing of the Range</h2>
@@ -432,7 +519,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Corporate Conquest</h3>
+    <h3 class="head" id="s1-h1">Corporate Conquest</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the decades following the Civil War, the American West was transformed from a perceived “wild” frontier into a calculated industrial and government-sponsored project. Far from the myth of rugged individualism, the incorporation of the West was driven by a powerful partnership between the federal government and massive corporations seeking to extract the continent’s immense resources. Through the expansion of the steam locomotive and landmark legislation like the Homestead Act, the nation’s identity and economy were fundamentally altered as the Pacific coast was bound to the industrial North. This era saw the rise of global agricultural markets, the birth of the Cattle Kingdom, and the eventual enclosure of the plains by barbed wire.</p>
@@ -443,7 +530,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 6.1 · PART 1</span><b>The Industrialized Homestead</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 6.1 · PART 1</span><b>The Industrialized Homestead</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The initial conquest of the West required an infrastructure project of unprecedented scale: the Transcontinental Railroad. Because the financial risk was too great for private investors alone, the federal government became an indispensable partner, providing massive land grants in a “checkerboard” pattern to subsidize construction. While these railroads populating the West with recruited immigrants, the government simultaneously passed the Homestead Act to encourage small, independent farming. However, the semi-arid climate of the Great Plains often turned this Jeffersonian dream into a grueling struggle for survival, leading to the rise of massive corporate “bonanza farms” that could afford the expensive machinery necessary for the harsh environment.</p>
@@ -455,7 +542,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Engine of Consolidation</h3>
+    <h3 class="head" id="s1-h2">The Engine of Consolidation</h3>
     <div class="pair">
       <div class="body">
         <p>In the decades following the Civil War, the American West underwent a transformation so rapid and profound that it fundamentally altered the nation’s identity and economy. Often depicted in mythology as a triumph of rugged individualism—where solitary pioneers tamed a wild continent with nothing but grit and a rifle—the reality of western expansion was far more organized, industrial, and government-sponsored. The incorporation of the West was not a haphazard migration but a calculated project of the federal government, driven by the desire to bind the Pacific coast to the industrial North and to extract the immense resources of the continent’s interior. The primary instrument of this transformation was the steam locomotive.</p>
@@ -493,7 +580,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Agrarian Dream and Reality</h3>
+    <h3 class="head" id="s1-h3">The Agrarian Dream and Reality</h3>
     <div class="pair">
       <div class="body">
         <p>While the railroads laid the infrastructure for the West, the federal government also sought to populate the land with loyal citizens. The Republican party, dominating Congress during the Civil War, passed the <dfn id="t-homestead-act"><strong>Homestead Act</strong></dfn> in 1862. This landmark legislation reflected the Jeffersonian ideal of a nation of small, independent farmers. It offered 160 acres of public land free to any citizen, or intended citizen, who was head of a household. The only requirements were to pay a small registration fee, live on the land for five years, and “improve” it by building a dwelling and cultivating crops.</p>
@@ -530,7 +617,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 6.1 · PART 2</span><b>The Enclosed Horizon</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 6.1 · PART 2</span><b>The Enclosed Horizon</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Before the Plains were fully subdivided by farmers, the region was dominated by the Cattle Kingdom, an industry built on Spanish and Mexican traditions and the high demand for beef in Northern cities. Cowboys, including a diverse workforce of Mexican Vaqueros and African Americans, drove millions of cattle along trails to railroad hubs in an era defined by the “Long Drive”. This iconic period of the open range lasted only twenty years before it was dismantled by overgrazing, harsh winters, and the invention of barbed wire. As the frontier closed and the West became a grid of private property, marginalized farmers began organizing into the Grange to challenge the corporate monopolies that now controlled their economic destiny.</p>
@@ -542,7 +629,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of the Cattle Kingdom</h3>
+    <h3 class="head" id="s1-h4">The Rise of the Cattle Kingdom</h3>
     <div class="pair">
       <div class="body">
         <p>Before the farmers fully fenced in the Plains, the vast grasslands from Texas to Montana were the domain of the cattle rancher. The roots of this industry lay in Texas, where Spanish and Mexican traditions had established the techniques of open-range ranching long before American settlers arrived. The Texas Longhorn, a breed descended from Spanish cattle, was perfectly adapted to the harsh environment; it could survive on coarse grass and little water and was immune to widespread diseases like Texas fever. By the end of the Civil War, millions of these cattle roamed wild in Texas.</p>
@@ -570,7 +657,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Closing the Frontier</h3>
+    <h3 class="head" id="s1-h5">Closing the Frontier</h3>
     <div class="pair">
       <div class="body">
         <p>The era of the open range and the long drive was brief, lasting only about twenty years. Its demise was brought about by a combination of environmental limits and technological innovation. As homesteaders and sodbusters moved onto the Plains in greater numbers, conflict arose between the ranchers, who needed open land for grazing, and farmers, who needed to protect their crops from trampling herds. In a land with few trees, building wooden fences was prohibitively expensive.</p>
@@ -627,10 +714,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 6.2: The Wars for the Plains</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 6.2: The Wars for the Plains">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>6.2</b></div>
     <h2>The Wars for the Plains</h2>
@@ -641,7 +729,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Vanishing Frontier</h3>
+    <h3 class="head" id="s2-h1">The Vanishing Frontier</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">As the smoke cleared from the Civil War, the United States turned its full attention toward the vast grasslands of the interior, a region once dismissed as uninhabitable. This area, home to powerful nomadic nations, became the stage for a brutal struggle over the meaning of land and the future of indigenous sovereignty. The federal government utilized both devastating military strategies and coercive legislative tools to dismantle the tribal way of life. This chapter explores the tragic sequence of events that transformed the Great Plains from an open range into a landscape of confinement and forced cultural change.</p>
@@ -652,7 +740,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 6.2 · PART 1</span><b>The Broken Prairie</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 6.2 · PART 1</span><b>The Broken Prairie</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The initial encounter between the expanding United States and the Plains tribes was defined by a fundamental disagreement over land use—one side saw a commodity to be fenced, while the other saw a sacred open range. As railroads and settlers encroached, the federal government moved from loose oversight to the restrictive <dfn id="t-reservation-system">Reservation System</dfn>, intended to clear the path for white civilization. When tribes resisted this confinement, U.S. military leaders applied the ruthless logic of “total war,” recognizing that they could not defeat a mobile enemy without first destroying the biological foundation of their existence: the buffalo</p>
@@ -665,7 +753,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Collision of Two Worlds</h3>
+    <h3 class="head" id="s2-h2">The Collision of Two Worlds</h3>
     <div class="pair">
       <div class="body">
         <p>The geographic expanse known as the <b>Great Plains</b> stretches from the Dakotas south to Texas and from the Mississippi River west to the Rocky Mountains. For decades, American mapmakers had labeled this region the “Great American Desert,” deeming it unfit for white civilization due to its lack of timber and reliable rainfall. This dismissal, however, served as a protective barrier for the indigenous nations that called the grasslands home. By the mid-19th century, the Plains were dominated by powerful, horse-mounted tribes including the Sioux (Lakota), Cheyenne, Arapaho, Comanche, and Kiowa. These nations had developed a highly mobile, warrior culture that was perfectly adapted to the semi-arid environment. They were not monolithic; while some groups practiced agriculture, the defining feature of the Plains culture was the chase.</p>
@@ -701,7 +789,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/American%20Progress%20%28John%20Gast%20painting%29.jpg?width=1400" alt="A painting of a large woman in a flowing white dress floating over a landscape and carrying a book and a telegraph wire, with settlers and trains moving west below her while Native Americans and bison retreat into the dark." loading="lazy" style="height:auto;max-height:520px;object-fit:contain"><figcaption><span class="phlabel">“American Progress,” 1872</span>John Gast’s 1872 painting <i>American Progress</i> shows a figure called Columbia leading settlers, railroads, and telegraph lines west while Native Americans and bison flee. It was widely distributed as an engraving. It is a picture made by a settler-society artist and shows his side’s view of expansion.<span class="credit">Image: John Gast / <a href="https://commons.wikimedia.org/wiki/File:American_Progress_(John_Gast_painting).jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Flashpoints of Violence</h3>
+    <h3 class="head" id="s2-h3">Flashpoints of Violence</h3>
     <div class="pair">
       <div class="body">
         <p>The cycle of violence that defined the post-Civil War West did not begin with a single declaration of war but with a series of tragic misunderstandings and brutal massacres that eroded trust on both sides. One of the most infamous incidents occurred in Colorado in 1864. As tensions rose between miners and the Cheyenne and Arapaho tribes, a peace chief named Black Kettle sought protection for his band. Assured of safety by U.S. military officials, he camped along Sand Creek flying an American flag and a white truce flag above his lodge.</p>
@@ -718,7 +806,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sand%20Creek%20Massacre%20National%20Historic%20Site%2C%20Eads%2C%20Colorado%2001.jpg?width=1400" alt="A wide view of open shortgrass prairie under a big sky at the Sand Creek Massacre National Historic Site." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Sand Creek today</span>The Sand Creek Massacre National Historic Site near Eads, Colorado, photographed in 2013. The massacre took place here on November 29, 1864. This is a modern photograph of the landscape.<span class="credit">Photo: Stephanie A. Terry / <a href="https://commons.wikimedia.org/wiki/File:Sand_Creek_Massacre_National_Historic_Site,_Eads,_Colorado_01.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Strategy of Total War</h3>
+    <h3 class="head" id="s2-h4">The Strategy of Total War</h3>
     <div class="pair">
       <div class="body">
         <p>The U.S. Army, tasked with enforcing the reservation policy, faced a difficult enemy. The Plains warriors were expert horsemen and guerrilla fighters who knew the terrain intimately. They could strike isolated wagon trains or settlements and then vanish into the vastness of the prairie before heavy columns of infantry or cavalry could respond. Conventional European tactics of line battles and sieges were useless against such a mobile force. Frustrated by their inability to bring the tribes to a decisive engagement, Union Army veterans like Generals William Tecumseh Sherman and Philip Sheridan applied the brutal lessons they had learned during the Civil War: the concept of “total war.”</p>
@@ -735,7 +823,7 @@ figure.chart{overflow-x:auto}
 
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Buffalo%20Herd%20grazing%20South%20Dakota.jpg?width=1400" alt="A herd of bison grazing on open grassland in the Black Hills." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Bison at Wind Cave, 1948</span>Bison at Wind Cave National Park in the Black Hills of South Dakota, photographed in 1948. This is a 20th-century photograph of the small herds that survived. It is not an image of the herds of the 1870s.<span class="credit">Photo: Hultstrand and F.A. Pazandak Photograph Collections, Library of Congress / <a href="https://commons.wikimedia.org/wiki/File:Buffalo_Herd_grazing_South_Dakota.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 
-    <div class="act"><span>SECTION 6.2 · PART 2</span><b>Subjugation and Cultural Transformation</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 6.2 · PART 2</span><b>Subjugation and Cultural Transformation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While military conflict reached a fever pitch on the northern plains with rare tribal victories, the overwhelming industrial might of the United States eventually forced a surrender. However, the end of armed hostiles did not mean the end of the conflict; it merely shifted from the battlefield to the classroom and the surveyor’s map. Through policies of <dfn id="t-assimilation">Assimilation</dfn>, reformers and legislators sought to “civilize” Native Americans by dismantling communal tribal identities in favor of private property and forced education. This era of cultural reconstruction culminated in the heartbreaking violence at Wounded Knee, effectively closing the frontier to indigenous independence.</p>
@@ -747,7 +835,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Crisis on the Northern Plains</h3>
+    <h3 class="head" id="s2-h5">The Crisis on the Northern Plains</h3>
     <div class="pair">
       <div class="body">
         <p>While the southern tribes (like the Comanche and Kiowa) were subjugated by the mid-1870s through the Red River War, resistance remained fierce on the Northern Plains. The Sioux (Lakota), led by determined chiefs and spiritual leaders, posed the most significant military challenge to U.S. expansion. The conflict came to a head in the Black Hills of South Dakota. The Treaty of Fort Laramie (1868) had guaranteed the Black Hills to the Sioux as part of their reservation “as long as the grass shall grow.” However, in 1874, an expedition led by Lieutenant Colonel <b>George Custer</b> confirmed the presence of gold in the hills.</p>
@@ -766,7 +854,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/View%20west%20from%20last%20stand%20hill%20with%20markers%20where%20they%20fell.jpg?width=1400" alt="A grassy hillside at Little Bighorn Battlefield with small stone markers scattered across it." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Last Stand Hill, Montana</span>A view west from Last Stand Hill at Little Bighorn Battlefield National Monument in Montana, photographed in 2004. Stone markers show where soldiers fell. This is a modern photograph.<span class="credit">Photo: Meodegard / <a href="https://commons.wikimedia.org/wiki/File:View_west_from_last_stand_hill_with_markers_where_they_fell.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Politics of Assimilation</h3>
+    <h3 class="head" id="s2-h6">The Politics of Assimilation</h3>
     <div class="pair">
       <div class="body">
         <p>With the tribes confined to reservations, the government’s policy shifted from military conquest to cultural reconstruction. In the East, a growing movement of humanitarian reformers began to critique the government’s history of violence and broken promises. A pivotal figure in this movement was <b>Helen Hunt Jackson</b>, whose 1881 book <i><strong>A Century of Dishonor</strong></i> meticulously documented the systemic fraud and betrayal characterizing U.S. dealings with Native Americans. While Jackson helped awaken the nation’s conscience, the solution proposed by reformers was often just as destructive as the military campaigns.</p>
@@ -804,7 +892,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Final Tragedy: Wounded Knee</h3>
+    <h3 class="head" id="s2-h7">The Final Tragedy: Wounded Knee</h3>
     <div class="pair">
       <div class="body">
         <p>By 1890, the Sioux on the reservations were in a state of despair. Their land had been taken, their herds destroyed, and their culture outlawed. Disease and starvation were rampant. Into this misery came a message of hope from a Paiute prophet named Wovoka. He preached a new religious vision known as the <dfn id="t-ghost-dance-movement"><strong>Ghost Dance Movement</strong></dfn>. Wovoka promised that if the people lived peacefully and performed the sacred Ghost Dance, the white man would disappear, the buffalo would return, and their ancestors would rise from the dead to inhabit a renewed earth.</p>
@@ -842,10 +930,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 6.1: Steel, Steam, and the Closing of the Range</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 6.3: The Fractured Frontier</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 6.3: The Fractured Frontier">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>6.3</b></div>
     <h2>The Fractured Frontier</h2>
@@ -856,7 +945,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Collision of Cultures</h3>
+    <h3 class="head" id="s3-h1">The Collision of Cultures</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The late nineteenth-century American West is often remembered as a lonely expanse of untamed wilderness, but the historical reality was a vibrant and often violent collision of diverse peoples. As the United States pushed its borders to the Pacific, the region functioned less like a simple line of settlement and more like a complex meeting ground for Native Americans, Hispanic communities, and waves of Asian and European immigrants. This expansion was fueled by a multiracial workforce that transformed the landscape, even as a growing white majority sought to impose a rigid racial and legal hierarchy over the land. The struggle for belonging in this era would redefine the American legal system and create lasting tensions over the meaning of citizenship and property.</p>
@@ -867,7 +956,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 6.3 · PART 1</span><b>The Multiracial Borderland</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 6.3 · PART 1</span><b>The Multiracial Borderland</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The development of the West was not the work of a single group of pioneers, but rather the result of a massive, multiracial labor force. While popular mythology often centered on the white male settler, the physical infrastructure and economic foundation of the region were built by a diverse array of hands. This section explores the meeting of these cultures and the essential roles they played in integrating the West into the American economy.</p>
@@ -879,7 +968,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Myth and the Reality</h3>
+    <h3 class="head" id="s3-h2">The Myth and the Reality</h3>
     <div class="pair">
       <div class="body">
         <p>In the American imagination, the West has long been portrayed as a blank canvas—a rugged wilderness where white pioneers, through grit and individualism, built a civilization from scratch. This narrative was popularized in dime novels and later in Hollywood films, constructing a “frontier” that was presented as overwhelmingly white and male. These stories focused on the lone pioneer taming the desert, ignoring the fact that the region was already a home to established civilizations. By framing the West as “empty,” these myths justified the displacement of those who had lived there for centuries.</p>
@@ -894,7 +983,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cowboy and the Borderland</h3>
+    <h3 class="head" id="s3-h3">The Cowboy and the Borderland</h3>
     <div class="pair">
       <div class="body">
         <p>The iconic figure of the American West, the <b>Cowboy</b>, was itself a product of this complex borderland history rather than a purely Anglo-American invention. The cattle industry of the Great Plains was directly adapted from the Mexican ranching system that had thrived in the Southwest for centuries. The equipment used by cattlemen—including the lariat, the specialized saddle, and leather chaps—was Mexican in origin. Even the vocabulary of the trail, from “rodeo” and “corral” to “bronco,” was borrowed from the Spanish language, reflecting the deep cultural roots of the industry.</p>
@@ -907,7 +996,7 @@ figure.chart{overflow-x:auto}
 </div>
     </div>
 
-    <div class="act"><span>SECTION 6.3 · PART 2</span><b>Exclusion and Resistance</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 6.3 · PART 2</span><b>Exclusion and Resistance</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the West became more integrated into the national economy, white settlers and politicians increasingly used the power of the law to enforce a racial hierarchy. This period was marked by the nation’s first racially restrictive immigration laws and the widespread loss of property rights for those who had lived in the region long before it became part of the United States. This section examines how these marginalized groups fought to maintain their status and dignity in a changing nation.</p>
@@ -920,7 +1009,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The “Chinese Question” and the Politics of Exclusion</h3>
+    <h3 class="head" id="s3-h4">The “Chinese Question” and the Politics of Exclusion</h3>
     <div class="pair">
       <div class="body">
         <p>The Chinese presence in the West began in earnest with the California Gold Rush, but the construction of the Transcontinental Railroad brought even greater numbers of young men from the Pearl River Delta. Recruited by the Central Pacific Railroad for work that many white laborers refused, Chinese workers proved indispensable. They exhibited immense skill and courage, lowering themselves in baskets down sheer cliffs to plant explosives and enduring the brutal winters of the high Sierras. Despite these contributions, they were often denied the recognition and safety afforded to their white counterparts.</p>
@@ -953,7 +1042,7 @@ figure.chart{overflow-x:auto}
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Angel%20Island%20detention%20barracks.JPG?width=1400" alt="A long wooden building, the former detention barracks, standing on Angel Island in San Francisco Bay." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Angel Island, today</span>The detention barracks of the U.S. immigration station on Angel Island in San Francisco Bay, photographed in 2015. The station opened in 1910, after the Chinese Exclusion Act. This is a modern photograph.<span class="credit">Photo: Hispalois / <a href="https://commons.wikimedia.org/wiki/File:Angel_Island_detention_barracks.JPG">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Dispossession in the Southwest</h3>
+    <h3 class="head" id="s3-h5">Dispossession in the Southwest</h3>
     <div class="pair">
       <div class="body">
         <p>While the Chinese fought for the right to remain, Mexican Americans struggled to hold onto land they had possessed for generations. When the United States acquired the Southwest after the Mexican-American War, the <b>Treaty of Guadalupe Hidalgo</b> (1848) formally guaranteed that Mexican citizens in the ceded territories would enjoy the full rights of U.S. citizens and that their property would be “inviolably respected.” However, as Anglo-American settlers flooded the region, these promises were routinely ignored by both the government and the courts.</p>
@@ -987,7 +1076,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 6.3 · PART 3</span><b>The Closing of the Frontier?</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 6.3 · PART 3</span><b>The Closing of the Frontier?</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the end of the nineteenth century, the physical expansion of the United States reached a point where the government believed the era of “free land” had ended. This conclusion led to a major re-evaluation of American identity and history, as scholars attempted to explain what the western experience had meant for the nation. This section examines the official declaration of the frontier’s end and the famous historical thesis that attempted to define the American character through the lens of the West.</p>
@@ -999,7 +1088,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Census of 1890</h3>
+    <h3 class="head" id="s3-h6">The Census of 1890</h3>
     <div class="pair">
       <div class="body">
         <p>By 1890, the Superintendent of the Census issued a startling declaration: a distinct frontier line could no longer be drawn on the American map. For over a century, the census had tracked a clear line where settlement ended and “unsettled” land began. However, by 1890, isolated pockets of settlement had grown and merged to such a degree that the map was now a patchwork of development. The “unsettled” spaces had been pierced by railroads, claimed by massive mining operations, and enclosed by the barbed wire of corporate ranching interests.</p>
@@ -1017,7 +1106,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Turner’s Frontier Thesis</h3>
+    <h3 class="head" id="s3-h7">Turner’s Frontier Thesis</h3>
     <div class="pair">
       <div class="body">
         <p>The 1890 census announcement inspired a young historian named <b>Frederick Jackson Turner</b> to deliver a paper at the 1893 World’s Columbian Exposition in Chicago. Titled “The Significance of the Frontier in American History,” his work articulated what became known as the <dfn id="t-frontier-thesis">Frontier Thesis</dfn>. Turner argued that the existence of an area of free land and the advance of American settlement westward were the central factors in American development. He claimed that the frontier was a “crucible” where the European immigrant was stripped of old-world habits and forged into a new, distinctly American character.</p>
@@ -1059,11 +1148,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 6.2: The Wars for the Plains</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Who Was the West For?</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Who Was the West For?">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Who Was the West For?</h2>
@@ -1071,7 +1161,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the West’s Promise and Its Price</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the West’s Promise and Its Price</h3>
       <p>Chapter 6 follows the West from the railroad land grants of 1862 to the declaration in 1890 that the frontier had closed. The three documents below come from different corners of that story. A reformer explains why Native children should be sent to boarding schools. Congress writes a law that bars Chinese laborers. A historian explains the whole era as the story of free land. Each document speaks for someone who held power, so part of your task is to ask who is missing.</p>
       <p>Read the three primary source documents. As you read, consider how each document connects to the themes and objectives of Chapter 6. Answer the analysis questions that follow each document, and then complete the culminating Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1108,11 +1198,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 6.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 6.3: The Fractured Frontier</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>6</b></div><h2>Chapter 6 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#CAA44F" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5EADA" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5EADA" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1125,12 +1216,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1.4, 11.2.3, 11.2.6, 11.2.8).</li><li>Richard Henry Pratt, “The Advantages of Mingling Indians with Whites,” 1892 (the line “Kill the Indian in him, and save the man”).</li><li>An Act to Execute Certain Treaty Stipulations Relating to Chinese (Chinese Exclusion Act), approved May 6, 1882.</li><li>Frederick Jackson Turner, “The Significance of the Frontier in American History,” 1893.</li><li>Dawes Severalty Act (1887), as excerpted in the Chapter 6 Assessment.</li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Who Was the West For?</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

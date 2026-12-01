@@ -367,19 +367,109 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 11 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 4 · The Projection of Power</a>
+<div class="sn-chap"><span class="n">11</span><div><small>CHAPTER</small><b>The American Empire</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 11.1</span><span class="h">Beyond the Water&#x27;s Edge</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Closing Frontier and the Pacific Horizon</a></li><li><a class="part" href="#s1-p1">PART 1<i>Seward’s Vision and the Sugar Kingdom</i></a></li><li><a href="#s1-h2">William Seward and the Architect of Global Ambition</a></li><li><a href="#s1-h3">The Hawaiian Islands: From Christian Charity to Commercial Conquest</a></li><li><a class="part" href="#s1-p2">PART 2<i>Constitution, Queen, and Coup</i></a></li><li><a href="#s1-h4">The Bayonet Constitution and the End of Consent</a></li><li><a href="#s1-h5">Queen Liliuokalani and the “Hawaii for Hawaiians” Movement</a></li><li><a class="part" href="#s1-p3">PART 3<i>Annexation and the Economics of Sugar</i></a></li><li><a href="#s1-h6">The Cleveland Investigation and the Republic of Hawaii</a></li><li><a href="#s1-h7">The McKinley Tariff and the Economics of Injustice</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-11.1/section-11-1-order-and-explain.html">Order and Explain: From Alaska to Annexation, 1867–1898</a></li><li><a class="act-link" href="section-11.1/section-11-1-case-file.html">Case File: Consent and Conquest in Alaska and Hawaii, 1867–1893</a></li><li><a class="act-link" href="section-11.1/section-11-1-voice-check.html">Voice Check: A Hawaiian Patriot Writes to the Secretary of State, 1897</a></li><li><a class="act-link" href="section-11.1/section-11-1-caption-and-defend.html">Caption and Defend: ʻIolani Palace, Honolulu, 1899</a></li><li><a class="act-link" href="section-11.1/section-11-1-showdown.html">Showdown: The Ripe Pear and the Joint Resolution: Reasons for Annexing Hawaii</a></li><li><a class="act-link" href="section-11.1/section-11-1-chronicle-clip.html">Voices of the Era Clip: The Queen’s Plea Against Annexation, 1898</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 11.2</span><span class="h">The Imperial Itch</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">The Ideas Behind Empire</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Frontier and Sea Power</i></a></li><li><a href="#s2-h2">Frederick Jackson Turner and the Crisis of the Closed Frontier</a></li><li><a href="#s2-h3">Alfred Thayer Mahan and the Logic of Sea Power</a></li><li><a class="part" href="#s2-p2">PART 2<i>Markets and Mission</i></a></li><li><a href="#s2-h4">The Economic Engine of Overproduction</a></li><li><a href="#s2-h5">The Moral Cloak: Social Darwinism and the “White Man’s Burden”</a></li><li><a class="part" href="#s2-p3">PART 3<i>Jingoism and the Turning Tide</i></a></li><li><a href="#s2-h6">Jingoism and the New Political Order</a></li><li><a href="#s2-h7">The Turning Tide: From Theory to Empire</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-11.2/section-11-2-order-and-explain.html">Order and Explain: From Josiah Strong to Kipling’s Poem, 1885–1899</a></li><li><a class="act-link" href="section-11.2/section-11-2-case-file.html">Case File: Ideas for Empire: Race, Sea Power, and the Frontier, 1885–1894</a></li><li><a class="act-link" href="section-11.2/section-11-2-voice-check.html">Voice Check: A Black Minister Answers Kipling, 1899</a></li><li><a class="act-link" href="section-11.2/section-11-2-caption-and-defend.html">Caption and Defend: The White City at the World’s Fair, 1893</a></li><li><a class="act-link" href="section-11.2/section-11-2-showdown.html">Showdown: Kipling’s “Burden” and Roosevelt’s “Great Part,” 1899</a></li><li><a class="act-link" href="section-11.2/section-11-2-chronicle-clip.html">Shapers of History Clip: How One Naval Officer Gave the Empire a Plan</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 11.3</span><span class="h">The Spanish-American War</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Road to War with Spain</a></li><li><a class="part" href="#s3-p1">PART 1<i>Rebellion, Press, and Diplomatic Crisis</i></a></li><li><a href="#s3-h2">The Roots of Rebellion: Martí and the Cuban Cry for Liberty</a></li><li><a href="#s3-h3">The Architects of Anger: Hearst, Pulitzer, and the Yellow Press</a></li><li><a href="#s3-h4">The De Lôme Letter and the Shattering of Diplomacy</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Maine and the Two Campaigns</i></a></li><li><a href="#s3-h5">The Maine Event: “To Hell with Spain”</a></li><li><a href="#s3-h6">The Pacific Surprise: Dewey at Manila Bay</a></li><li><a href="#s3-h7">The Cuban Campaign: Chaos and Courage</a></li><li><a class="part" href="#s3-p3">PART 3<i>The Treaty of Paris and the Debate over Empire</i></a></li><li><a href="#s3-h8">The Treaty of Paris and the Great Debate over Empire</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-11.3/section-11-3-order-and-explain.html">Order and Explain: From the Cuban Rebellion to the Treaty of Paris, 1895–1899</a></li><li><a class="act-link" href="section-11.3/section-11-3-case-file.html">Case File: Freedom, Force, and Empire in the War with Spain, 1895–1898</a></li><li><a class="act-link" href="section-11.3/section-11-3-voice-check.html">Voice Check: Volunteer Soldiers Ask to Go Home, 1898</a></li><li><a class="act-link" href="section-11.3/section-11-3-caption-and-defend.html">Caption and Defend: Two Publishers Fight Over the War, 1898</a></li><li><a class="act-link" href="section-11.3/section-11-3-showdown.html">Showdown: The De Lôme Letter and McKinley’s War Message, 1898</a></li><li><a class="act-link" href="section-11.3/section-11-3-chronicle-clip.html">Voices in Ink Clip: How Cartoons Sold the War with Spain</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 11.4</span><span class="h">Open Doors and Guerilla Wars</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Burdens of Empire in the Pacific</a></li><li><a class="part" href="#s4-p1">PART 1<i>War and Colonial Rule</i></a></li><li><a href="#s4-h2">The Philippine-American War: The Death of Idealism</a></li><li><a href="#s4-h3">“Benevolent Assimilation” and the Legal Limits of Liberty</a></li><li><a class="part" href="#s4-p2">PART 2<i>The Open Door in China</i></a></li><li><a href="#s4-h4">John Hay and the Scramble for the China Market</a></li><li><a href="#s4-h5">The Boxer Rebellion: Defending the Door</a></li><li><a class="part" href="#s4-p3">PART 3<i>Japan and the Balance of Power</i></a></li><li><a href="#s4-h6">The Rising Sun: The Russo-Japanese War and the Balance of Power</a></li><li><a href="#s4-h7">The Great White Fleet: A Message of Steel</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-11.4/section-11-4-order-and-explain.html">Order and Explain: From the Philippine War to the Great White Fleet, 1899–1907</a></li><li><a class="act-link" href="section-11.4/section-11-4-case-file.html">Case File: Liberty, Trade, and Power in Asia, 1899–1901</a></li><li><a class="act-link" href="section-11.4/section-11-4-voice-check.html">Voice Check: A Black Soldier Describes Filipino Grievances, 1900</a></li><li><a class="act-link" href="section-11.4/section-11-4-caption-and-defend.html">Caption and Defend: Uncle Sam Teaches His New Pupils, 1899</a></li><li><a class="act-link" href="section-11.4/section-11-4-showdown.html">Showdown: Two Plans for Rule Over Other Lands, 1905 and 1916</a></li><li><a class="act-link" href="section-11.4/section-11-4-chronicle-clip.html">Chronicle Clip: The Water Cure Scandal in the Senate</a></li></ol>
+<a class="sn-page" href="#s5" data-page="s5"><span class="t">SECTION 11.5</span><span class="h">The Colossus of the North</span></a>
+<ol class="sn-sub" data-for="s5"><li><a href="#s5-h1">The Hemisphere as a Sphere of Influence</a></li><li><a class="part" href="#s5-p1">PART 1<i>The Canal and the Making of Panama</i></a></li><li><a href="#s5-h2">The Strategic Dream: The Panama Canal</a></li><li><a href="#s5-h3">The Engineered Revolution and the Canal Zone</a></li><li><a class="part" href="#s5-p2">PART 2<i>The Roosevelt Corollary and Dollar Diplomacy</i></a></li><li><a href="#s5-h4">The Roosevelt Corollary: Redefining the Monroe Doctrine</a></li><li><a href="#s5-h5">Taft and Dollar Diplomacy: The Power of the Ledger</a></li><li><a class="part" href="#s5-p3">PART 3<i>Moral Diplomacy and Its Contradictions</i></a></li><li><a href="#s5-h6">Woodrow Wilson and the Burden of Morality</a></li><li><a href="#s5-h7">The Pursuit of Pancho Villa</a></li><li><a href="#s5-h8">The Legacy of the Colossus: Hegemony and Its Discontents</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-11.5/section-11-5-order-and-explain.html">Order and Explain: From Panama’s Revolution to the Pursuit of Villa, 1903–1916</a></li><li><a class="act-link" href="section-11.5/section-11-5-case-file.html">Case File: Canal, Corollary, and Occupation in the Caribbean, 1903–1915</a></li><li><a class="act-link" href="section-11.5/section-11-5-voice-check.html">Voice Check: Mexico Protests American Troops, 1916</a></li><li><a class="act-link" href="section-11.5/section-11-5-caption-and-defend.html">Caption and Defend: The Gatun Locks in 1913</a></li><li><a class="act-link" href="section-11.5/section-11-5-showdown.html">Showdown: Two Ways of Keeping Control, 1901 and 1912</a></li><li><a class="act-link" href="section-11.5/section-11-5-chronicle-clip.html">Chronicle Clip: Doctors Fight the Mosquito to Build the Canal</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Empire and Its Critics: Voices, 1899–1904</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Debate over Empire</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-11-the-american-empire.html"><small>LECTURE SLIDES</small>The American Empire</a><a href="chapter-11-review.html"><small>CHAPTER REVIEW</small>From Frontier to Empire: Power Without Consent?</a><a href="american-chronicles-the-mosquito-war.html"><small>AMERICAN CHRONICLES</small>The Mosquito War</a><a href="american-chronicles-the-water-cure-and-the-crisis-of-conscience.html"><small>AMERICAN CHRONICLES</small>The &quot;Water Cure&quot; and the Crisis of Conscience</a><a href="american-chronicles-trapped-in-the-forbidden-city.html"><small>AMERICAN CHRONICLES</small>Trapped in the Forbidden City</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 11 · THE AMERICAN EMPIRE</span>
-  <a href="#opener">Opener</a><a href="#s1">11.1 Beyond the Water’s Edge</a><a href="#s2">11.2 The Imperial Itch</a><a href="#s3">11.3 The Spanish-American War</a><a href="#s4">11.4 Open Doors and Guerilla Wars</a><a href="#s5">11.5 The Colossus of the North</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 11 · THE AMERICAN EMPIRE</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/USS%20Kearsarge%20in%20great%20white%20fleet%201908.jpg?width=2000" alt="A white-painted U.S. Navy battleship with tall masts and a gun turret, photographed from the water." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">11</div>
@@ -423,9 +513,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 11.1: Beyond the Water&#x27;s Edge</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 11.1: Beyond the Water&#x27;s Edge">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>11.1</b></div>
     <h2>Beyond the Water’s Edge</h2>
@@ -436,7 +527,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Closing Frontier and the Pacific Horizon</h3>
+    <h3 class="head" id="s1-h1">The Closing Frontier and the Pacific Horizon</h3>
     <div class="pair">
       <div class="body">
         <p>The year 1890 marked a significant psychological turning point in the American story. For decades, the Census Bureau had tracked the steady march of the “frontier”—that line of settlement where the civilized world met the wilderness. But in 1890, the Bureau announced that the frontier had officially closed. There was no longer a discernible line of unsettled land within the borders of the United States. For a nation built on the idea of constant westward movement, this news was more than a statistical curiosity; it was an existential crisis. If the United States could no longer expand across the continent, where would it go?</p>
@@ -457,7 +548,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 11.1 · PART 1</span><b>Seward’s Vision and the Sugar Kingdom</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 11.1 · PART 1</span><b>Seward’s Vision and the Sugar Kingdom</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Expansion beyond the continent began as a commercial strategy. Secretary of State William Seward, who served under Abraham Lincoln and Andrew Johnson, hoped to extend American political and commercial influence across the Pacific and Latin America. In 1867 he arranged the purchase of Alaska from Russia for $7.2 million and annexed the uninhabited Midway Islands as a naval coaling station. Critics ridiculed the Alaska bargain, but the territory proved rich in timber, minerals, oil, and gold. Hawaii became the larger prize. Yankee missionaries had founded churches and schools there in the 1820s, and their descendants became sugar planters. After the reciprocity treaty of 1875 allowed Hawaiian sugar to enter the United States duty-free, production grew ninefold in fifteen years, and American-owned plantations came to account for about three-quarters of the islands’ wealth.</p>
@@ -468,7 +559,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">William Seward and the Architect of Global Ambition</h3>
+    <h3 class="head" id="s1-h2">William Seward and the Architect of Global Ambition</h3>
     <div class="pair">
       <div class="body">
         <p>In the years immediately following the Civil War, most Americans were focused on the difficult tasks of Reconstruction and internal recovery. The nation was physically scarred and financially drained. However, <dfn id="t-william-seward"><strong>William Seward</strong></dfn>, the Secretary of State under Presidents Abraham Lincoln and Andrew Johnson, refused to let the nation turn inward. Seward was a man of immense intellectual energy and a firm believer in the “American System” of global influence. He did not see the oceans as barriers, but as highways. To Seward, the Pacific Ocean was destined to be the “great theater of events” in the twentieth century, and he was determined that the United States would be its lead actor.</p>
@@ -484,7 +575,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Hawaiian Islands: From Christian Charity to Commercial Conquest</h3>
+    <h3 class="head" id="s1-h3">The Hawaiian Islands: From Christian Charity to Commercial Conquest</h3>
     <div class="pair">
       <div class="body">
         <p>While Alaska was acquired through a clean diplomatic transaction between two world powers, the story of Hawaii was a long, slow erosion of sovereignty driven by cultural and economic forces. The Hawaiian Islands had long been known to the West as a vital stopover for whalers and merchants. In the 1820s, the first significant group of Americans arrived: Christian <b>Missionaries</b>. These men and women were motivated by a sense of religious duty, believing they were saving the souls of the native Hawaiian population. They built schools, churches, and hospitals, and in doing so, they became deeply embedded in the social fabric of the islands.</p>
@@ -498,7 +589,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">CONNECT TO GEOGRAPHY</span>Hawaii lies about 2,400 miles from California. Its distance from the mainland made a Pacific naval station valuable to the United States.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.1 · PART 2</span><b>Constitution, Queen, and Coup</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 11.1 · PART 2</span><b>Constitution, Queen, and Coup</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In 1887, armed white business leaders forced King David Kalakaua to sign a new constitution at gunpoint. The “Bayonet Constitution” stripped the king of most executive power, shifted authority to a planter-controlled legislature, and, through property qualifications, disenfranchised most native Hawaiians. When Kalakaua died in 1891, his sister Queen Liliuokalani took the throne with a “Hawaii for Hawaiians” program to restore royal authority and end those voting restrictions. In January 1893, American sugar planters and business groups organized a coup. John L. Stevens, the American minister to Hawaii, landed marines and sailors from the USS Boston to support the rebels, and the queen yielded her authority under protest to avoid bloodshed, appealing to the United States government to undo the action of its representatives.</p>
@@ -509,7 +600,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Bayonet Constitution and the End of Consent</h3>
+    <h3 class="head" id="s1-h4">The Bayonet Constitution and the End of Consent</h3>
     <div class="pair">
       <div class="body">
         <p>The spark arrived in 1887. The white planters, organized into a secretive group called the Hawaiian League, were determined to strip King Kalakaua of his power. They were particularly angry about the King’s efforts to strengthen Hawaiian national pride and his refusal to grant the United States exclusive rights to build a naval base at <b>Pearl Harbor</b>. To the planters, the King’s “pro-native” policies were a threat to their business interests.</p>
@@ -523,7 +614,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Queen Liliuokalani and the “Hawaii for Hawaiians” Movement</h3>
+    <h3 class="head" id="s1-h5">Queen Liliuokalani and the “Hawaii for Hawaiians” Movement</h3>
     <div class="pair">
       <div class="body">
 
@@ -540,7 +631,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">LOOK AHEAD</span>In 1993 Congress passed an Apology Resolution acknowledging that agents of the United States took part in the overthrow of the Hawaiian monarchy.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.1 · PART 3</span><b>Annexation and the Economics of Sugar</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 11.1 · PART 3</span><b>Annexation and the Economics of Sugar</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The Hawaiian question divided Washington. President Grover Cleveland sent commissioner James Blount to investigate, concluded that the overthrow was illegal, condemned Stevens’s intervention, and ordered the queen restored. Sanford B. Dole refused to yield and declared the independent Republic of Hawaii, which Cleveland recognized while refusing to consider annexation unless a majority of Hawaiians favored it. Economics sharpened the planters’ motives. The McKinley Tariff of 1890 had removed duties on imported raw sugar and granted a two-cent-per-pound bounty to domestic growers, ending Hawaii’s duty-free advantage; if the islands were annexed, their sugar would count as domestic. After the Spanish-American War highlighted Hawaii’s military value, Congress annexed the islands by joint resolution on August 12, 1898.</p>
@@ -551,7 +642,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cleveland Investigation and the Republic of Hawaii</h3>
+    <h3 class="head" id="s1-h6">The Cleveland Investigation and the Republic of Hawaii</h3>
     <div class="pair">
       <div class="body">
         <p>The leaders of the coup expected immediate annexation, but they hit an unexpected roadblock in Washington. President Benjamin Harrison, a supporter of expansion, was replaced by <b>Grover Cleveland</b> just weeks after the overthrow. Cleveland was an “old school” Democrat who believed that American foreign policy should be guided by law and honor, not just power and profit. He was deeply suspicious of the news coming out of Honolulu.</p>
@@ -566,7 +657,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The McKinley Tariff and the Economics of Injustice</h3>
+    <h3 class="head" id="s1-h7">The McKinley Tariff and the Economics of Injustice</h3>
     <div class="pair">
       <div class="body">
         <p>The final chapter in the story of Hawaii’s loss of independence was written in the ledgers of American trade policy. While strategic concerns about naval bases and coaling stations were often cited in public debates, the invisible hand of the economy was the true driver of annexation. The most significant factor was the <b>McKinley Tariff</b> of 1890. This law removed the duty-free status of Hawaiian sugar in the United States. Suddenly, Hawaiian planters had to pay high taxes to sell their product in the U.S., making their sugar more expensive than sugar grown in Florida or Louisiana.</p>
@@ -617,10 +708,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 11.2: The Imperial Itch</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 11.2: The Imperial Itch">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>11.2</b></div>
     <h2>The Imperial Itch</h2>
@@ -631,7 +723,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Ideas Behind Empire</h3>
+    <h3 class="head" id="s2-h1">The Ideas Behind Empire</h3>
     <div class="pair">
       <div class="body">
         <figure class="photo sidefig"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hull-Rust-Mahoning%20Mine%20%28Biwabik%20Iron-Formation%2C%20Paleoproterozoic%2C%20~1.878%20Ga;%20Hibbing%2C%20Minnesota%2C%20USA%29%207%20%2823690787855%29.jpg?width=800" alt="A huge open-pit mine with terraced rock walls." loading="lazy" style="height:auto"><figcaption><span class="phlabel">Iron from the Mesabi</span>The Hull-Rust-Mahoning open-pit iron mine in Hibbing, Minnesota, on the Mesabi Range. Ore from this range fed American steel mills.<span class="credit">Photo: James St. John / <a href="https://commons.wikimedia.org/wiki/File:Hull-Rust-Mahoning_Mine_(Biwabik_Iron-Formation,_Paleoproterozoic,_~1.878_Ga;_Hibbing,_Minnesota,_USA)_7_(23690787855).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></figcaption></figure>
@@ -652,7 +744,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 11.2 · PART 1</span><b>The Frontier and Sea Power</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 11.2 · PART 1</span><b>The Frontier and Sea Power</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Two thinkers gave expansion an intellectual shape. In 1893 the historian Frederick Jackson Turner argued in Chicago that westward expansion had been the engine of American democracy and individualism. Writing after the census of 1890 declared that a continuous frontier line no longer existed, he warned that American energy would continue to demand a wider field. Naval officer Alfred Thayer Mahan supplied a program. His 1890 book, The Influence of Sea Power upon History, urged a modern steel navy, a network of island bases and coaling stations, and a canal across Central America. Congress responded with the Naval Act of 1890, which helped make the United States Navy the world’s third largest by 1898.</p>
@@ -663,7 +755,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Frederick Jackson Turner and the Crisis of the Closed Frontier</h3>
+    <h3 class="head" id="s2-h2">Frederick Jackson Turner and the Crisis of the Closed Frontier</h3>
     <div class="pair">
       <div class="body">
         <p>The intellectual foundation for this shift was laid by a young, relatively unknown historian from the University of Wisconsin named <b>Frederick Jackson Turner</b>. In 1893, Turner traveled to Chicago for the World’s Columbian Exposition—a massive fair celebrating the 400th anniversary of Columbus’s voyage. Amidst the “White City” of grand neoclassical buildings and technological wonders, Turner presented a paper titled “The Significance of the Frontier in American History.” This document, which became known as the <dfn id="t-frontier-thesis"><strong>Frontier Thesis</strong></dfn>, would become the most influential piece of historical writing in American history.</p>
@@ -680,7 +772,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Alfred Thayer Mahan and the Logic of Sea Power</h3>
+    <h3 class="head" id="s2-h3">Alfred Thayer Mahan and the Logic of Sea Power</h3>
     <div class="pair">
       <div class="body">
         <p>While Turner provided the psychological motive for expansion, Captain <dfn id="t-alfred-thayer-mahan"><strong>Alfred Thayer Mahan</strong></dfn> provided the strategic map. Mahan was an instructor at the newly established Naval War College and a man who believed that history was a series of scientific lessons waiting to be decoded. In 1890, he published his masterwork, <i><strong>The Influence of Sea Power upon History</strong></i>. This book was not merely a military history; it was a blueprint for world domination that would be read by kings, presidents, and admirals across the globe.</p>
@@ -704,7 +796,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 11.2 · PART 2</span><b>Markets and Mission</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 11.2 · PART 2</span><b>Markets and Mission</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Economic anxiety pushed in the same direction. Farms and factories were producing more than domestic consumers could buy, and the Panic of 1893, which drove unemployment toward 19 percent, convinced many business leaders that foreign markets were essential. Between 1865 and 1898, American exports quadrupled, from $234 million to $1.3 billion. Ideas supplied the moral cover. Social Darwinism applied “survival of the fittest” to nations and races, and the Congregationalist minister Josiah Strong, in Our Country (1885), argued that the Anglo-Saxon race was being prepared for a coming competition of races. Rudyard Kipling’s phrase “the White Man’s Burden” gave the same assumption of racial stewardship a popular name.</p>
@@ -715,7 +807,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Economic Engine of Overproduction</h3>
+    <h3 class="head" id="s2-h4">The Economic Engine of Overproduction</h3>
     <div class="pair">
       <div class="body">
         <p>Beneath the grand academic theories of Turner and the military strategies of Mahan lay a more immediate and urgent pressure: the cold reality of the American ledger. By the 1890s, the United States had become the premier industrial power on the planet. American factories were turning out more shoes, more steel rails, and more farm equipment than the American people could ever hope to buy. This phenomenon, known as overproduction, was a double-edged sword. While it brought immense wealth to industrial titans like Andrew Carnegie and John D. Rockefeller, it also led to periodic economic “panics” or depressions when unsold goods piled up and factories were forced to close.</p>
@@ -729,7 +821,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Moral Cloak: Social Darwinism and the “White Man’s Burden”</h3>
+    <h3 class="head" id="s2-h5">The Moral Cloak: Social Darwinism and the “White Man’s Burden”</h3>
     <div class="pair">
       <div class="body">
         <p>Imperialism was not just about economic ledgers and naval logistics; it was also built on a foundation of deeply held racial and cultural beliefs. During the late nineteenth century, the scientific theories of Charles Darwin regarding evolution were co-opted and twisted into a philosophy known as <dfn id="t-social-darwinism"><strong>Social Darwinism</strong></dfn>. Adherents to this belief argued that human societies, like biological species, were engaged in a constant “struggle for survival” where only the “fittest” would thrive. In this worldview, the powerful, industrialized nations of the West were biologically and culturally superior to the non-white, non-industrialized peoples of the “Global South.”</p>
@@ -742,7 +834,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">1899</span>Year Rudyard Kipling published “The White Man’s Burden,” a poem urging the United States to take up the Philippines.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.2 · PART 3</span><b>Jingoism and the Turning Tide</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 11.2 · PART 3</span><b>Jingoism and the Turning Tide</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the mid-1890s an aggressive nationalism known as jingoism had entered American politics. The circulation war between Joseph Pulitzer’s New York World and William Randolph Hearst’s New York Journal rewarded sensational stories that stirred enthusiasm for military intervention. A generation untouched by memories of the Civil War rose to power, led by Assistant Secretary of the Navy Theodore Roosevelt and Senator Henry Cabot Lodge, who championed naval power and a philosophy of the “strenuous life.” Not all Americans agreed. William Jennings Bryan declared in 1900 that imperialism was “the most dangerous of the evils now menacing our country.”</p>
@@ -753,7 +845,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Jingoism and the New Political Order</h3>
+    <h3 class="head" id="s2-h6">Jingoism and the New Political Order</h3>
     <div class="pair">
       <div class="body">
         <p>The convergence of these economic, strategic, and ideological forces created a new political atmosphere in Washington, D.C. A new generation of leaders was coming to power—men who had no memory of the horrors of the Civil War and who were eager to prove American manhood on the global stage. These leaders were often referred to as jingoes, and they advocated for a foreign policy that was unashamedly interventionist.</p>
@@ -767,7 +859,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Turning Tide: From Theory to Empire</h3>
+    <h3 class="head" id="s2-h7">The Turning Tide: From Theory to Empire</h3>
     <div class="pair">
       <div class="body">
 
@@ -809,10 +901,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 11.1: Beyond the Water&#x27;s Edge</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 11.3: The Spanish-American War</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 11.3: The Spanish-American War">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>11.3</b></div>
     <h2>The Spanish-American War</h2>
@@ -823,7 +916,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Road to War with Spain</h3>
+    <h3 class="head" id="s3-h1">The Road to War with Spain</h3>
     <div class="pair">
       <div class="body">
         <p>By the dawn of 1898, the “Imperial Itch” that had been building in the American collective consciousness for a decade was about to find its violent release. The target was the Spanish Empire, a once-mighty global power that had been in a state of terminal decline for nearly a century. By the late 1890s, Spain’s presence in the Western Hemisphere had been reduced to the islands of Cuba and Puerto Rico, and in the Pacific, to the Philippine archipelago and Guam. To many Americans, the existence of a European monarchy so close to the shores of Florida was more than just a strategic concern; it was seen as a lingering insult to the Monroe Doctrine and a moral affront to the spirit of liberty that the United States claimed to represent. The ensuing conflict, which Secretary of State John Hay would famously characterize as a “splendid little war,” was a watershed moment in American history. It was the moment when the United States definitively stepped out of its continental shell and onto the global stage as a major imperial power. However, the path to this transformation was not a straight line of idealistic intervention. It was a complex and often dark journey fueled by industrial greed, a revolutionary transformation in the media, and a series of explosive events that left President William McKinley with little choice but to lead the nation into battle.</p>
@@ -843,7 +936,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 11.3 · PART 1</span><b>Rebellion, Press, and Diplomatic Crisis</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 11.3 · PART 1</span><b>Rebellion, Press, and Diplomatic Crisis</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In 1895 José Martí, a Cuban poet and journalist exiled in New York, launched a second revolution for Cuban independence and was killed in combat that year. To crush the rebellion, Spain sent General Valeriano Weyler, who in 1896 herded an estimated 300,000 rural Cubans into camps, where tens of thousands died of starvation and disease. American newspapers seized on the suffering. The circulation war between William Randolph Hearst’s New York Journal and Joseph Pulitzer’s New York World produced exaggerated accounts of Spanish atrocities, a style known as yellow journalism. In February 1898 the Journal published a private letter by Enrique Dupuy de Lôme, the Spanish minister to the United States, that called President McKinley weak. Spain apologized and de Lôme resigned, but the insult hardened American opinion.</p>
@@ -854,7 +947,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Roots of Rebellion: Martí and the Cuban Cry for Liberty</h3>
+    <h3 class="head" id="s3-h2">The Roots of Rebellion: Martí and the Cuban Cry for Liberty</h3>
     <div class="pair">
       <div class="body">
         <p>The primary catalyst for the war was the internal instability of Cuba. Long known as the “Pearl of the Antilles,” Cuba was essential to the Spanish economy due to its massive production of sugar and tobacco. Yet, for the people living in Cuba, the Spanish colonial government was a system of extractive tyranny. The native population had staged several unsuccessful revolts throughout the nineteenth century, but the final, decisive movement began in 1895. The intellectual and political heart of this revolution was <b>José Martí</b>, a poet, journalist, and master of political theater who had spent years in exile in New York City. Martí was not just a fighter; he was a visionary who understood that the only way to defeat a European power like Spain was to gain the support of the rising American colossus.</p>
@@ -868,7 +961,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architects of Anger: Hearst, Pulitzer, and the Yellow Press</h3>
+    <h3 class="head" id="s3-h3">The Architects of Anger: Hearst, Pulitzer, and the Yellow Press</h3>
     <div class="pair">
       <div class="body">
         <p>While the events in Cuba were undeniably tragic, they might have remained a regional concern if not for the intervention of two of the most powerful and competitive men in the United States: <b>William Randolph Hearst</b> and <b>Joseph Pulitzer</b>. Hearst, the owner of the <i>New York Journal</i>, and Pulitzer, the owner of the <i>New York World</i>, were locked in a vicious circulation war for the dominance of the New York media market. They discovered that the more sensational and graphic the story, the more papers they sold. This style of reporting—defined by screaming headlines, fabricated details, and a blatant disregard for objectivity—became known as <dfn id="t-yellow-journalism"><strong>Yellow Journalism</strong></dfn>.</p>
@@ -882,7 +975,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The De Lôme Letter and the Shattering of Diplomacy</h3>
+    <h3 class="head" id="s3-h4">The De Lôme Letter and the Shattering of Diplomacy</h3>
     <div class="pair">
       <div class="body">
         <p>Despite the intense pressure from the media and the “jingoes” in his own party, President William McKinley was deeply reluctant to go to war. Having served in the Union Army during some of the bloodiest battles of the Civil War, McKinley knew the true cost of conflict. He spent much of 1897 trying to find a middle path, pressuring Spain to grant Cuba limited self-rule and to end General Weyler’s reconcentration policy. For a moment, it seemed like diplomacy might work. Spain recalled “The Butcher” Weyler and offered the Cubans a degree of autonomy. However, the delicate peace was shattered by two events in early 1898 that made war inevitable.</p>
@@ -894,7 +987,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">February 9, 1898</span>Date Hearst’s <i>Journal</i> published the De Lôme letter.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.3 · PART 2</span><b>The Maine and the Two Campaigns</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 11.3 · PART 2</span><b>The Maine and the Two Campaigns</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">On February 15, 1898, the battleship USS Maine exploded in Havana Harbor, killing more than 250 American officers and sailors, and the yellow press blamed Spain and popularized the cry “Remember the Maine!” McKinley, who had preferred diplomacy, asked Congress on April 11 for authority to use force, and Congress added the Teller Amendment disclaiming any intention to annex Cuba. The first battle came on the other side of the world. On May 1, 1898, Commodore George Dewey destroyed the Spanish Pacific fleet at Manila Bay without an American combat death. In Cuba, some 17,000 American troops landed in June to besiege Santiago, and on July 1 the Rough Riders and Black regulars of the Ninth and Tenth Cavalry and the Twenty-Fourth and Twenty-Fifth Infantry fought at Kettle Hill and San Juan Hill. Of nearly 3,000 American deaths in the war, fewer than 400 came in battle; most resulted from tropical disease.</p>
@@ -905,7 +998,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Maine Event: “To Hell with Spain”</h3>
+    <h3 class="head" id="s3-h5">The Maine Event: “To Hell with Spain”</h3>
     <div class="pair">
       <div class="body">
 
@@ -922,7 +1015,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Pacific Surprise: Dewey at Manila Bay</h3>
+    <h3 class="head" id="s3-h6">The Pacific Surprise: Dewey at Manila Bay</h3>
     <div class="pair">
       <div class="body">
         <p>The war that everyone expected to be fought on the shores of Cuba actually began thousands of miles away in the Pacific. Theodore Roosevelt, serving as Assistant Secretary of the Navy, had been preparing for this moment for months. Acting with a boldness that bordered on insubordination, Roosevelt had ordered Commodore <b>George Dewey</b>, commander of the U.S. Asiatic Squadron, to be ready to strike the Spanish fleet in the Philippines as soon as war was declared. Roosevelt and other strategic thinkers understood what the public did not: the Philippines was the key to the markets of China, and the Spanish presence there was a strategic vulnerability.</p>
@@ -939,7 +1032,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Cuban Campaign: Chaos and Courage</h3>
+    <h3 class="head" id="s3-h7">The Cuban Campaign: Chaos and Courage</h3>
     <div class="pair">
       <div class="body">
         <p>While the Navy was winning easy victories in the Pacific, the U.S. Army was struggling with the logistics of an invasion. The military was woefully unprepared for a tropical war. The troops were issued heavy wool uniforms—appropriate for the frontier of Montana, but deadly in the heat of a Cuban summer. The food supplies, famously dubbed “embalmed beef,” were often spoiled or tainted with chemicals. Despite these failures, the enthusiasm of the volunteer soldiers remained high.</p>
@@ -952,7 +1045,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">5,462</span>Americans who died in the war. Only 379 of them were killed in battle. Most died of disease.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.3 · PART 3</span><b>The Treaty of Paris and the Debate over Empire</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 11.3 · PART 3</span><b>The Treaty of Paris and the Debate over Empire</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">By the Treaty of Paris, signed on December 10, 1898, Spain recognized Cuban independence, ceded Guam and Puerto Rico, and sold the Philippines to the United States for $20 million. McKinley justified taking the islands by describing a duty to educate, uplift, and Christianize the Filipinos. Opponents, organized in the Anti-Imperialist League formed in 1898, argued that holding colonies violated the Declaration of Independence and the principle of consent. The Senate ratified the treaty by a vote of 57 to 27 on February 6, 1899, just days after fighting began in the Philippines. Cuba received independence on terms set in Washington: in 1901 the Platt Amendment, attached to the Cuban constitution, gave the United States the right to intervene in Cuban affairs and required land for a naval station at Guantánamo Bay.</p>
@@ -963,7 +1056,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Treaty of Paris and the Great Debate over Empire</h3>
+    <h3 class="head" id="s3-h8">The Treaty of Paris and the Great Debate over Empire</h3>
     <div class="pair">
       <div class="body">
         <p>The formal end of the war came with the <b>Treaty of Paris (1898)</b>. The terms of the treaty represented a total victory for the United States, but they also sparked one of the most intense and fundamental political debates in the nation’s history. Under the treaty, Spain recognized the independence of Cuba (though it remained under U.S. military occupation for several years). More importantly, Spain ceded the islands of <b>Puerto Rico</b> and <b>Guam</b> to the United States. These territories were seen as essential naval bases and coaling stations for the new global navy.</p>
@@ -1014,10 +1107,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 11.2: The Imperial Itch</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 11.4: Open Doors and Guerilla Wars</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 11.4: Open Doors and Guerilla Wars">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>11.4</b></div>
     <h2>Open Doors and Guerilla Wars</h2>
@@ -1028,7 +1122,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Burdens of Empire in the Pacific</h3>
+    <h3 class="head" id="s4-h1">The Burdens of Empire in the Pacific</h3>
     <div class="pair">
       <div class="body">
         <p>The ratification of the Treaty of Paris in 1899 was supposed to be the triumphant conclusion of a “splendid” conflict. Instead, it served as the prologue to one of the most controversial and grueling chapters in American foreign policy. While the United States had successfully expelled the Spanish from the Caribbean and the Pacific, it now faced the unexpected and violent burden of governing a vast, distant archipelago inhabited by millions of people who did not want to be “liberated” by a new master. The ensuing struggle in the Philippines would force Americans to confront the contradictions between their revolutionary heritage and their new imperial reality. Simultaneously, the acquisition of the Philippines provided the United States with a permanent platform from which to project power into the massive markets of China. This dual challenge—the military pacification of a colony and the diplomatic maneuvering to secure Asian trade—would redefine the American role in the world for the twentieth century.</p>
@@ -1048,7 +1142,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 11.4 · PART 1</span><b>War and Colonial Rule</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 11.4 · PART 1</span><b>War and Colonial Rule</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Filipino nationalists who had fought alongside the United States against Spain reacted with outrage when the Treaty of Paris placed their islands under a new master. Emilio Aguinaldo declared independence and led a guerrilla war from 1899 to 1902. Roughly 4,000 American soldiers died, along with an estimated 20,000 Filipino combatants and between 200,000 and 250,000 civilians, most from malnutrition, disease, and destruction. American forces answered guerrilla tactics with concentration zones, burned villages, and the interrogation torture known as the “water cure.” Colonial government followed. William Howard Taft became civil governor in 1901, and McKinley described American rule as “benevolent assimilation.” The Supreme Court’s Insular Cases (1901–1904) held that the Constitution did not automatically apply to the people of acquired territories, and the Foraker Act of 1900 ended military rule in Puerto Rico but left its governor appointed by the president.</p>
@@ -1059,7 +1153,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Philippine-American War: The Death of Idealism</h3>
+    <h3 class="head" id="s4-h2">The Philippine-American War: The Death of Idealism</h3>
     <div class="pair">
       <div class="body">
         <p>The conflict in the Philippines was born from a fundamental betrayal of expectations. During the Spanish-American War, the United States had collaborated with Filipino revolutionaries led by <dfn id="t-emilio-aguinaldo"><strong>Emilio Aguinaldo</strong></dfn>. Aguinaldo, a brilliant and charismatic military leader, had been living in exile in Hong Kong until the U.S. Navy transported him back to the islands to lead a ground insurrection against the Spanish. Aguinaldo believed that the United States was acting as a “big brother” to the Philippines, mirroring the American struggle against the British Empire. He took American rhetoric about “liberty” and “self-determination” literally. In June 1898, as his forces surrounded the Spanish in Manila, Aguinaldo declared the Philippines an independent republic and drafted a modern, democratic constitution.</p>
@@ -1088,7 +1182,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">“Benevolent Assimilation” and the Legal Limits of Liberty</h3>
+    <h3 class="head" id="s4-h3">“Benevolent Assimilation” and the Legal Limits of Liberty</h3>
     <div class="pair">
       <div class="body">
         <p>Even as the military was engaged in the violent pacification of the islands, the U.S. government sought to create a civilian administration that would justify the occupation to the American public. President McKinley’s stated goal was “benevolent assimilation”—the idea that the United States would “civilize” and “uplift” the Filipinos through education, infrastructure, and the introduction of American legal and political institutions. To lead this effort, McKinley appointed <b>William Howard Taft (Governor)</b> as the head of the Philippine Commission in 1900.</p>
@@ -1114,7 +1208,7 @@ figure.chart{overflow-x:auto}
 <div class="solo">
         <p>The path toward eventual self-rule was finally outlined in the <b>Jones Act (1916)</b>. This law, passed during the administration of Woodrow Wilson, replaced the appointed Philippine Commission with an elected senate and officially committed the United States to granting the Philippines independence “as soon as a stable government can be established.” While this provided hope for Filipino nationalists, the “stable government” requirement was vague, and it would take another three decades and the cataclysm of World War II before the American flag was finally lowered in Manila.</p>
 </div>
-    <div class="act"><span>SECTION 11.4 · PART 2</span><b>The Open Door in China</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 11.4 · PART 2</span><b>The Open Door in China</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">China, dubbed the “sick man of Asia,” was being carved into spheres of influence in which Britain, France, Germany, Russia, and Japan claimed exclusive trading rights. American leaders feared being shut out of a market they imagined as 400 million customers. In 1899 and 1900 Secretary of State John Hay circulated the Open Door notes, asking the powers to share trading rights equally and affirming the integrity of China. In June 1900 a secret nationalist society, called the Boxers by Westerners, rose against foreign influence, killed more than 200 foreigners and Chinese Christians, and besieged the foreign embassies in Beijing. A relief force of eight nations, including 2,500 American soldiers and Marines, crushed the uprising in August. Under the Boxer Protocol of 1901, China agreed to pay $333 million in reparations, and in 1908 the United States returned $18 million of its share to fund scholarships for Chinese students.</p>
@@ -1125,7 +1219,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">John Hay and the Scramble for the China Market</h3>
+    <h3 class="head" id="s4-h4">John Hay and the Scramble for the China Market</h3>
     <div class="pair">
       <div class="body">
         <p>While the United States was struggling to manage its new territory in the Philippines, it was also looking even further west toward the massive, untapped markets of China. For centuries, China had been a self-sufficient and isolated empire, but by the late nineteenth century, it had been severely weakened by internal rebellions and the aggressive encroachments of European powers and Japan. These foreign nations had used their superior military technology to force China into signing “unequal treaties,” which granted them control over specific coastal regions known as <b>Spheres of Influence</b>.</p>
@@ -1140,7 +1234,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Boxer Rebellion: Defending the Door</h3>
+    <h3 class="head" id="s4-h5">The Boxer Rebellion: Defending the Door</h3>
     <div class="pair">
       <div class="body">
         <p>The fragile stability of the Open Door was shattered in 1900 by a violent explosion of Chinese nationalism. Many Chinese people were outraged by the foreign “devils” who were occupying their land, disrespecting their traditions, and attempting to convert them to Christianity. A secret society known as the Fists of Righteous Harmony—dubbed the “Boxers” by Westerners because they practiced traditional martial arts—rose up to “expel the barbarians.”</p>
@@ -1154,7 +1248,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">55 days</span>Length of the siege of the foreign legations in Peking in 1900. It ended on August 14.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.4 · PART 3</span><b>Japan and the Balance of Power</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 11.4 · PART 3</span><b>Japan and the Balance of Power</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Japan’s surprise attack on Russia’s Pacific fleet at Port Arthur began the Russo-Japanese War in 1904. Short of funds and manpower, Japan secretly asked Theodore Roosevelt to mediate, and at Portsmouth, New Hampshire, in 1905 he persuaded Japan to drop its demand for an indemnity and accept the southern half of Sakhalin, while Russia recognized Japanese control of Korea. Roosevelt received the Nobel Peace Prize in 1906. Tensions followed. In 1906 the San Francisco school board ordered Japanese children segregated, and under the Gentlemen’s Agreement of 1907–1908 Japan limited the emigration of unskilled workers in return for repeal of the order. To signal American resolve, Roosevelt sent sixteen white-painted battleships on a 43,000-mile voyage from December 1907 to February 1909, the Great White Fleet.</p>
@@ -1165,7 +1259,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rising Sun: The Russo-Japanese War and the Balance of Power</h3>
+    <h3 class="head" id="s4-h6">The Rising Sun: The Russo-Japanese War and the Balance of Power</h3>
     <div class="pair">
       <div class="body">
         <p>As the twentieth century dawned, the primary threat to the Open Door in Asia shifted from the European empires to a new, local power: Japan. Having undergone a miraculous period of rapid industrialization and military modernization in the late 1800s, Japan was eager to establish its own empire on the Asian mainland. This ambition brought Japan into direct conflict with the Russian Empire over control of Korea and the northern Chinese province of Manchuria.</p>
@@ -1180,7 +1274,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Great White Fleet: A Message of Steel</h3>
+    <h3 class="head" id="s4-h7">The Great White Fleet: A Message of Steel</h3>
     <div class="pair">
       <div class="body">
         <p>Theodore Roosevelt knew that diplomacy was only effective if it was backed by the credible threat of force. By 1907, he was concerned that Japan might view American willingness to negotiate as a sign of weakness. To demonstrate that the United States was now a first-class naval power capable of defending its interests anywhere on the planet, he ordered sixteen modern, white-painted battleships of the U.S. Navy to embark on a 45,000-mile world tour.</p>
@@ -1239,10 +1333,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 11.3: The Spanish-American War</b></a><a class="next" href="#s5"><small>NEXT &rarr;</small><b>Section 11.5: The Colossus of the North</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
-<section class="section" id="s5">
+<section class="section page" id="s5" data-title="Section 11.5: The Colossus of the North">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>11.5</b></div>
     <h2>The Colossus of the North</h2>
@@ -1253,7 +1348,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Hemisphere as a Sphere of Influence</h3>
+    <h3 class="head" id="s5-h1">The Hemisphere as a Sphere of Influence</h3>
     <div class="pair">
       <div class="body">
         <p>By the turn of the twentieth century, the United States had successfully emerged from the Spanish-American War as a global power with significant interests in the Pacific. However, the nation’s leaders remained acutely aware that their primary sphere of influence lay closer to home—in the nations of Latin America and the Caribbean. For nearly eighty years, the <b>Monroe Doctrine</b> had served as the cornerstone of American foreign policy in the region. Originally issued in 1823, the doctrine was a defensive statement that warned European powers against further colonization or intervention in the Americas. But as the United States industrialized and its military grew, the defensive nature of the Monroe Doctrine began to transform into something more aggressive. Under the successive administrations of Theodore Roosevelt, William Howard Taft, and Woodrow Wilson, the United States asserted its right to act as the “Colossus of the North.” This transition saw the United States move from being a mere protector of the hemisphere to an active, often forceful, supervisor of its neighbors’ internal affairs. The centerpiece of this new era of dominance was the construction of the Panama Canal, a project that required both a revolution in engineering and a ruthless application of American power.</p>
@@ -1273,7 +1368,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 11.5 · PART 1</span><b>The Canal and the Making of Panama</b></div>
+    <div class="act" id="s5-p1"><span>SECTION 11.5 · PART 1</span><b>The Canal and the Making of Panama</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">A canal across the isthmus promised to shorten the voyage between New York and San Francisco from about 13,000 miles to 5,200 and to let the navy shift quickly between oceans. When the Colombian Senate rejected a treaty offering $10 million and an annual rent of $250,000, Roosevelt used the threat of naval power to deter Colombian forces from suppressing a Panamanian uprising. Panama declared independence on November 3, 1903, and on November 18 signed the Hay-Bunau-Varilla Treaty, granting the United States a ten-mile-wide Canal Zone. Construction depended on Dr. William Gorgas’s sanitation campaign, which eliminated the mosquito breeding grounds that spread yellow fever and malaria, and on a workforce that peaked at more than 43,400 in 1913, about three-quarters of them Black laborers from the British West Indies. Between 5,600 and 6,000 workers died, and the canal opened to shipping on August 15, 1914.</p>
@@ -1284,7 +1379,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Strategic Dream: The Panama Canal</h3>
+    <h3 class="head" id="s5-h2">The Strategic Dream: The Panama Canal</h3>
     <div class="pair">
       <div class="body">
         <p>The idea of a waterway connecting the Atlantic and Pacific Oceans across the narrow Isthmus of Central America had been a dream of explorers and merchants since the sixteenth century. By the late 1800s, however, the dream had become a strategic necessity for the United States. The experience of the Spanish-American War had dramatically illustrated the military vulnerability of a two-ocean nation without a shortcut. During the conflict, the battleship U.S.S. <i>Oregon</i> had been forced to sail from its base in California all the way around the southern tip of South America to reach the Caribbean. The 14,000-mile journey took 68 days, and by the time the <i>Oregon</i> arrived, the decisive naval battles were already over. Strategic thinkers like Alfred Thayer Mahan argued that if the United States was to maintain its new global empire and protect its coasts, it had to have the ability to shift its fleet rapidly between oceans. A canal through Central America would reduce that 14,000-mile trip to less than 6,000 miles.</p>
@@ -1309,7 +1404,7 @@ figure.chart{overflow-x:auto}
         <p>There were two primary options: Nicaragua, which offered a relatively flat route through a massive inland lake, or Panama, which was then a province of Colombia. While a commission initially recommended Nicaragua, a French company that had failed in an earlier attempt to build in Panama offered to sell its rights and equipment to the U.S. for $40 million. Theodore Roosevelt, who had become president following McKinley’s assassination, was a man of action who preferred the Panama route. However, the government of Colombia was not eager to give up its sovereignty. Negotiations stalled when the Colombian Senate rejected a proposed treaty that would have paid Colombia $10 million plus an annual rent. The Colombians, hoping for a higher price once the French lease expired, had miscalculated Roosevelt’s patience.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Engineered Revolution and the Canal Zone</h3>
+    <h3 class="head" id="s5-h3">The Engineered Revolution and the Canal Zone</h3>
     <div class="pair">
       <div class="body">
         <p>Roosevelt was furious at what he called the “jackrabbits” in Bogota. He privately let it be known that the United States would look favorably upon a move for Panamanian independence. The people of Panama had a long history of resentment toward the central government of Colombia, and with the encouragement of agents from the French canal company, they began to plot a revolt. In November 1903, the <b>Panama Revolution</b> began. To ensure its success, Roosevelt dispatched the U.S.S. <i>Nashville</i> and several other warships to the coast of Panama. These ships prevented Colombian troops from landing to crush the rebellion. Within three days, Panama was an independent nation, and the United States immediately recognized its government.</p>
@@ -1336,7 +1431,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 11.5 · PART 2</span><b>The Roosevelt Corollary and Dollar Diplomacy</b></div>
+    <div class="act" id="s5-p2"><span>SECTION 11.5 · PART 2</span><b>The Roosevelt Corollary and Dollar Diplomacy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Roosevelt summarized his approach with a proverb: “Speak softly and carry a big stick.” When European powers threatened blockades of Venezuela in 1902 and the Dominican Republic in 1904 to collect unpaid debts, he announced in December 1904 a corollary to the Monroe Doctrine: chronic wrongdoing or instability in Latin America might force the United States to exercise “an international police power.” Where the Monroe Doctrine had warned Europe away, the Corollary claimed a right of unilateral American intervention. President William Howard Taft sought to substitute dollars for bullets by encouraging American bankers to replace European lenders. In Nicaragua in 1911 and 1912, American bankers gained control of customs collection, the national bank, and the state railway in exchange for loans, and when Nicaraguans revolted, Taft sent more than 2,000 Marines, some of whom remained until 1933.</p>
@@ -1347,7 +1442,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Roosevelt Corollary: Redefining the Monroe Doctrine</h3>
+    <h3 class="head" id="s5-h4">The Roosevelt Corollary: Redefining the Monroe Doctrine</h3>
     <div class="pair">
       <div class="body">
         <p>As the canal was being carved through the jungle, Theodore Roosevelt realized that the United States needed a new framework for managing its growing interests in the Caribbean. Many nations in the region were politically unstable and deeply in debt to European banks. Roosevelt feared that if a Latin American nation defaulted on its loans, European powers—specifically Germany or Great Britain—might use military force to collect the debt. Such an intervention could lead to the establishment of permanent European naval bases in the Caribbean, a direct threat to the security of the Panama Canal.</p>
@@ -1361,7 +1456,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Taft and Dollar Diplomacy: The Power of the Ledger</h3>
+    <h3 class="head" id="s5-h5">Taft and Dollar Diplomacy: The Power of the Ledger</h3>
     <div class="pair">
       <div class="body">
         <p>When William Howard Taft succeeded Roosevelt in 1909, he brought a more legalistic and economic perspective to foreign policy. Taft was less interested in the military “Big Stick” and more interested in the power of American capital. His approach, which critics dubbed <dfn id="t-dollar-diplomacy"><strong>Dollar Diplomacy</strong></dfn>, aimed to replace “bullets with dollars.” Taft believed that the United States could ensure regional stability and push out European influence by encouraging American businesses to invest heavily in Latin American infrastructure and industry.</p>
@@ -1374,7 +1469,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">CONNECT TO ECONOMICS</span>Under “Dollar Diplomacy,” American bankers lent money to Caribbean governments in return for a say in how those governments collected customs.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 11.5 · PART 3</span><b>Moral Diplomacy and Its Contradictions</b></div>
+    <div class="act" id="s5-p3"><span>SECTION 11.5 · PART 3</span><b>Moral Diplomacy and Its Contradictions</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Woodrow Wilson repudiated Dollar Diplomacy and promised a “moral diplomacy” that would promote democracy and legal order, withholding recognition from governments he considered oppressive. Yet he intervened in the hemisphere more often than Roosevelt or Taft. Marines occupied Haiti in 1915, where American forces remained until 1934, and the Dominican Republic in 1916. In Mexico, Wilson refused to recognize General Victoriano Huerta, who had seized power by murdering President Francisco Madero, and in April 1914 ordered the navy to seize Veracruz, a battle that killed 19 Americans and at least 150 Mexicans. After Pancho Villa’s raid on Columbus, New Mexico, on March 9, 1916, killed 17 Americans, General John J. Pershing led an expeditionary force deep into Mexico, but it was withdrawn in February 1917 without capturing Villa. American dominance left lasting resentment. In 1930 the Clark Memorandum repudiated the Roosevelt Corollary, and Franklin Roosevelt’s Good Neighbor Policy of 1933 formally renounced armed intervention.</p>
@@ -1385,7 +1480,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Woodrow Wilson and the Burden of Morality</h3>
+    <h3 class="head" id="s5-h6">Woodrow Wilson and the Burden of Morality</h3>
     <div class="pair">
       <div class="body">
         <p>In 1913, the American presidency moved from the Republican realism of Roosevelt and Taft to the Democratic idealism of <b>Woodrow Wilson</b>. Wilson, a former professor and a deeply religious man, brought a new tone to foreign policy. He rejected the “selfish” interests of the previous administrations and argued that the United States had a moral obligation to spread democracy and human rights. His policy, known as <dfn id="t-missionary-diplomacy"><strong>Missionary Diplomacy</strong></dfn> (or Moral Diplomacy), stated that the United States would only recognize and support foreign governments that were democratic, stable, and aligned with American values.</p>
@@ -1409,7 +1504,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Pursuit of Pancho Villa</h3>
+    <h3 class="head" id="s5-h7">The Pursuit of Pancho Villa</h3>
     <div class="pair">
       <div class="body">
         <p>Huerta eventually fell from power in late 1914, and Carranza took over the presidency. However, the chaos in Mexico was far from over. A new rebel leader, <b>Pancho Villa</b>, a former ally of Carranza, broke away and began to lead his own army in northern Mexico. Villa was a complex figure—part revolutionary, part bandit—who was deeply popular with the rural poor. When Wilson eventually recognized Carranza’s government as the legitimate authority in Mexico, Villa felt betrayed. He decided to provoke American intervention to undermine Carranza.</p>
@@ -1423,7 +1518,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Colossus: Hegemony and Its Discontents</h3>
+    <h3 class="head" id="s5-h8">The Legacy of the Colossus: Hegemony and Its Discontents</h3>
     <div class="pair">
       <div class="body">
         <p>By the time the United States turned its full attention to the battlefields of Europe in 1917, its dominance over the Western Hemisphere was an established fact. Through the “Big Stick,” “Dollars,” and “Missionary” efforts, the U.S. had fundamentally reshaped its relationship with its southern neighbors. The <b>Panama Canal</b> had opened in 1914, fundamentally altering global trade and ensuring American naval supremacy. The <b>Roosevelt Corollary</b> had successfully kept European powers at bay, but it had also established the United States as the regional policeman, a role it would continue to play with varying degrees of force for the rest of the century.</p>
@@ -1462,11 +1557,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 11.4: Open Doors and Guerilla Wars</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Empire and Its Critics: Voices, 1899–1904</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Empire and Its Critics: Voices, 1899–1904">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Empire and Its Critics</h2>
@@ -1474,7 +1570,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Debate over Empire</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Debate over Empire</h3>
       <p>Chapter 11 follows the move from continental expansion to overseas empire. Each source below comes from a different moment in that debate: a senator’s defense of keeping the Philippines, a platform written by citizens who opposed it, and a president’s claim that the United States could police the hemisphere.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 11. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1510,11 +1606,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 11.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s5"><small>&larr; PREVIOUS</small><b>Section 11.5: The Colossus of the North</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>11</b></div><h2>Chapter 11 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D9A63B" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5EBDD" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5EBDD" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1527,13 +1624,71 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.4, 11.4.1–11.4.4, 11.1.4).</li><li>Albert J. Beveridge, speech in the U.S. Senate, January 9, 1900, <i>Congressional Record</i>, 56th Congress, 1st Session, as reproduced at North Carolina State University: <a href="https://faculty.chass.ncsu.edu/slatta/hi453/PS/bev1900.htm">faculty.chass.ncsu.edu</a></li><li>Platform of the American Anti-Imperialist League, 1899, as reproduced by Teaching American History: <a href="https://teachingamericanhistory.org/document/platform-of-american-anti-imperialist-league/">teachingamericanhistory.org</a></li><li>Theodore Roosevelt, Annual Message to Congress, December 6, 1904, as reproduced by Teaching American History: <a href="https://teachingamericanhistory.org/document/roosevelt-corollary-to-the-monroe-doctrine/">teachingamericanhistory.org</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Empire and Its Critics: Voices, 1899–1904</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 11 · THE AMERICAN EMPIRE</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
-</script>
 <!--qc2-->
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
+</script>
 </body>
 </html>

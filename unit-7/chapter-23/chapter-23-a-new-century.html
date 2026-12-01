@@ -368,19 +368,107 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 23 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 7 · The Global Era</a>
+<div class="sn-chap"><span class="n">23</span><div><small>CHAPTER</small><b>A New Century (2001–2015)</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 23.1</span><span class="h">The War on Terror</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The End of an Era</a></li><li><a class="part" href="#s1-p1">PART 1<i>The September 11 Attacks and the Invasion of Afghanistan</i></a></li><li><a href="#s1-h2">The Morning That Changed the World</a></li><li><a href="#s1-h3">The Afghanistan War and the Hunt for al-Qaeda</a></li><li><a class="part" href="#s1-p2">PART 2<i>The Iraq War and the Doctrine of Preemption</i></a></li><li><a href="#s1-h4">The Case for the Iraq War and WMDs</a></li><li><a href="#s1-h5">The Fall of Baghdad and the Prolonged Insurgency</a></li><li><a class="part" href="#s1-p3">PART 3<i>The Homeland Security State and Civil Liberties</i></a></li><li><a href="#s1-h6">The USA PATRIOT Act and the Department of Homeland Security</a></li><li><a href="#s1-h7">Guantanamo Bay, Surveillance, and Edward Snowden</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-23.1/section-23-1-order-and-explain.html">Order and Explain: From the 9/11 Attacks to the Snowden Leaks, 2001–2013</a></li><li><a class="act-link" href="section-23.1/section-23-1-case-file.html">Case File: Security and Liberty After 9/11, 2001–2008</a></li><li><a class="act-link" href="section-23.1/section-23-1-voice-check.html">Voice Check: Barbara Lee Asks Congress to Pause After 9/11</a></li><li><a class="act-link" href="section-23.1/section-23-1-caption-and-defend.html">Caption and Defend: Detainees at Camp X-Ray, Guantanamo Bay, January 2002</a></li><li><a class="act-link" href="section-23.1/section-23-1-showdown.html">Showdown: Cheney’s Certainty vs. Blix’s Report on Iraq’s Weapons</a></li><li><a class="act-link" href="section-23.1/section-23-1-chronicle-clip.html">American Chronicle Clip: Operation Neptune Spear and the Hunt for Bin Laden</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 23.2</span><span class="h">Crisis and Change</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">A Decade of Domestic Turbulence</a></li><li><a class="part" href="#s2-p1">PART 1<i>Natural Disaster and the Breach of Public Trust</i></a></li><li><a href="#s2-h2">The Storm and the Levees</a></li><li><a href="#s2-h3">FEMA’s Failure and Systemic Inequality</a></li><li><a class="part" href="#s2-p2">PART 2<i>The Collapse of the Housing Market</i></a></li><li><a href="#s2-h4">Deregulation, Subprime Mortgages, and the Bubble</a></li><li><a href="#s2-h5">The Great Recession and the TARP Bailout</a></li><li><a class="part" href="#s2-p3">PART 3<i>A Historic Election and a Divided Nation</i></a></li><li><a href="#s2-h6">The Election of 2008 and the Auto Industry Bailout</a></li><li><a href="#s2-h7">The Affordable Care Act and the Tea Party Movement</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-23.2/section-23-2-order-and-explain.html">Order and Explain: From Hurricane Katrina to the Affordable Care Act, 2005–2010</a></li><li><a class="act-link" href="section-23.2/section-23-2-case-file.html">Case File: Government Power in Crisis, 2005–2008</a></li><li><a class="act-link" href="section-23.2/section-23-2-voice-check.html">Voice Check: Hillary Clinton and the “18 Million Cracks” in the Glass Ceiling</a></li><li><a class="act-link" href="section-23.2/section-23-2-caption-and-defend.html">Caption and Defend: Residents Line Up for the Superdome, August 28, 2005</a></li><li><a class="act-link" href="section-23.2/section-23-2-showdown.html">Showdown: McCain’s Concession vs. Obama’s Victory Speech, November 4, 2008</a></li><li><a class="act-link" href="section-23.2/section-23-2-chronicle-clip.html">American Chronicle Clip: The Weekend Lehman Brothers Fell</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 23.3</span><span class="h">Polarization and Society</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Fracturing of the American Consensus</a></li><li><a class="part" href="#s3-p1">PART 1<i>The Immigration Debate and Demographic Shifts</i></a></li><li><a href="#s3-h2">The Changing Face of America and Border Security</a></li><li><a href="#s3-h3">Undocumented Immigrants and the DACA Program</a></li><li><a class="part" href="#s3-p2">PART 2<i>The Evolution of LGBTQ+ Rights</i></a></li><li><a href="#s3-h4">The Repeal of Don’t Ask, Don’t Tell</a></li><li><a href="#s3-h5">Marriage Equality and Obergefell v. Hodges</a></li><li><a class="part" href="#s3-p3">PART 3<i>Race, Justice, and the New Civil Rights Movement</i></a></li><li><a href="#s3-h6">The Origins of Black Lives Matter</a></li><li><a href="#s3-h7">Criminal Justice Reform and the National Reckoning</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-23.3/section-23-3-order-and-explain.html">Order and Explain: From Stonewall to Obergefell, 1969–2015</a></li><li><a class="act-link" href="section-23.3/section-23-3-case-file.html">Case File: Law, Borders, and Rights in a Divided Nation, 2006–2014</a></li><li><a class="act-link" href="section-23.3/section-23-3-voice-check.html">Voice Check: Ola Kaso Tells the Senate About Facing Deportation</a></li><li><a class="act-link" href="section-23.3/section-23-3-caption-and-defend.html">Caption and Defend: Border Fence Construction near Tijuana, March 2007</a></li><li><a class="act-link" href="section-23.3/section-23-3-showdown.html">Showdown: Kennedy’s Majority Opinion vs. Roberts’s Dissent in Obergefell v. Hodges, 2015</a></li><li><a class="act-link" href="section-23.3/section-23-3-chronicle-clip.html">Evidence and Perspective Clip: Two Ways of Seeing the Immigration Debate</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 23.4</span><span class="h">Popular Culture in the 21st Century</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">The Digital Transformation of Culture</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Digital Revolution and Social Media</i></a></li><li><a href="#s4-h2">The Rise of Social Networking</a></li><li><a href="#s4-h3">Citizen Journalism and Political Organizing</a></li><li><a class="part" href="#s4-p2">PART 2<i>The Transformation of Television and Music</i></a></li><li><a href="#s4-h4">The Golden Age of Prestige TV</a></li><li><a href="#s4-h5">Streaming Services and the Music Industry</a></li><li><a class="part" href="#s4-p3">PART 3<i>Hollywood and the Superhero Era</i></a></li><li><a href="#s4-h6">The Blockbuster Franchise Model</a></li><li><a href="#s4-h7">Cultural Reflections of Anxieties and Order</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-23.4/section-23-4-order-and-explain.html">Order and Explain: From Napster to the Arab Spring, Late 1990s–2011</a></li><li><a class="act-link" href="section-23.4/section-23-4-case-file.html">Case File: Napster, Egypt, and Facebook: Who Controls the Network? 2000–2018</a></li><li><a class="act-link" href="section-23.4/section-23-4-voice-check.html">Voice Check: Asmaa Mahfouz Calls Egyptians to Tahrir Square on Video</a></li><li><a class="act-link" href="section-23.4/section-23-4-caption-and-defend.html">Caption and Defend: A Television Anchor Interviews a Protester in Tahrir Square, 2011</a></li><li><a class="act-link" href="section-23.4/section-23-4-showdown.html">Showdown: Napster’s Lawyer vs. Metallica’s Drummer at the Senate, 2000</a></li><li><a class="act-link" href="section-23.4/section-23-4-chronicle-clip.html">Social History Clip: The iPhone and the Age of Constant Connection</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">Defining the Nation: Documents of a New Century, 2001–2015</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Documents of Defining the Nation</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-23-a-new-century.html"><small>LECTURE SLIDES</small>A New Century</a><a href="chapter-23-review.html"><small>CHAPTER REVIEW</small>After 9/11: Security, Trust, and Division</a><a href="american-chronicles-operation-neptune-spear.html"><small>AMERICAN CHRONICLES</small>Operation Neptune Spear</a><a href="american-chronicles-the-miracle-on-the-hudson.html"><small>AMERICAN CHRONICLES</small>The Miracle on the Hudson</a><a href="american-chronicles-the-weekend-that-broke-wall-street.html"><small>AMERICAN CHRONICLES</small>The Weekend That Broke Wall Street</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 23 · A NEW CENTURY</span>
-  <a href="#opener">Opener</a><a href="#s1">23.1 The War on Terror</a><a href="#s2">23.2 Crisis and Change</a><a href="#s3">23.3 Polarization and Society</a><a href="#s4">23.4 Popular Culture in the 21st Century</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 23 · A NEW CENTURY</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/9-11%20Memorial%20and%20Museum%20%2828815276064%29.jpg?width=2000" alt="An aerial photograph of the National September 11 Memorial and Museum in lower Manhattan, with a square memorial pool, rows of trees, and nearby buildings." style="object-position:50% 40%"></div>
   <div class="opener-head">
     <div class="chapnum">23</div>
@@ -430,9 +518,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 23.1: The War on Terror</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 23.1: The War on Terror">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>23.1</b></div>
     <h2>The War on Terror</h2>
@@ -443,7 +532,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The End of an Era</h3>
+    <h3 class="head" id="s1-h1">The End of an Era</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The 1990s had been a decade defined by remarkable economic prosperity and a general belief that the end of the Cold War had ushered in an era of global stability. That illusion of invulnerability was shattered on a clear Tuesday morning in the fall of 2001. In the span of a few hours, the United States suffered the deadliest foreign attack on its soil in history. This catastrophic event abruptly closed the post-Cold War chapter and thrust the nation into a completely new era defined by global counter-terrorism operations, prolonged military occupations in the Middle East, and a profound, agonizing domestic debate over how much constitutional liberty citizens were willing to sacrifice in the name of national security.</p>
@@ -454,7 +543,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.1 · PART 1</span><b>The September 11 Attacks and the Invasion of Afghanistan</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 23.1 · PART 1</span><b>The September 11 Attacks and the Invasion of Afghanistan</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The events of September 2001 forced the United States to confront an entirely new type of enemy. Unlike the Soviet Union, which was a massive nation-state with defined borders and a traditional military, the new adversary was a decentralized network of religious extremists who operated in the shadows. The immediate response to this horrific attack launched the United States into a massive military retaliation that would become the longest war in American history, fundamentally reshaping the geopolitics of the Middle East and Central Asia.</p>
@@ -466,7 +555,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Morning That Changed the World</h3>
+    <h3 class="head" id="s1-h2">The Morning That Changed the World</h3>
     <div class="pair">
       <div class="body">
         <p>The modern era of American history fractured definitively on <dfn id="t-september-11-2001-911"><strong>September 11, 2001 (9/11)</strong></dfn>. On that morning, nineteen militants affiliated with the radical Islamic terrorist network known as <dfn id="t-alqaeda"><strong>al-Qaeda</strong></dfn> hijacked four commercial passenger jets taking off from airports on the East Coast. The hijackers, armed only with box cutters and mace, overpowered the flight crews and took control of the aircraft, turning the fully fueled planes into massive guided missiles. At 8:46 a.m., American Airlines Flight 11 was intentionally crashed into the North Tower of the World Trade Center in New York City. Just seventeen minutes later, as live television cameras captured the burning skyscraper, a second plane, United Airlines Flight 175, slammed into the South Tower. The horrific spectacle made it instantly clear to the world that this was not a tragic aviation accident, but a highly coordinated terrorist attack.</p>
@@ -494,7 +583,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Afghanistan War and the Hunt for al-Qaeda</h3>
+    <h3 class="head" id="s1-h3">The Afghanistan War and the Hunt for al-Qaeda</h3>
     <div class="pair">
       <div class="body">
         <p>In the immediate aftermath of the attacks, President George W. Bush addressed a grieving and angry nation. Standing before a joint session of Congress, he articulated a new, aggressive foreign policy doctrine. He announced the initiation of a global <dfn id="t-war-on-terror"><strong>War on Terror</strong></dfn>, declaring that the United States would make no distinction between the terrorists who committed the acts and those who harbored them. This essentially put the entire world on notice: nations must choose to either actively assist the United States in hunting down terrorist networks or face the wrath of the American military. This sweeping declaration represented a massive expansion of American military ambition, framing the conflict not as a traditional war against a specific country, but as an open-ended, generational struggle against a tactic.</p>
@@ -508,7 +597,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.1 · PART 2</span><b>The Iraq War and the Doctrine of Preemption</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 23.1 · PART 2</span><b>The Iraq War and the Doctrine of Preemption</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the military remained heavily engaged in the mountains of Afghanistan, the Bush administration quickly shifted its geopolitical focus toward a different target: the nation of Iraq. Driven by the trauma of 9/11, American policymakers embraced a radical new strategy of preemptive warfare, arguing that the United States could no longer wait to be attacked before using military force. This shift led to one of the most controversial and consequential foreign policy decisions in modern American history, fracturing international alliances and engulfing the U.S. military in a chaotic, sectarian civil war.</p>
@@ -520,7 +609,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Case for the Iraq War and WMDs</h3>
+    <h3 class="head" id="s1-h4">The Case for the Iraq War and WMDs</h3>
     <div class="pair">
       <div class="body">
         <p>In his January 2002 State of the Union address, President Bush expanded the scope of the War on Terror by identifying an “Axis of Evil”—a group of hostile nations that included North Korea, Iran, and Iraq. The administration argued that these rogue states posed a grave, existential threat to global security because they sponsored terrorism and were actively pursuing catastrophic weaponry. The primary focus rapidly settled on Iraq and its brutal dictator, Saddam Hussein. Hussein had been a thorn in the side of American policymakers since the 1991 Persian Gulf War, frequently defying United Nations resolutions and violently repressing his own people. However, following 9/11, the Bush administration began making the case that Hussein was not merely a regional menace, but an imminent threat to the American homeland.</p>
@@ -534,7 +623,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fall of Baghdad and the Prolonged Insurgency</h3>
+    <h3 class="head" id="s1-h5">The Fall of Baghdad and the Prolonged Insurgency</h3>
     <div class="pair">
       <div class="body">
         <p>Without the explicit authorization of the United Nations Security Council, the United States, joined primarily by Great Britain in a “Coalition of the Willing,” launched the <b>Iraq War</b> on March 19, 2003. The initial invasion was characterized by a massive, devastating aerial bombing campaign famously dubbed “Shock and Awe,” designed to paralyze the Iraqi military command structure. Following the bombardments, American and British armored columns rapidly pushed across the desert toward the capital. The conventional Iraqi army, weakened by a decade of sanctions, offered little effective resistance. Within three weeks, American troops had captured Baghdad. The dramatic television footage of a U.S. Marine recovery vehicle helping Iraqi citizens pull down a massive statue of Saddam Hussein in Firdos Square symbolized the rapid collapse of the dictatorship. On May 1, President Bush landed on an aircraft carrier in front of a massive banner reading “Mission Accomplished” and declared an end to major combat operations.</p>
@@ -558,7 +647,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 23.1 · PART 3</span><b>The Homeland Security State and Civil Liberties</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 23.1 · PART 3</span><b>The Homeland Security State and Civil Liberties</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The profound terror inflicted by the September 11 attacks fundamentally altered the daily lives of American citizens. The fear that more “sleeper cells” were operating undetected within the United States prompted a massive, rapid reorganization of the federal government and law enforcement. In the urgent quest to prevent another tragedy, the government vastly expanded its authority to monitor and detain individuals. This rapid accumulation of executive power sparked a fierce, enduring constitutional debate regarding the erosion of the Fourth Amendment and the fragile balance between protecting the nation and preserving fundamental civil liberties.</p>
@@ -570,7 +659,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The USA PATRIOT Act and the Department of Homeland Security</h3>
+    <h3 class="head" id="s1-h6">The USA PATRIOT Act and the Department of Homeland Security</h3>
     <div class="pair">
       <div class="body">
 
@@ -587,7 +676,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Guantanamo Bay, Surveillance, and Edward Snowden</h3>
+    <h3 class="head" id="s1-h7">Guantanamo Bay, Surveillance, and Edward Snowden</h3>
     <div class="pair">
       <div class="body">
         <p>The expansion of federal power extended deeply into the legal handling of individuals captured during the War on Terror. The Bush administration classified hundreds of captured fighters in Afghanistan and elsewhere not as traditional prisoners of war (who are protected by the Geneva Conventions), nor as criminal defendants (who are protected by the U.S. Constitution), but as “unlawful enemy combatants.” To hold and interrogate these individuals outside the jurisdiction of the American legal system, the military utilized a detention camp at the U.S. Naval Base at <b>Guantanamo Bay</b>, Cuba. For years, detainees at Guantanamo were held indefinitely without formal charges or the right to a trial. Furthermore, the administration authorized the CIA to use “enhanced interrogation techniques”—such as sleep deprivation, stress positions, and waterboarding (simulated drowning)—to extract intelligence. These practices sparked international outrage. Human rights advocates and legal scholars argued that the techniques clearly constituted torture, violating both international treaties and fundamental American values, and irreparably damaging the moral standing of the United States.</p>
@@ -648,10 +737,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 23.2: Crisis and Change</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 23.2: Crisis and Change">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>23.2</b></div>
     <h2>Crisis and Change</h2>
@@ -662,7 +752,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Decade of Domestic Turbulence</h3>
+    <h3 class="head" id="s2-h1">A Decade of Domestic Turbulence</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">While the early years of the twenty-first century were dominated by the trauma of September 11 and the ensuing wars in the Middle East, the latter half of the decade forced the American public to confront devastating crises within their own borders. A catastrophic natural disaster on the Gulf Coast exposed deep, unresolved fissures of racial and economic inequality, fatally undermining public confidence in the federal government’s ability to protect its citizens. Shortly thereafter, decades of financial deregulation and speculative lending culminated in the most severe global economic collapse since the Great Depression. From the ashes of these twin crises emerged a historic presidential election that shattered racial barriers, but the subsequent debates over how to rebuild the nation’s economy and healthcare system ignited a fierce, populist backlash that would deeply polarize American society for years to come.</p>
@@ -673,7 +763,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.2 · PART 1</span><b>Natural Disaster and the Breach of Public Trust</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 23.2 · PART 1</span><b>Natural Disaster and the Breach of Public Trust</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the late summer of 2005, the focus of the Bush administration was abruptly pulled away from the ongoing insurgency in Iraq by a massive storm brewing in the Gulf of Mexico. What began as a severe weather event quickly transformed into one of the greatest engineering and humanitarian failures in modern American history. The catastrophe in New Orleans laid bare the systemic vulnerabilities of the nation’s infrastructure and highlighted the devastating realities of urban poverty.</p>
@@ -685,7 +775,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Storm and the Levees</h3>
+    <h3 class="head" id="s2-h2">The Storm and the Levees</h3>
     <div class="pair">
       <div class="body">
         <p>In late August 2005, <dfn id="t-hurricane-katrina"><strong>Hurricane Katrina</strong></dfn> formed over the Bahamas and rapidly intensified as it moved across the unusually warm waters of the Gulf of Mexico. By the time it approached the southern coast of the United States, it had grown into a monstrous Category 5 hurricane. Meteorologists and government officials had long dreaded the prospect of a direct hit on New Orleans, Louisiana. The geography of New Orleans makes it uniquely vulnerable to flooding; the city is essentially a bowl, with large portions resting significantly below sea level, sandwiched between the Mississippi River to the south and Lake Pontchartrain to the north. For decades, the city’s primary defense against catastrophic flooding was a complex, aging system of earthen levees and concrete floodwalls constructed and maintained by the United States Army Corps of Engineers.</p>
@@ -702,7 +792,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">FEMA’s Failure and Systemic Inequality</h3>
+    <h3 class="head" id="s2-h3">FEMA’s Failure and Systemic Inequality</h3>
     <div class="pair">
       <div class="body">
         <p>As the floodwaters rose and the situation in New Orleans deteriorated into a desperate fight for survival, the response from all levels of government proved shockingly inadequate. Local police and emergency services were entirely overwhelmed, with their own headquarters flooded and communications networks destroyed. The state government, struggling to coordinate a massive rescue operation, clashed with federal authorities over jurisdiction and the deployment of National Guard troops. However, the bulk of the public’s anger was directed at the federal government, specifically the Federal Emergency Management Agency, widely known by its acronym, <b>FEMA</b>.</p>
@@ -727,7 +817,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 23.2 · PART 2</span><b>The Collapse of the Housing Market</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 23.2 · PART 2</span><b>The Collapse of the Housing Market</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the Gulf Coast struggled to recover from Hurricane Katrina, a much quieter, but ultimately more destructive, storm was brewing in the financial centers of Wall Street. For years, a combination of government deregulation, low interest rates, and predatory lending practices had fueled an unsustainable boom in the American real estate market. When this artificially inflated bubble finally burst, it triggered a chain reaction that brought the global financial system to the brink of total collapse and wiped out trillions of dollars of middle-class wealth.</p>
@@ -740,7 +830,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Deregulation, Subprime Mortgages, and the Bubble</h3>
+    <h3 class="head" id="s2-h4">Deregulation, Subprime Mortgages, and the Bubble</h3>
     <div class="pair">
       <div class="body">
         <p>The roots of the 2008 financial crisis stretched back decades, driven by a steady political movement to deregulate the American banking industry. Following the Great Depression in the 1930s, the federal government had passed the Glass-Steagall Act, which strictly separated commercial banking (which handles everyday consumer deposits and mortgages) from investment banking (which engages in high-risk stock market trading). However, in 1999, Congress passed the Gramm-Leach-Bliley Act, effectively repealing Glass-Steagall. This allowed the creation of massive financial conglomerates that could use the deposits of ordinary Americans to engage in highly complex, speculative trading on Wall Street.</p>
@@ -768,7 +858,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Great Recession and the TARP Bailout</h3>
+    <h3 class="head" id="s2-h5">The Great Recession and the TARP Bailout</h3>
     <div class="pair">
       <div class="body">
         <p>As millions of subprime mortgages went into default, the toxic Mortgage-Backed Securities held by major banks became utterly worthless. The crisis reached a terrifying climax in the fall of 2008. In September, the massive investment bank Lehman Brothers, which held billions of dollars in toxic real estate debt, declared bankruptcy. This event triggered a full-scale panic across the global financial system. Banks stopped lending money to businesses and to one another because no one knew which institutions were holding the worthless mortgage debt and might be the next to fail. This sudden freeze in credit markets meant that major corporations could not make payroll, small businesses could not obtain inventory loans, and consumer spending collapsed. The United States plunged into the <b>Great Recession</b>, an economic downturn that resulted in the loss of nearly nine million jobs, the highest unemployment rate in decades, and the erasure of trillions of dollars from retirement accounts.</p>
@@ -783,7 +873,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.2 · PART 3</span><b>A Historic Election and a Divided Nation</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 23.2 · PART 3</span><b>A Historic Election and a Divided Nation</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The chaos of the Great Recession and the deep unpopularity of the ongoing Iraq War created a toxic political environment for the Republican Party leading into the 2008 presidential election. The American electorate was desperate for a change in leadership and a new approach to governing. This desire for change propelled a charismatic young senator to a historic victory, but his ambitious legislative agenda—particularly his efforts to overhaul the American healthcare system—sparked an intense, organized conservative backlash that severely fractured the nation.</p>
@@ -795,7 +885,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 2008 and the Auto Industry Bailout</h3>
+    <h3 class="head" id="s2-h6">The Election of 2008 and the Auto Industry Bailout</h3>
     <div class="pair">
       <div class="body">
 
@@ -814,7 +904,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Affordable Care Act and the Tea Party Movement</h3>
+    <h3 class="head" id="s2-h7">The Affordable Care Act and the Tea Party Movement</h3>
     <div class="pair">
       <div class="body">
         <p>Having stabilized the immediate economic freefall, President Obama utilized the strong Democratic majorities in Congress to pursue the holy grail of liberal domestic policy: comprehensive healthcare reform. For nearly a century, presidents from Harry Truman to Bill Clinton had attempted and failed to create a universal healthcare system. The United States stood as the only major industrialized nation that did not guarantee health coverage for its citizens, leaving tens of millions of Americans uninsured and vulnerable to medical bankruptcy.</p>
@@ -886,10 +976,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 23.1: The War on Terror</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 23.3: Polarization and Society</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 23.3: Polarization and Society">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>23.3</b></div>
     <h2>Polarization and Society</h2>
@@ -900,7 +991,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Fracturing of the American Consensus</h3>
+    <h3 class="head" id="s3-h1">The Fracturing of the American Consensus</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The early twenty-first century brought remarkable technological advancement and historic political milestones, yet it also witnessed the gradual fracturing of the American social consensus. As the nation moved further into the new millennium, it experienced profound demographic shifts, a revolution in civil rights, and a highly visible reckoning with the country’s enduring legacy of racial inequality. Rather than uniting the country, these rapid societal changes frequently served as flashpoints for intense cultural conflict. The modern era became deeply defined by <dfn id="t-political-polarization"><strong>Political Polarization</strong></dfn>—a state in which the political ideologies of the American public, and their elected representatives, moved increasingly toward extreme, opposing ends of the spectrum, severely diminishing the middle ground of bipartisan compromise and transforming everyday cultural debates into bitter battles over the very definition of American identity.</p>
@@ -911,7 +1002,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.3 · PART 1</span><b>The Immigration Debate and Demographic Shifts</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 23.3 · PART 1</span><b>The Immigration Debate and Demographic Shifts</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">One of the most profound drivers of cultural anxiety and political division in the twenty-first century was the changing demographic makeup of the United States. Following the passage of the Immigration and Nationality Act of 1965, which abolished older, discriminatory European quota systems, the vast majority of new immigrants arrived from Latin America and Asia. While this influx of labor and culture vitalized the American economy, it also ignited a fierce, intractable political war over who deserved to claim American citizenship, how to manage a massive undocumented population, and how to secure the nation’s physical borders.</p>
@@ -924,7 +1015,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Changing Face of America and Border Security</h3>
+    <h3 class="head" id="s3-h2">The Changing Face of America and Border Security</h3>
     <div class="pair">
       <div class="body">
         <p>The modern debate over immigration cannot be understood without recognizing the deep economic integration between the United States and the developing world. Throughout the late twentieth and early twenty-first centuries, the American economy developed a structural reliance on immigrant labor. Industries such as commercial agriculture, residential construction, meatpacking, and hospitality heavily depended on a steady stream of low-wage workers willing to perform grueling physical labor that many native-born Americans refused to do. Consequently, millions of individuals, primarily from Mexico and Central America, crossed the southern border of the United States seeking economic opportunity and an escape from extreme poverty or cartel violence in their home countries.</p>
@@ -952,7 +1043,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Undocumented Immigrants and the DACA Program</h3>
+    <h3 class="head" id="s3-h3">Undocumented Immigrants and the DACA Program</h3>
     <div class="pair">
       <div class="body">
         <p>The intense focus on border enforcement did not resolve the complex reality of the approximately eleven million <b>Undocumented Immigrants</b> already living and working within the interior of the United States. These individuals resided in the country without legal authorization, often overstaying temporary visas or having crossed the border undetected years earlier. The undocumented population existed in a deeply precarious shadow economy. Because they lacked legal status, they were frequently subjected to severe workplace exploitation, wage theft, and substandard housing conditions. Furthermore, they lived with the constant, daily fear that a minor traffic stop or a workplace raid could result in immediate deportation, tearing them away from their families and the communities they had lived in for decades.</p>
@@ -965,7 +1056,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.3 · PART 2</span><b>The Evolution of LGBTQ+ Rights</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 23.3 · PART 2</span><b>The Evolution of LGBTQ+ Rights</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the immigration debate remained paralyzed by legislative gridlock, the early twenty-first century witnessed a breathtakingly rapid shift in the legal and social landscape regarding gender and sexuality. In the span of just a few decades, a marginalized community that had long faced severe legal discrimination and public ostracization successfully organized a powerful civil rights movement, profoundly altering American military policy, the institution of marriage, and the cultural mainstream.</p>
@@ -977,7 +1068,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Repeal of Don’t Ask, Don’t Tell</h3>
+    <h3 class="head" id="s3-h4">The Repeal of Don’t Ask, Don’t Tell</h3>
     <div class="pair">
       <div class="body">
         <p>The modern struggle for <b>LGBTQ+ Rights</b>—an acronym encompassing lesbian, gay, bisexual, transgender, and queer identities—gained significant momentum in the decades following the 1969 Stonewall Riots in New York City. Throughout the 1980s and 1990s, the community fought fierce battles for basic legal protections, public visibility, and adequate government funding to combat the devastating HIV/AIDS epidemic. Despite incremental progress in popular culture and local anti-discrimination ordinances, LGBTQ+ Americans continued to face explicit, systemic discrimination codified in federal law, particularly within the United States Armed Forces.</p>
@@ -992,7 +1083,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Marriage Equality and Obergefell v. Hodges</h3>
+    <h3 class="head" id="s3-h5">Marriage Equality and Obergefell v. Hodges</h3>
     <div class="pair">
       <div class="body">
         <p>While the military repeal represented a significant federal milestone, the most visible and hotly contested battleground for LGBTQ+ rights centered on the institution of marriage. Historically, marriage in the United States had been exclusively defined as a legal union between one man and one woman. In the 1990s, as a few state supreme courts began considering the legality of same-sex marriage, a massive conservative backlash swept the nation. Congress passed, and President Clinton signed, the Defense of Marriage Act (DOMA) in 1996, which federally defined marriage as exclusively heterosexual and allowed states to refuse to recognize same-sex marriages performed elsewhere. Subsequently, dozens of states passed their own constitutional amendments explicitly banning same-sex marriage, most notably California’s highly contentious Proposition 8 in 2008.</p>
@@ -1019,7 +1110,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 23.3 · PART 3</span><b>Race, Justice, and the New Civil Rights Movement</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 23.3 · PART 3</span><b>Race, Justice, and the New Civil Rights Movement</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The election of Barack Obama in 2008 led many optimistic political commentators to suggest that the United States had finally entered a “post-racial” era. This illusion was shattered in the 2010s by a series of tragic, highly publicized deaths of unarmed Black Americans at the hands of police officers and vigilantes. Armed with smartphone cameras and the viral organizing power of social media, a new generation of civil rights activists forced the nation into a painful, polarizing reckoning with the deep, structural inequalities that continued to plague the American justice system.</p>
@@ -1031,7 +1122,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Origins of Black Lives Matter</h3>
+    <h3 class="head" id="s3-h6">The Origins of Black Lives Matter</h3>
     <div class="pair">
       <div class="body">
         <p>To comprehend the explosive civil rights protests of the 2010s, it is necessary to understand the historical persistence of <b>Systemic Racism</b>. Systemic racism refers to the complex, deeply embedded ways that historical inequalities—such as redlining in housing, generational poverty, and the racially disproportionate impact of the “War on Drugs”—continue to disadvantage minority communities within modern institutions. In the twenty-first century, the most visible and volatile manifestation of this systemic inequality occurred within the realm of law enforcement. For decades, Black communities had voiced intense grievances regarding racial profiling, aggressive “stop-and-frisk” policing tactics, and a criminal justice system that incarcerated African American men at vastly higher rates than their white counterparts.</p>
@@ -1045,7 +1136,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Criminal Justice Reform and the National Reckoning</h3>
+    <h3 class="head" id="s3-h7">Criminal Justice Reform and the National Reckoning</h3>
     <div class="pair">
       <div class="body">
         <p>The Black Lives Matter movement distinguished itself from the civil rights movement of the 1960s through its structure and its tools. Rather than relying on a single, charismatic leader like Martin Luther King Jr., the modern movement was highly decentralized, utilizing Twitter, Facebook, and Instagram to instantly mobilize massive crowds and disseminate video evidence of police misconduct directly to the public, bypassing traditional media gatekeepers.</p>
@@ -1097,10 +1188,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 23.2: Crisis and Change</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 23.4: Popular Culture in the 21st Century</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 23.4: Popular Culture in the 21st Century">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>23.4</b></div>
     <h2>Popular Culture in the 21st Century</h2>
@@ -1111,7 +1203,7 @@ figure.chart{overflow-x:auto}
   <div class="content">
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Digital Transformation of Culture</h3>
+    <h3 class="head" id="s4-h1">The Digital Transformation of Culture</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The dawn of the twenty-first century brought about a technological revolution that fundamentally rewired the human experience. Unlike previous cultural shifts driven by changes in fashion, musical tastes, or political leadership, the transformations of the 2000s and 2010s were primarily driven by the architecture of the internet and the devices used to access it. The digital revolution democratized the creation of media, allowing anyone with an internet connection to broadcast their voice to a global audience. Yet, this newfound connectivity also fractured the traditional mass media landscape into millions of highly personalized, algorithm-driven niches. As Americans navigated a world defined by instant communication, endless streaming entertainment, and the dominance of massive digital monopolies, popular culture became a powerful mirror reflecting both the incredible possibilities and the profound anxieties of the modern age.</p>
@@ -1122,7 +1214,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.4 · PART 1</span><b>The Digital Revolution and Social Media</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 23.4 · PART 1</span><b>The Digital Revolution and Social Media</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the early days of the internet, the World Wide Web functioned primarily as a vast, static library. Users logged onto bulky desktop computers to read articles, check stock prices, or send electronic mail, but the flow of information was largely one-directional. This dynamic changed drastically with the advent of “Web 2.0,” a technological evolution that emphasized user-generated content, interactivity, and the creation of virtual communities. This shift birthed massive new digital platforms that completely redefined how human beings interact, share information, and organize politically.</p>
@@ -1134,7 +1226,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Rise of Social Networking</h3>
+    <h3 class="head" id="s4-h2">The Rise of Social Networking</h3>
     <div class="pair">
       <div class="body">
         <p>The most profound cultural development of the early twenty-first century was the meteoric rise of <dfn id="t-social-media">Social Media</dfn>. Social media refers to digital websites and applications that enable users to create and share content, facilitating social networking and interactive dialogues. While early platforms like Friendster and MySpace introduced the concept of digital profiles and online friends, the landscape was permanently conquered by the emergence of <b>Facebook / Twitter</b>. Founded in a Harvard University dorm room in 2004 by Mark Zuckerberg, Facebook initially served as an exclusive digital directory for college students. However, it quickly expanded its access to the general public, capitalizing on the fundamental human desire for connection and community. Facebook allowed users to curate their digital identities, share personal photographs, and maintain connections with hundreds of acquaintances simultaneously, effectively collapsing geographic distances.</p>
@@ -1159,7 +1251,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Citizen Journalism and Political Organizing</h3>
+    <h3 class="head" id="s4-h3">Citizen Journalism and Political Organizing</h3>
     <div class="pair">
       <div class="body">
 
@@ -1176,7 +1268,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.4 · PART 2</span><b>The Transformation of Television and Music</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 23.4 · PART 2</span><b>The Transformation of Television and Music</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the internet revolutionized how Americans communicated, it simultaneously disrupted the foundational business models of the entertainment industry. The transition from physical media (like CDs and VHS tapes) to digital files permanently altered how music and television were produced, distributed, and consumed, shifting power away from traditional broadcast networks and record labels and placing it directly into the hands of the consumer.</p>
@@ -1188,7 +1280,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Golden Age of Prestige TV</h3>
+    <h3 class="head" id="s4-h4">The Golden Age of Prestige TV</h3>
     <div class="pair">
       <div class="body">
         <p>In the 1980s and 1990s, the television landscape was dominated by major broadcast networks (ABC, NBC, CBS, and Fox) that relied heavily on advertising revenue. Because advertisers wanted to reach the largest possible audience, networks generally produced “safe,” widely appealing content: episodic sitcoms, police procedurals, and medical dramas where the conflict was neatly resolved by the end of the hour. However, the early 2000s ushered in a dramatic creative shift, initiating what cultural critics termed the era of <dfn id="t-prestige-tv"><strong>Prestige TV</strong></dfn>.</p>
@@ -1212,7 +1304,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Streaming Services and the Music Industry</h3>
+    <h3 class="head" id="s4-h5">Streaming Services and the Music Industry</h3>
     <div class="pair">
       <div class="body">
         <p>While television was experiencing a creative renaissance, the music industry was fighting for its survival against the relentless forces of <b>Digitization</b>. As discussed in previous chapters, the late-1990s introduction of Napster and illegal <b>File Sharing</b> had devastated the traditional business model of selling physical albums. Millions of consumers had grown accustomed to downloading entire libraries of music for free. In the early 2000s, companies like Apple attempted to save the legal music industry by introducing the iTunes Store, which allowed users to legally purchase and download individual digital songs for 99 cents. While this slowed the financial bleeding, the true paradigm shift arrived in the 2010s with the explosion of <dfn id="t-streaming-services"><strong>Streaming Services</strong></dfn>.</p>
@@ -1226,7 +1318,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 23.4 · PART 3</span><b>Hollywood and the Superhero Era</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 23.4 · PART 3</span><b>Hollywood and the Superhero Era</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As Prestige TV and streaming services began to dominate the complex, character-driven dramas that adults traditionally watched in movie theaters, the Hollywood film industry faced an existential crisis. To convince consumers to leave their homes and pay for expensive theater tickets, film studios recognized that they needed to provide massive, visually spectacular experiences that could not be replicated on a living room television. This economic reality drove a massive shift in cinematic storytelling, culminating in the unprecedented dominance of the superhero blockbuster.</p>
@@ -1238,7 +1330,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Blockbuster Franchise Model</h3>
+    <h3 class="head" id="s4-h6">The Blockbuster Franchise Model</h3>
     <div class="pair">
       <div class="body">
         <p>In the late twentieth century, the major Hollywood studios produced a wide, diverse slate of films. A studio’s yearly output might include several mid-budget romantic comedies, legal thrillers, historical dramas, and one or two massive, special-effects-driven “blockbusters” for the summer season. By the 2010s, this traditional model had essentially vanished. The mid-budget movie proved too financially risky in the face of streaming competition. Instead, studios shifted almost their entire focus, and billions of dollars in capital, toward producing massive “tentpole” franchises based on pre-existing intellectual property (IP), such as popular books, video games, or, most notably, comic books.</p>
@@ -1252,7 +1344,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Cultural Reflections of Anxieties and Order</h3>
+    <h3 class="head" id="s4-h7">Cultural Reflections of Anxieties and Order</h3>
     <div class="pair">
       <div class="body">
         <p>While the financial strategies of massive corporations explain the production of superhero films, they do not fully explain why the American public—and audiences worldwide—embraced them with such unprecedented fervor. Throughout history, dominant popular culture genres have frequently served as psychological mirrors, reflecting the subconscious anxieties and desires of the society that consumes them. Just as the popularity of monster movies in the 1950s reflected Cold War paranoia regarding nuclear radiation and communist infiltration, the superhero boom of the twenty-first century was deeply intertwined with the specific traumas of the modern era.</p>
@@ -1304,11 +1396,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 23.3: Polarization and Society</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: Defining the Nation: Documents of a New Century, 2001–2015</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: Defining the Nation: Documents of a New Century, 2001–2015">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Defining the Nation</h2>
@@ -1316,7 +1409,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Documents of Defining the Nation</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of Defining the Nation</h3>
       <p>Chapter 23 follows fifteen years in which Americans faced terror, war, economic collapse, and bitter divisions over identity. Each source below was spoken or written at a different moment: on the night of the attacks, on the day the first African American president took office, and on the day the Supreme Court extended the right to marry to same-sex couples.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 23. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1352,11 +1445,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 23.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 23.4: Popular Culture in the 21st Century</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>23</b></div><h2>Chapter 23 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D3A445" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5EDE1" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5EDE1" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1369,12 +1463,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.8–11.11).</li><li>George W. Bush, Address to the Nation, September 11, 2001, George W. Bush White House Archives: <a href="https://georgewbush-whitehouse.archives.gov/news/releases/2001/09/20010911-16.html">georgewbush-whitehouse.archives.gov</a></li><li>Barack Obama, Inaugural Address, January 20, 2009, Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/21st_century/obama.asp">avalon.law.yale.edu</a></li><li><i>Obergefell</i> v. <i>Hodges</i>, 576 U.S. 644 (2015), Legal Information Institute, Cornell Law School: <a href="https://www.law.cornell.edu/supremecourt/text/14-556">law.cornell.edu</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: Defining the Nation: Documents of a New Century, 2001–2015</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 23 · A NEW CENTURY</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>

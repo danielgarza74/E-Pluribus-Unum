@@ -367,19 +367,105 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 10 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 3 · Industrialization &amp; Reform</a>
+<div class="sn-chap"><span class="n">10</span><div><small>CHAPTER</small><b>The Progressive Era</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 10.1</span><span class="h">The Populist Revolt</span></a>
+<ol class="sn-sub" data-for="s1"><li><a class="part" href="#s1-p1">PART 1<i>The Farmers’ Plight and the Power of Organization</i></a></li><li><a href="#s1-h1">A Revolt of the Countryside</a></li><li><a href="#s1-h2">The Agrarian Crisis of the Gilded Age</a></li><li><a href="#s1-h3">The Power of Organization</a></li><li><a class="part" href="#s1-p2">PART 2<i>The People’s Party and the Monetary War</i></a></li><li><a href="#s1-h4">The Omaha Platform and the Rise of the People’s Party</a></li><li><a href="#s1-h5">The Panic of 1893 and the Monetary War</a></li><li><a class="part" href="#s1-p3">PART 3<i>Bryan, McKinley, and the Populist Legacy</i></a></li><li><a href="#s1-h6">The Election of 1896: A Battle of Two Americas</a></li><li><a href="#s1-h7">The Triumph of Modernity</a></li><li><a href="#s1-h8">The Populist Legacy</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-10.1/section-10-1-order-and-explain.html">Order and Explain: From the Grange to the Election of 1896, 1867–1896</a></li><li><a class="act-link" href="section-10.1/section-10-1-case-file.html">Case File: Money, Railroads, and Power in the Populist Revolt, 1877–1896</a></li><li><a class="act-link" href="section-10.1/section-10-1-voice-check.html">Voice Check: Rev. J. L. Moore and the Colored Farmers’ Alliance, 1891</a></li><li><a class="act-link" href="section-10.1/section-10-1-caption-and-defend.html">Caption and Defend: “Gift for the Grangers,” 1873</a></li><li><a class="act-link" href="section-10.1/section-10-1-showdown.html">Showdown: Sound Money or a Cross of Gold? Cleveland and Bryan, 1893–1896</a></li><li><a class="act-link" href="section-10.1/section-10-1-chronicle-clip.html">Chronicle Clip: Coxey’s Army Marches on Washington, 1894</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 10.2</span><span class="h">The Progressive Impulse</span></a>
+<ol class="sn-sub" data-for="s2"><li><a class="part" href="#s2-p1">PART 1<i>Social Welfare and the Moral Crusade</i></a></li><li><a href="#s2-h1">Reform in an Industrial Age</a></li><li><a href="#s2-h2">The Roots of Reform</a></li><li><a href="#s2-h3">Social Welfare and the Settlement House Movement</a></li><li><a href="#s2-h4">The Moral Crusade and Prohibition</a></li><li><a class="part" href="#s2-p2">PART 2<i>Exposure and Expertise</i></a></li><li><a href="#s2-h5">The Muckrakers and the Power of the Press</a></li><li><a href="#s2-h6">Efficiency and Expertise</a></li><li><a class="part" href="#s2-p3">PART 3<i>Protecting Workers and Children</i></a></li><li><a href="#s2-h7">Workplace Reform and Labor Protection</a></li><li><a href="#s2-h8">The Battle Against Child Labor</a></li><li><a class="part" href="#s2-p4">PART 4<i>Remaking Democracy</i></a></li><li><a href="#s2-h9">Reforming Politics</a></li><li><a href="#s2-h10">Changing the Constitution</a></li><li><a href="#s2-h11">The Struggle for Women’s Suffrage</a></li><li><a href="#s2-h12">The Legacy of the Progressive Impulse</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-10.2/section-10-2-order-and-explain.html">Order and Explain: From Hull House to the Nineteenth Amendment, 1889–1920</a></li><li><a class="act-link" href="section-10.2/section-10-2-case-file.html">Case File: Freedom of Contract, Muckrakers, and Workers’ Lives, 1905–1911</a></li><li><a class="act-link" href="section-10.2/section-10-2-voice-check.html">Voice Check: Mary Church Terrell on Woman Suffrage, 1912</a></li><li><a class="act-link" href="section-10.2/section-10-2-caption-and-defend.html">Caption and Defend: The Suffrage Parade in Washington, March 3, 1913</a></li><li><a class="act-link" href="section-10.2/section-10-2-showdown.html">Showdown: Neighbors or Systems? Jane Addams and Frederick Taylor, 1892–1911</a></li><li><a class="act-link" href="section-10.2/section-10-2-chronicle-clip.html">Chronicle Clip: The Silent Sentinels Picket the White House, 1917</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 10.3</span><span class="h">The Progressive Presidents</span></a>
+<ol class="sn-sub" data-for="s3"><li><a class="part" href="#s3-p1">PART 1<i>Theodore Roosevelt and the Square Deal</i></a></li><li><a href="#s3-h1">Reform Reaches the White House</a></li><li><a href="#s3-h2">The Modern Presidency of Theodore Roosevelt</a></li><li><a href="#s3-h3">Curbing the Power of Monopoly</a></li><li><a href="#s3-h4">The Stewardship of Nature</a></li><li><a class="part" href="#s3-p2">PART 2<i>Taft and the Election of 1912</i></a></li><li><a href="#s3-h5">The Fractured Presidency of William Howard Taft</a></li><li><a href="#s3-h6">The Election of 1912: The Bull Moose and the Scholar</a></li><li><a class="part" href="#s3-p3">PART 3<i>Wilson’s New Freedom and Its Limits</i></a></li><li><a href="#s3-h7">Woodrow Wilson and the New Freedom</a></li><li><a href="#s3-h8">Strengthening Antitrust and Labor Laws</a></li><li><a href="#s3-h9">The Limits of Wilsonian Progressivism</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-10.3/section-10-3-order-and-explain.html">Order and Explain: From McKinley’s Death to the Clayton Act, 1901–1914</a></li><li><a class="act-link" href="section-10.3/section-10-3-case-file.html">Case File: Conservation, Corporations, and Workers in the Progressive Era, 1910–1914</a></li><li><a class="act-link" href="section-10.3/section-10-3-voice-check.html">Voice Check: William Monroe Trotter Confronts President Wilson, 1914</a></li><li><a class="act-link" href="section-10.3/section-10-3-caption-and-defend.html">Caption and Defend: The Roosevelt Arch at Yellowstone, About 1910</a></li><li><a class="act-link" href="section-10.3/section-10-3-showdown.html">Showdown: Roosevelt’s New Nationalism vs. Wilson’s New Freedom, 1910–1912</a></li><li><a class="act-link" href="section-10.3/section-10-3-chronicle-clip.html">Chronicle Clip: Roosevelt Is Shot in Milwaukee and Still Speaks, 1912</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">From Omaha to the Constitution: Voices, 1892–1920</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading Reform into Law</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-10-the-progressive-era.html"><small>LECTURE SLIDES</small>The Progressive Era</a><a href="chapter-10-review.html"><small>CHAPTER REVIEW</small>From the Plains to the White House: Who Governs the Economy?</a><a href="american-chronicles-the-bull-moose-at-the-podium.html"><small>AMERICAN CHRONICLES</small>The Bull Moose at the Podium</a><a href="american-chronicles-the-jungles-aftermath.html"><small>AMERICAN CHRONICLES</small>The Jungle’s Aftermath</a><a href="american-chronicles-the-march-of-the-unemployed.html"><small>AMERICAN CHRONICLES</small>The March of the Unemployed</a><a href="american-chronicles-the-silent-sentinels.html"><small>AMERICAN CHRONICLES</small>The Silent Sentinels</a><a href="american-chronicles-the-wizards-secret-code.html"><small>AMERICAN CHRONICLES</small>The Wizard’s Secret Code</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 10 · THE PROGRESSIVE ERA</span>
-  <a href="#opener">Opener</a><a href="#s1">10.1 The Populist Revolt</a><a href="#s2">10.2 The Progressive Impulse</a><a href="#s3">10.3 The Progressive Presidents</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 10 · THE PROGRESSIVE ERA</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A%20Kansas%20wheat%20field%2C%20Harvester%20Combine%20in%20action%20LCCN2012646392.jpg?width=2000" alt="A wheat field in Kansas with a horse-drawn harvester at work and a farmstead in the distance." style="object-position:50% 55%"></div>
   <div class="opener-head">
     <div class="chapnum">10</div>
@@ -424,9 +510,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 10.1: The Populist Revolt</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 10.1: The Populist Revolt">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>10.1</b></div>
     <h2>The Populist Revolt</h2>
@@ -436,7 +523,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
 
-    <div class="act"><span>SECTION 10.1 · PART 1</span><b>The Farmers’ Plight and the Power of Organization</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 10.1 · PART 1</span><b>The Farmers’ Plight and the Power of Organization</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Farm families of the late nineteenth century were squeezed between falling prices for what they sold and fixed debts and freight charges for what they owed. Railroads granted secret rebates to large shippers such as Standard Oil while charging small farmers high rates, and farmers, who rarely saw overproduction as the cause of their debts, wanted more money in circulation to pay them. Their answer was collective action. The Grange, founded in 1867 by Oliver Hudson Kelley, grew to 1.5 million members, built cooperatives, and pressed for state “Granger Laws” to regulate grain elevators and railroad rates. The Farmers’ Alliance of the 1880s enrolled some 2.5 million members and proposed a subtreasury plan, under which the federal government would store crops and lend farmers money against them.</p>
@@ -447,7 +534,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">A Revolt of the Countryside</h3>
+    <h3 class="head" id="s1-h1">A Revolt of the Countryside</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the decades after the Civil War, American agriculture was swept into a national and global market whose rules farmers neither wrote nor controlled. Crop prices slid, debts did not, and railroads that carried the harvest charged small shippers far more than they charged favored corporations. Farmers who had long prized their independence concluded that individual effort could not answer organized capital, and they set out to organize themselves. This section follows that effort from the Grange and the Farmers’ Alliance to the People’s Party, whose Omaha Platform of 1892 demanded structural change in money, transportation, and democracy. It then traces the Panic of 1893, which hardened the nation’s division over gold and silver, and the election of 1896, in which William Jennings Bryan’s candidacy absorbed the Populist movement and ended its independence as a party. The section closes by asking what survived that defeat. Many Populist demands, including a graduated income tax and the direct election of senators, were realized in the Progressive Era that followed.</p>
@@ -458,7 +545,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Agrarian Crisis of the Gilded Age</h3>
+    <h3 class="head" id="s1-h2">The Agrarian Crisis of the Gilded Age</h3>
     <div class="pair">
       <div class="body">
         <p>In the decades following the American Civil War, the United States emerged as a burgeoning industrial titan. The skyline of cities like Chicago and Pittsburgh grew thick with the smoke of factories, and the wealth of the “robber barons” reached heights previously unimaginable in the Western Hemisphere. However, this shiny veneer of progress—the “Gilded Age”—masked a deepening rot in the nation’s traditional economic foundation: the American farm. While the masters of industry were consolidating their power in the East, the men and women who cultivated the Great Plains and the Southern Cotton Belt were descending into a period of prolonged economic agony.</p>
@@ -493,7 +580,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Power of Organization</h3>
+    <h3 class="head" id="s1-h3">The Power of Organization</h3>
     <div class="pair">
       <div class="body">
         <p>The realization that individual effort was insufficient against the organized power of capital led to the first great wave of agrarian activism. In 1867, a former employee of the Department of Agriculture named <b>Oliver Hudson Kelley</b> embarked on a tour of the South. Appalled by the isolation, poverty, and backwardness of farm life, Kelley founded the Patrons of Husbandry, an organization that soon became known as the <dfn id="t-grange"><strong>Grange</strong></dfn>. Kelley’s original vision was primarily social and educational. He believed that if farmers gathered to discuss the latest scientific techniques for soil preservation or livestock management, they could improve their economic standing.</p>
@@ -522,7 +609,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 10.1 · PART 2</span><b>The People’s Party and the Monetary War</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 10.1 · PART 2</span><b>The People’s Party and the Monetary War</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Frustrated by federal inaction, Alliance leaders founded the People’s Party in 1891 and, in July 1892, adopted a platform at Omaha, Nebraska, largely written by Ignatius Donnelly. It called for the subtreasury plan, the free coinage of silver at a ratio of sixteen to one, government ownership of railroads, telegraphs, and telephones, a graduated income tax, the direct election of senators, and the secret ballot. Its presidential candidate, James B. Weaver, won more than a million popular votes and 22 electoral votes. The Panic of 1893, set off by the collapse of the Philadelphia and Reading Railroad, then brought the deepest depression the nation had yet known and made the contest between “goldbugs” and “silverites” the central political conflict of the decade.</p>
@@ -533,7 +620,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The <dfn id="t-omaha-platform">Omaha Platform</dfn> and the Rise of the People’s Party</h3>
+    <h3 class="head" id="s1-h4">The <dfn id="t-omaha-platform">Omaha Platform</dfn> and the Rise of the People’s Party</h3>
     <div class="pair">
       <div class="body">
         <p>By 1892, the leaders of the Farmers’ Alliances reached a momentous conclusion: neither the Republican nor the Democratic Party was willing to truly challenge the interests of the industrial elite. To save the Republic, they argued, a new party was required—a party of the “producing classes.” In July 1892, delegates from across the country gathered in Omaha, Nebraska, to formally launch the People’s Party. This movement, which came to be known as <dfn id="t-populism"><strong>Populism</strong></dfn>, was the most significant third-party challenge in American history since the rise of the Republicans in the 1850s.</p>
@@ -548,7 +635,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Panic of 1893 and the Monetary War</h3>
+    <h3 class="head" id="s1-h5">The Panic of 1893 and the Monetary War</h3>
     <div class="pair">
       <div class="body">
         <p>The importance of the Populist message was amplified by the onset of the Panic of 1893, the worst economic depression the United States had faced up to that point. As railroads went bankrupt and banks collapsed, unemployment in the cities skyrocketed, and crop prices for farmers hit rock bottom. The nation was gripped by a sense of impending class warfare. In May 1894, “Coxey’s Army”—a group of unemployed workers led by businessman Jacob Coxey—marched on Washington to demand that the government create jobs through a public works program. They were met with indifference and arrest, further convincing many Americans that the government was the tool of the wealthy.</p>
@@ -570,7 +657,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 10.1 · PART 3</span><b>Bryan, McKinley, and the Populist Legacy</b></div>
+    <div class="act" id="s1-p3"><span>SECTION 10.1 · PART 3</span><b>Bryan, McKinley, and the Populist Legacy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The monetary conflict reached its climax in 1896. President Grover Cleveland had repealed the Sherman Silver Purchase Act in 1893 to protect the Treasury’s gold reserves, angering rural silverites. At the Democratic convention in Chicago, thirty-six-year-old Nebraska congressman William Jennings Bryan delivered the “Cross of Gold” speech and won the nomination, which the Populists endorsed while choosing Tom Watson as his running mate. Republican William McKinley, managed by Marcus Hanna, ran a well-funded “front porch” campaign for the gold standard and protective tariffs and won, 7.1 million popular votes to 6.5 million. Bryan’s defeat ended the Populists’ independence as a party, but the ideas behind their platform did not disappear: a graduated income tax, the direct election of senators, a federal role in banking, and public credit for farmers all returned in later eras.</p>
@@ -581,7 +668,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1896: A Battle of Two Americas</h3>
+    <h3 class="head" id="s1-h6">The Election of 1896: A Battle of Two Americas</h3>
     <div class="pair">
       <div class="body">
         <p>The tension between the industrial East and the agrarian West reached its climax in the presidential election of 1896. The Republican Party, meeting in St. Louis, nominated <b>William McKinley</b> of Ohio. McKinley was a staunch supporter of the gold standard and a high protective tariff. His campaign was managed by Marcus Alonzo Hanna, a wealthy businessman who revolutionized political campaigning by raising unprecedented amounts of money from corporations. McKinley’s strategy was one of “sound money” and “the full dinner pail.” He argued that Republican policies would provide stability and jobs for the urban worker, and he conducted his campaign from his own front porch, portraying himself as a steady hand in a time of radicalism.</p>
@@ -595,7 +682,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Triumph of Modernity</h3>
+    <h3 class="head" id="s1-h7">The Triumph of Modernity</h3>
     <div class="pair">
       <div class="body">
         <p>The 1896 campaign was one of the most intense in American history. Bryan was a human dynamo, traveling eighteen thousand miles by train and giving hundreds of speeches to millions of people. He was the first candidate to “stump” the country on such a massive scale, bringing his message directly to the people. However, his focus on silver was a double-edged sword. While it energized farmers, it terrified urban workers. McKinley’s campaign flooded the cities with pamphlets warning that Bryan’s “free silver” would cause the price of food to skyrocket while wages remained stagnant. To the factory worker in New England or Pennsylvania, the Republican promise of a “sound dollar” seemed more practical than the Populist dream of an agrarian utopia.</p>
@@ -619,7 +706,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Populist Legacy</h3>
+    <h3 class="head" id="s1-h8">The Populist Legacy</h3>
     <div class="pair">
       <div class="body">
         <p>While the Populist Party died, its ideas lived on. The grievances the farmers raised were real, and the solutions they proposed were often ahead of their time. Over the next two decades, many of the planks of the Omaha Platform—the graduated income tax, the direct election of senators, the secret ballot, and increased government regulation of the economy—would be adopted by the Progressive movement and eventually written into the Constitution and federal law.</p>
@@ -655,10 +742,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 10.2: The Progressive Impulse</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 10 · THE PROGRESSIVE ERA</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 10.2: The Progressive Impulse">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>10.2</b></div>
     <h2>The Progressive Impulse</h2>
@@ -668,7 +756,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
 
-    <div class="act"><span>SECTION 10.2 · PART 1</span><b>Social Welfare and the Moral Crusade</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 10.2 · PART 1</span><b>Social Welfare and the Moral Crusade</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Progressive reform drew on religious as well as secular roots. The Social Gospel held that the church should be as concerned with conditions in this world as with the afterlife, and settlement houses carried that concern into immigrant neighborhoods. Jane Addams and Ellen Gates Starr opened Hull House in Chicago in 1889, and Lillian Wald founded the Henry Street Settlement in New York in 1895, offering healthcare, childcare, adult education, and libraries to working-class immigrants. Temperance reformers brought a similar moral urgency to a different cause. The Woman’s Christian Temperance Union, founded in 1873, and the Anti-Saloon League, founded in 1893, blamed alcohol for poverty, domestic abuse, and the corruption of political machines, a campaign that culminated in the Eighteenth Amendment.</p>
@@ -679,7 +767,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Reform in an Industrial Age</h3>
+    <h3 class="head" id="s2-h1">Reform in an Industrial Age</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">The Populists lost at the polls, but the conviction that an industrial society required active correction did not fade. Between the 1890s and the First World War, a loose coalition of urban reformers, journalists, clergy, social workers, professionals, and women’s organizations sought to humanize and regulate the new economy and to make government answer to ordinary citizens. They did not agree on method. Some pursued moral reform through temperance, others scientific efficiency, and still others new labor laws and the vote itself. This section follows four strands of the movement. The first examines the religious and moral roots of reform, from the Social Gospel and the settlement houses to the temperance crusade. The second turns to the muckrakers, who exposed abuses, and to the Progressive faith in expertise. The third considers the protection of workers and children. The fourth traces the remaking of democratic institutions, from the initiative and recall to four constitutional amendments and the long struggle for woman suffrage. Throughout, the section asks what Progressives meant by reform and who held the power to define it.</p>
@@ -690,7 +778,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Roots of Reform</h3>
+    <h3 class="head" id="s2-h2">The Roots of Reform</h3>
     <div class="pair">
       <div class="body">
         <p>As the nineteenth century drew to a close, many Americans began to feel that the nation’s rapid industrial growth had come at too high a cost. The Gilded Age had produced spectacular wealth, but it had also created sprawling urban slums, dangerous working conditions, and a political system that seemed more responsive to corporate lobbyists than to ordinary citizens. In response to these challenges, a broad and diverse reform effort known as <dfn id="t-progressivism"><strong>Progressivism</strong></dfn> emerged. This movement was not a single, unified party but rather a collection of different groups—middle-class professionals, social workers, journalists, and even some enlightened businessmen—who shared a common belief: that the government should take a more active role in protecting the public welfare and ensuring social justice.</p>
@@ -704,7 +792,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Social Welfare and the Settlement House Movement</h3>
+    <h3 class="head" id="s2-h3">Social Welfare and the Settlement House Movement</h3>
     <div class="pair">
       <div class="body">
         <p>One of the most concrete expressions of the Progressive impulse was the settlement house movement. In the late 1800s, young, educated, middle-class women began moving into the heart of immigrant slums to provide social services and education to the poor. The most famous of these was Hull House in Chicago, founded by Jane Addams and Ellen Gates Starr in 1889. These settlement houses were more than just charities; they were community centers that provided everything from English classes and vocational training to childcare and health clinics.</p>
@@ -718,7 +806,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Moral Crusade and Prohibition</h3>
+    <h3 class="head" id="s2-h4">The Moral Crusade and Prohibition</h3>
     <div class="pair">
       <div class="body">
         <p>While many Progressives focused on economic and political structures, others believed that social reform must begin with moral improvement. Many middle-class reformers saw the consumption of alcohol as a root cause of poverty, domestic violence, and workplace accidents. This led to the rise of the temperance movement, which advocated for <b>Prohibition</b>—the legal banning of alcoholic beverages. Groups like the Woman’s Christian Temperance Union (WCTU) argued that closing saloons would not only improve the lives of the poor but also break the power of urban political machines, which often used saloons as centers for organizing and distributing bribes.</p>
@@ -730,7 +818,7 @@ figure.chart{overflow-x:auto}
       <div class="connect"><span class="tag">CONNECT TO CIVICS</span>Prohibition took effect in January 1920 and ended in 1933 with the Twenty-first Amendment, the only time an amendment has repealed another.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 10.2 · PART 2</span><b>Exposure and Expertise</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 10.2 · PART 2</span><b>Exposure and Expertise</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Reformers needed both facts and a public that cared. Investigative journalists writing in popular magazines such as McClure’s supplied both. Jacob Riis exposed tenement poverty in How the Other Half Lives (1890), Ida Tarbell the practices of Standard Oil in 1904, and Lincoln Steffens urban machine corruption in The Shame of the Cities (1904). Upton Sinclair’s The Jungle (1906) laid bare conditions in Chicago’s meatpacking plants, and the public outcry helped bring the Meat Inspection Act and the Pure Food and Drug Act that same year. Progressives paired exposure with a faith in expertise. Frederick Winslow Taylor’s scientific management sought efficiency in the factory, while Wisconsin Governor Robert La Follette brought university experts into the drafting of legislation and the work of regulatory commissions, an approach known as the Wisconsin Idea.</p>
@@ -741,7 +829,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Muckrakers and the Power of the Press</h3>
+    <h3 class="head" id="s2-h5">The Muckrakers and the Power of the Press</h3>
     <div class="pair">
       <div class="body">
         <p>The Progressive movement gained much of its momentum from a new generation of investigative journalists known as <dfn id="t-muckraker"><strong>muckrakers</strong></dfn>. These writers used the growing power of mass-circulation magazines and newspapers to expose the “muck”—the corruption and injustice—hidden beneath the surface of American life. They believed that if the public were presented with the cold, hard facts of corporate greed or political graft, they would inevitably demand reform.</p>
@@ -768,7 +856,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Efficiency and Expertise</h3>
+    <h3 class="head" id="s2-h6">Efficiency and Expertise</h3>
     <div class="pair">
       <div class="body">
         <p>The Progressive obsession with order and rationality extended into the workplace through the adoption of <dfn id="t-scientific-management"><strong>scientific management</strong></dfn>. Developed by Frederick Winslow Taylor, this approach used time-and-motion studies to break down manufacturing tasks into small, repetitive steps. The goal was to eliminate wasted motion and maximize the productivity of every worker. While scientific management made factories more efficient and increased profits, it was often deeply unpopular with laborers, who felt it turned them into mindless cogs in a machine.</p>
@@ -780,7 +868,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">1911</span>Year Frederick Winslow Taylor published <i>The Principles of Scientific Management</i>.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 10.2 · PART 3</span><b>Protecting Workers and Children</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 10.2 · PART 3</span><b>Protecting Workers and Children</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The same impulse reached the workplace. The Triangle Shirtwaist Factory fire of March 25, 1911, killed 146 garment workers, mostly young immigrant women trapped behind locked doors, and spurred New York to adopt new workplace safety laws and factory inspection codes. The courts proved an uneven ally. In Lochner v. New York (1905), the Supreme Court struck down a limit on bakers’ hours as a violation of freedom of contract, but in Muller v. Oregon (1908), persuaded by Louis Brandeis’s sociological brief, it upheld Oregon’s ten-hour limit for women. Child labor drew a parallel campaign. The 1900 census showed that one in six children between the ages of five and ten was working, and the National Child Labor Committee, formed in 1904, used Lewis Hine’s photographs of children in mines and mills to press for restrictions, an effort that culminated in the Keating-Owen Act of 1916.</p>
@@ -791,7 +879,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Workplace Reform and Labor Protection</h3>
+    <h3 class="head" id="s2-h7">Workplace Reform and Labor Protection</h3>
     <div class="pair">
       <div class="body">
 
@@ -819,7 +907,7 @@ figure.chart{overflow-x:auto}
         <p>Labor reform also moved into the courts. In the landmark case <i>Muller v. Oregon</i> (1908), attorney Louis D. Brandeis—later a Supreme Court justice—presented what became known as the “Brandeis Brief.” Instead of focusing solely on legal theory, Brandeis used scientific and sociological data to argue that long working hours were physically and mentally damaging to women. The Supreme Court agreed, upholding a law that limited women’s workdays to ten hours. While this was a victory for reformers, it was also a complex one; by arguing that women were “weaker” and needed special protection, the ruling reinforced traditional gender roles even as it improved working conditions.</p>
 </div>
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Battle Against Child Labor</h3>
+    <h3 class="head" id="s2-h8">The Battle Against Child Labor</h3>
     <div class="pair">
       <div class="body">
         <p>One of the most persistent targets of Progressive reformers was child labor. In 1910, nearly two million children under the age of 15 were working in American mines, mills, and factories. Reformers like Lewis Hine used photography to document children as young as five picking cotton, breaking coal, or working in glass factories. These images shocked the nation and led to the formation of the National Child Labor Committee.</p>
@@ -831,7 +919,7 @@ figure.chart{overflow-x:auto}
       <div class="fact"><span class="tag">FAST FACT</span><span class="big">1916</span>Year Congress passed the Keating–Owen Act, the first federal child labor law. The Supreme Court struck it down in 1918.</div></div>
     </div>
 
-    <div class="act"><span>SECTION 10.2 · PART 4</span><b>Remaking Democracy</b></div>
+    <div class="act" id="s2-p4"><span>SECTION 10.2 · PART 4</span><b>Remaking Democracy</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Progressives also sought to change the machinery of politics. The direct primary let party members choose candidates rather than leaving the choice to boss-controlled conventions, and the initiative, referendum, and recall let voters propose laws, approve or reject them, and remove officials before their terms ended. At the national level, the Sixteenth Amendment (1913) authorized a graduated income tax, the Seventeenth (1913) provided for the direct election of senators, the Eighteenth (1919) established national Prohibition, and the Nineteenth (1920) guaranteed women’s right to vote. The subsections that follow examine how these changes were won and what the Progressive impulse left behind.</p>
@@ -842,7 +930,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Reforming Politics</h3>
+    <h3 class="head" id="s2-h9">Reforming Politics</h3>
     <div class="pair">
       <div class="body">
         <p>For many Progressives, the root of America’s problems lay in the corruption of the political process itself. They argued that the democratic system had been hijacked by “bosses”—men who controlled the nominations and the votes through a system of patronage and intimidation. To “give the government back to the people,” Progressives introduced a series of structural reforms designed to bypass the political machines.</p>
@@ -871,7 +959,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Changing the Constitution</h3>
+    <h3 class="head" id="s2-h10">Changing the Constitution</h3>
     <div class="pair">
       <div class="body">
         <p>The Progressive drive for political reform eventually reached the national level, resulting in two major amendments to the United States Constitution. For decades, U.S. senators had been chosen by state legislatures rather than by popular vote. Progressives argued that this system allowed corporate lobbyists to “buy” senators by influencing a few key legislators. After years of agitation, the <dfn id="t-seventeenth-amendment"><strong>Seventeenth Amendment</strong></dfn> was ratified in 1913, providing for the direct election of U.S. senators by the people.</p>
@@ -884,7 +972,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Struggle for Women’s Suffrage</h3>
+    <h3 class="head" id="s2-h11">The Struggle for Women’s Suffrage</h3>
     <div class="pair">
       <div class="body">
         <p>One of the most powerful and enduring reform movements of the Progressive Era was the fight for women’s <dfn id="t-suffrage"><strong>suffrage</strong></dfn>, or the right to vote. By the early 1900s, women were increasingly active in the public sphere—leading social settlements, organizing labor unions, and pushing for child labor laws. Yet, they remained disenfranchised in most states, a condition that many argued was a fundamental violation of the principles of the Declaration of Independence.</p>
@@ -912,7 +1000,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Legacy of the Progressive Impulse</h3>
+    <h3 class="head" id="s2-h12">The Legacy of the Progressive Impulse</h3>
     <div class="pair">
       <div class="body">
         <p>The Progressive Era was a time of profound transformation in the relationship between the American people and their government. By the end of the period, the federal and state governments had assumed a range of responsibilities that would have been unthinkable a few decades earlier—from inspecting meat and regulating railroads to protecting natural resources and managing the money supply. The Progressives established the principle that the government has a moral and legal obligation to intervene in the economy to protect the public interest.</p>
@@ -958,10 +1046,11 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 10.1: The Populist Revolt</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 10.3: The Progressive Presidents</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 10 · THE PROGRESSIVE ERA</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 10.3: The Progressive Presidents">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>10.3</b></div>
     <h2>The Progressive Presidents</h2>
@@ -971,7 +1060,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
 
-    <div class="act"><span>SECTION 10.3 · PART 1</span><b>Theodore Roosevelt and the Square Deal</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 10.3 · PART 1</span><b>Theodore Roosevelt and the Square Deal</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">When 140,000 anthracite coal miners struck in 1902, Roosevelt did not send troops against them, as earlier presidents might have. He summoned owners and union leaders to the White House and threatened to have the government operate the mines unless both sides accepted arbitration, and the miners won a 10 percent wage increase and a nine-hour day. He called his approach the Square Deal, a promise that labor, corporations, and private citizens alike would be treated fairly. Roosevelt distinguished “good” trusts from “bad” ones, won the Northern Securities case in 1904 by a vote of five to four, and signed the Elkins Act of 1903 and the Hepburn Act of 1906 to curb railroad abuses. In conservation he named Gifford Pinchot to lead the new Forest Service and used the Antiquities Act to protect public lands, even as preservationists such as John Muir argued that wilderness should remain untouched.</p>
@@ -982,7 +1071,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Reform Reaches the White House</h3>
+    <h3 class="head" id="s3-h1">Reform Reaches the White House</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Progressive reform began in cities and states, but in the early twentieth century it reached the presidency. Theodore Roosevelt, William Howard Taft, and Woodrow Wilson each had to decide how far the federal government should go in regulating business, protecting natural resources, and balancing the claims of capital, labor, and consumers. Their answers differed. Roosevelt’s Square Deal made the president an active mediator and enforcer. Taft’s presidency, marked by antitrust suits and by controversies over the tariff and conservation, alienated his predecessor and split his party. Wilson’s New Freedom sought to restore competition by lowering tariffs, reforming banking, and strengthening antitrust law. This section follows these presidencies through the election of 1912, in which the Republican division gave Wilson the White House with 42 percent of the popular vote. It then examines the limits of Progressive reform in the Wilson years, when a president committed to economic reform introduced segregation into federal offices and resisted a national woman suffrage amendment until 1918.</p>
@@ -993,7 +1082,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Modern Presidency of Theodore Roosevelt</h3>
+    <h3 class="head" id="s3-h2">The Modern Presidency of Theodore Roosevelt</h3>
     <div class="pair">
       <div class="body">
         <p>The trajectory of American politics shifted dramatically on September 14, 1901, when President William McKinley succumbed to an assassin’s bullet. His successor, <b>Theodore Roosevelt</b>, was a man of boundless energy and a fierce intellect who believed that the president should act as a “steward of the people.” At forty-two years old, Roosevelt was the youngest person ever to hold the office, and he brought with him a revolutionary vision of the federal government. Unlike the passive chief executives of the Gilded Age, Roosevelt believed that the president had the authority to take any action required for the public good, provided it was not explicitly forbidden by the Constitution. This philosophy would transform the presidency into a powerful tool for social and economic reform.</p>
@@ -1010,7 +1099,7 @@ figure.chart{overflow-x:auto}
 
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Curbing the Power of Monopoly</h3>
+    <h3 class="head" id="s3-h3">Curbing the Power of Monopoly</h3>
     <div class="pair">
       <div class="body">
         <p>Roosevelt’s commitment to the Square Deal was most visible in his campaign for <dfn id="t-trustbusting"><strong>trust-busting</strong></dfn>. By the early 1900s, huge corporations known as trusts controlled about 80 percent of American industry. These monopolies often used their power to drive out competition, manipulate prices, and influence the political process. Roosevelt did not believe that all trusts were inherently evil; he recognized that large-scale industry was often more efficient. However, he distinguished between “good trusts,” which provided quality products at fair prices, and “bad trusts,” which used predatory tactics to harm the public.</p>
@@ -1024,7 +1113,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Stewardship of Nature</h3>
+    <h3 class="head" id="s3-h4">The Stewardship of Nature</h3>
     <div class="pair">
       <div class="body">
 
@@ -1054,7 +1143,7 @@ figure.chart{overflow-x:auto}
       </div>
     </figure>
 
-    <div class="act"><span>SECTION 10.3 · PART 2</span><b>Taft and the Election of 1912</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 10.3 · PART 2</span><b>Taft and the Election of 1912</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">William Howard Taft pursued antitrust cases even more vigorously than Roosevelt, according to OpenStax, yet he alienated progressive Republicans by signing the Payne-Aldrich Tariff of 1909, which raised rates on more than 800 imported products, and by dismissing Gifford Pinchot after Pinchot accused Interior Secretary Richard Ballinger of favoring private interests in Alaskan coal lands. A suit against U.S. Steel over an acquisition Roosevelt had approved deepened the breach. In 1912 Roosevelt and his followers left the Republican convention to form the Progressive, or Bull Moose, Party, and the campaign became a contest among Taft, Roosevelt’s New Nationalism, Wilson’s New Freedom, and the Socialist Eugene V. Debs, who won nearly 900,000 votes. The Republican split gave Wilson a decisive Electoral College victory.</p>
@@ -1065,7 +1154,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fractured Presidency of William Howard Taft</h3>
+    <h3 class="head" id="s3-h5">The Fractured Presidency of William Howard Taft</h3>
     <div class="pair">
       <div class="body">
         <p>When Roosevelt decided not to run for re-election in 1908, he hand-picked his Secretary of War, <b>William Howard Taft</b>, to be his successor. Roosevelt believed that Taft shared his Progressive vision and would continue the work of the Square Deal. Taft won the election easily, and in many ways, he was a more active reformer than Roosevelt. During his single term, Taft initiated twice as many antitrust suits as Roosevelt had in two terms. He also oversaw the creation of the Children’s Bureau and supported the passage of the Sixteenth and Seventeenth Amendments.</p>
@@ -1079,7 +1168,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Election of 1912: The Bull Moose and the Scholar</h3>
+    <h3 class="head" id="s3-h6">The Election of 1912: The Bull Moose and the Scholar</h3>
     <div class="pair">
       <div class="body">
         <p>In 1912, Roosevelt decided to challenge Taft for the Republican nomination. Although Roosevelt won the vast majority of the newly created primary elections, the party’s conservative “Old Guard” controlled the national convention and awarded the nomination to Taft. Furious, Roosevelt and his supporters broke away to form their own organization: the Progressive Party, popularly known as the <dfn id="t-bull-moose-party"><strong>Bull Moose Party</strong></dfn>. Roosevelt declared that he felt “as strong as a bull moose” and campaigned on a platform that included women’s suffrage, an eight-hour workday, and a national system of social insurance.</p>
@@ -1103,7 +1192,7 @@ figure.chart{overflow-x:auto}
 <div class="solo">
         <p>The 1896 election had been a battle between industry and agriculture, but the 1912 election was a debate over the very nature of modern capitalism. With the Republican vote split between Taft and Roosevelt, Wilson won the presidency with only 42 percent of the popular vote. Taft finished a distant third, and the election signaled a major shift: for the first time in decades, a Democrat was in the White House with a mandate for reform. Furthermore, the strong showing of Socialist candidate Eugene V. Debs, who won nearly a million votes, indicated that a significant portion of the American public was ready for even more radical change.</p>
 </div>
-    <div class="act"><span>SECTION 10.3 · PART 3</span><b>Wilson’s New Freedom and Its Limits</b></div>
+    <div class="act" id="s3-p3"><span>SECTION 10.3 · PART 3</span><b>Wilson’s New Freedom and Its Limits</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Wilson’s New Freedom aimed to break up monopolies, lower tariffs, and restore competition. The Underwood Tariff of 1913 cut average rates by about 15 percent and, following the Sixteenth Amendment, levied the first federal graduated income tax. The Federal Reserve Act of 1913 created twelve regional banks under a presidentially appointed board. The Clayton Antitrust Act of 1914 banned price discrimination and interlocking directorates and exempted labor unions and farm cooperatives from antitrust prosecution, while the new Federal Trade Commission gained authority to issue cease-and-desist orders against unfair business practices. Yet Wilson’s progressivism had limits. A Virginia-born Southern Democrat, he introduced formal segregation into federal offices in Washington, and he held that woman suffrage was a matter for the states until 1918, when he endorsed the Nineteenth Amendment after the Silent Sentinels’ pickets and women’s wartime service.</p>
@@ -1114,7 +1203,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Woodrow Wilson and the New Freedom</h3>
+    <h3 class="head" id="s3-h7">Woodrow Wilson and the New Freedom</h3>
     <div class="pair">
       <div class="body">
         <p>Woodrow Wilson arrived in Washington with a clear agenda to attack what he called the “triple wall of privilege”: the tariff, the banks, and the trusts. Wilson was a brilliant orator who believed that the president should act as a national leader, similar to a prime minister in a parliamentary system. He was the first president since John Adams to address Congress in person, a tradition he used to demand immediate action on his reform proposals.</p>
@@ -1131,7 +1220,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Strengthening Antitrust and Labor Laws</h3>
+    <h3 class="head" id="s3-h8">Strengthening Antitrust and Labor Laws</h3>
     <div class="pair">
       <div class="body">
         <p>Wilson also moved to fulfill his promise to curb corporate power. In 1914, Congress passed two landmark pieces of legislation. The first was the creation of the Federal Trade Commission (FTC), a “watchdog” agency with the power to investigate corporations and issue “cease and desist” orders to stop unfair business practices, such as deceptive advertising or price-fixing. The second was the Clayton Antitrust Act, which strengthened the older Sherman Act by explicitly forbidding corporations from acquiring the stock of their competitors if doing so would create a monopoly.</p>
@@ -1154,7 +1243,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Limits of Wilsonian Progressivism</h3>
+    <h3 class="head" id="s3-h9">The Limits of Wilsonian Progressivism</h3>
     <div class="pair">
       <div class="body">
         <p>Despite his impressive record of economic reform, Wilson’s Progressivism had significant boundaries. Like many of his contemporaries, Wilson was deeply prejudiced on the issue of race. During his presidency, he oversaw the re-segregation of federal offices in Washington, D.C., which had been integrated since Reconstruction. When African American leaders like William Monroe Trotter protested this policy in the White House, Wilson reacted with hostility, suggesting that segregation was a benefit to Black people because it reduced “friction” between the races.</p>
@@ -1192,11 +1281,12 @@ figure.chart{overflow-x:auto}
     </aside>
 
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 10.2: The Progressive Impulse</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: From Omaha to the Constitution: Voices, 1892–1920</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 10 · THE PROGRESSIVE ERA</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: From Omaha to the Constitution: Voices, 1892–1920">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>From Omaha to the Constitution</h2>
@@ -1204,7 +1294,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading Reform into Law</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading Reform into Law</h3>
       <p>Chapter 10 follows reformers who asked government to do more. The first source below is a Populist demand from 1892. The other three are amendments that changed the Constitution between 1913 and 1920, each tied to a reform movement you studied in this chapter.</p><p>Read the four primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 10. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
 
@@ -1249,11 +1339,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 10.</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 10.3: The Progressive Presidents</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 10 · THE PROGRESSIVE ERA</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>10</b></div><h2>Chapter 10 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#D39C2B" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F3E7D4" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F3E7D4" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1266,13 +1357,71 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.2, 11.2.1, 11.2.5, 11.2.7, 11.2.8, 11.2.9, 11.1.4).</li><li>People’s Party Platform (Omaha Platform), July 4, 1892. Wording checked against <i>The American Yawp</i> reader: <a href="https://www.americanyawp.com/reader/16-capital-and-labor/the-omaha-platform-of-the-peoples-party-1892/">americanyawp.com</a></li><li>U.S. Constitution, Amendments XVI, XVII, and XIX, National Archives: <a href="https://www.archives.gov/founding-docs/amendments-11-27">archives.gov/founding-docs/amendments-11-27</a></li><li>William Jennings Bryan, “Cross of Gold” speech, Democratic National Convention, Chicago, July 9, 1896, as quoted in Section 10.1.</li><li>Upton Sinclair, <i>The Jungle</i> (1906), as quoted in Section 10.2.</li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: From Omaha to the Constitution: Voices, 1892–1920</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 10 · THE PROGRESSIVE ERA</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
-</script>
 <!--qc2-->
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
+</script>
 </body>
 </html>
