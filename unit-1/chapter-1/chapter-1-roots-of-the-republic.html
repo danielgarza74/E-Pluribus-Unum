@@ -368,17 +368,105 @@ figure.chart{overflow-x:auto}
 @media(max-width:900px){.summary-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.summary-grid{grid-template-columns:1fr}.sec-banner .num small{letter-spacing:.12em;font-size:12px}figure.chart table.cmp{min-width:520px}}
 </style>
+
+<style id="paged-book">
+/* ---------- paged book: sidebar + one page at a time ---------- */
+:root{--sn-w:292px}
+[id]{scroll-margin-top:64px}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:var(--sn-w);z-index:60;background:var(--unit-dk);color:var(--cream);font-family:var(--sans);overflow-y:auto;overscroll-behavior:contain;border-right:4px solid var(--pale);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sn-head{padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sn-unit{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--unit-mid);text-decoration:none;margin-bottom:12px}
+.sn-unit:hover{color:#fff}
+.sn-chap{display:flex;gap:12px;align-items:center}
+.sn-chap .n{font-family:var(--cond);font-weight:800;font-size:58px;line-height:.8;color:var(--pale)}
+.sn-chap small{display:block;font-family:var(--cond);letter-spacing:.28em;font-size:12.5px;color:var(--pale);font-weight:600}
+.sn-chap b{display:block;font-family:var(--cond);font-size:24px;line-height:1.02;color:#fff;font-weight:700}
+.sn-pages{padding:8px 0 10px}
+.sn-page{display:block;text-decoration:none;color:var(--cream);padding:9px 18px 9px 15px;border-left:3px solid transparent}
+.sn-page:hover{background:rgba(255,255,255,.07)}
+.sn-page .t{display:block;font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.16em;color:var(--unit-mid)}
+.sn-page .h{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.sn-page.cs .t{color:#e9a08f}
+.sn-page.on{background:rgba(255,255,255,.1);border-left-color:var(--pale)}
+.sn-page.on .t{color:var(--pale)}
+.sn-page.on .h{color:#fff}
+.sn-sub{display:none;list-style:none;margin:0;padding:2px 0 10px;background:rgba(0,0,0,.16)}
+.sn-sub.on{display:block}
+.sn-sub a{display:block;text-decoration:none;color:#c9d1dd;font-size:13px;line-height:1.3;padding:5px 16px 5px 30px;border-left:3px solid transparent}
+.sn-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.sn-sub a.part{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pale);padding-top:10px;padding-left:22px}
+.sn-sub a.part i{display:block;font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:0;text-transform:none;color:var(--cream);font-weight:600}
+.sn-sub a.cur{color:#fff;border-left-color:var(--pale);background:rgba(255,255,255,.06)}
+.sn-sub .grp{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.18em;color:var(--pale);padding:12px 16px 3px 22px}
+.sn-sub a.act-link::before{content:"\2197\00a0";color:var(--pale)}
+.sn-res{padding:12px 18px 26px;border-top:1px solid rgba(255,255,255,.12)}
+.sn-res h4{margin:4px 0 8px;font-family:var(--cond);letter-spacing:.2em;font-size:13px;color:var(--pale)}
+.sn-res a{display:block;text-decoration:none;color:var(--cream);font-size:13px;line-height:1.3;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sn-res a:hover{color:#fff}
+.sn-res a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.14em;font-size:11.5px;color:var(--unit-mid)}
+.sn-toggle{display:none;align-items:center;gap:6px;background:var(--pale);color:var(--unit-dk);border:0;border-radius:6px;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.1em;padding:5px 12px;cursor:pointer;margin-right:10px}
+.sn-scrim{display:none}
+.topnav .where{color:var(--cream);font-family:var(--sans);font-size:13px;opacity:.9;overflow:hidden;text-overflow:ellipsis}
+/* pager */
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px 56px 6px;background:var(--paper);color:var(--ink)}
+.pager a{display:block;text-decoration:none;border:2px solid var(--unit);border-radius:12px;padding:12px 18px;background:#fff;color:var(--unit-dk)}
+.pager a:hover{background:var(--unit-lt)}
+.pager a small{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--amber-dk)}
+.pager a b{display:block;font-family:var(--cond);font-size:22px;line-height:1.1}
+.pager a.next{grid-column:2;text-align:right}
+/* paging only when the script runs */
+.paged .page{display:none}
+.paged .page.active{display:block}
+@media (min-width:1101px){
+  body{padding-left:var(--sn-w)}
+}
+@media (max-width:1100px){
+  .sidenav{transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 24px rgba(0,0,0,.35)}
+  .sn-open .sidenav{transform:none}
+  .sn-open .sn-scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.45)}
+  .sn-toggle{display:inline-flex}
+}
+@media (max-width:900px){.pager{padding:20px 20px 4px;grid-template-columns:1fr}.pager a.next{grid-column:1}}
+@media (max-width:700px){.topnav .where{display:none}}
+@media print{
+  body{padding-left:0}
+  .sidenav,.sn-scrim,.sn-toggle,.pager{display:none!important}
+  .paged .page{display:block!important}
+}
+</style>
 </head>
 <body>
+<!-- paged-book -->
+<aside class="sidenav" id="sidenav" aria-label="Chapter 1 navigation">
+<div class="sn-head">
+<a class="sn-unit" href="../index.html">&larr; Unit 1 · The Forging of the Union</a>
+<div class="sn-chap"><span class="n">1</span><div><small>CHAPTER</small><b>Roots of the Republic</b></div></div>
+</div>
+<nav class="sn-pages">
+<a class="sn-page" href="#opener" data-page="opener"><span class="t">START HERE</span><span class="h">Chapter Opener</span></a>
+<a class="sn-page" href="#s1" data-page="s1"><span class="t">SECTION 1.1</span><span class="h">Colonial Origins: Survival, Trade, and Faith</span></a>
+<ol class="sn-sub" data-for="s1"><li><a href="#s1-h1">The Paradox of Identity</a></li><li><a class="part" href="#s1-p1">PART 1<i>Diverse Settlements: Jamestown and New England</i></a></li><li><a href="#s1-h2">The Chesapeake: Profit, Hierarchy, and Survival</a></li><li><a href="#s1-h3">New England: Covenant and Community</a></li><li><a href="#s1-h4">The Middle Colonies: A Model of Diversity</a></li><li><a class="part" href="#s1-p2">PART 2<i>Anglicization</i></a></li><li><a href="#s1-h5">The Consumer Revolution</a></li><li><a href="#s1-h6">Legal and Political Integration</a></li><li><a href="#s1-h7">The Colonial Landscape Before the Awakening</a></li><li><a class="part" href="#s1-p3">PART 3<i>The First Great Awakening</i></a></li><li><a href="#s1-h8">The Fire Starters: Edwards and Whitefield</a></li><li><a href="#s1-h9">The Schism: Old Lights vs. New Lights</a></li><li><a href="#s1-h10">The Awakening’s Impact on Society and Politics</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-1.1/section-1-1-order-and-explain.html">Order and Explain: From Jamestown to the Great Awakening, 1607–1739</a></li><li><a class="act-link" href="section-1.1/section-1-1-case-file.html">Case File: Authority and Liberty in the Colonies, 1623–1662</a></li><li><a class="act-link" href="section-1.1/section-1-1-voice-check.html">Voice Check: Miantonomi’s Plea for Native Unity</a></li><li><a class="act-link" href="section-1.1/section-1-1-caption-and-defend.html">Caption and Defend: Penn’s Treaty with the Indians, 1771–72</a></li><li><a class="act-link" href="section-1.1/section-1-1-showdown.html">Showdown: Massachusetts vs. Pennsylvania on Religious Dissent</a></li><li><a class="act-link" href="section-1.1/section-1-1-chronicle-clip.html">Chronicle Clip: The Radical Witness: Mary Dyer’s Quest for Conscience</a></li></ol>
+<a class="sn-page" href="#s2" data-page="s2"><span class="t">SECTION 1.2</span><span class="h">Dissolving the Bands: The Breakdown of British Authority</span></a>
+<ol class="sn-sub" data-for="s2"><li><a href="#s2-h1">From Patriots to Revolutionaries</a></li><li><a class="part" href="#s2-p1">PART 1<i>The Taxation Crisis</i></a></li><li><a href="#s2-h2">The End of Neglect and the Rise of Suspicion</a></li><li><a href="#s2-h3">Taxation and Representation</a></li><li><a class="part" href="#s2-p2">PART 2<i>Paranoia, Protest, and Violence</i></a></li><li><a href="#s2-h4">From Conspiracy to Escalation</a></li><li><a href="#s2-h5">The Boston Massacre</a></li><li><a href="#s2-h6">The Tea Party and the Intolerable Acts</a></li><li><a class="part" href="#s2-p3">PART 3<i>The Road to Revolution</i></a></li><li><a href="#s2-h7">The Shift to Independence</a></li><li><a href="#s2-h8">The Southern Turning Point: Lord Dunmore’s Proclamation</a></li><li><a href="#s2-h9">Common Sense</a></li><li><a href="#s2-h10">The Declaration of Independence</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-1.2/section-1-2-order-and-explain.html">Order and Explain: From the Proclamation of 1763 to Independence, 1763–1776</a></li><li><a class="act-link" href="section-1.2/section-1-2-case-file.html">Case File: Rights, Loyalty, and Rebellion in the British Empire, 1766–1776</a></li><li><a class="act-link" href="section-1.2/section-1-2-voice-check.html">Voice Check: Abigail Adams Asks the Congress to “Remember the Ladies”</a></li><li><a class="act-link" href="section-1.2/section-1-2-caption-and-defend.html">Caption and Defend: The Bloody Massacre in King Street, 1770</a></li><li><a class="act-link" href="section-1.2/section-1-2-showdown.html">Showdown: The Stamp Act Congress vs. the Olive Branch Petition</a></li><li><a class="act-link" href="section-1.2/section-1-2-chronicle-clip.html">Turning Point Clip: How a Pamphlet Pushed the Colonies Toward Independence</a></li></ol>
+<a class="sn-page" href="#s3" data-page="s3"><span class="t">SECTION 1.3</span><span class="h">The First Experiment: A Firm League of Friendship</span></a>
+<ol class="sn-sub" data-for="s3"><li><a href="#s3-h1">The Fragile Bonds of Liberty</a></li><li><a class="part" href="#s3-p1">PART 1<i>Architecture of a Weak Union</i></a></li><li><a href="#s3-h2">The Fear of Power</a></li><li><a href="#s3-h3">The Paralysis of Government</a></li><li><a class="part" href="#s3-p2">PART 2<i>Growth and Grassroots Rebellion</i></a></li><li><a href="#s3-h4">The Success in the West</a></li><li><a href="#s3-h5">Shays’ Rebellion: The Turning Point</a></li><li><a href="#s3-h6">The Crisis of Authority</a></li><li><a href="#s3-h7">The Road to Philadelphia</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-1.3/section-1-3-order-and-explain.html">Order and Explain: From the Articles to the Northwest Ordinance, 1781–1787</a></li><li><a class="act-link" href="section-1.3/section-1-3-case-file.html">Case File: Weak Union, Strong Fears: The Articles of Confederation, 1781–1787</a></li><li><a class="act-link" href="section-1.3/section-1-3-voice-check.html">Voice Check: Prince Hall and a Petition for Freedom, 1777</a></li><li><a class="act-link" href="section-1.3/section-1-3-caption-and-defend.html">Caption and Defend: Daniel Shays and Job Shattuck, 1787</a></li><li><a class="act-link" href="section-1.3/section-1-3-showdown.html">Showdown: A Firm League of Friendship or National Humiliation?</a></li><li><a class="act-link" href="section-1.3/section-1-3-chronicle-clip.html">American Chronicle Clip: The Lost State of Franklin and the Weak Union</a></li></ol>
+<a class="sn-page" href="#s4" data-page="s4"><span class="t">SECTION 1.4</span><span class="h">A More Perfect Union: The Constitutional Convention</span></a>
+<ol class="sn-sub" data-for="s4"><li><a href="#s4-h1">Forging a New Republic</a></li><li><a class="part" href="#s4-p1">PART 1<i>The Crisis and the Assembly</i></a></li><li><a href="#s4-h2">The Gathering at Philadelphia</a></li><li><a href="#s4-h3">The Architects of a New Republic</a></li><li><a class="part" href="#s4-p2">PART 2<i>Forging Compromise</i></a></li><li><a href="#s4-h4">The Struggle for Representation</a></li><li><a href="#s4-h5">The “Ghost at the Banquet”</a></li><li><a href="#s4-h6">The Executive and the Fear of Monarchy</a></li><li><a class="part" href="#s4-p3">PART 3<i>The Battle for Ratification</i></a></li><li><a href="#s4-h7">Federalists vs. Anti-Federalists</a></li><li><a href="#s4-h8">A Narrow Victory</a></li><li class="grp">SECTION ACTIVITIES</li><li><a class="act-link" href="section-1.4/section-1-4-order-and-explain.html">Order and Explain: From the Convention to the Bill of Rights, 1787–1791</a></li><li><a class="act-link" href="section-1.4/section-1-4-case-file.html">Case File: Power, Slavery, and Liberty in the Making of the Constitution, 1787–1791</a></li><li><a class="act-link" href="section-1.4/section-1-4-voice-check.html">Voice Check: George Mason Attacks Slavery at the Convention, August 22, 1787</a></li><li><a class="act-link" href="section-1.4/section-1-4-caption-and-defend.html">Caption and Defend: Scene at the Signing of the Constitution, 1940</a></li><li><a class="act-link" href="section-1.4/section-1-4-showdown.html">Showdown: The Virginia Plan vs. the New Jersey Plan</a></li><li><a class="act-link" href="section-1.4/section-1-4-chronicle-clip.html">Decision Makers Clip: How the Framers Chose the Electoral College</a></li></ol>
+<a class="sn-page cs" href="#case" data-page="case"><span class="t">CASE STUDY</span><span class="h">System of Construction and Failure, 1600–1791</span></a>
+<ol class="sn-sub" data-for="case"><li><a href="#case-h1">Reading the Founding Sources</a></li></ol>
+<a class="sn-page" href="#assess" data-page="assess"><span class="t">CHAPTER REVIEW</span><span class="h">Summary and Sources</span></a>
+</nav>
+<div class="sn-res"><h4>CHAPTER RESOURCES</h4><a href="lecture-slides-1-roots-of-the-republic.html"><small>LECTURE SLIDES</small>Roots of the Republic</a><a href="chapter-1-review.html"><small>CHAPTER REVIEW</small>From British Subjects to a Republic</a><a href="american-chronicles-the-lost-state.html"><small>AMERICAN CHRONICLES</small>The “Lost” State</a><a href="american-chronicles-the-radical-witness.html"><small>AMERICAN CHRONICLES</small>The Radical Witness</a></div>
+</aside>
+<div class="sn-scrim" aria-hidden="true"></div>
 <div class="book">
 <nav class="topnav" aria-label="Chapter sections">
-  <span class="brand">CH. 1 · ROOTS OF THE REPUBLIC</span>
-  <a href="#opener">Opener</a><a href="#s1">1.1 Colonial Origins</a><a href="#s2">1.2 Dissolving the Bands</a><a href="#s3">1.3 The First Experiment</a><a href="#s4">1.4 A More Perfect Union</a><a href="#case">Case Study</a><a href="#assess">Chapter Review</a>
+  <button class="sn-toggle" type="button" aria-controls="sidenav">&#9776; CONTENTS</button><span class="brand">CH. 1 · ROOTS OF THE REPUBLIC</span><span class="where" id="sn-where"></span>
 </nav>
 <div class="progress"><span id="bar"></span></div>
 
 
-<header class="opener" id="opener">
+<header class="opener page" id="opener" data-title="Chapter Opener">
   <div class="opener-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Exterior%20of%20the%20Independence%20Hall%2C%20Aug%202019.jpg?width=2000" alt="The brick Georgian facade and white steeple of Independence Hall in Philadelphia, seen from the front lawn." style="object-position:50% 40%"></div>
   <div class="opener-head">
     <div class="chapnum">1</div>
@@ -425,9 +513,10 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
   </div>
+<nav class="pager" aria-label="Previous and next page"><a class="next" href="#s1"><small>NEXT &rarr;</small><b>Section 1.1: Colonial Origins: Survival, Trade, and Faith</b></a></nav>
 </header>
 
-<section class="section" id="s1">
+<section class="section page" id="s1" data-title="Section 1.1: Colonial Origins: Survival, Trade, and Faith">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>1.1</b></div>
     <h2>Colonial Origins: Survival, Trade, and Faith</h2>
@@ -437,7 +526,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Paradox of Identity</h3>
+    <h3 class="head" id="s1-h1">The Paradox of Identity</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In the mid-eighteenth century, the concept of a unified “American” identity was an illusion. A traveler journeying from the rocky coast of Massachusetts to the humid tidewater of Virginia would have encountered societies that differed as radically as two separate European nations. They held different values, practiced different forms of labor, organized their families differently, and worshipped God in different ways. Yet, by 1763, these distinct societies were beginning to converge. They were drawn together not by an internal desire for unity, but by two external forces: a cultural desire to emulate the British Empire (<dfn id="t-anglicization">Anglicization</dfn>) and a religious explosion that traversed colonial boundaries (the Great Awakening). This section analyzes the deep regional divisions of the early colonies and the forces that paradoxically created a shared culture just in time for the Revolution.</p>
@@ -449,7 +538,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 1.1 · PART 1</span><b>Diverse Settlements: Jamestown and New England</b></div>
+    <div class="act" id="s1-p1"><span>SECTION 1.1 · PART 1</span><b>Diverse Settlements: Jamestown and New England</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">To comprehend the fragility of the early American union, one must recognize that the North and South were founded as diametrically opposed social experiments born of desperate struggle. In the Chesapeake, a fragile commercial venture transformed into a rigid, profit-driven hierarchy sustained by cash crops, widespread land grants, and an initially white, bound labor force . Conversely, New England’s early settlers pursued a theological safe harbor, constructing a communal, egalitarian society anchored by a shared covenant and broad political participation among church members. Lying between these polarities were the Middle Colonies, a cosmopolitan region that foreshadowed the pluralism of the future republic by demonstrating that commercial prosperity could thrive alongside religious toleration and ethnic diversity .</p>
@@ -482,7 +571,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Chesapeake: Profit, Hierarchy, and Survival</h3>
+    <h3 class="head" id="s1-h2">The Chesapeake: Profit, Hierarchy, and Survival</h3>
     <div class="pair">
       <div class="body">
         <p>The settlement of Jamestown in 1607 was a business venture that nearly ended in a graveyard. Funded by the Virginia Company, a <dfn id="t-jointstock-company"><strong>joint-stock company</strong></dfn>, the colony was designed to return a profit to shareholders in London. The initial settlers were not seeking religious freedom or a new model of society; they were seeking gold, and later, a passage to the Indies. This singular focus on profit blinded them to the realities of survival.</p>
@@ -514,7 +603,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">New England: Covenant and Community</h3>
+    <h3 class="head" id="s1-h3">New England: Covenant and Community</h3>
     <div class="pair">
       <div class="body">
         <p>A thousand miles to the north, the <dfn id="t-puritans"><strong>Puritans</strong></dfn> of Massachusetts Bay established a society based on an entirely different premise, though they too faced a harrowing beginning. Fleeing what they viewed as the corruption of the Church of England, they did not seek profit, but a theological safe harbor. Their leader, John Winthrop, famously declared on the deck of the <i>Arbella</i> that their colony would be a <dfn id="t-city-upon-a-hill">“City upon a Hill”</dfn>—a model Christian community that the world would watch. If they adhered to God’s laws, they would prosper; if they failed, they would face divine wrath.</p>
@@ -535,7 +624,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Middle Colonies: A Model of Diversity</h3>
+    <h3 class="head" id="s1-h4">The Middle Colonies: A Model of Diversity</h3>
     <div class="pair">
       <div class="body">
         <p>Between the rigorous theology of New England and the plantation hierarchy of the Chesapeake lay the Middle Colonies (New York, New Jersey, and Pennsylvania). Often overlooked, this region was the true prototype of the future United States. It was the most ethnically and religiously diverse region in English America.</p>
@@ -553,7 +642,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.1 · PART 2</span><b>Anglicization</b></div>
+    <div class="act" id="s1-p2"><span>SECTION 1.1 · PART 2</span><b>Anglicization</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Paradoxically, as the raw frontier settlements matured into populous colonies, they did not diverge from Great Britain; rather, they integrated deeply into its cultural and economic orbit through a process known as Anglicization . Propelled by a transatlantic <dfn id="t-consumer-revolution">consumer revolution</dfn>, colonists forged a shared material culture—purchasing identical imported textiles and ceramics—that signaled their civility and unified them under a British identity . This emulation thoroughly permeated colonial legal and political structures, as colonial assemblies aggressively asserted parliamentary rights and embraced English Common Law as their fundamental birthright. Consequently, the irony of the pre-Revolutionary era is that the colonists felt most authentically “American” when they were asserting their traditional rights as “Britons”.</p>
@@ -565,7 +654,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Consumer Revolution</h3>
+    <h3 class="head" id="s1-h5">The Consumer Revolution</h3>
     <div class="pair">
       <div class="body">
         <p>The primary engine of Anglicization was trade. In the early 1700s, a “consumer revolution” swept the Atlantic world. British manufacturing boomed, flooding the colonies with affordable goods: ceramic tea sets, fashionable textiles, mirrors, books, and furniture. Previously, a farmer in Pennsylvania made his own furniture and wore homespun clothes. Now, he drank tea from a Staffordshire cup and read <i>The Spectator</i>, a London periodical.</p>
@@ -580,7 +669,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Legal and Political Integration</h3>
+    <h3 class="head" id="s1-h6">Legal and Political Integration</h3>
     <div class="pair">
       <div class="body">
 
@@ -599,7 +688,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Colonial Landscape Before the Awakening</h3>
+    <h3 class="head" id="s1-h7">The Colonial Landscape Before the Awakening</h3>
     <div class="pair">
       <div class="body">
         <p>By the early 1700s, the fervent piety that had driven the initial Puritan settlement of New England was fading. As the colonies prospered economically under the British policy of <b>Salutary Neglect</b>—which allowed the colonies significant political autonomy and economic freedom—material concerns often overtook spiritual ones.</p>
@@ -615,7 +704,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.1 · PART 3</span><b>The <dfn id="t-first-great-awakening">First Great Awakening</dfn></b></div>
+    <div class="act" id="s1-p3"><span>SECTION 1.1 · PART 3</span><b>The <dfn id="t-first-great-awakening">First Great Awakening</dfn></b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While transatlantic commerce united the colonies materially, a profound religious explosion unified them spiritually. In reaction to the spiritual coldness and intellectualism of the early eighteenth century, the First Great Awakening swept across colonial boundaries, emphasizing visceral emotional worship and immediate, individual salvation . Ignited by brilliant theologians and spread by charismatic itinerant preachers who spoke to vast crowds, this movement democratized faith and fundamentally fractured traditional ecclesiastical hierarchies. Ultimately, by empowering colonists to judge their ministers and trust their own consciences, the Awakening instilled a pervasive habit of dissent that would crucially shape the American political landscape .</p>
@@ -627,7 +716,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fire Starters: Edwards and Whitefield</h3>
+    <h3 class="head" id="s1-h8">The Fire Starters: Edwards and Whitefield</h3>
     <div class="pair">
       <div class="body">
         <p>The Awakening was not a coordinated institutional movement but a series of revivals that swept through the colonies between the 1730s and 1740s. It was characterized by a focus on individual salvation, immediate conversion, and emotional worship.</p>
@@ -648,7 +737,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Schism: Old Lights vs. New Lights</h3>
+    <h3 class="head" id="s1-h9">The Schism: Old Lights vs. New Lights</h3>
     <div class="pair">
       <div class="body">
         <p>The emotional excesses of the Awakening caused a deep rift in colonial religious life, dividing congregations and communities. The <dfn id="t-new-lights-vs-old-lights">Old Lights</dfn> were the traditional clergy (Congregationalists and Anglicans) who rejected the emotionalism of the revival. They believed in a rational, educated ministry and viewed the itinerant preachers as chaotic and disruptive to the social order. They argued that “enthusiasm” was a dangerous delusion.</p>
@@ -663,7 +752,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Awakening’s Impact on Society and Politics</h3>
+    <h3 class="head" id="s1-h10">The Awakening’s Impact on Society and Politics</h3>
     <div class="pair">
       <div class="body">
         <p>The Great Awakening was arguably the first national event in American history, creating a shared experience across the thirteen distinct colonies. Its long-term impacts went far beyond the church pews. First, the Awakening democratized religion, leading to the rise of egalitarianism and pluralism. New Light preachers emphasized that all souls were equal before God. This message resonated with the lower classes, women, and, significantly, enslaved African Americans. The Baptists and Methodists, sects that grew rapidly during this time, welcomed enslaved people and condemned the ostentatious wealth of the gentry. This spiritual <b>egalitarianism</b> (equality) subtly undermined the rigid class hierarchy of colonial society.</p>
@@ -706,10 +795,11 @@ figure.chart{overflow-x:auto}
       </div>
     </aside>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#opener"><small>&larr; PREVIOUS</small><b>Start Here: Chapter Opener</b></a><a class="next" href="#s2"><small>NEXT &rarr;</small><b>Section 1.2: Dissolving the Bands: The Breakdown of British Authority</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
-<section class="section" id="s2">
+<section class="section page" id="s2" data-title="Section 1.2: Dissolving the Bands: The Breakdown of British Authority">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>1.2</b></div>
     <h2>Dissolving the Bands: The Breakdown of British Authority</h2>
@@ -719,7 +809,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">From Patriots to Revolutionaries</h3>
+    <h3 class="head" id="s2-h1">From Patriots to Revolutionaries</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">Following the conclusion of the French and Indian War, American colonists were fiercely loyal subjects of the British Crown, celebrating their shared victory and the expanding empire. However, Great Britain’s subsequent attempts to reorganize its territories and manage massive war debt quickly shattered this patriotic unity. Over the course of just thirteen years, the imperial relationship rapidly deteriorated from peaceful autonomy under the unofficial policy of “Salutary Neglect” to open, armed rebellion. This chapter explores the ideological and political breakdown of British authority, tracing how colonial grievances evolved from localized disputes over taxation to a radical, continental demand for universal human liberty and independence.</p>
@@ -731,7 +821,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 1.2 · PART 1</span><b>The Taxation Crisis</b></div>
+    <div class="act" id="s2-p1"><span>SECTION 1.2 · PART 1</span><b>The Taxation Crisis</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The British victory in 1763 marked the end of an era of colonial self-governance, replacing it with centralized control and taxation designed to pay down mounting imperial debts. As Parliament imposed unprecedented direct taxes and restricted westward expansion with the stroke of a royal pen, colonists felt their foundational rights as free Englishmen were under attack. This sudden shift sparked fierce constitutional debates over the nature of representation and whether the Crown had the authority to take a subject’s property without their direct consent.</p>
@@ -754,7 +844,7 @@ figure.chart{overflow-x:auto}
     </figure>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The End of Neglect and the Rise of Suspicion</h3>
+    <h3 class="head" id="s2-h2">The End of Neglect and the Rise of Suspicion</h3>
     <div class="pair">
       <div class="body">
         <p>In 1763, the American colonists were arguably the most patriotic subjects in the British Empire. They had just fought alongside British Redcoats to defeat the French in the <dfn id="t-french-and-indian-war"><strong>French and Indian War</strong></dfn> (Seven Years’ War), securing the North American continent for the Crown. Bonfires were lit in Philadelphia and Boston to celebrate the victory; statues were erected to honor King George III. Yet, within thirteen years, these same colonists would be tearing down those statues and melting them into bullets to shoot at the King’s soldiers.</p>
@@ -773,7 +863,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Taxation and Representation</h3>
+    <h3 class="head" id="s2-h3">Taxation and Representation</h3>
     <div class="pair">
       <div class="body">
         <p>The political crisis began in earnest with the <dfn id="t-sugar-act"><strong>Sugar Act</strong></dfn> of 1764 and, more explosively, the <dfn id="t-stamp-act"><strong>Stamp Act</strong></dfn> of 1765. The Stamp Act was the first direct tax ever imposed on the colonies by Parliament. It required a government stamp on all paper goods—legal documents, newspapers, playing cards, and almanacs.</p>
@@ -803,7 +893,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.2 · PART 2</span><b>Paranoia, Protest, and Violence</b></div>
+    <div class="act" id="s2-p2"><span>SECTION 1.2 · PART 2</span><b>Paranoia, Protest, and Violence</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">As the dispute over taxation deepened, colonial resistance transformed into organized action, fueled by a growing belief that British policies were part of a deliberate, aggressive conspiracy to destroy American liberty. This period saw the rise of militant coordination, widespread economic boycotts of British goods, and violent clashes in the streets as citizens politicized their daily households. Tensions between occupied cities and standing armies eventually culminated in deadly confrontations, most notably the highly publicized incident that patriot leaders branded the <dfn id="t-boston-massacre">Boston Massacre</dfn>. Subsequent British attempts to enforce control, such as manipulating the tea trade, were met with spectacular acts of defiance. In response to the Boston Tea Party, Parliament enacted sweeping, punitive measures designed to crush Massachusetts—actions that ultimately backfired by confirming colonial fears of tyranny and uniting the colonies in shared outrage.</p>
@@ -815,7 +905,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">From Conspiracy to Escalation</h3>
+    <h3 class="head" id="s2-h4">From Conspiracy to Escalation</h3>
     <div class="pair">
       <div class="body">
         <p>The escalating crisis revealed a terrifying possibility to the colonists: if Parliament could take one penny of their property without their consent, it could take everything. Influenced by radical British political writers known as the “Commonwealthmen” or “Real Whigs,” Americans began to see these taxes not as mistakes, but as evidence of a deliberate conspiracy. These writers taught that power was aggressive and encroaching; it was a predator that naturally sought to destroy liberty. The symptoms of this corruption were clear to anyone who knew Roman history: a standing army in peacetime, the appointment of corrupt officials, and the bypass of local laws. Through this lens, the Stamp Act was not a tax; it was the first chain of slavery. This paranoid style of politics meant that every British action was interpreted as a sinister plot, making compromise nearly impossible.</p>
@@ -832,7 +922,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Boston Massacre</h3>
+    <h3 class="head" id="s2-h5">The Boston Massacre</h3>
     <div class="pair">
       <div class="body">
         <p>By early 1770, the presence of British troops in Boston had become increasingly volatile, exacerbated by fierce competition for jobs between local laborers and poorly paid, off-duty British soldiers seeking extra work. On the snowy night of March 5, 1770, the tension snapped. A crowd of Bostonians began taunting a squad of British sentries guarding the Customs House, throwing snowballs, ice, and rocks. Confused and panicked, the soldiers fired into the crowd, killing five civilians. Among the dead was Crispus Attucks, a sailor of African and Native American ancestry who is often cited as the first casualty of the Revolution.</p>
@@ -851,7 +941,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Tea Party and the Intolerable Acts</h3>
+    <h3 class="head" id="s2-h6">The Tea Party and the Intolerable Acts</h3>
     <div class="pair">
       <div class="body">
         <p>By 1773, Parliament had repealed all the Townshend duties except one: the tax on tea. That year, Parliament passed the Tea Act to bail out the struggling East India Company, giving it a monopoly on the American tea trade. Even with the tax, this tea was cheaper than smuggled Dutch tea. Parliament assumed the colonists would buy the cheaper tea and implicitly accept the tax.</p>
@@ -883,7 +973,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.2 · PART 3</span><b>The Road to Revolution</b></div>
+    <div class="act" id="s2-p3"><span>SECTION 1.2 · PART 3</span><b>The Road to Revolution</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Even after the first shots were fired, many colonists remained hesitant to declare full independence, initially fighting merely to force a redress of their grievances while claiming loyalty to the King. However, radical new publications, changing social dynamics driven by the threat of slave insurrections in the South, and the King’s absolute refusal to compromise pushed the Continental Congress to an inevitable conclusion. The colonies formally severed ties with Great Britain, articulating a revolutionary vision of government based not on British tradition, but on universal, God-given rights.</p>
@@ -895,7 +985,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Shift to Independence</h3>
+    <h3 class="head" id="s2-h7">The Shift to Independence</h3>
     <div class="pair">
       <div class="body">
         <p>In April 1775, the “cold war” turned hot. British troops marched from Boston to Concord to seize a cache of colonial gunpowder. They were met by local militiamen (Minutemen) at Lexington Green. A shot rang out—no one knows who fired it—and the “Shot Heard ‘Round the World” began the War of Independence at <dfn id="t-lexington-and-concord">Lexington and Concord</dfn>.</p>
@@ -922,7 +1012,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Southern Turning Point: <dfn id="t-lord-dunmores-proclamation">Lord Dunmore’s Proclamation</dfn></h3>
+    <h3 class="head" id="s2-h8">The Southern Turning Point: <dfn id="t-lord-dunmores-proclamation">Lord Dunmore’s Proclamation</dfn></h3>
     <div class="pair">
       <div class="body">
         <p>While Boston radicals pushed aggressively for war, many wealthy Southern planters remained deeply hesitant to break fully with Great Britain. That delicate balance changed in November 1775, when Lord Dunmore (John Murray), the royal governor of Virginia, issued a controversial proclamation. Seeking to quickly suppress the growing rebellion, Dunmore offered freedom to any enslaved person who escaped their rebel masters and took up arms for the British King.</p>
@@ -950,7 +1040,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Common Sense</h3>
+    <h3 class="head" id="s2-h9">Common Sense</h3>
     <div class="pair">
       <div class="body">
         <p>The man who shattered the remaining psychological attachment to Britain was a recent immigrant named Thomas Paine. In January 1776, he published a pamphlet titled <dfn id="t-common-sense">Common Sense</dfn>. Unlike the learned essays of John Adams or Thomas Jefferson, which quoted Latin legal texts, Paine wrote in the language of the common people.</p>
@@ -967,7 +1057,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Declaration of Independence</h3>
+    <h3 class="head" id="s2-h10">The Declaration of Independence</h3>
     <div class="pair">
       <div class="body">
         <p>By the summer of 1776, the Continental Congress in Philadelphia could no longer ignore the reality of war. On July 2, 1776, the Congress voted for independence. Two days later, on July 4, they approved the document explaining why.</p>
@@ -1005,10 +1095,11 @@ figure.chart{overflow-x:auto}
       </div>
     </aside>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s1"><small>&larr; PREVIOUS</small><b>Section 1.1: Colonial Origins: Survival, Trade, and Faith</b></a><a class="next" href="#s3"><small>NEXT &rarr;</small><b>Section 1.3: The First Experiment: A Firm League of Friendship</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
-<section class="section" id="s3">
+<section class="section page" id="s3" data-title="Section 1.3: The First Experiment: A Firm League of Friendship">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>1.3</b></div>
     <h2>The First Experiment: A Firm League of Friendship</h2>
@@ -1018,7 +1109,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">The Fragile Bonds of Liberty</h3>
+    <h3 class="head" id="s3-h1">The Fragile Bonds of Liberty</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">After securing a hard-won victory over the British Empire, the fledgling United States faced an even more daunting challenge: governing itself without becoming the very thing it had just overthrown. Fearful of centralized power and the ghost of King George III, the revolutionary generation crafted a “firm league of friendship” that prioritized state independence above all else. This period, known as the Critical Period, tested whether a collection of thirteen sovereign states could survive economic paralysis and internal rebellion. As the country teetered on the edge of collapse, it became clear that the spirit of ‘76—defined by a fear of tyranny—would have to evolve into a new framework capable of preventing total anarchy.</p>
@@ -1030,7 +1121,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 1.3 · PART 1</span><b>Architecture of a Weak Union</b></div>
+    <div class="act" id="s3-p1"><span>SECTION 1.3 · PART 1</span><b>Architecture of a Weak Union</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">In the wake of independence, the Second Continental Congress sought to balance the necessity of a national government with an intense distrust of centralized authority. The resulting Articles of Confederation were intentionally designed to be toothless, creating a system where the states held the ultimate power and the central government lacked even the basic tools to enforce its own laws. This section explores the structural philosophy behind this first constitution and the specific limitations that ensured the new republic would remain a loose collection of entities rather than a unified nation.</p>
@@ -1043,7 +1134,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Fear of Power</h3>
+    <h3 class="head" id="s3-h2">The Fear of Power</h3>
     <div class="pair">
       <div class="body">
 
@@ -1065,7 +1156,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Paralysis of Government</h3>
+    <h3 class="head" id="s3-h3">The Paralysis of Government</h3>
     <div class="pair">
       <div class="body">
         <p>Once the euphoria of victory over Britain faded in 1783, the structural flaws of the Articles became painfully apparent. The new nation entered a period historians call the “Critical Period,” where it seemed the Union might dissolve entirely. The central failure was economic.</p>
@@ -1097,7 +1188,7 @@ figure.chart{overflow-x:auto}
 </div>
     
 
-    <div class="act"><span>SECTION 1.3 · PART 2</span><b>Growth and Grassroots Rebellion</b></div>
+    <div class="act" id="s3-p2"><span>SECTION 1.3 · PART 2</span><b>Growth and Grassroots Rebellion</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">While the Confederation struggled with bankruptcy and diplomatic humiliation, it managed to establish a lasting legacy through the orderly expansion of the American West. By transforming the “national domain” into organized townships and banning slavery in the Old Northwest, the government provided a blueprint for future growth. However, this legislative success was soon overshadowed by domestic turmoil. In the unnamed section titled <b>The Crisis of Authority</b>, the focus shifts to how the government’s inability to maintain order during Shays’ Rebellion served as the ultimate proof that the Articles of Confederation were a failed experiment.</p>
@@ -1109,7 +1200,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Success in the West</h3>
+    <h3 class="head" id="s3-h4">The Success in the West</h3>
     <div class="pair">
       <div class="body">
         <p>Despite its failures, the Confederation Congress achieved one monumental success: the organization of the western lands. The states had engaged in bitter disputes over who owned the vast territory between the Appalachians and the Mississippi River. Eventually, the states agreed to cede their land claims to the central government, creating a “national domain.”</p>
@@ -1138,7 +1229,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Shays’ Rebellion: The Turning Point</h3>
+    <h3 class="head" id="s3-h5">Shays’ Rebellion: The Turning Point</h3>
     <div class="pair">
       <div class="body">
         <p>By 1786, the combination of debt, lack of currency, and high state taxes created a crisis in rural America. Nowhere was this more acute than in western Massachusetts. Farmers there, many of them veterans of the Revolutionary War, were losing their farms to foreclosure because they could not pay their debts in hard currency (gold or silver), which was scarce.</p>
@@ -1165,7 +1256,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Crisis of Authority</h3>
+    <h3 class="head" id="s3-h6">The Crisis of Authority</h3>
     <div class="pair">
       <div class="body">
         <p>To the wealthy elite of the United States, Shays’ Rebellion was the realization of their deepest fears. It looked like <dfn id="t-mobocracy">“Mobocracy”</dfn>—rule by the mob. It seemed to prove that the people had too much liberty and not enough virtue. If a captain of the Revolution like Daniel Shays could turn against the government, was the republic doomed to descend into anarchy?</p>
@@ -1182,7 +1273,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Road to Philadelphia</h3>
+    <h3 class="head" id="s3-h7">The Road to Philadelphia</h3>
     <div class="pair">
       <div class="body">
         <p>By the mid-1780s, the “firm league of friendship” was fraying at every seam, yet the path to reform remained blocked by the Articles’ requirement for unanimous consent—a hurdle that had already killed vital attempts to fund the government. The first organized attempt to bypass this paralysis occurred in 1786 at the <dfn id="t-annapolis-convention"><strong>Annapolis Convention</strong></dfn>, where figures like Alexander Hamilton and James Madison hoped to address the trade wars erupting between states. Although the meeting was a statistical failure with only five states appearing, it served as a critical staging ground. Hamilton used the gathering to issue a formal plea for a broader meeting in Philadelphia, arguing that the nation’s problems were not merely commercial but structural.</p>
@@ -1226,10 +1317,11 @@ figure.chart{overflow-x:auto}
       </div>
     </aside>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s2"><small>&larr; PREVIOUS</small><b>Section 1.2: Dissolving the Bands: The Breakdown of British Authority</b></a><a class="next" href="#s4"><small>NEXT &rarr;</small><b>Section 1.4: A More Perfect Union: The Constitutional Convention</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
-<section class="section" id="s4">
+<section class="section page" id="s4" data-title="Section 1.4: A More Perfect Union: The Constitutional Convention">
   <div class="sec-banner">
     <div class="num"><small>SECTION</small><b>1.4</b></div>
     <h2>A More Perfect Union: The Constitutional Convention</h2>
@@ -1239,7 +1331,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <h3 class="kc">Introduction</h3>
-    <h3 class="head">Forging a New Republic</h3>
+    <h3 class="head" id="s4-h1">Forging a New Republic</h3>
     <div class="pair">
       <div class="body">
         <p class="lead">In May 1787, fifty-five delegates converged in Philadelphia to address the failing Articles of Confederation and the looming threat of instability highlighted by Shays’ Rebellion. Though initially tasked with simply revising the existing government, visionary leaders instead embarked on a radical mission to build an entirely new framework from scratch. Throughout a sweltering, secretive summer, these elite Framers debated fiercely over representation, the deep moral and political divide over slavery, and the proper balance of executive power. The resulting Constitution was a complex web of compromises designed to prevent tyranny through a separation of powers while establishing a government strong enough to rule a vast continent. Ultimately, the intense battle over ratification forced the inclusion of a Bill of Rights, cementing a hybrid system that continues to define the American experiment today.</p>
@@ -1251,7 +1343,7 @@ figure.chart{overflow-x:auto}
       </div>
     </div>
 
-    <div class="act"><span>SECTION 1.4 · PART 1</span><b>The Crisis and the Assembly</b></div>
+    <div class="act" id="s4-p1"><span>SECTION 1.4 · PART 1</span><b>The Crisis and the Assembly</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The summer of 1787 brought together America’s wealthy aristocracy, including lawyers, planters, and revolutionary veterans, all united by a shared fear of “excessive democracy” and domestic unrest. Operating under a strict rule of secrecy in a sweltering Philadelphia room, they abandoned their mandate to merely revise the Articles of Confederation and instead set out to design a powerful new national government. This insulated environment allowed the delegates to speak freely, but it also ensured that the foundational document was crafted by the elite without the direct input of the common people.</p>
@@ -1263,7 +1355,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Gathering at Philadelphia</h3>
+    <h3 class="head" id="s4-h2">The Gathering at Philadelphia</h3>
     <div class="pair">
       <div class="body">
         <p>In May 1787, the future of the United States hung by a thread. The Articles of Confederation were rapidly failing; the individual states were hopelessly bickering over trade and boundaries, and the terrifying specter of Shays’ Rebellion still haunted the minds of the nation’s elite. In this atmosphere of profound crisis, fifty-five delegates gathered in the Pennsylvania State House in Philadelphia. They were officially sent by twelve of the thirteen states—Rhode Island, deeply fearful of centralized power and fiercely protective of its paper money policies, outright refused to attend—with a strict mandate to “revise” the existing Articles.</p>
@@ -1281,7 +1373,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Architects of a New Republic</h3>
+    <h3 class="head" id="s4-h3">The Architects of a New Republic</h3>
     <div class="pair">
       <div class="body">
         <p>These fifty-five men represented the unquestionable aristocracy of America. They were highly educated lawyers, prosperous merchants, and wealthy planters who had much to lose if the young nation collapsed. They were a remarkably experienced group: more than half had served as officers in the Continental Army during the Revolution, and seven had previously signed the Declaration of Independence. They sought a system that would secure their property and maintain economic order, while simultaneously preserving the hard-won republican liberty they had fought for.</p>
@@ -1297,7 +1389,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.4 · PART 2</span><b>Forging Compromise</b></div>
+    <div class="act" id="s4-p2"><span>SECTION 1.4 · PART 2</span><b>Forging Compromise</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">The most explosive conflicts at the convention centered around how power would be distributed and how the new government would be structured. The delegates clashed over competing visions for the legislative branch, ultimately forging a system that balanced population-based representation with strict state equality. Simultaneously, cynical deals were struck regarding the enslaved population to keep the South in the union. Having settled the legislative disputes, the Framers then faced the daunting task of designing an executive branch capable of enforcing laws without degenerating into the monarchy they had just fought a war to escape.</p>
@@ -1309,7 +1401,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Struggle for Representation</h3>
+    <h3 class="head" id="s4-h4">The Struggle for Representation</h3>
     <div class="pair">
       <div class="body">
         <p>The first and most dangerous divide was between the large states (like Virginia, Pennsylvania, and Massachusetts) and the small states (like Delaware, New Jersey, and Connecticut). The central question was simple but explosive: How should the states be represented in the new national government?</p>
@@ -1342,7 +1434,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The “Ghost at the Banquet”</h3>
+    <h3 class="head" id="s4-h5">The “Ghost at the Banquet”</h3>
     <div class="pair">
       <div class="body">
         <p>If representation was the most public fight, slavery was the most dangerous silence. The word “slave” does not appear in the Constitution—the Framers used euphemisms like “other persons” or “persons held to service”—but the institution of slavery shaped the document profoundly. The southern states, particularly South Carolina and Georgia, made it clear that they would not join a Union that threatened their labor system.</p>
@@ -1393,7 +1485,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">The Executive and the Fear of Monarchy</h3>
+    <h3 class="head" id="s4-h6">The Executive and the Fear of Monarchy</h3>
     <div class="pair">
       <div class="body">
         <p>Having settled who would rule (representation), the Framers turned to <i>how</i> they would rule. The most difficult design challenge was the Executive Branch. The Articles of Confederation had failed because there was no executive to enforce the laws. But the Framers were terrified of creating a “fetus of monarchy.” They remembered the abuses of King George III.</p>
@@ -1443,7 +1535,7 @@ figure.chart{overflow-x:auto}
 
     
 
-    <div class="act"><span>SECTION 1.4 · PART 3</span><b>The Battle for Ratification</b></div>
+    <div class="act" id="s4-p3"><span>SECTION 1.4 · PART 3</span><b>The Battle for Ratification</b></div>
     <div class="pair">
       <div class="body">
         <p class="lead">Once the framework of the new government was signed, it ignited a ferocious public debate between supporters of a strong central government and those who demanded explicit protections against federal overreach. This political war tested the very fabric of the new nation. Ultimately, the intense battle over ratification forced a crucial compromise, giving birth to the foundational rights of American citizens and cementing a hybrid system that continues to define the American experiment today.</p>
@@ -1456,7 +1548,7 @@ figure.chart{overflow-x:auto}
     </div>
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">Federalists vs. Anti-Federalists</h3>
+    <h3 class="head" id="s4-h7">Federalists vs. Anti-Federalists</h3>
     <div class="pair">
       <div class="body">
 
@@ -1482,7 +1574,7 @@ figure.chart{overflow-x:auto}
     
 
     <h3 class="kc">Key Concepts</h3>
-    <h3 class="head">A Narrow Victory</h3>
+    <h3 class="head" id="s4-h8">A Narrow Victory</h3>
     <div class="pair">
       <div class="body">
         <p>The ratification vote was agonizingly close across the nation, proving just how deeply divided the country remained over the new government structure. In Massachusetts, the Constitution survived by a narrow margin, passing 187 to 168. In Virginia, the fiery Anti-Federalist Patrick Henry roared against the document, and the Federalists managed to squeeze by with only 10 votes (89 to 79). The margins were even thinner in New York, where the new government was approved by a mere 3 votes.</p>
@@ -1538,11 +1630,12 @@ figure.chart{overflow-x:auto}
       </div>
     </aside>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 1.3: The First Experiment: A Firm League of Friendship</b></a><a class="next" href="#case"><small>NEXT &rarr;</small><b>Case Study: System of Construction and Failure, 1600–1791</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
 
-<section class="case section" id="case">
+<section class="case section page" id="case" data-title="Case Study: System of Construction and Failure, 1600–1791">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>System of Construction<br>and Failure</h2>
@@ -1550,7 +1643,7 @@ figure.chart{overflow-x:auto}
   </div>
   <div class="content">
     <div class="pair"><div class="body">
-      <h3 class="kc">Background</h3><h3 class="head">Reading the Founding Sources</h3>
+      <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Founding Sources</h3>
       <p>Chapter 1 explores the foundation of the American republic and its earliest political tests. It traces the journey from early colonial self-government and the break with Britain, through the structural failures of the Articles of Confederation, to the compromises that forged the Constitution.</p>
       <p>Read the three primary sources below. As you read, consider how each document connects to the themes and objectives of Chapter 1. Answer the questions after each document, then complete the Synthesis Task.</p></div>
       <div class="side"><div class="qr"><span class="tag">QUICK REFERENCE</span><span class="term">Primary source</span> A document created at the time being studied by someone who was there. <span class="sp">Spanish: fuente primaria</span></div></div></div>
@@ -1587,11 +1680,12 @@ figure.chart{overflow-x:auto}
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 1 (for example, Salutary Neglect, Natural Rights, Shays’ Rebellion, Checks and Balances).</li></ul>
     </div>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 1.4: A More Perfect Union: The Constitutional Convention</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
 
-<section class="section chap-assess" id="assess">
+<section class="section chap-assess page" id="assess" data-title="Chapter Review: Summary and Sources">
   <div class="sec-banner"><div class="num"><small>CHAPTER</small><b>1</b></div><h2>Chapter 1 Review</h2>
     <div class="icon"><svg viewBox="0 0 160 120" width="150" aria-hidden="true"><rect x="40" y="14" width="80" height="96" rx="8" fill="none" stroke="#C5A009" stroke-width="5"/><path d="M56 40 l8 8 l14 -16 M56 70 l8 8 l14 -16" stroke="#F5F1E6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M88 44 h20 M88 74 h20" stroke="#F5F1E6" stroke-width="5" stroke-linecap="round"/></svg></div></div>
   <div class="content">
@@ -1604,12 +1698,70 @@ figure.chart{overflow-x:auto}
     <p style="margin:0 0 6px"><b>Sources:</b></p><ul style="margin:0;padding-left:18px"><li>California Department of Education, History–Social Science Content Standards, Grade 11 (HSS-11.1, 11.3).</li><li>George Washington to James Madison, November 30, 1785, Founders Online, National Archives: <a href="https://founders.archives.gov/GEWN-04-03-02-0357">founders.archives.gov/GEWN-04-03-02-0357</a></li><li>George Washington to John Jay, August 15, 1786, Founders Online, National Archives: <a href="https://founders.archives.gov/documents/Jay/01-04-02-0183">founders.archives.gov/documents/Jay/01-04-02-0183</a></li><li><i>Federalist No. 51</i>, The Avalon Project, Yale Law School: <a href="https://avalon.law.yale.edu/18th_century/fed51.asp">avalon.law.yale.edu/18th_century/fed51.asp</a></li><li>Thomas Paine, <i>The American Crisis</i>, Number 1 (December 1776), Teaching American History: <a href="https://teachingamericanhistory.org/document/the-american-crisis/">teachingamericanhistory.org</a></li></ul>
     <p style="margin:10px 0 6px"><b>Photo and image credits:</b> All images are from Wikimedia Commons and are used under the license named in each caption. They appear only when you are online.</p>
   </div>
+  <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#case"><small>&larr; PREVIOUS</small><b>Case Study: System of Construction and Failure, 1600–1791</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </section>
 
 </div>
-<script>
-(function(){var b=document.getElementById('bar');function u(){var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;b.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}window.addEventListener('scroll',u,{passive:true});u();})();
+
+<script id="paged-book-js">
+(function(){
+  var root=document.documentElement, body=document.body;
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  if(!pages.length) return;
+  root.classList.add('paged');
+  var baseTitle=document.title, bar=document.getElementById('bar'), where=document.getElementById('sn-where');
+  var links=[].slice.call(document.querySelectorAll('.sn-page')), subs=[].slice.call(document.querySelectorAll('.sn-sub'));
+  var spy=[], current=null;
+  function pageOf(el){while(el&&!(el.classList&&el.classList.contains('page')))el=el.parentNode;return el;}
+  function progress(){var m=root.scrollHeight-root.clientHeight;if(bar)bar.style.width=(m>0?(root.scrollTop/m*100):0)+'%';}
+  function spyUpdate(){
+    var cur=null;
+    for(var i=0;i<spy.length;i++){if(spy[i].el.getBoundingClientRect().top<120)cur=spy[i];else break;}
+    spy.forEach(function(s){s.a.classList.toggle('cur',s===cur);});
+  }
+  function show(hash){
+    var id=''; try{id=decodeURIComponent((hash||'').replace(/^#/,''));}catch(e){}
+    var el=id?document.getElementById(id):null, pg=el?pageOf(el):null;
+    if(!pg){pg=pages[0];el=null;}
+    var turned=pg!==current; current=pg;
+    pages.forEach(function(p){p.classList.toggle('active',p===pg);});
+    links.forEach(function(a){var on=a.getAttribute('data-page')===pg.id;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    subs.forEach(function(s){s.classList.toggle('on',s.getAttribute('data-for')===pg.id);});
+    spy=[].slice.call(document.querySelectorAll('.sn-sub.on a[href^="#"]')).map(function(a){return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))};}).filter(function(s){return s.el;});
+    var label=pg.getAttribute('data-title')||'';
+    document.title=label&&pg!==pages[0]?label+' · '+baseTitle:baseTitle;
+    if(where)where.textContent=label;
+    if(!el||el===pg){window.scrollTo({top:0,left:0,behavior:'instant'});}
+    else{el.scrollIntoView({behavior:turned?'instant':'smooth'});}
+    body.classList.remove('sn-open');
+    var on=document.querySelector('.sn-page.on');
+    if(on&&turned){var sn=document.getElementById('sidenav'),r=on.getBoundingClientRect();if(r.top<0||r.bottom>window.innerHeight)sn.scrollTop+=r.top-80;}
+    progress();spyUpdate();
+  }
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  window.addEventListener('hashchange',function(){show(location.hash);});
+  window.addEventListener('popstate',function(){show(location.hash);});
+  window.addEventListener('load',function(){if(location.hash)show(location.hash);});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var h=a.getAttribute('href');
+    if(h.length<2||!document.getElementById(h.slice(1)))return;
+    e.preventDefault();
+    if(h!==location.hash)history.pushState(null,'',h);
+    show(h);
+  });
+  window.addEventListener('scroll',function(){progress();spyUpdate();},{passive:true});
+  var t=document.querySelector('.sn-toggle'), sc=document.querySelector('.sn-scrim');
+  if(t)t.addEventListener('click',function(){body.classList.toggle('sn-open');});
+  if(sc)sc.addEventListener('click',function(){body.classList.remove('sn-open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')body.classList.remove('sn-open');});
+  window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
+  window.addEventListener('afterprint',function(){show(location.hash);});
+  show(location.hash);
+})();
 </script>
 </body>
 </html>
