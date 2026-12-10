@@ -375,6 +375,77 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 .chron-page figure.photo.wide{float:none;width:100%;max-width:560px;margin:6px auto 22px}
 @media (max-width:900px){.chron-page{padding:24px 20px}.chron-hero{padding:28px 20px}.chron-hero h1{font-size:38px}}
 </style>
+<style>
+/* ---------- interactive assignment ---------- */
+.asg{font-family:var(--sans)}
+.ibox{background:#fff;border:1px solid var(--rule);border-left:6px solid var(--pale);border-radius:8px;padding:12px 18px;margin:16px 0;font-family:var(--sans);font-size:15px;line-height:1.5}
+.ibox h2{margin:0 0 4px;font-family:var(--cond);font-size:16px;letter-spacing:.16em;color:var(--unit)}
+.ibox p{margin:4px 0}
+.ibox ol{margin:4px 0;padding-left:22px}
+.namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:18px 0 6px;font-family:var(--sans)}
+label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.asg input[type=text],.asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.asg input[readonly]{background:var(--cream)}
+.asg textarea{min-height:110px;resize:vertical}
+.asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.meter{position:sticky;top:46px;z-index:40;background:var(--paper);padding:8px 0 8px;font-family:var(--sans);font-weight:700;font-size:13px;color:var(--unit);border-bottom:1px solid var(--rule)}
+.bar{height:10px;background:#ddd6bf;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;width:0;background:var(--unit);transition:width .25s}
+.part{margin:40px 0 8px;display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--pale);padding-bottom:6px}
+.part span{font-family:var(--cond);font-weight:700;letter-spacing:.2em;font-size:14px;color:var(--amber-dk)}
+.part b{font-family:var(--cond);font-size:30px;color:var(--unit-dk);line-height:1}
+.pintro{font-family:var(--sans);font-size:15px;color:var(--ink-2);margin:8px 0 14px}
+.check{border:2px solid var(--unit);border-radius:12px;background:#fff;margin:14px 0 30px;overflow:hidden;font-family:var(--sans)}
+.check.done{border-color:var(--sage)}
+.check-h{background:var(--unit);color:#fff;padding:8px 16px;font-family:var(--cond);font-size:17px;letter-spacing:.12em;font-weight:700;display:flex;justify-content:space-between;gap:10px}
+.check.done .check-h{background:var(--sage)}
+.check-h .st{font-family:var(--sans);font-size:12px;letter-spacing:.08em;font-weight:600;opacity:.95}
+.check-b{padding:12px 16px 14px}
+.check-b .q{font-weight:700;font-size:16px;margin:0 0 10px;color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;font:15px/1.4 var(--sans);background:#fff;color:var(--ink);border:2px solid var(--unit-mid);border-radius:8px;padding:9px 12px 9px 44px;margin:7px 0;cursor:pointer;position:relative}
+.opt::before{content:attr(data-l);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;border:2px solid var(--unit-mid);font:700 12px/20px var(--sans);text-align:center;color:var(--unit)}
+.opt:hover{border-color:var(--unit)}
+.opt.wrong{border-color:var(--coral);background:#fff3f0;color:#7a2a1a}
+.opt.wrong::before{border-color:var(--coral);color:var(--coral)}
+.opt.right{border-color:var(--sage);background:var(--sage-lt)}
+.opt.right::before{content:"✓";background:var(--sage);border-color:var(--sage);color:#fff}
+.opt:disabled{cursor:default}
+.fb{font-size:14.5px;line-height:1.45;margin-top:8px;min-height:1px}
+.fb.ok{color:var(--sage);font-weight:600}.fb.no{color:var(--coral);font-weight:600}
+.ev{display:block;width:100%;text-align:left;font:15px/1.4 var(--sans);background:#fff;color:var(--ink);border:2px solid var(--unit);border-radius:8px;padding:10px 12px 10px 56px;margin:8px 0;cursor:pointer;position:relative;min-height:56px}
+.ev .n{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid var(--unit-mid);color:var(--unit);font:700 15px/28px var(--sans);text-align:center}
+.ev.on{background:var(--unit-lt)}.ev.on .n{background:var(--unit);border-color:var(--unit);color:#fff}
+.ev.right{border-color:var(--sage)}.ev.right .n{background:var(--sage);border-color:var(--sage)}
+.ev.wrong{border-color:var(--coral);background:#fff3f0}
+.ev .why{display:none;margin-top:4px;font-size:13.5px;color:var(--sage)}
+.ev.show .why{display:block}
+.ordbtns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.side2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0}
+.sd{font:15px/1.45 var(--sans);text-align:left;background:#fff;color:var(--ink);border:3px solid var(--unit-mid);border-radius:12px;padding:14px 16px;cursor:pointer}
+.sd b{display:block;font-family:var(--cond);font-size:22px;letter-spacing:.04em;color:var(--unit-dk);margin-bottom:2px}
+.sd[aria-pressed=true]{border-color:var(--unit);background:var(--unit);color:#fff}
+.sd[aria-pressed=true] b{color:var(--pale)}
+.qlab{display:block;font-family:var(--sans);font-weight:700;font-size:16px;margin:18px 0 6px;color:var(--ink)}
+.qlab small{font-weight:400;color:var(--ink-3);font-size:13.5px}
+.qlab .tagq{font-family:var(--cond);letter-spacing:.14em;color:var(--amber-dk);font-size:15px;margin-right:6px}
+.hint{font-family:var(--sans);font-size:13.5px;line-height:1.45;background:var(--amber-wash);border-radius:8px;padding:8px 12px;margin:6px 0}
+.hint a{color:var(--unit);font-weight:600}
+.wc{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);text-align:right;margin-top:2px}
+.wc.ok{color:var(--sage);font-weight:600}
+.checks{font-family:var(--sans);font-size:15px;margin:14px 0}
+.checks label{display:block;margin:7px 0}
+.checks input{margin-right:8px;transform:scale(1.25)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.btn.pri{background:var(--unit);color:#fff;border-bottom:3px solid var(--amber-dk)}
+.btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.msg.err{color:var(--coral);font-weight:700}.msg.ok{color:var(--sage);font-weight:700}
+.todo{font:14px/1.45 var(--sans);color:var(--ink-2)}
+.opt:focus-visible,.ev:focus-visible,.sd:focus-visible,.btn:focus-visible,.asg input:focus-visible,.asg textarea:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+@media (max-width:700px){.namerow{grid-template-columns:1fr 1fr}.side2{grid-template-columns:1fr}.part b{font-size:24px}}
+@media print{.meter,.btns,.msg,.todo,.ordbtns{display:none}}
+</style>
 </head>
 <body>
 <div class="book">
@@ -383,22 +454,292 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
   <a href="chapter-1-roots-of-the-republic.html">← Back to Chapter 1</a>
 </nav>
 <header class="chron-hero">
-  <small>AMERICAN CHRONICLES · CHAPTER 1 · ROOTS OF THE REPUBLIC</small>
+  <small>AMERICAN CHRONICLES · CHAPTER 1 · ROOTS OF THE REPUBLIC · INTERACTIVE ASSIGNMENT</small>
   <h1>The “Lost” State</h1>
   <p>Franklin’s Defiance and the Fragile Union</p>
 </header>
-<main class="chron-page">
+<main class="chron-page asg">
   <a class="back" href="chapter-1-roots-of-the-republic.html">← BACK TO CHAPTER 1</a>
   <div class="body">
 
+<div class="ibox"><h2>HOW TO DO THIS</h2><ol>
+<li><b>Part 1 · Read the Story.</b> Read each part of the story. Answer the Checkpoint under it. If you miss, read again and try another answer.</li>
+<li><b>Part 2 · Put It in Order.</b> Tap the five events in the order they happened, then press <b>Check My Order</b>.</li>
+<li><b>Part 3 · Choose a Side.</b> It is 1786 and you live in Franklin. Decide who you will follow and explain why.</li>
+<li><b>Part 4 · Perspective Questions.</b> Answer the three questions in full sentences.</li>
+<li>When every step is done, press <b>Finished</b> and upload the file it downloads to Canvas.</li>
+</ol><p>Your work saves in this browser as you go. To move to another computer, press <b>Save Progress</b>, keep the file, and use <b>Load Progress</b> there.</p></div>
+<div class="ibox"><h2>IN THE CHAPTER</h2><p>Use <a href="chapter-1-roots-of-the-republic.html#s3" target="_blank" rel="noopener">Chapter 1, Section 1.3: The First Experiment: A Firm League of Friendship</a> when you need a fact. Look at “The Paralysis of Government” and “The Success in the West.”</p></div>
+
+<div class="namerow"><div><label class="nm" for="fn">FIRST NAME</label><input type="text" id="fn" autocomplete="given-name"></div><div><label class="nm" for="ln">LAST NAME</label><input type="text" id="ln" autocomplete="family-name"></div><div><label class="nm" for="pd">PERIOD</label><input type="text" id="pd" inputmode="numeric"></div><div><label class="nm" for="dt">DATE</label><input type="text" id="dt" readonly></div></div>
+<div class="meter"><span id="prog">0 steps done</span><div class="bar"><i id="barfill"></i></div></div>
+
+<div class="part"><span>PART 1</span><b>Read the Story</b></div>
 
 <figure class="photo wide"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Map%20of%20Tennessee%20highlighting%20Former%20State%20of%20Franklin.png?width=1000" alt="An outline map of Tennessee with the eastern counties of the former State of Franklin shaded." style="height:auto"><figcaption><span class="phlabel">Where Franklin was</span>A map of the modern state of Tennessee with the area claimed by the State of Franklin highlighted. The map is a modern illustration, not a historical document.<span class="credit">Image: Iamvered / <a href="https://commons.wikimedia.org/wiki/File:Map_of_Tennessee_highlighting_Former_State_of_Franklin.png">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></span></figcaption></figure>
-<p>In 1784, deep in the Appalachian wilderness, a group of rugged settlers did something bold: they declared independence. But they weren’t breaking away from Great Britain; they were breaking away from North Carolina. Led by the charismatic frontiersman John Sevier, these settlers in what is now eastern Tennessee sought to form the fourteenth state of the Union. They called it “Franklin,” named in honor of the famous statesman Benjamin Franklin.</p><p>The birth of Franklin was a symptom of the “Critical Period” under the Articles of Confederation. The settlers felt abandoned. The North Carolina government, struggling to pay its own Revolutionary War debts, had ceded its western lands to the national government to avoid paying taxes on them. Left without military protection or a functioning legal system, the people of Franklin decided to create their own “blueprint” for governance.</p><p>For four years, the State of Franklin operated as a sovereign republic. It had its own governor, its own taxes, and its own laws. However, the dream of independence quickly turned into a nightmare of divided loyalties. North Carolina eventually rescinded its land gift and demanded the territory back. The Confederation Congress, hamstrung by its own weakness, lacked the authority to intervene or admit Franklin as a new state.</p><p>The result was a state of near-civil war. In the forests of Franklin, neighbors took up arms against one another—some remained loyal to North Carolina, while others followed Sevier. Taxes were collected twice by competing officials, and court cases were decided by rival judges. In one dramatic moment, North Carolina officials seized Sevier’s property, leading to a bloody skirmish known as the Battle of Franklin.</p><p>By 1788, the “Lost State” had collapsed. Starved of resources and torn apart by internal division, the movement faded away as the United States began the process of ratifying a new Constitution. The failure of Franklin taught a hard lesson: without a strong central authority to settle land disputes and provide a clear path for new states to enter the Union, the republic would remain a “firm league of friendship” that was neither firm nor friendly.</p><p>The story of Franklin reminds us that the “Struggle for Union” was not just a debate between elites in Philadelphia. It was a lived reality for people on the edge of the map, who had to decide if their local liberty was worth the price of national chaos.</p><h5 class="qh">Perspective Questions</h5><ol class="qs"><li><b>Analyze:</b> Why did the settlers of Franklin feel that the original “blueprint” of the Articles of Confederation had failed them?</li><li><b>Evaluate:</b> Does the story of Franklin support the Federalists’ argument that a stronger central government was necessary to prevent “near-anarchy”? Explain your reasoning.</li><li><b>Connect:</b> How did the eventual creation of the Northwest Ordinance (1787) solve the very problems that led to the collapse of the State of Franklin?</li></ol>
-      
+
+<p>In 1784, deep in the Appalachian wilderness, a group of rugged settlers did something bold: they declared independence. But they weren’t breaking away from Great Britain; they were breaking away from North Carolina. Led by the charismatic frontiersman John Sevier, these settlers in what is now eastern Tennessee sought to form the fourteenth state of the Union. They called it “Franklin,” named in honor of the famous statesman Benjamin Franklin.</p>
+
+<div class="check" data-mc="k1"><div class="check-h">CHECKPOINT 1<span class="st"></span></div><div class="check-b">
+<p class="q">In 1784, who were the Franklin settlers breaking away from?</p>
+<button type="button" class="opt" data-l="A" data-v="A">Great Britain</button>
+<button type="button" class="opt" data-l="B" data-v="B">North Carolina</button>
+<button type="button" class="opt" data-l="C" data-v="C">The Confederation Congress</button>
+<button type="button" class="opt" data-l="D" data-v="D">Spain</button>
+<div class="fb" aria-live="polite"></div></div></div>
+
+<p>The birth of Franklin was a symptom of the “Critical Period” under the Articles of Confederation. The settlers felt abandoned. The North Carolina government, struggling to pay its own Revolutionary War debts, had ceded its western lands to the national government to avoid paying taxes on them. Left without military protection or a functioning legal system, the people of Franklin decided to create their own “blueprint” for governance.</p>
+
+<div class="check" data-mc="k2"><div class="check-h">CHECKPOINT 2<span class="st"></span></div><div class="check-b">
+<p class="q">Why did the settlers feel abandoned?</p>
+<button type="button" class="opt" data-l="A" data-v="A">The British army had taken over their farms.</button>
+<button type="button" class="opt" data-l="B" data-v="B">Congress had taxed them more heavily than anyone else.</button>
+<button type="button" class="opt" data-l="C" data-v="C">North Carolina gave away its western lands, leaving them without military protection or working courts.</button>
+<button type="button" class="opt" data-l="D" data-v="D">John Sevier had moved back east to North Carolina.</button>
+<div class="fb" aria-live="polite"></div></div></div>
+
+<p>For four years, the State of Franklin operated as a sovereign republic. It had its own governor, its own taxes, and its own laws. However, the dream of independence quickly turned into a nightmare of divided loyalties. North Carolina eventually rescinded its land gift and demanded the territory back. The Confederation Congress, hamstrung by its own weakness, lacked the authority to intervene or admit Franklin as a new state.</p>
+
+<div class="check" data-mc="k3"><div class="check-h">CHECKPOINT 3<span class="st"></span></div><div class="check-b">
+<p class="q">Why could the Confederation Congress not solve the fight over Franklin?</p>
+<button type="button" class="opt" data-l="A" data-v="A">It lacked the authority to step in or to admit Franklin as a new state.</button>
+<button type="button" class="opt" data-l="B" data-v="B">It had already admitted Franklin as the fourteenth state.</button>
+<button type="button" class="opt" data-l="C" data-v="C">It sent the army to support North Carolina.</button>
+<button type="button" class="opt" data-l="D" data-v="D">It sold Franklin’s land to Spain.</button>
+<div class="fb" aria-live="polite"></div></div></div>
+
+<p>The result was a state of near-civil war. In the forests of Franklin, neighbors took up arms against one another—some remained loyal to North Carolina, while others followed Sevier. Taxes were collected twice by competing officials, and court cases were decided by rival judges. In one dramatic moment, North Carolina officials seized Sevier’s property, leading to a bloody skirmish known as the Battle of Franklin.</p>
+
+<div class="check" data-mc="k4"><div class="check-h">CHECKPOINT 4<span class="st"></span></div><div class="check-b">
+<p class="q">Which detail best shows that Franklin was in a “near-civil war”?</p>
+<button type="button" class="opt" data-l="A" data-v="A">The state was named after Benjamin Franklin.</button>
+<button type="button" class="opt" data-l="B" data-v="B">The settlers lived in the Appalachian wilderness.</button>
+<button type="button" class="opt" data-l="C" data-v="C">North Carolina had Revolutionary War debts.</button>
+<button type="button" class="opt" data-l="D" data-v="D">Neighbors took up arms against each other, and rival officials collected taxes twice.</button>
+<div class="fb" aria-live="polite"></div></div></div>
+
+<p>By 1788, the “Lost State” had collapsed. Starved of resources and torn apart by internal division, the movement faded away as the United States began the process of ratifying a new Constitution. The failure of Franklin taught a hard lesson: without a strong central authority to settle land disputes and provide a clear path for new states to enter the Union, the republic would remain a “firm league of friendship” that was neither firm nor friendly.</p>
+
+<div class="check" data-mc="k5"><div class="check-h">CHECKPOINT 5<span class="st"></span></div><div class="check-b">
+<p class="q">What “hard lesson” did the failure of Franklin teach?</p>
+<button type="button" class="opt" data-l="A" data-v="A">New states should never be added to the Union.</button>
+<button type="button" class="opt" data-l="B" data-v="B">Without a strong central authority to settle land disputes and admit new states, the Union would stay weak.</button>
+<button type="button" class="opt" data-l="C" data-v="C">Frontier settlers should be governed by Great Britain.</button>
+<button type="button" class="opt" data-l="D" data-v="D">Each state should collect its own taxes twice.</button>
+<div class="fb" aria-live="polite"></div></div></div>
+
+<p>The story of Franklin reminds us that the “Struggle for Union” was not just a debate between elites in Philadelphia. It was a lived reality for people on the edge of the map, who had to decide if their local liberty was worth the price of national chaos.</p>
+
+<div class="part"><span>PART 2</span><b>Put It in Order</b></div>
+<p class="pintro">Tap the events in the order they happened: tap the first event first, then the next. Tap a card again to take it out. When all five have numbers, press <b>Check My Order</b>.</p>
+<div id="order">
+<button type="button" class="ev" data-id="e3" aria-pressed="false"><span class="n"></span>North Carolina takes back its land gift and demands the territory back.<span class="why">Franklin’s neighbors now had to choose between two governments.</span></button>
+<button type="button" class="ev" data-id="e1" aria-pressed="false"><span class="n"></span>North Carolina, struggling with war debts, cedes its western lands to the national government.<span class="why">This left the settlers without protection or courts, so they felt abandoned.</span></button>
+<button type="button" class="ev" data-id="e5" aria-pressed="false"><span class="n"></span>Franklin collapses as the United States begins ratifying a new Constitution.<span class="why">1788: the “Lost State” fades away, starved of resources and divided.</span></button>
+<button type="button" class="ev" data-id="e2" aria-pressed="false"><span class="n"></span>Settlers led by John Sevier declare the State of Franklin.<span class="why">1784: they hope to become the fourteenth state of the Union.</span></button>
+<button type="button" class="ev" data-id="e4" aria-pressed="false"><span class="n"></span>North Carolina officials seize Sevier’s property, leading to the Battle of Franklin.<span class="why">Divided loyalties turn into bloodshed.</span></button>
+</div>
+<div class="ordbtns"><button type="button" class="btn pri" id="chk" disabled>Check My Order</button><button type="button" class="btn" id="clr">Start Over</button></div>
+<div class="msg" id="ordmsg" role="status" aria-live="polite"></div>
+
+<div class="part"><span>PART 3</span><b>Choose a Side</b></div>
+<p class="pintro">It is 1786. You farm in the hills of Franklin. Two sets of officials want your taxes, and two sets of judges claim your court case. Who will you follow? There is no single right answer, but you must back up your choice with the story.</p>
+<div class="side2" role="group" aria-label="Choose a side">
+<button type="button" class="sd" data-v="franklin" aria-pressed="false"><b>Follow John Sevier</b>Stay loyal to the State of Franklin and its own government.</button>
+<button type="button" class="sd" data-v="nc" aria-pressed="false"><b>Stay Loyal to North Carolina</b>Accept North Carolina’s claim to the territory.</button>
+</div>
+<label class="qlab" for="sideWhy">Explain your choice. <small>Use one detail from the story and say what you would gain and what you would risk. (at least 30 words)</small></label>
+<textarea id="sideWhy" data-f="sideWhy" rows="4" placeholder="I would … because the story says “…”. I would gain … but I would risk …"></textarea>
+<div class="wc" data-wc="sideWhy"></div>
+
+<div class="part"><span>PART 4</span><b>Perspective Questions</b></div>
+<p class="pintro">Answer each question in full sentences. Use details from the story and at least one fact from Chapter 1.</p>
+
+<label class="qlab" for="q1"><span class="tagq">ANALYZE</span>Why did the settlers of Franklin feel that the original “blueprint” of the Articles of Confederation had failed them? <small>(at least 40 words)</small></label>
+<div class="hint">Think about: who was supposed to protect the settlers, and why the Confederation Congress could not help them. For a chapter fact, see <a href="chapter-1-roots-of-the-republic.html#s3-h3" target="_blank" rel="noopener">“The Paralysis of Government”</a>.</div>
+<textarea id="q1" data-f="q1" rows="5"></textarea>
+<div class="wc" data-wc="q1"></div>
+
+<label class="qlab" for="q2"><span class="tagq">EVALUATE</span>Does the story of Franklin support the Federalists’ argument that a stronger central government was necessary to prevent “near-anarchy”? Explain your reasoning. <small>(at least 40 words)</small></label>
+<div class="hint">Start with a clear yes or no. Then give two pieces of evidence from the story, such as the double taxes, the rival judges, or the Battle of Franklin.</div>
+<textarea id="q2" data-f="q2" rows="5"></textarea>
+<div class="wc" data-wc="q2"></div>
+
+<label class="qlab" for="q3"><span class="tagq">CONNECT</span>How did the eventual creation of the Northwest Ordinance (1787) solve the very problems that led to the collapse of the State of Franklin? <small>(at least 40 words)</small></label>
+<div class="hint">Look up the Northwest Ordinance in <a href="chapter-1-roots-of-the-republic.html#s3-h4" target="_blank" rel="noopener">“The Success in the West”</a>. What did it create for new states? Then compare that to what Franklin did not have.</div>
+<textarea id="q3" data-f="q3" rows="5"></textarea>
+<div class="wc" data-wc="q3"></div>
+
+<div class="checks">
+<label><input type="checkbox" data-chk="chk1"> I used at least one detail from the story in every answer.</label>
+<label><input type="checkbox" data-chk="chk2"> I used at least one fact from Chapter 1 in Part 4.</label>
+<label><input type="checkbox" data-chk="chk3"> I reread my answers and fixed any mistakes.</label>
+</div>
+
+<div class="btns">
+<button type="button" class="btn" id="savep">Save Progress</button>
+<button type="button" class="btn" id="loadp">Load Progress</button>
+<input type="file" id="loadf" accept=".json,application/json" hidden>
+<button type="button" class="btn pri" id="finish" disabled>Finished — Download File to Submit</button>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
+<div class="todo" id="todo"></div>
+
   </div>
   <p style="text-align:center;margin:30px 0 8px"><a class="back" href="chapter-1-roots-of-the-republic.html">← BACK TO CHAPTER 1</a></p>
 </main>
 <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 1 · ROOTS OF THE REPUBLIC</div>
 </div>
+<script>
+(function(){
+const CFG={
+  packet:"EPU_1_CHRONICLE_LOST_STATE",store:"epu_1_chronicle_lost_state",
+  course:"E PLURIBUS UNUM · UNIT 1 · CHAPTER 1 · AMERICAN CHRONICLES: THE “LOST” STATE",
+  mc:{
+    k1:{a:"B",ok:"Right. They broke away from North Carolina, not Great Britain.",no:{A:"Look again. The story says they were not breaking away from Great Britain.",C:"Not quite. They wanted to join the Union as the fourteenth state.",D:"Spain is not in this paragraph. Reread the second sentence."}},
+    k2:{a:"C",ok:"Right. North Carolina ceded its western lands, so the settlers had no military protection and no working legal system.",no:{A:"The British are not part of this paragraph. Look for what North Carolina did.",B:"The paragraph does not say Congress taxed them. Look for what North Carolina did.",D:"Sevier led the settlers. Look for what North Carolina did."}},
+    k3:{a:"A",ok:"Right. Congress was “hamstrung by its own weakness” and could not step in or admit Franklin.",no:{B:"Franklin was never admitted. Reread the last sentence.",C:"The Confederation Congress did not send an army. Reread the last sentence.",D:"Spain is not in this paragraph. Reread the last sentence."}},
+    k4:{a:"D",ok:"Right. Neighbors fighting neighbors and two governments collecting taxes show a near-civil war.",no:{A:"That is a true fact, but it shows nothing about fighting.",B:"That is where they lived. Look for a detail about fighting or rival governments.",C:"That explains why North Carolina gave the land away. Look for a detail about fighting."}},
+    k5:{a:"B",ok:"Right. Without a strong central authority, the “firm league of friendship” was neither firm nor friendly.",no:{A:"The lesson was about how to add new states, not to stop adding them.",C:"The lesson is about the United States, not Great Britain.",D:"Double taxes were a problem in Franklin, not the lesson."}}
+  },
+  correct:["e1","e2","e3","e4","e5"],
+  req:[
+    {t:"mc",id:"k1",label:"answer Checkpoint 1"},{t:"mc",id:"k2",label:"answer Checkpoint 2"},{t:"mc",id:"k3",label:"answer Checkpoint 3"},{t:"mc",id:"k4",label:"answer Checkpoint 4"},{t:"mc",id:"k5",label:"answer Checkpoint 5"},
+    {t:"order",label:"put the five events in the right order (Part 2)"},
+    {t:"side",label:"choose a side (Part 3)"},
+    {t:"f",id:"sideWhy",min:30,label:"explain your side (at least 30 words)"},
+    {t:"f",id:"q1",min:40,label:"answer the Analyze question (at least 40 words)"},
+    {t:"f",id:"q2",min:40,label:"answer the Evaluate question (at least 40 words)"},
+    {t:"f",id:"q3",min:40,label:"answer the Connect question (at least 40 words)"},
+    {t:"chk",id:"chk1",label:"check the story-detail box"},{t:"chk",id:"chk2",label:"check the chapter-fact box"},{t:"chk",id:"chk3",label:"check the reread box"}
+  ]
+};
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+let state={mc:{},order:[],attempts:0,solved:false,side:""};
+const words=s=>((s||"").trim().match(/\S+/g)||[]).length;
+function nm(){return{first:$("#fn").value.trim(),last:$("#ln").value.trim(),period:$("#pd").value.trim()}}
+function collect(){const answers={};$$("[data-f]").forEach(el=>answers[el.dataset.f]=el.value);const checks={};$$("[data-chk]").forEach(el=>checks[el.dataset.chk]=el.checked);return{answers,checks}}
+function status(){
+  const c=collect(),n=nm(),miss=[];let total=1,done=0;
+  if(n.first&&n.last&&n.period)done++;else miss.push("type your first name, last name, and period");
+  CFG.req.forEach(r=>{
+    total++;let ok=false;
+    if(r.t==="mc")ok=!!(state.mc[r.id]&&state.mc[r.id].correct);
+    else if(r.t==="order")ok=state.solved;
+    else if(r.t==="side")ok=!!state.side;
+    else if(r.t==="f")ok=words(c.answers[r.id])>=r.min;
+    else if(r.t==="chk")ok=!!c.checks[r.id];
+    if(ok)done++;else miss.push(r.label);
+  });
+  return{c,n,miss,total,done};
+}
+function drawMC(){
+  $$(".check[data-mc]").forEach(box=>{
+    const id=box.dataset.mc,cfg=CFG.mc[id],s=state.mc[id]||{tries:[],correct:false},fb=box.querySelector(".fb");
+    box.querySelectorAll(".opt").forEach(b=>{
+      const v=b.dataset.v;b.classList.toggle("wrong",s.tries.includes(v)&&v!==cfg.a);b.classList.toggle("right",s.correct&&v===cfg.a);
+      b.disabled=s.correct||s.tries.includes(v);
+    });
+    box.classList.toggle("done",!!s.correct);
+    box.querySelector(".st").textContent=s.correct?"✓ DONE":"";
+    const last=s.tries[s.tries.length-1];
+    if(s.correct){fb.textContent=cfg.ok;fb.className="fb ok"}
+    else if(last){fb.textContent=cfg.no[last]+" Try again.";fb.className="fb no"}
+    else{fb.textContent="";fb.className="fb"}
+  });
+}
+function drawOrder(){
+  $$(".ev").forEach(b=>{
+    const i=state.order.indexOf(b.dataset.id);
+    b.classList.toggle("on",i>=0);b.querySelector(".n").textContent=i>=0?String(i+1):"";
+    b.classList.remove("right","wrong","show");b.setAttribute("aria-pressed",i>=0?"true":"false");
+    if(state.solved)b.classList.add("right","show");
+  });
+  if(state.solved){const box=$("#order");CFG.correct.forEach(id=>box.appendChild(box.querySelector('[data-id="'+id+'"]')))}
+  $("#chk").disabled=state.order.length!==CFG.correct.length||state.solved;
+  $("#clr").disabled=state.solved;
+}
+function render(){
+  const s=status();
+  $("#prog").textContent=s.done+" of "+s.total+" steps done";$("#barfill").style.width=Math.round(100*s.done/s.total)+"%";
+  $("#finish").disabled=s.miss.length>0;
+  $("#todo").textContent=s.miss.length?("Still to do: "+s.miss.join("; ")+"."):"Everything is done. Press Finished to download your file.";
+  $$(".sd").forEach(b=>b.setAttribute("aria-pressed",state.side===b.dataset.v?"true":"false"));
+  $$("[data-wc]").forEach(w=>{const r=CFG.req.find(x=>x.id===w.dataset.wc),n=words($("#"+w.dataset.wc).value);w.textContent=n+" / "+r.min+" words";w.classList.toggle("ok",n>=r.min)});
+}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function payload(done){
+  const s=status(),n=s.n,mc={};
+  Object.keys(CFG.mc).forEach(k=>{const m=state.mc[k]||{tries:[],correct:false};mc[k]={tries:m.tries,correct:!!m.correct,firstTry:!!m.correct&&m.tries.length===1}});
+  return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,
+    student:{first:n.first,last:n.last,period:n.period,date:done?$("#dt").value:""},
+    checkpoints:mc,order:{chosen:state.order,solved:state.solved,attempts:state.attempts},
+    side:state.side,answers:s.c.answers,checks:s.c.checks};
+}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){
+  state.mc={};const cp=d.checkpoints||{};
+  Object.keys(CFG.mc).forEach(k=>{if(cp[k]){const tries=(cp[k].tries||[]).filter(v=>/^[ABCD]$/.test(v));state.mc[k]={tries,correct:tries.includes(CFG.mc[k].a)}}});
+  const o=d.order||{};state.order=(o.chosen||[]).filter(id=>CFG.correct.includes(id));state.attempts=o.attempts||0;state.solved=!!o.solved&&JSON.stringify(state.order)===JSON.stringify(CFG.correct);
+  state.side=(d.side==="franklin"||d.side==="nc")?d.side:"";
+  const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});
+  const ch=d.checks||{};$$("[data-chk]").forEach(el=>el.checked=!!ch[el.dataset.chk]);
+  const s=d.student||{};$("#fn").value=s.first||"";$("#ln").value=s.last||"";$("#pd").value=s.period||"";
+  drawMC();drawOrder();render();
+}
+document.addEventListener("click",e=>{
+  const op=e.target.closest(".opt");
+  if(op&&!op.disabled){
+    const id=op.closest(".check").dataset.mc,s=state.mc[id]||(state.mc[id]={tries:[],correct:false});
+    if(s.correct||s.tries.includes(op.dataset.v))return;
+    s.tries.push(op.dataset.v);if(op.dataset.v===CFG.mc[id].a)s.correct=true;
+    drawMC();render();save();return;
+  }
+  const ev=e.target.closest(".ev");
+  if(ev){
+    if(state.solved)return;
+    const id=ev.dataset.id,i=state.order.indexOf(id);
+    if(i>=0)state.order.splice(i,1);else state.order.push(id);
+    $("#ordmsg").textContent="";drawOrder();render();save();return;
+  }
+  const sd=e.target.closest(".sd");
+  if(sd){state.side=sd.dataset.v;render();save();return}
+});
+$("#chk").addEventListener("click",()=>{
+  state.attempts++;let right=0;
+  $$(".ev").forEach(b=>{const i=state.order.indexOf(b.dataset.id),ok=i>=0&&CFG.correct[i]===b.dataset.id;if(ok)right++;b.classList.remove("right","wrong");b.classList.add(ok?"right":"wrong")});
+  if(right===CFG.correct.length){state.solved=true;drawOrder();$("#ordmsg").textContent="All five are in the right order. Read the note under each event.";$("#ordmsg").className="msg ok"}
+  else{$("#ordmsg").textContent=right+" of 5 are in the right place. Press Start Over, or tap the red cards to take them out, then tap them again in a new order.";$("#ordmsg").className="msg err"}
+  render();save();
+});
+$("#clr").addEventListener("click",()=>{if(state.solved)return;state.order=[];$("#ordmsg").textContent="";drawOrder();render();save()});
+document.addEventListener("input",()=>{render();save()});
+document.addEventListener("change",()=>{render();save()});
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+$("#dt").value=today();
+$("#savep").addEventListener("click",()=>{
+  const n=nm();
+  if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#fn"),$("#ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}
+  dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok");
+});
+$("#loadp").addEventListener("click",()=>$("#loadf").click());
+$("#loadf").addEventListener("change",ev=>{
+  const f=ev.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this page.","err")}};
+  r.readAsText(f);ev.target.value="";
+});
+$("#finish").addEventListener("click",()=>{
+  const s=status();
+  if(s.miss.length){say("Not finished yet. "+$("#todo").textContent,"err");return}
+  $("#dt").value=today();
+  const name=fname(s.n,"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");save();
+});
+["#fn","#ln","#pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+drawMC();drawOrder();render();
+})();
+</script>
 </body>
 </html>
