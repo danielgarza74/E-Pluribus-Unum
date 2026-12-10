@@ -440,13 +440,13 @@ function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)
 function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
 function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function say(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+(c||"")}
-function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#fn").value=s.first||"";$("#ln").value=s.last||"";$("#pd").value=s.period||"";render()}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#fn").value=s.first||"";$("#ln").value=s.last||"";$("#pd").value=s.period||"";$("#dt").value=(d.completed&&s.date)?s.date:"";render()}
 document.addEventListener("input",()=>{render();save()});
-$("#dt").value=today();
+$("#dt").value="";$("#dt").placeholder="Fills in when you finish";
 $("#savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#fn"),$("#ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
 $("#loadp").addEventListener("click",()=>$("#loadf").click());
 $("#loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this page.","err")}};r.readAsText(f);ev.target.value=""});
-$("#finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and all three answers.","err");return}$("#dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");save()});
+$("#finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and all three answers.","err");return}$("#dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
 ["#fn","#ln","#pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
 try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
 render();
