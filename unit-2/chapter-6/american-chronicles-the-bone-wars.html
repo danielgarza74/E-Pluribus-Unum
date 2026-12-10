@@ -359,6 +359,23 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
 .chron-page figure.photo.wide{float:none;width:100%;max-width:560px;margin:6px auto 22px}
 @media (max-width:900px){.chron-page{padding:24px 20px}.chron-hero{padding:28px 20px}.chron-hero h1{font-size:38px}}
 .tag{color:#3F6A3C !important}.ft-h small,.doc-h small{color:var(--cream) !important}.doc-h b{color:var(--cream) !important}
+
+/* ---------- assignment fields ---------- */
+.namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:0 0 26px;font-family:var(--sans)}
+label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.asg input[type=text],.asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.asg input[readonly]{background:var(--cream)}
+.asg textarea{display:block;min-height:120px;resize:vertical;margin:8px 0 4px}
+.asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.asg input:focus-visible,.asg textarea:focus-visible,.btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.btn.pri{background:var(--unit);color:#fff}
+.btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.msg.err{color:var(--coral);font-weight:700}.msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.namerow{grid-template-columns:1fr 1fr}}
+@media print{.btns,.msg{display:none}}
 </style>
 </head>
 <body>
@@ -372,18 +389,53 @@ ol.qs{padding-left:22px;margin:4px 0 6px} ol.qs li{margin-bottom:6px}
   <h1>The Bone Wars: Science and Sabotage in the Wild West</h1>
   <p>The Fossil Fields of Wyoming, Colorado, and Nebraska, 1868–1899</p>
 </header>
-<main class="chron-page">
+<main class="chron-page asg">
   <a class="back" href="chapter-6-the-contested-west.html">← BACK TO CHAPTER 6</a>
   <div class="body">
+<div class="namerow"><div><label class="nm" for="fn">FIRST NAME</label><input type="text" id="fn" autocomplete="given-name"></div><div><label class="nm" for="ln">LAST NAME</label><input type="text" id="ln" autocomplete="family-name"></div><div><label class="nm" for="pd">PERIOD</label><input type="text" id="pd" inputmode="numeric"></div><div><label class="nm" for="dt">DATE</label><input type="text" id="dt" readonly></div></div>
+
 <p>The American West is often remembered for its gold rushes, cattle drives, and gunfights. But in the late 19th century, the dusty badlands of Wyoming, Colorado, and Nebraska became the battleground for a different kind of treasure hunt—one fought not for yellow metal, but for ancient bones. This conflict, known as the “Bone Wars,” was a bitter, years-long feud between two of America’s most prominent paleontologists: Othniel Charles Marsh and Edward Drinker Cope. Their rivalry fueled a scientific explosion that introduced the world to the dinosaurs, but it was driven by a pettiness and sabotage that rivaled any outlaw gang.</p>
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cope%20Elasmosaurus.jpg?width=1400" alt="A long, thin line drawing of a prehistoric marine reptile skeleton, with a small skull at one end." style="height:auto"><figcaption><span class="phlabel">Cope’s Elasmosaurus, 1869</span>Edward Cope’s own 1869 drawing of <i>Elasmosaurus</i>. Commons notes that this is the version with the head on the wrong end, the mistake the story describes.<span class="credit">Image: Edward Cope / <a href="https://commons.wikimedia.org/wiki/File:Cope_Elasmosaurus.jpg">Wikimedia Commons</a>, Public domain</span></figcaption></figure>
 <p>The protagonists were a study in contrasts. Othniel Marsh was a slow, methodical professor at Yale University, backed by the immense wealth of his uncle, George Peabody. Edward Cope was a brilliant, fiery Quaker from Philadelphia, largely self-taught and fiercely independent. They began as friends, naming species after one another, but the relationship soured in 1868 when Marsh publicly humiliated Cope. Cope had reconstructed a skeleton of <i>Elasmosaurus</i>, a marine reptile, but had mistakenly placed the skull on the end of the tail. Marsh pointed out the error in print, and the humiliation sparked a war that would last until their deaths.</p><p>As the transcontinental railroads opened up the geologic treasures of the West, both men rushed to the fossil fields. They didn’t just dig; they waged war. They bribed each other’s diggers to switch sides. They spied on each other’s campsites. In their rush to outdo one another, they sent hastily written telegrams back east to claim discovery of new species, often describing the same animal twice under different names, creating a taxonomic mess that took scientists decades to clean up.</p><p>The tactics turned destructive. When Marsh’s team finished excavating a site at Como Bluff, Wyoming, they reportedly dynamited the remaining fossils to prevent Cope from getting them. Cope, in turn, accused Marsh of plagiarism and incompetence in the newspapers. They fought their battles in the pages of the <i>New York Herald</i> as viciously as they did in the field, trading accusations of theft and fraud.</p><p>Yet, amidst the mudslinging and dynamite, the sheer volume of their discoveries was staggering. Before the Bone Wars, only nine species of dinosaur were known in North America. By the time Marsh and Cope died (both impoverished by their rivalry), they had identified over 130 new species. The giants that fill our museum halls and imaginations today—<i>Triceratops</i>, <i>Stegosaurus</i>, <i>Diplodocus</i>, <i>Allosaurus</i>—were all unearthed during this frantic race.</p><p>The Bone Wars also illustrated the changing nature of the West. It was no longer just a place for settlement or extraction; it was a laboratory. The railroads that carried cattle and soldiers also carried crates of bones that revolutionized our understanding of the Earth’s history. Marsh and Cope proved that the American West held a prehistory far older and more spectacular than anyone had imagined. Their feud serves as a reminder that the “Wild West” wasn’t just about survival—it was also about the ego, ambition, and the ruthless pursuit of knowledge.</p>
 <figure class="photo "><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Como%20bluff.jpg?width=1400" alt="A rocky, sparsely vegetated hillside at Como Bluff, Wyoming, under a wide sky." style="height:auto"><figcaption><span class="phlabel">Como Bluff, Wyoming</span>Como Bluff in Wyoming, photographed in 2018. The site has produced Jurassic dinosaurs for over a century and is mentioned in the story. This is a modern photograph.<span class="credit">Photo: Stuartplotkin / <a href="https://commons.wikimedia.org/wiki/File:Como_bluff.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></figcaption></figure>
-<h5 class="qh">Analytical Questions</h5><ol class="qs"><li><b>The Role of Infrastructure:</b> How did the completion of the Transcontinental Railroad (discussed in Section 6.1) make the “Bone Wars” possible?</li><li><b>Scientific Ethics:</b> Marsh and Cope destroyed fossils to keep them from each other. How does this behavior complicate the idea of these men as “men of science”? Does the end result (discovering 130 species) justify their methods?</li><li><b>The West as a Laboratory:</b> How does the story of the Bone Wars challenge the traditional “frontier” narrative that focuses only on cowboys, miners, and soldiers?</li></ol>
+<h5 class="qh">Analytical Questions</h5><ol class="qs"><li><b>The Role of Infrastructure:</b> How did the completion of the Transcontinental Railroad (discussed in Section 6.1) make the “Bone Wars” possible?<textarea id="q1" data-f="q1" rows="5" aria-label="Answer to question 1"></textarea></li><li><b>Scientific Ethics:</b> Marsh and Cope destroyed fossils to keep them from each other. How does this behavior complicate the idea of these men as “men of science”? Does the end result (discovering 130 species) justify their methods?<textarea id="q2" data-f="q2" rows="5" aria-label="Answer to question 2"></textarea></li><li><b>The West as a Laboratory:</b> How does the story of the Bone Wars challenge the traditional “frontier” narrative that focuses only on cowboys, miners, and soldiers?<textarea id="q3" data-f="q3" rows="5" aria-label="Answer to question 3"></textarea></li></ol>
+<div class="btns">
+<button type="button" class="btn" id="savep">Save Progress</button>
+<button type="button" class="btn" id="loadp">Load Progress</button>
+<input type="file" id="loadf" accept=".json,application/json" hidden>
+<button type="button" class="btn pri" id="finish" disabled>Finished — Download File to Submit</button>
+</div>
+<div class="msg" id="msg" role="status" aria-live="polite"></div>
   </div>
   <p style="text-align:center;margin:30px 0 8px"><a class="back" href="chapter-6-the-contested-west.html">← BACK TO CHAPTER 6</a></p>
 </main>
 <div class="runfoot">E PLURIBUS UNUM | UNIT 2 · EXPANSION & EXCLUSION | CHAPTER 6 · THE CONTESTED WEST</div>
 </div>
+<script>
+(function(){
+const CFG={"packet": "EPU_6_CHRONICLE_BONE_WARS", "store": "epu_6_chronicle_bone_wars", "course": "E PLURIBUS UNUM · UNIT 2 · CHAPTER 6 · AMERICAN CHRONICLES: THE BONE WARS: SCIENCE AND SABOTAGE IN THE WILD WEST"};
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+function nm(){return{first:$("#fn").value.trim(),last:$("#ln").value.trim(),period:$("#pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#fn").value=s.first||"";$("#ln").value=s.last||"";$("#pd").value=s.period||"";$("#dt").value=(d.completed&&s.date)?s.date:"";render()}
+document.addEventListener("input",()=>{render();save()});
+$("#dt").value="";$("#dt").placeholder="Fills in when you finish";
+$("#savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#fn"),$("#ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#loadp").addEventListener("click",()=>$("#loadf").click());
+$("#loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this page.","err")}};r.readAsText(f);ev.target.value=""});
+$("#finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and all three answers.","err");return}$("#dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#fn","#ln","#pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
+})();
+</script>
 </body>
 </html>
