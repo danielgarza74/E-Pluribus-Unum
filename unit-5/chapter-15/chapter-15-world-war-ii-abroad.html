@@ -433,6 +433,27 @@ figure.chart{overflow-x:auto}
   .paged .page{display:block!important}
 }
 </style>
+<style id="case-asg-css">
+/* Case Study assignment (same controls as the American Chronicles assignments) */
+.cs-asg .namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:22px 0 10px;font-family:var(--sans)}
+.cs-asg label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.cs-asg input[type=text],.cs-asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.cs-asg input[readonly]{background:var(--unit-lt)}
+.cs-asg textarea{display:block;min-height:110px;resize:vertical;margin:8px 0 4px}
+.cs-asg textarea.syn{min-height:240px}
+.cs-asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.cs-asg input:focus-visible,.cs-asg textarea:focus-visible,.cs-asg .btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.cs-asg .asg-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;background:#fff;border:1px dashed var(--unit-mid);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.cs-asg .asg-note b{font-family:var(--cond);letter-spacing:.14em;color:var(--unit)}
+.cs-asg .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-asg .btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.cs-asg .btn.pri{background:var(--unit);color:#fff}
+.cs-asg .btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.cs-asg .msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.cs-asg .msg.err{color:var(--coral);font-weight:700}.cs-asg .msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.cs-asg .namerow{grid-template-columns:1fr 1fr}}
+@media print{.cs-asg .btns,.cs-asg .msg,.cs-asg .asg-note{display:none}}
+</style>
 </head>
 <body>
 <!-- paged-book -->
@@ -1540,13 +1561,17 @@ figure.chart{overflow-x:auto}
 </section>
 
 
-<section class="case section page" id="case" data-title="Case Study: A Crusade for Freedom: Voices of a Global War, 1941–1945">
+<!-- case-study-assignment -->
+<section class="case section page cs-asg" id="case" data-title="Case Study: A Crusade for Freedom: Voices of a Global War, 1941–1945">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>A Crusade for Freedom</h2>
     <p>Three primary sources from 1941 to 1945. Read how a president, a general, and a president again explained the purpose and the power of the American war effort, then explain how those justifications changed as the war went on.</p>
   </div>
   <div class="content">
+    <div class="namerow"><div><label class="nm" for="cs-fn">FIRST NAME</label><input type="text" id="cs-fn" autocomplete="given-name"></div><div><label class="nm" for="cs-ln">LAST NAME</label><input type="text" id="cs-ln" autocomplete="family-name"></div><div><label class="nm" for="cs-pd">PERIOD</label><input type="text" id="cs-pd" inputmode="numeric"></div><div><label class="nm" for="cs-dt">DATE</label><input type="text" id="cs-dt" readonly></div></div>
+    <p class="asg-note"><b>ASSIGNMENT</b> Type your answer in the box under each question and under the Synthesis Task. Your work is kept in this browser as you type. Use Save Progress to keep a copy you can load later. When every box is filled, press Finished and upload the file it downloads to Canvas.</p>
+
     <div class="pair"><div class="body">
       <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Voices of a Global War</h3>
       <p>Chapter 15 follows a nation that moved from neutrality to a global war. Each source below was written by an American leader at a different moment in that war: before the United States entered it, on the eve of the largest invasion in history, and on the day the first atomic bomb was used.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 15. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
@@ -1558,7 +1583,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“In the future days, which we seek to make secure, we look forward to a world founded upon four essential human freedoms.”<cite>Franklin D. Roosevelt, annual message to Congress (the “Four Freedoms” address), January 6, 1941.</cite></blockquote><blockquote class="src-quote">“Freedom means the supremacy of human rights everywhere.”<cite>Franklin D. Roosevelt, annual message to Congress, January 6, 1941.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Roosevelt delivered this message to a joint session of Congress in January 1941. The United States was not at war, Britain stood alone against Germany, and the Lend-Lease Act had not yet passed. Two short sentences are quoted here.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What kind of world does Roosevelt say he looks forward to, and where does he say freedom must apply?</li><li><b>Connecting to Chapter 15.</b> Use Section 15.2 to explain how this speech changed the way Roosevelt asked Americans to think about the war in Europe.</li><li><b>Sourcing &amp; Perspective.</b> Roosevelt spoke eleven months before Pearl Harbor, while many Americans still wanted to stay out of the war. How might that audience have shaped his choice of words?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What kind of world does Roosevelt say he looks forward to, and where does he say freedom must apply?<textarea data-f="a1" rows="4" aria-label="Document A, question 1: Close Reading. What kind of world does Roosevelt say he looks forward to, and where does he say freedom must apply?"></textarea></li><li><b>Connecting to Chapter 15.</b> Use Section 15.2 to explain how this speech changed the way Roosevelt asked Americans to think about the war in Europe.<textarea data-f="a2" rows="4" aria-label="Document A, question 2: Connecting to Chapter 15. Use Section 15.2 to explain how this speech changed the way Roosevelt asked Americans to think"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Roosevelt spoke eleven months before Pearl Harbor, while many Americans still wanted to stay out of the war. How might that audience have shaped his choice of words?<textarea data-f="a3" rows="4" aria-label="Document A, question 3: Sourcing &amp; Perspective. Roosevelt spoke eleven months before Pearl Harbor, while many Americans still wanted to stay out"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1567,7 +1592,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“You are about to embark upon the Great Crusade, toward which we have striven these many months. The eyes of the world are upon you.”<cite>Dwight D. Eisenhower, Order of the Day, June 6, 1944.</cite></blockquote><blockquote class="src-quote">“Your enemy is well trained, well equipped and battle-hardened.”<cite>Dwight D. Eisenhower, Order of the Day, June 6, 1944.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Eisenhower, the Supreme Allied Commander, issued this message to the Allied Expeditionary Force on June 6, 1944, the day of the Normandy landings. The two quotations are single sentences from a short order.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What word does Eisenhower use to describe the invasion, and what does he say the world is doing?</li><li><b>Connecting to Chapter 15.</b> Use Section 15.3 to explain what the “Great Crusade” was and why the Allies had “striven these many months” to prepare for it.</li><li><b>Sourcing &amp; Perspective.</b> Eisenhower wrote this for soldiers who were about to land under fire. Why might he tell them that the enemy is “well trained, well equipped and battle-hardened”?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What word does Eisenhower use to describe the invasion, and what does he say the world is doing?<textarea data-f="b1" rows="4" aria-label="Document B, question 1: Close Reading. What word does Eisenhower use to describe the invasion, and what does he say the world is doing?"></textarea></li><li><b>Connecting to Chapter 15.</b> Use Section 15.3 to explain what the “Great Crusade” was and why the Allies had “striven these many months” to prepare for it.<textarea data-f="b2" rows="4" aria-label="Document B, question 2: Connecting to Chapter 15. Use Section 15.3 to explain what the “Great Crusade” was and why the Allies had “striven these"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Eisenhower wrote this for soldiers who were about to land under fire. Why might he tell them that the enemy is “well trained, well equipped and battle-hardened”?<textarea data-f="b3" rows="4" aria-label="Document B, question 3: Sourcing &amp; Perspective. Eisenhower wrote this for soldiers who were about to land under fire. Why might he tell them tha"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1576,13 +1601,21 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“The Japanese began the war from the air at Pearl Harbor.”<cite>Harry S. Truman, statement announcing the use of the atomic bomb at Hiroshima, August 6, 1945.</cite></blockquote><blockquote class="src-quote">“It is a harnessing of the basic power of the universe.”<cite>Harry S. Truman, statement announcing the use of the atomic bomb at Hiroshima, August 6, 1945.</cite></blockquote><blockquote class="src-quote">“The force from which the sun draws its power has been loosed against those who brought war to the Far East.”<cite>Harry S. Truman, statement announcing the use of the atomic bomb at Hiroshima, August 6, 1945.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Truman made this announcement on August 6, 1945, about sixteen hours after the bomb fell on Hiroshima. He had been president for less than four months. The three quotations are single sentences from a longer statement.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> How does Truman connect the new weapon to the beginning of the war, and what does he say the bomb is?</li><li><b>Contextualization.</b> Use Section 15.4 to explain what the Manhattan Project was and why Truman believed the bomb was a military necessity.</li><li><b>Connecting to Chapter 15.</b> How is the purpose Truman describes different from the purpose Roosevelt described in 1941?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> How does Truman connect the new weapon to the beginning of the war, and what does he say the bomb is?<textarea data-f="c1" rows="4" aria-label="Document C, question 1: Close Reading. How does Truman connect the new weapon to the beginning of the war, and what does he say the bomb is?"></textarea></li><li><b>Contextualization.</b> Use Section 15.4 to explain what the Manhattan Project was and why Truman believed the bomb was a military necessity.<textarea data-f="c2" rows="4" aria-label="Document C, question 2: Contextualization. Use Section 15.4 to explain what the Manhattan Project was and why Truman believed the bomb was a mil"></textarea></li><li><b>Connecting to Chapter 15.</b> How is the purpose Truman describes different from the purpose Roosevelt described in 1941?<textarea data-f="c3" rows="4" aria-label="Document C, question 3: Connecting to Chapter 15. How is the purpose Truman describes different from the purpose Roosevelt described in 1941?"></textarea></li></ol></div>
     </div>
 
     <div class="thinking" style="font-size:15.5px"><b class="t">SYNTHESIS TASK</b>
       <p style="margin:6px 0">Using the primary sources provided above and your knowledge from Chapter 15, write a well-developed paragraph responding to the following question: <b>How did American leaders explain the purpose of the war, and how did that explanation change between 1941 and 1945?</b></p>
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 15.</li></ul>
+      <textarea class="syn" data-f="synthesis" rows="10" aria-label="Synthesis Task paragraph"></textarea>
     </div>
+    <div class="btns">
+      <button type="button" class="btn" id="cs-savep">Save Progress</button>
+      <button type="button" class="btn" id="cs-loadp">Load Progress</button>
+      <input type="file" id="cs-loadf" accept=".json,application/json" hidden>
+      <button type="button" class="btn pri" id="cs-finish" disabled>Finished — Download File to Submit</button>
+    </div>
+    <div class="msg" id="cs-msg" role="status" aria-live="polite"></div>
   </div>
   <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s5"><small>&larr; PREVIOUS</small><b>Section 15.5: The Holocaust</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 5 · BOOM, BUST, AND WAR | CHAPTER 15 · WORLD WAR II ABROAD</div>
@@ -1665,6 +1698,33 @@ figure.chart{overflow-x:auto}
   window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
   window.addEventListener('afterprint',function(){show(location.hash);});
   show(location.hash);
+})();
+</script>
+<script id="case-asg-js">
+(function(){
+const CFG={"packet": "EPU_15_CASE_STUDY", "store": "epu_15_case_study", "course": "E PLURIBUS UNUM · UNIT 5 · CHAPTER 15 · CASE STUDY: A CRUSADE FOR FREEDOM: VOICES OF A GLOBAL WAR, 1941–1945"};
+const box=document.getElementById("case");if(!box)return;
+const $=s=>box.querySelector(s),$$=s=>Array.from(box.querySelectorAll(s));
+function nm(){return{first:$("#cs-fn").value.trim(),last:$("#cs-ln").value.trim(),period:$("#cs-pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#cs-finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#cs-dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#cs-msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#cs-fn").value=s.first||"";$("#cs-ln").value=s.last||"";$("#cs-pd").value=s.period||"";$("#cs-dt").value=(d.completed&&s.date)?s.date:"";render()}
+box.addEventListener("input",()=>{render();save()});
+$("#cs-dt").value="";$("#cs-dt").placeholder="Fills in when you finish";
+$("#cs-savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#cs-fn"),$("#cs-ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#cs-loadp").addEventListener("click",()=>$("#cs-loadf").click());
+$("#cs-loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this Case Study.","err")}};r.readAsText(f);ev.target.value=""});
+$("#cs-finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and every answer box.","err");return}$("#cs-dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#cs-fn","#cs-ln","#cs-pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
 })();
 </script>
 </body>

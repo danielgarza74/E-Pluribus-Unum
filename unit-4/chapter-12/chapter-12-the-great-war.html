@@ -433,6 +433,27 @@ figure.chart{overflow-x:auto}
   .paged .page{display:block!important}
 }
 </style>
+<style id="case-asg-css">
+/* Case Study assignment (same controls as the American Chronicles assignments) */
+.cs-asg .namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:22px 0 10px;font-family:var(--sans)}
+.cs-asg label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.cs-asg input[type=text],.cs-asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.cs-asg input[readonly]{background:var(--unit-lt)}
+.cs-asg textarea{display:block;min-height:110px;resize:vertical;margin:8px 0 4px}
+.cs-asg textarea.syn{min-height:240px}
+.cs-asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.cs-asg input:focus-visible,.cs-asg textarea:focus-visible,.cs-asg .btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.cs-asg .asg-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;background:#fff;border:1px dashed var(--unit-mid);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.cs-asg .asg-note b{font-family:var(--cond);letter-spacing:.14em;color:var(--unit)}
+.cs-asg .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-asg .btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.cs-asg .btn.pri{background:var(--unit);color:#fff}
+.cs-asg .btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.cs-asg .msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.cs-asg .msg.err{color:var(--coral);font-weight:700}.cs-asg .msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.cs-asg .namerow{grid-template-columns:1fr 1fr}}
+@media print{.cs-asg .btns,.cs-asg .msg,.cs-asg .asg-note{display:none}}
+</style>
 </head>
 <body>
 <!-- paged-book -->
@@ -1578,13 +1599,17 @@ figure.chart{overflow-x:auto}
 </section>
 
 
-<section class="case section page" id="case" data-title="Case Study: The War, Liberty, and the Peace: Voices, 1917–1919">
+<!-- case-study-assignment -->
+<section class="case section page cs-asg" id="case" data-title="Case Study: The War, Liberty, and the Peace: Voices, 1917–1919">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The War, Liberty, and the Peace</h2>
     <p>Three primary sources from 1917 to 1919. Read how Americans argued about why the nation fought, what limits war could place on speech, and whether the nation should join a League of Nations.</p>
   </div>
   <div class="content">
+    <div class="namerow"><div><label class="nm" for="cs-fn">FIRST NAME</label><input type="text" id="cs-fn" autocomplete="given-name"></div><div><label class="nm" for="cs-ln">LAST NAME</label><input type="text" id="cs-ln" autocomplete="family-name"></div><div><label class="nm" for="cs-pd">PERIOD</label><input type="text" id="cs-pd" inputmode="numeric"></div><div><label class="nm" for="cs-dt">DATE</label><input type="text" id="cs-dt" readonly></div></div>
+    <p class="asg-note"><b>ASSIGNMENT</b> Type your answer in the box under each question and under the Synthesis Task. Your work is kept in this browser as you type. Use Save Progress to keep a copy you can load later. When every box is filled, press Finished and upload the file it downloads to Canvas.</p>
+
     <div class="pair"><div class="body">
       <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Debate over War and Peace</h3>
       <p>Chapter 12 follows the United States from neutrality to war, through a home front that expanded federal power, to a peace that the Senate refused to join. Each source below comes from a different moment: a president explaining why the nation should fight, a court explaining why some speech could be punished, and a senator explaining why the nation should stay out of the League.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 12. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
@@ -1596,7 +1621,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“The world must be made safe for democracy. Its peace must be planted upon the tested foundations of political liberty.”<cite>Woodrow Wilson, Address to a Joint Session of Congress, April 2, 1917, National Archives.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Wilson spoke to a joint session of Congress on the rainy evening of April 2, 1917. Congress declared war on April 6.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Wilson say the world must be made safe for, and what does he say its peace must be planted upon?</li><li><b>Connecting to Chapter 12.</b> Which events from Section 12.1 had turned the nation toward war by April 1917?</li><li><b>Sourcing &amp; Perspective.</b> Wilson was asking Congress to declare war. How might that purpose shape the words he chose?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Wilson say the world must be made safe for, and what does he say its peace must be planted upon?<textarea data-f="a1" rows="4" aria-label="Document A, question 1: Close Reading. What does Wilson say the world must be made safe for, and what does he say its peace must be planted upon"></textarea></li><li><b>Connecting to Chapter 12.</b> Which events from Section 12.1 had turned the nation toward war by April 1917?<textarea data-f="a2" rows="4" aria-label="Document A, question 2: Connecting to Chapter 12. Which events from Section 12.1 had turned the nation toward war by April 1917?"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Wilson was asking Congress to declare war. How might that purpose shape the words he chose?<textarea data-f="a3" rows="4" aria-label="Document A, question 3: Sourcing &amp; Perspective. Wilson was asking Congress to declare war. How might that purpose shape the words he chose?"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1605,7 +1630,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“The most stringent protection of free speech would not protect a man in falsely shouting fire in a theatre . . . .”<cite>Oliver Wendell Holmes Jr., opinion of the Court, <i>Schenck v. United States</i>, 249 U.S. 47 (1919).</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Charles Schenck, an official of the Socialist Party, had mailed leaflets urging draftees to resist. Holmes wrote for a unanimous Court. Only the first part of a longer sentence is quoted here.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What action does Holmes compare to the leaflets that Schenck distributed?</li><li><b>Connecting to Chapter 12.</b> Under which law was Schenck convicted, and what test did Holmes use to uphold the conviction, according to Section 12.2?</li><li><b>Sourcing &amp; Perspective.</b> The Court decided the case on March 3, 1919, after the Armistice. What does this suggest about how long wartime limits on speech could last?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What action does Holmes compare to the leaflets that Schenck distributed?<textarea data-f="b1" rows="4" aria-label="Document B, question 1: Close Reading. What action does Holmes compare to the leaflets that Schenck distributed?"></textarea></li><li><b>Connecting to Chapter 12.</b> Under which law was Schenck convicted, and what test did Holmes use to uphold the conviction, according to Section 12.2?<textarea data-f="b2" rows="4" aria-label="Document B, question 2: Connecting to Chapter 12. Under which law was Schenck convicted, and what test did Holmes use to uphold the conviction, "></textarea></li><li><b>Sourcing &amp; Perspective.</b> The Court decided the case on March 3, 1919, after the Armistice. What does this suggest about how long wartime limits on speech could last?<textarea data-f="b3" rows="4" aria-label="Document B, question 3: Sourcing &amp; Perspective. The Court decided the case on March 3, 1919, after the Armistice. What does this suggest about h"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1614,13 +1639,21 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“I have never had but one allegiance; I cannot divide it now. I have loved but one flag and I cannot share that devotion and give affection to the mongrel banner invented for a league.”<cite>Henry Cabot Lodge, speech on the League of Nations, 1919, as reproduced by the Library of Congress.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Lodge led the Reservationists in the Senate. The passage is from his speech in 1919, while the Senate was debating whether to ratify the Treaty of Versailles.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Lodge say he has loved and cannot share?</li><li><b>Connecting to Chapter 12.</b> Which concern of the Reservationists in Section 12.4 does this passage express?</li><li><b>Contextualization.</b> Lodge chaired the Senate Foreign Relations Committee. Use the feature “Power &amp; Personality” to explain how his rivalry with Wilson might have shaped his words.</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Lodge say he has loved and cannot share?<textarea data-f="c1" rows="4" aria-label="Document C, question 1: Close Reading. What does Lodge say he has loved and cannot share?"></textarea></li><li><b>Connecting to Chapter 12.</b> Which concern of the Reservationists in Section 12.4 does this passage express?<textarea data-f="c2" rows="4" aria-label="Document C, question 2: Connecting to Chapter 12. Which concern of the Reservationists in Section 12.4 does this passage express?"></textarea></li><li><b>Contextualization.</b> Lodge chaired the Senate Foreign Relations Committee. Use the feature “Power &amp; Personality” to explain how his rivalry with Wilson might have shaped his words.<textarea data-f="c3" rows="4" aria-label="Document C, question 3: Contextualization. Lodge chaired the Senate Foreign Relations Committee. Use the feature “Power &amp; Personality” to explai"></textarea></li></ol></div>
     </div>
 
     <div class="thinking" style="font-size:15.5px"><b class="t">SYNTHESIS TASK</b>
       <p style="margin:6px 0">Using the primary sources provided above and your knowledge from Chapter 12, write a well-developed paragraph responding to the following question: <b>How did Americans argue over the purpose of the war and the limits of liberty and sovereignty between 1917 and 1919?</b></p>
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 12.</li></ul>
+      <textarea class="syn" data-f="synthesis" rows="10" aria-label="Synthesis Task paragraph"></textarea>
     </div>
+    <div class="btns">
+      <button type="button" class="btn" id="cs-savep">Save Progress</button>
+      <button type="button" class="btn" id="cs-loadp">Load Progress</button>
+      <input type="file" id="cs-loadf" accept=".json,application/json" hidden>
+      <button type="button" class="btn pri" id="cs-finish" disabled>Finished — Download File to Submit</button>
+    </div>
+    <div class="msg" id="cs-msg" role="status" aria-live="polite"></div>
   </div>
   <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 12.4: The Failed Peace</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 4 · THE PROJECTION OF POWER | CHAPTER 12 · THE GREAT WAR</div>
@@ -1704,6 +1737,33 @@ figure.chart{overflow-x:auto}
   window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
   window.addEventListener('afterprint',function(){show(location.hash);});
   show(location.hash);
+})();
+</script>
+<script id="case-asg-js">
+(function(){
+const CFG={"packet": "EPU_12_CASE_STUDY", "store": "epu_12_case_study", "course": "E PLURIBUS UNUM · UNIT 4 · CHAPTER 12 · CASE STUDY: THE WAR, LIBERTY, AND THE PEACE: VOICES, 1917–1919"};
+const box=document.getElementById("case");if(!box)return;
+const $=s=>box.querySelector(s),$$=s=>Array.from(box.querySelectorAll(s));
+function nm(){return{first:$("#cs-fn").value.trim(),last:$("#cs-ln").value.trim(),period:$("#cs-pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#cs-finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#cs-dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#cs-msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#cs-fn").value=s.first||"";$("#cs-ln").value=s.last||"";$("#cs-pd").value=s.period||"";$("#cs-dt").value=(d.completed&&s.date)?s.date:"";render()}
+box.addEventListener("input",()=>{render();save()});
+$("#cs-dt").value="";$("#cs-dt").placeholder="Fills in when you finish";
+$("#cs-savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#cs-fn"),$("#cs-ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#cs-loadp").addEventListener("click",()=>$("#cs-loadf").click());
+$("#cs-loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this Case Study.","err")}};r.readAsText(f);ev.target.value=""});
+$("#cs-finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and every answer box.","err");return}$("#cs-dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#cs-fn","#cs-ln","#cs-pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
 })();
 </script>
 </body>

@@ -434,6 +434,27 @@ figure.chart{overflow-x:auto}
   .paged .page{display:block!important}
 }
 </style>
+<style id="case-asg-css">
+/* Case Study assignment (same controls as the American Chronicles assignments) */
+.cs-asg .namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:22px 0 10px;font-family:var(--sans)}
+.cs-asg label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.cs-asg input[type=text],.cs-asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.cs-asg input[readonly]{background:var(--unit-lt)}
+.cs-asg textarea{display:block;min-height:110px;resize:vertical;margin:8px 0 4px}
+.cs-asg textarea.syn{min-height:240px}
+.cs-asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.cs-asg input:focus-visible,.cs-asg textarea:focus-visible,.cs-asg .btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.cs-asg .asg-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;background:#fff;border:1px dashed var(--unit-mid);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.cs-asg .asg-note b{font-family:var(--cond);letter-spacing:.14em;color:var(--unit)}
+.cs-asg .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-asg .btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.cs-asg .btn.pri{background:var(--unit);color:#fff}
+.cs-asg .btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.cs-asg .msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.cs-asg .msg.err{color:var(--coral);font-weight:700}.cs-asg .msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.cs-asg .namerow{grid-template-columns:1fr 1fr}}
+@media print{.cs-asg .btns,.cs-asg .msg,.cs-asg .asg-note{display:none}}
+</style>
 </head>
 <body>
 <!-- paged-book -->
@@ -1493,13 +1514,17 @@ figure.chart{overflow-x:auto}
 </section>
 
 
-<section class="case section page" id="case" data-title="Case Study: The Reagan Era: Documents of the 1980s">
+<!-- case-study-assignment -->
+<section class="case section page cs-asg" id="case" data-title="Case Study: The Reagan Era: Documents of the 1980s">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>The Reagan Era</h2>
     <p>Three primary sources from 1981 to 1988. Read how a new president defined the role of government, how he challenged the Soviet Union at the Berlin Wall, and how a teenager described the AIDS epidemic, then decide to what extent the 1980s were a “Morning in America” and for whom.</p>
   </div>
   <div class="content">
+    <div class="namerow"><div><label class="nm" for="cs-fn">FIRST NAME</label><input type="text" id="cs-fn" autocomplete="given-name"></div><div><label class="nm" for="cs-ln">LAST NAME</label><input type="text" id="cs-ln" autocomplete="family-name"></div><div><label class="nm" for="cs-pd">PERIOD</label><input type="text" id="cs-pd" inputmode="numeric"></div><div><label class="nm" for="cs-dt">DATE</label><input type="text" id="cs-dt" readonly></div></div>
+    <p class="asg-note"><b>ASSIGNMENT</b> Type your answer in the box under each question and under the Synthesis Task. Your work is kept in this browser as you type. Use Save Progress to keep a copy you can load later. When every box is filled, press Finished and upload the file it downloads to Canvas.</p>
+
     <div class="pair"><div class="body">
       <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Documents of the Reagan Era</h3>
       <p>Chapter 21 explores the era of the 1980s, a decade marked by the rise of the New Right, the implementation of supply-side economics, the final days of the Cold War, and significant cultural shifts alongside deep social crises.</p><p>Read the three primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 21. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
@@ -1511,7 +1536,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“These United States are confronted with an economic affliction of great proportions. We suffer from the longest and one of the worst sustained inflations in our national history. It distorts our economic decisions, penalizes thrift, and crushes the struggling young and the fixed-income elderly alike.”<cite>President Ronald Reagan, First Inaugural Address, January 20, 1981.</cite></blockquote><blockquote class="src-quote">“In this present crisis, government is not the solution to our problem; government is the problem. From time to time we’ve been tempted to believe that society has become too complex to be managed by self-rule, that government by an elite group is superior to government for, by, and of the people. Well, if no one among us is capable of governing himself, then who among us has the capacity to govern someone else?”<cite>President Ronald Reagan, First Inaugural Address, January 20, 1981.</cite></blockquote><blockquote class="src-quote">“It is my intention to curb the size and influence of the Federal establishment and to demand recognition of the distinction between the powers granted to the Federal Government and those reserved to the States or to the people.”<cite>President Ronald Reagan, First Inaugural Address, January 20, 1981.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Following a decade of economic stagnation, inflation, and crises in the 1970s, Ronald Reagan won the 1980 election by promising a return to American optimism and a fundamental shift in the role of the federal government.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> According to President Reagan, what is the primary cause of the economic challenges facing the United States in 1981?</li><li><b>Connecting to Chapter 21.</b> How does this speech reflect the core principles of “Reaganomics” and the political ideology of the “New Right” discussed in Section 21.1 and Section 21.2?</li><li><b>Evaluation.</b> How does Reagan’s view of the federal government contrast with the policies established during the New Deal era?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> According to President Reagan, what is the primary cause of the economic challenges facing the United States in 1981?<textarea data-f="a1" rows="4" aria-label="Document A, question 1: Close Reading. According to President Reagan, what is the primary cause of the economic challenges facing the United Sta"></textarea></li><li><b>Connecting to Chapter 21.</b> How does this speech reflect the core principles of “Reaganomics” and the political ideology of the “New Right” discussed in Section 21.1 and Section 21.2?<textarea data-f="a2" rows="4" aria-label="Document A, question 2: Connecting to Chapter 21. How does this speech reflect the core principles of “Reaganomics” and the political ideology o"></textarea></li><li><b>Evaluation.</b> How does Reagan’s view of the federal government contrast with the policies established during the New Deal era?<textarea data-f="a3" rows="4" aria-label="Document A, question 3: Evaluation. How does Reagan’s view of the federal government contrast with the policies established during the New Deal "></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1520,7 +1545,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“Behind me stands a wall that encircles the free sectors of this city, part of a vast system of barriers that divides the entire continent of Europe. … As long as this gate is closed, as long as this scar of a wall is permitted to stand, it is not the German question alone that remains open, but the question of freedom for all mankind.”<cite>President Ronald Reagan, Remarks at the Brandenburg Gate, West Berlin, June 12, 1987.</cite></blockquote><blockquote class="src-quote">“General Secretary Gorbachev, if you seek peace, if you seek prosperity for the Soviet Union and Eastern Europe, if you seek liberalization: Come here to this gate! Mr. Gorbachev, open this gate! Mr. Gorbachev, tear down this wall!”<cite>President Ronald Reagan, Remarks at the Brandenburg Gate, West Berlin, June 12, 1987.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Throughout the 1980s, the United States engaged in a massive military buildup while simultaneously engaging in high-stakes diplomacy with Soviet leader Mikhail Gorbachev. In 1987, Reagan delivered this speech at the Berlin Wall, the physical symbol of the Iron Curtain dividing democratic Western Europe from the communist Eastern Bloc.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Contextualization.</b> How does this speech reflect the Chapter 21 theme of “Peace through Strength”?</li><li><b>Author’s Purpose.</b> Why do you think Reagan chose the Brandenburg Gate as the location to issue this direct challenge to Mikhail Gorbachev?</li><li><b>Historical Impact.</b> Based on your reading of Section 21.3, how did the geopolitical relationship between the U.S. and the Soviet Union evolve shortly after this speech was delivered?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Contextualization.</b> How does this speech reflect the Chapter 21 theme of “Peace through Strength”?<textarea data-f="b1" rows="4" aria-label="Document B, question 1: Contextualization. How does this speech reflect the Chapter 21 theme of “Peace through Strength”?"></textarea></li><li><b>Author’s Purpose.</b> Why do you think Reagan chose the Brandenburg Gate as the location to issue this direct challenge to Mikhail Gorbachev?<textarea data-f="b2" rows="4" aria-label="Document B, question 2: Author’s Purpose. Why do you think Reagan chose the Brandenburg Gate as the location to issue this direct challenge to M"></textarea></li><li><b>Historical Impact.</b> Based on your reading of Section 21.3, how did the geopolitical relationship between the U.S. and the Soviet Union evolve shortly after this speech was delivered?<textarea data-f="b3" rows="4" aria-label="Document B, question 3: Historical Impact. Based on your reading of Section 21.3, how did the geopolitical relationship between the U.S. and the"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1529,13 +1554,21 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“I came face to face with death at 13 years old. I was diagnosed with AIDS: a killer disease with no known cure. … When I tried to return to school, I faced a lot of prejudice, discrimination, and fear. I was labeled a troublemaker, my mom an unfit mother, and I was not welcome anywhere. People would get up and leave so they would not have to sit anywhere near me. Even at church, people would not shake my hand.”<cite>Ryan White, testimony before the President’s Commission on the HIV Epidemic, March 3, 1988.</cite></blockquote><blockquote class="src-quote">“AIDS can destroy a family if you let it, but luckily for my sister and me, mom taught us to keep going. Don’t give up, be proud of who you are, and never feel sorry for yourself. … We had great faith that with patience, understanding, and education, that my family and I could be helpful in changing their minds and attitudes around.”<cite>Ryan White, testimony before the President’s Commission on the HIV Epidemic, March 3, 1988.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>While the 1980s brought economic recovery for many, the decade also saw severe social challenges, including urban crises and the AIDS epidemic. Ryan White was an Indiana teenager and hemophiliac who contracted HIV through a contaminated blood treatment. He faced intense discrimination and became a national spokesperson for AIDS education.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Sourcing &amp; Perspective.</b> What does Ryan White’s testimony reveal about the American public’s understanding of and reaction to the AIDS epidemic during the 1980s?</li><li><b>Contrasting Perspectives.</b> The 1984 Reagan reelection campaign used the slogan “It’s Morning Again in America” to project an image of a proud, prosperous, and unified nation. How does Document C complicate this narrative of 1980s America?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Sourcing &amp; Perspective.</b> What does Ryan White’s testimony reveal about the American public’s understanding of and reaction to the AIDS epidemic during the 1980s?<textarea data-f="c1" rows="4" aria-label="Document C, question 1: Sourcing &amp; Perspective. What does Ryan White’s testimony reveal about the American public’s understanding of and reactio"></textarea></li><li><b>Contrasting Perspectives.</b> The 1984 Reagan reelection campaign used the slogan “It’s Morning Again in America” to project an image of a proud, prosperous, and unified nation. How does Document C complicate this narrative of 1980s America?<textarea data-f="c2" rows="4" aria-label="Document C, question 2: Contrasting Perspectives. The 1984 Reagan reelection campaign used the slogan “It’s Morning Again in America” to project"></textarea></li></ol></div>
     </div>
 
     <div class="thinking" style="font-size:15.5px"><b class="t">SYNTHESIS TASK</b>
       <p style="margin:6px 0">Using the primary sources provided above and your knowledge from Chapter 21, write a well-developed paragraph responding to the following question: <b>To what extent did the 1980s represent a “Morning in America” of renewed optimism, economic prosperity, and global strength, and for whom was this reality out of reach?</b></p>
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 21.</li></ul>
+      <textarea class="syn" data-f="synthesis" rows="10" aria-label="Synthesis Task paragraph"></textarea>
     </div>
+    <div class="btns">
+      <button type="button" class="btn" id="cs-savep">Save Progress</button>
+      <button type="button" class="btn" id="cs-loadp">Load Progress</button>
+      <input type="file" id="cs-loadf" accept=".json,application/json" hidden>
+      <button type="button" class="btn pri" id="cs-finish" disabled>Finished — Download File to Submit</button>
+    </div>
+    <div class="msg" id="cs-msg" role="status" aria-live="polite"></div>
   </div>
   <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s4"><small>&larr; PREVIOUS</small><b>Section 21.4: The MTV Generation</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 7 · THE GLOBAL ERA | CHAPTER 21 · MORNING IN AMERICA</div>
@@ -1618,6 +1651,33 @@ figure.chart{overflow-x:auto}
   window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
   window.addEventListener('afterprint',function(){show(location.hash);});
   show(location.hash);
+})();
+</script>
+<script id="case-asg-js">
+(function(){
+const CFG={"packet": "EPU_21_CASE_STUDY", "store": "epu_21_case_study", "course": "E PLURIBUS UNUM · UNIT 7 · CHAPTER 21 · CASE STUDY: THE REAGAN ERA: DOCUMENTS OF THE 1980S"};
+const box=document.getElementById("case");if(!box)return;
+const $=s=>box.querySelector(s),$$=s=>Array.from(box.querySelectorAll(s));
+function nm(){return{first:$("#cs-fn").value.trim(),last:$("#cs-ln").value.trim(),period:$("#cs-pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#cs-finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#cs-dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#cs-msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#cs-fn").value=s.first||"";$("#cs-ln").value=s.last||"";$("#cs-pd").value=s.period||"";$("#cs-dt").value=(d.completed&&s.date)?s.date:"";render()}
+box.addEventListener("input",()=>{render();save()});
+$("#cs-dt").value="";$("#cs-dt").placeholder="Fills in when you finish";
+$("#cs-savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#cs-fn"),$("#cs-ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#cs-loadp").addEventListener("click",()=>$("#cs-loadf").click());
+$("#cs-loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this Case Study.","err")}};r.readAsText(f);ev.target.value=""});
+$("#cs-finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and every answer box.","err");return}$("#cs-dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#cs-fn","#cs-ln","#cs-pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
 })();
 </script>
 </body>

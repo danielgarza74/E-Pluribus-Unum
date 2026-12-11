@@ -433,6 +433,27 @@ figure.chart{overflow-x:auto}
   .paged .page{display:block!important}
 }
 </style>
+<style id="case-asg-css">
+/* Case Study assignment (same controls as the American Chronicles assignments) */
+.cs-asg .namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:22px 0 10px;font-family:var(--sans)}
+.cs-asg label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.cs-asg input[type=text],.cs-asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.cs-asg input[readonly]{background:var(--unit-lt)}
+.cs-asg textarea{display:block;min-height:110px;resize:vertical;margin:8px 0 4px}
+.cs-asg textarea.syn{min-height:240px}
+.cs-asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.cs-asg input:focus-visible,.cs-asg textarea:focus-visible,.cs-asg .btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.cs-asg .asg-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;background:#fff;border:1px dashed var(--unit-mid);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.cs-asg .asg-note b{font-family:var(--cond);letter-spacing:.14em;color:var(--unit)}
+.cs-asg .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-asg .btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.cs-asg .btn.pri{background:var(--unit);color:#fff}
+.cs-asg .btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.cs-asg .msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.cs-asg .msg.err{color:var(--coral);font-weight:700}.cs-asg .msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.cs-asg .namerow{grid-template-columns:1fr 1fr}}
+@media print{.cs-asg .btns,.cs-asg .msg,.cs-asg .asg-note{display:none}}
+</style>
 </head>
 <body>
 <!-- paged-book -->
@@ -1225,13 +1246,17 @@ figure.chart{overflow-x:auto}
 </section>
 
 
-<section class="case section page" id="case" data-title="Case Study: Gateways and Gilded Cities: Voices, 1882–1905">
+<!-- case-study-assignment -->
+<section class="case section page cs-asg" id="case" data-title="Case Study: Gateways and Gilded Cities: Voices, 1882–1905">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Gateways and Gilded Cities</h2>
     <p>Law, slum, machine, and settlement, 1882–1905. Read four primary sources, then explain how immigration and urban growth changed American cities and the work of government.</p>
   </div>
   <div class="content">
+    <div class="namerow"><div><label class="nm" for="cs-fn">FIRST NAME</label><input type="text" id="cs-fn" autocomplete="given-name"></div><div><label class="nm" for="cs-ln">LAST NAME</label><input type="text" id="cs-ln" autocomplete="family-name"></div><div><label class="nm" for="cs-pd">PERIOD</label><input type="text" id="cs-pd" inputmode="numeric"></div><div><label class="nm" for="cs-dt">DATE</label><input type="text" id="cs-dt" readonly></div></div>
+    <p class="asg-note"><b>ASSIGNMENT</b> Type your answer in the box under each question and under the Synthesis Task. Your work is kept in this browser as you type. Use Save Progress to keep a copy you can load later. When every box is filled, press Finished and upload the file it downloads to Canvas.</p>
+
     <div class="pair"><div class="body">
       <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Immigrant City</h3>
       <p>Chapter 9 follows the newcomers who crossed the oceans and the cities that received them. Each source below comes from a different part of that story: a law that closed the door to one group, a reporter’s description of the tenement, a ward boss’s defense of the machine, and a reformer’s argument that the good of a city must be shared.</p><p>Read the four primary source documents below. As you read, consider how each document connects to the themes and objectives of Chapter 9. Answer the analysis questions that follow each document, and then complete the synthesis task at the end.</p></div>
@@ -1243,7 +1268,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“Whereas, in the opinion of the Government of the United States the coming of Chinese laborers to this country endangers the good order of certain localities within the territory thereof . . .”<cite>Chinese Exclusion Act, Preamble, May 6, 1882, 22 Stat. 58.</cite></blockquote><blockquote class="src-quote">“. . . the coming of Chinese laborers to the United States be, and the same is hereby, suspended . . .”<cite>Chinese Exclusion Act, Section 1, May 6, 1882, 22 Stat. 58.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Congress passed the Chinese Exclusion Act in 1882 after years of anti-Chinese agitation in California. It suspended the entry of Chinese laborers for ten years, and later laws extended the ban until its repeal in 1943.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What reason does the preamble give for the law, and what does Section 1 do?</li><li><b>Connecting to Chapter 9.</b> How does this law fit Section 9.1’s claim that Asian immigrants were “targeted for outright exclusion”?</li><li><b>Sourcing &amp; Perspective.</b> The law names “Chinese laborers” and uses the phrase “good order of certain localities.” Whose complaints might those words reflect, according to Section 9.1?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What reason does the preamble give for the law, and what does Section 1 do?<textarea data-f="a1" rows="4" aria-label="Document A, question 1: Close Reading. What reason does the preamble give for the law, and what does Section 1 do?"></textarea></li><li><b>Connecting to Chapter 9.</b> How does this law fit Section 9.1’s claim that Asian immigrants were “targeted for outright exclusion”?<textarea data-f="a2" rows="4" aria-label="Document A, question 2: Connecting to Chapter 9. How does this law fit Section 9.1’s claim that Asian immigrants were “targeted for outright exc"></textarea></li><li><b>Sourcing &amp; Perspective.</b> The law names “Chinese laborers” and uses the phrase “good order of certain localities.” Whose complaints might those words reflect, according to Section 9.1?<textarea data-f="a3" rows="4" aria-label="Document A, question 3: Sourcing &amp; Perspective. The law names “Chinese laborers” and uses the phrase “good order of certain localities.” Whose c"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1252,7 +1277,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“The tenements to-day are New York, harboring three-fourths of its population.”<cite>Jacob A. Riis, <i>How the Other Half Lives</i> (1890), Chapter II, “The Awakening.”</cite></blockquote><blockquote class="src-quote">“Be a little careful, please! The hall is dark and you might stumble over the children pitching pennies back there.”<cite>Jacob A. Riis, <i>How the Other Half Lives</i> (1890), Chapter IV, “The Down Town Back-Alleys.”</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Jacob Riis, a Danish immigrant and police reporter, published <i>How the Other Half Lives</i> in 1890 with photographs and descriptions of New York’s tenement districts. Section 9.2 explains how the book led to stricter housing laws.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Riis say the tenements are, and how many New Yorkers does he say live in them?</li><li><b>Connecting to Chapter 9.</b> How do these lines support Section 9.2’s claim that the slum was a problem for the whole city?</li><li><b>Sourcing &amp; Perspective.</b> Riis was a reporter who wrote for middle-class readers. How might the second quotation, a guide’s warning to a visitor, shape the way those readers saw the poor?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Riis say the tenements are, and how many New Yorkers does he say live in them?<textarea data-f="b1" rows="4" aria-label="Document B, question 1: Close Reading. What does Riis say the tenements are, and how many New Yorkers does he say live in them?"></textarea></li><li><b>Connecting to Chapter 9.</b> How do these lines support Section 9.2’s claim that the slum was a problem for the whole city?<textarea data-f="b2" rows="4" aria-label="Document B, question 2: Connecting to Chapter 9. How do these lines support Section 9.2’s claim that the slum was a problem for the whole city?"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Riis was a reporter who wrote for middle-class readers. How might the second quotation, a guide’s warning to a visitor, shape the way those readers saw the poor?<textarea data-f="b3" rows="4" aria-label="Document B, question 3: Sourcing &amp; Perspective. Riis was a reporter who wrote for middle-class readers. How might the second quotation, a guide’"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1261,7 +1286,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“There’s all the difference in the world between the two.”<cite>George Washington Plunkitt, “Honest Graft and Dishonest Graft,” in William L. Riordon, <i>Plunkitt of Tammany Hall</i> (1905), Chapter 1. Plunkitt is speaking of honest graft and dishonest graft.</cite></blockquote><blockquote class="src-quote">“I seen my opportunities and I took ’em.”<cite>Plunkitt, “Honest Graft and Dishonest Graft,” in Riordon, <i>Plunkitt of Tammany Hall</i> (1905), Chapter 1.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>William L. Riordon, a reporter, recorded Plunkitt’s “plain talks” and published them in 1905. Plunkitt called reformers “mornin’ glories.”</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What two kinds of graft does Plunkitt separate, and what does his second sentence say he did?</li><li><b>Connecting to Chapter 9.</b> How does this match Section 9.3’s description of “honest graft” as using inside information for profit?</li><li><b>Sourcing &amp; Perspective.</b> Plunkitt was a Tammany ward boss describing his own methods to a reporter. How might that affect how far we trust his account?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What two kinds of graft does Plunkitt separate, and what does his second sentence say he did?<textarea data-f="c1" rows="4" aria-label="Document C, question 1: Close Reading. What two kinds of graft does Plunkitt separate, and what does his second sentence say he did?"></textarea></li><li><b>Connecting to Chapter 9.</b> How does this match Section 9.3’s description of “honest graft” as using inside information for profit?<textarea data-f="c2" rows="4" aria-label="Document C, question 2: Connecting to Chapter 9. How does this match Section 9.3’s description of “honest graft” as using inside information for"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Plunkitt was a Tammany ward boss describing his own methods to a reporter. How might that affect how far we trust his account?<textarea data-f="c3" rows="4" aria-label="Document C, question 3: Sourcing &amp; Perspective. Plunkitt was a Tammany ward boss describing his own methods to a reporter. How might that affect"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1270,13 +1295,21 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“. . . the good we secure for ourselves is precarious and uncertain, is floating in mid-air, until it is secured for all of us and incorporated into our common life.”<cite>Jane Addams, “The Subjective Necessity for Social Settlements,” lecture of 1892, in <i>Philanthropy and Social Progress</i> (1893).</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Addams gave this talk about the settlement idea three years after she and Ellen Gates Starr opened Hull House in Chicago. The sentence quoted here is part of a longer argument that a community’s good must be shared by everyone in it.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Addams say is “precarious and uncertain,” and what must happen before it is secure?</li><li><b>Connecting to Chapter 9.</b> How does this idea explain why Section 9.3 says Addams challenged the machine’s “favors”?</li><li><b>Contextualization.</b> Hull House opened in 1889. Use Section 9.3 to explain how its work put this idea into practice.</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What does Addams say is “precarious and uncertain,” and what must happen before it is secure?<textarea data-f="d1" rows="4" aria-label="Document D, question 1: Close Reading. What does Addams say is “precarious and uncertain,” and what must happen before it is secure?"></textarea></li><li><b>Connecting to Chapter 9.</b> How does this idea explain why Section 9.3 says Addams challenged the machine’s “favors”?<textarea data-f="d2" rows="4" aria-label="Document D, question 2: Connecting to Chapter 9. How does this idea explain why Section 9.3 says Addams challenged the machine’s “favors”?"></textarea></li><li><b>Contextualization.</b> Hull House opened in 1889. Use Section 9.3 to explain how its work put this idea into practice.<textarea data-f="d3" rows="4" aria-label="Document D, question 3: Contextualization. Hull House opened in 1889. Use Section 9.3 to explain how its work put this idea into practice."></textarea></li></ol></div>
     </div>
 
     <div class="thinking" style="font-size:15.5px"><b class="t">SYNTHESIS TASK</b>
       <p style="margin:6px 0">Using the primary sources provided above and your knowledge from Chapter 9, write a well-developed paragraph responding to the following question: <b>How did immigration and rapid urban growth change American cities and the role of government, and how did different groups respond?</b></p>
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 9.</li></ul>
+      <textarea class="syn" data-f="synthesis" rows="10" aria-label="Synthesis Task paragraph"></textarea>
     </div>
+    <div class="btns">
+      <button type="button" class="btn" id="cs-savep">Save Progress</button>
+      <button type="button" class="btn" id="cs-loadp">Load Progress</button>
+      <input type="file" id="cs-loadf" accept=".json,application/json" hidden>
+      <button type="button" class="btn pri" id="cs-finish" disabled>Finished — Download File to Submit</button>
+    </div>
+    <div class="msg" id="cs-msg" role="status" aria-live="polite"></div>
   </div>
   <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 9.3: The Gilded City</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 3 · INDUSTRIALIZATION &amp; REFORM | CHAPTER 9 · IMMIGRATION AND URBANIZATION</div>
@@ -1360,6 +1393,33 @@ figure.chart{overflow-x:auto}
   window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
   window.addEventListener('afterprint',function(){show(location.hash);});
   show(location.hash);
+})();
+</script>
+<script id="case-asg-js">
+(function(){
+const CFG={"packet": "EPU_9_CASE_STUDY", "store": "epu_9_case_study", "course": "E PLURIBUS UNUM · UNIT 3 · CHAPTER 9 · CASE STUDY: GATEWAYS AND GILDED CITIES: VOICES, 1882–1905"};
+const box=document.getElementById("case");if(!box)return;
+const $=s=>box.querySelector(s),$$=s=>Array.from(box.querySelectorAll(s));
+function nm(){return{first:$("#cs-fn").value.trim(),last:$("#cs-ln").value.trim(),period:$("#cs-pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#cs-finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#cs-dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#cs-msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#cs-fn").value=s.first||"";$("#cs-ln").value=s.last||"";$("#cs-pd").value=s.period||"";$("#cs-dt").value=(d.completed&&s.date)?s.date:"";render()}
+box.addEventListener("input",()=>{render();save()});
+$("#cs-dt").value="";$("#cs-dt").placeholder="Fills in when you finish";
+$("#cs-savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#cs-fn"),$("#cs-ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#cs-loadp").addEventListener("click",()=>$("#cs-loadf").click());
+$("#cs-loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this Case Study.","err")}};r.readAsText(f);ev.target.value=""});
+$("#cs-finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and every answer box.","err");return}$("#cs-dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#cs-fn","#cs-ln","#cs-pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
 })();
 </script>
 </body>

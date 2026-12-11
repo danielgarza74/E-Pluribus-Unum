@@ -444,6 +444,27 @@ figure.chart{overflow-x:auto}
   .paged .page{display:block!important}
 }
 </style>
+<style id="case-asg-css">
+/* Case Study assignment (same controls as the American Chronicles assignments) */
+.cs-asg .namerow{display:grid;grid-template-columns:1fr 1fr 110px 170px;gap:10px;margin:22px 0 10px;font-family:var(--sans)}
+.cs-asg label.nm{display:block;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.14em;color:var(--unit);margin-bottom:3px}
+.cs-asg input[type=text],.cs-asg textarea{width:100%;font:16px/1.45 var(--serif);color:var(--ink);background:#fff;border:2px solid var(--unit-mid);border-radius:8px;padding:8px 10px}
+.cs-asg input[readonly]{background:var(--unit-lt)}
+.cs-asg textarea{display:block;min-height:110px;resize:vertical;margin:8px 0 4px}
+.cs-asg textarea.syn{min-height:240px}
+.cs-asg .bad{border-color:var(--coral)!important;background:#fff3f0!important}
+.cs-asg input:focus-visible,.cs-asg textarea:focus-visible,.cs-asg .btn:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
+.cs-asg .asg-note{font-family:var(--sans);font-size:14.5px;line-height:1.5;background:#fff;border:1px dashed var(--unit-mid);border-radius:8px;padding:10px 14px;margin:0 0 8px}
+.cs-asg .asg-note b{font-family:var(--cond);letter-spacing:.14em;color:var(--unit)}
+.cs-asg .btns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.cs-asg .btn{font:700 15px var(--sans);border:2px solid var(--unit);background:#fff;color:var(--unit);border-radius:8px;padding:11px 16px;cursor:pointer}
+.cs-asg .btn.pri{background:var(--unit);color:#fff}
+.cs-asg .btn:disabled{background:#cfcaba;border-color:#b7b29f;color:#6a6a60;cursor:not-allowed}
+.cs-asg .msg{font:14.5px/1.45 var(--sans);min-height:20px;margin:6px 0}
+.cs-asg .msg.err{color:var(--coral);font-weight:700}.cs-asg .msg.ok{color:var(--sage);font-weight:700}
+@media (max-width:700px){.cs-asg .namerow{grid-template-columns:1fr 1fr}}
+@media print{.cs-asg .btns,.cs-asg .msg,.cs-asg .asg-note{display:none}}
+</style>
 </head>
 <body>
 <!-- paged-book -->
@@ -1282,13 +1303,17 @@ figure.chart{overflow-x:auto}
 </section>
 
 
-<section class="case section page" id="case" data-title="Case Study: Power and Principle, 1791–1830">
+<!-- case-study-assignment -->
+<section class="case section page cs-asg" id="case" data-title="Case Study: Power and Principle, 1791–1830">
   <div class="case-banner">
     <p class="kicker">CASE STUDY · PRIMARY SOURCE ANALYSIS</p>
     <h2>Power and Principle</h2>
     <p>Struggles for Authority and Identity in a Young Nation. Read three primary sources, then explain how the United States defined its identity, asserted its authority, and secured its borders.</p>
   </div>
   <div class="content">
+    <div class="namerow"><div><label class="nm" for="cs-fn">FIRST NAME</label><input type="text" id="cs-fn" autocomplete="given-name"></div><div><label class="nm" for="cs-ln">LAST NAME</label><input type="text" id="cs-ln" autocomplete="family-name"></div><div><label class="nm" for="cs-pd">PERIOD</label><input type="text" id="cs-pd" inputmode="numeric"></div><div><label class="nm" for="cs-dt">DATE</label><input type="text" id="cs-dt" readonly></div></div>
+    <p class="asg-note"><b>ASSIGNMENT</b> Type your answer in the box under each question and under the Synthesis Task. Your work is kept in this browser as you type. Use Save Progress to keep a copy you can load later. When every box is filled, press Finished and upload the file it downloads to Canvas.</p>
+
     <div class="pair"><div class="body">
       <h3 class="kc">Background</h3><h3 class="head" id="case-h1">Reading the Early Republic</h3>
       <p>Chapter 2 explores the era of the Early Republic, a formative period where the United States struggled to define its identity, establish its borders, and implement its democratic values. During this time, fierce ideological battles gave birth to the two-party system, the nation expanded its territory and asserted dominance in the Western Hemisphere, and the rise of mass politics under Jacksonian Democracy brought both expanded voting rights for white men and the tragedy of Indian Removal.</p>
@@ -1301,7 +1326,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“I consider the foundation of the Constitution as laid on this ground: That ‘all powers not delegated to the United States, by the Constitution, nor prohibited by it to the States, are reserved to the States or to the people.’ To take a single step beyond the boundaries thus specially drawn around the powers of Congress, is to take possession of a boundless field of power, no longer susceptible of any definition…</p><p>The incorporation of a bank, and the powers assumed by this bill, have not, in my opinion, been delegated to the United States, by the Constitution.”<cite>Thomas Jefferson, Opinion on the Constitutionality of a National Bank, 1791. Text from the Avalon Project, Yale Law School.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>During George Washington’s presidency, Secretary of the Treasury Alexander Hamilton proposed a national bank to stabilize the economy. Secretary of State Thomas Jefferson strongly opposed this plan, arguing it violated the strict interpretation of the newly ratified Constitution and gave the federal government far too much power.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> How does Jefferson interpret the powers granted to the federal government by the Constitution in this excerpt?</li><li><b>Sourcing &amp; Perspective.</b> Why might Jefferson, who favored agrarian interests and states’ rights, fear a “boundless field of power” in the hands of the national government?</li><li><b>Connecting to Chapter 2.</b> How does this document illustrate the early ideological battles that led to the formation of the first two-party system?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> How does Jefferson interpret the powers granted to the federal government by the Constitution in this excerpt?<textarea data-f="a1" rows="4" aria-label="Document A, question 1: Close Reading. How does Jefferson interpret the powers granted to the federal government by the Constitution in this exc"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Why might Jefferson, who favored agrarian interests and states’ rights, fear a “boundless field of power” in the hands of the national government?<textarea data-f="a2" rows="4" aria-label="Document A, question 2: Sourcing &amp; Perspective. Why might Jefferson, who favored agrarian interests and states’ rights, fear a “boundless field "></textarea></li><li><b>Connecting to Chapter 2.</b> How does this document illustrate the early ideological battles that led to the formation of the first two-party system?<textarea data-f="a3" rows="4" aria-label="Document A, question 3: Connecting to Chapter 2. How does this document illustrate the early ideological battles that led to the formation of th"></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1310,7 +1335,7 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“The American continents, by the free and independent condition which they have assumed and maintain, are henceforth not to be considered as subjects for future colonization by any European powers…</p><p>We owe it, therefore, to candor and to the amicable relations existing between the United States and those powers to declare that we should consider any attempt on their part to extend their system to any portion of this hemisphere as dangerous to our peace and safety. With the existing colonies or dependencies of any European power we have not interfered and shall not interfere. But with the Governments who have declared their independence and maintain it… we could not view any interposition for the purpose of oppressing them, or controlling in any other manner their destiny, by any European power in any other light than as the manifestation of an unfriendly disposition toward the United States.”<cite>President James Monroe, Seventh Annual Message to Congress, December 2, 1823. Text from the Avalon Project, Yale Law School.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>Following the War of 1812, a wave of nationalism swept the United States, and numerous Latin American nations successfully declared independence from Spain. To assert American dominance and prevent further European military interference in the Western Hemisphere, President Monroe issued this bold foreign policy statement.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Contextualization.</b> What international events and changing attitudes in the United States prompted President Monroe to issue this warning to European powers?</li><li><b>Close Reading.</b> According to the text, how will the United States respond to any European attempt to “extend their system” or control the destiny of newly independent nations in the Americas?</li><li><b>Connecting to Chapter 2.</b> How does this doctrine reflect the young nation’s growing confidence, shifting foreign policy, and desire to secure its borders during the Early Republic?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Contextualization.</b> What international events and changing attitudes in the United States prompted President Monroe to issue this warning to European powers?<textarea data-f="b1" rows="4" aria-label="Document B, question 1: Contextualization. What international events and changing attitudes in the United States prompted President Monroe to is"></textarea></li><li><b>Close Reading.</b> According to the text, how will the United States respond to any European attempt to “extend their system” or control the destiny of newly independent nations in the Americas?<textarea data-f="b2" rows="4" aria-label="Document B, question 2: Close Reading. According to the text, how will the United States respond to any European attempt to “extend their system"></textarea></li><li><b>Connecting to Chapter 2.</b> How does this doctrine reflect the young nation’s growing confidence, shifting foreign policy, and desire to secure its borders during the Early Republic?<textarea data-f="b3" rows="4" aria-label="Document B, question 3: Connecting to Chapter 2. How does this doctrine reflect the young nation’s growing confidence, shifting foreign policy, "></textarea></li></ol></div>
     </div>
 
     <div class="doc">
@@ -1319,13 +1344,21 @@ figure.chart{overflow-x:auto}
 <blockquote class="src-quote">“It gives me pleasure to announce to Congress that the benevolent policy of the Government, steadily pursued for nearly thirty years, in relation to the removal of the Indians beyond the white settlements is approaching to a happy consummation…</p><p>It will separate the Indians from immediate contact with settlements of whites; free them from the power of the States; enable them to pursue happiness in their own way and under their own rude institutions; will retard the progress of decay, which is lessening their numbers, and perhaps cause them gradually, under the protection of the Government and through the influence of good counsels, to cast off their savage habits and become an interesting, civilized, and Christian community.”<cite>President Andrew Jackson, Second Annual Message to Congress, December 6, 1830. National Archives, Milestone Documents.</cite></blockquote>
 <p class="ctx"><b>Context:</b> <i>As the nation’s population rapidly grew and white southern settlers demanded more land for cotton cultivation, President Andrew Jackson signed the Indian Removal Act of 1830. This policy authorized the federal government to forcefully relocate Native American tribes from their ancestral lands in the Southeast to newly designated territories west of the Mississippi River.</i></p>
       </div>
-      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What specific words does Jackson use to describe his administration’s policy toward Native Americans, and how does he attempt to justify the removal?</li><li><b>Sourcing &amp; Perspective.</b> Consider the audience and the author. How might Jackson’s description of the removal as a “benevolent policy” contrast with the actual physical and emotional experiences of the Native Americans who were forced to leave their homes?</li><li><b>Connecting to Chapter 2.</b> How does this document demonstrate the contradictions of “Jacksonian Democracy” regarding who was granted liberty and who was denied it?</li></ol></div>
+      <div class="think"><b>Analyze:</b> <ol class='qs'><li><b>Close Reading.</b> What specific words does Jackson use to describe his administration’s policy toward Native Americans, and how does he attempt to justify the removal?<textarea data-f="c1" rows="4" aria-label="Document C, question 1: Close Reading. What specific words does Jackson use to describe his administration’s policy toward Native Americans, and"></textarea></li><li><b>Sourcing &amp; Perspective.</b> Consider the audience and the author. How might Jackson’s description of the removal as a “benevolent policy” contrast with the actual physical and emotional experiences of the Native Americans who were forced to leave their homes?<textarea data-f="c2" rows="4" aria-label="Document C, question 2: Sourcing &amp; Perspective. Consider the audience and the author. How might Jackson’s description of the removal as a “benev"></textarea></li><li><b>Connecting to Chapter 2.</b> How does this document demonstrate the contradictions of “Jacksonian Democracy” regarding who was granted liberty and who was denied it?<textarea data-f="c3" rows="4" aria-label="Document C, question 3: Connecting to Chapter 2. How does this document demonstrate the contradictions of “Jacksonian Democracy” regarding who w"></textarea></li></ol></div>
     </div>
 
     <div class="thinking" style="font-size:15.5px"><b class="t">SYNTHESIS TASK</b>
       <p style="margin:6px 0">Using the primary sources above and your knowledge from Chapter 2, write a well-developed paragraph responding to this question: <b>How did the United States attempt to define its national identity, assert its authority, and secure its borders during the Early Republic, and to what extent did these efforts reflect the democratic ideals of the nation?</b></p>
       <p style="margin:6px 0 2px">Your response should:</p><ul style="margin:0;padding-left:22px"><li>Include a clear thesis statement.</li><li>Reference at least two of the primary source documents (A, B, or C).</li><li>Include at least two specific historical details from Chapter 2 (for example, Strict Construction, Democratic-Republicans, Trail of Tears, Era of Good Feelings).</li></ul>
+      <textarea class="syn" data-f="synthesis" rows="10" aria-label="Synthesis Task paragraph"></textarea>
     </div>
+    <div class="btns">
+      <button type="button" class="btn" id="cs-savep">Save Progress</button>
+      <button type="button" class="btn" id="cs-loadp">Load Progress</button>
+      <input type="file" id="cs-loadf" accept=".json,application/json" hidden>
+      <button type="button" class="btn pri" id="cs-finish" disabled>Finished — Download File to Submit</button>
+    </div>
+    <div class="msg" id="cs-msg" role="status" aria-live="polite"></div>
   </div>
   <nav class="pager" aria-label="Previous and next page"><a class="prev" href="#s3"><small>&larr; PREVIOUS</small><b>Section 2.3: Jacksonian Democracy: Votes, Power, and Exclusion</b></a><a class="next" href="#assess"><small>NEXT &rarr;</small><b>Chapter Review: Summary and Sources</b></a></nav>
   <div class="runfoot">E PLURIBUS UNUM | UNIT 1 · THE FORGING OF A NATION | CHAPTER 2 · THE EARLY REPUBLIC</div>
@@ -1408,6 +1441,33 @@ figure.chart{overflow-x:auto}
   window.addEventListener('beforeprint',function(){pages.forEach(function(p){p.classList.add('active');});});
   window.addEventListener('afterprint',function(){show(location.hash);});
   show(location.hash);
+})();
+</script>
+<script id="case-asg-js">
+(function(){
+const CFG={"packet": "EPU_2_CASE_STUDY", "store": "epu_2_case_study", "course": "E PLURIBUS UNUM · UNIT 1 · CHAPTER 2 · CASE STUDY: POWER AND PRINCIPLE, 1791–1830"};
+const box=document.getElementById("case");if(!box)return;
+const $=s=>box.querySelector(s),$$=s=>Array.from(box.querySelectorAll(s));
+function nm(){return{first:$("#cs-fn").value.trim(),last:$("#cs-ln").value.trim(),period:$("#cs-pd").value.trim()}}
+function answers(){const a={};$$("[data-f]").forEach(el=>a[el.dataset.f]=el.value);return a}
+function complete(){const n=nm();return !!(n.first&&n.last&&n.period)&&$$("[data-f]").every(el=>el.value.trim())}
+function render(){$("#cs-finish").disabled=!complete()}
+const today=()=>new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});
+function payload(done){const n=nm();return{packet:CFG.packet,course:CFG.course,version:1,saved:new Date().toISOString(),completed:!!done,student:{first:n.first,last:n.last,period:n.period,date:done?$("#cs-dt").value:""},answers:answers()}}
+function save(){try{localStorage.setItem(CFG.store,JSON.stringify(payload(false)))}catch(e){}}
+function fname(n,suffix){const base=(n.last+"_"+n.first).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9_\-]+/g,"_");return base+"-"+CFG.packet+suffix+".json"}
+function dl(obj,name){const b=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function say(t,c){const m=$("#cs-msg");m.textContent=t;m.className="msg "+(c||"")}
+function apply(d){const a=d.answers||{};$$("[data-f]").forEach(el=>{if(a[el.dataset.f]!=null)el.value=a[el.dataset.f]});const s=d.student||{};$("#cs-fn").value=s.first||"";$("#cs-ln").value=s.last||"";$("#cs-pd").value=s.period||"";$("#cs-dt").value=(d.completed&&s.date)?s.date:"";render()}
+box.addEventListener("input",()=>{render();save()});
+$("#cs-dt").value="";$("#cs-dt").placeholder="Fills in when you finish";
+$("#cs-savep").addEventListener("click",()=>{const n=nm();if(!n.first||!n.last){say("Type your first and last name first, then save.","err");[$("#cs-fn"),$("#cs-ln")].forEach(i=>{if(!i.value.trim())i.classList.add("bad")});return}dl(payload(false),fname(n,"-PROGRESS"));say("Saved. Keep that file. Use Load Progress later. Do not upload it to Canvas until you are finished.","ok")});
+$("#cs-loadp").addEventListener("click",()=>$("#cs-loadf").click());
+$("#cs-loadf").addEventListener("change",ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.packet!==CFG.packet)throw 0;apply(d);say("Progress loaded.","ok");save()}catch(x){say("That file does not match this assignment. Choose the -PROGRESS file you saved from this Case Study.","err")}};r.readAsText(f);ev.target.value=""});
+$("#cs-finish").addEventListener("click",()=>{if(!complete()){say("Not finished yet. Fill in your name, period, and every answer box.","err");return}$("#cs-dt").value=today();const name=fname(nm(),"");dl(payload(true),name);say("Done. Your file "+name+" was downloaded. Upload that file to Canvas.","ok");try{localStorage.setItem(CFG.store,JSON.stringify(payload(true)))}catch(e){}});
+["#cs-fn","#cs-ln","#cs-pd"].forEach(i=>$(i).addEventListener("input",e=>e.target.classList.remove("bad")));
+try{const raw=localStorage.getItem(CFG.store);if(raw){const d=JSON.parse(raw);if(d.packet===CFG.packet)apply(d)}}catch(e){}
+render();
 })();
 </script>
 </body>
